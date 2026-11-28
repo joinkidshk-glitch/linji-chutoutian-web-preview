@@ -124,7 +124,7 @@ ok("v397 「未開放」改不可撳紙標",
    and '<button type="button" class="sp-play" disabled' not in src
    and "劇情未開放" in src)
 ok("v397 33b 回顧唯讀收起編輯工具",
-   'ct397.style.display = editable ? "" : "none"' in src
+   'ct397.style.display = (editable && !selLocked) ? "" : "none"' in src
    and 'ib397.style.display = editable ? "" : "none"' in src
    and "ending78Locked" in src)
 

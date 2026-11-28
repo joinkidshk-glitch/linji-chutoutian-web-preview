@@ -7987,6 +7987,31 @@ body.day-res-open .day-row{
 .board-media-tag425{ display:inline-block; padding:2px 8px; border-radius:3px; font-weight:800; color:var(--ink-body-paper); background:#fbf4dd; border:1px dashed #a98d4f; box-shadow:0 1px 2px rgba(60,40,10,.25); white-space:nowrap; }
 .board-clear425{ min-height:44px; padding:6px 10px; font-size:var(--tx-secondary); font-weight:800; color:#8a3028; background:transparent; border:1px solid #8a3028; border-radius:3px; cursor:pointer; }
 .board-state-small425{ margin:0 0 8px; }
+/* v426 UI28：板頭收成兩行（總數＋整理／狀態），公式入口移入排序選單；底欄收緊。 */
+.board-head392{ grid-template-areas:"sum ctl" "state state" !important; gap:3px 8px !important; padding-bottom:4px !important; }
+.board-priority426{ white-space:normal !important; }
+.board-menu397 .board-formula424{ margin:0 0 2px 20px; }
+.board-menu397 .board-formula424 summary{ min-height:44px; background:transparent; border:0; box-shadow:none; padding:2px 0; font-weight:700; color:#6b4e2e; text-decoration:underline; text-underline-offset:3px; }
+.board-menu-note426{ font-size:var(--tx-label); color:var(--ink-secondary-paper); line-height:1.4; padding:2px 0 0 20px; }
+#mask.board-tall392 #modal-btns{ margin-top:4px !important; padding-top:6px !important; padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+#mask.board-tall392 #modal-btns button{ min-height:44px; padding-top:6px; padding-bottom:6px; }
+/* v426 UI28：合約估算口徑腳註＋檔期主次（期限主行、上映次要行）。 */
+.cn-summary .cn-contract401 .cn-money-basis426{ grid-column:1 / -1; font-size:var(--tx-label); font-weight:600; color:var(--ink-secondary-paper); line-height:1.35; padding-top:2px; }
+.cn-summary .cn-sched425{ gap:2px 12px; }
+.cn-summary .cn-sched425 .cn-sched-main426{ grid-column:1 / -1; }
+.cn-summary .cn-sched425 .cn-sched-main426 .v{ font-weight:800; }
+.cn-summary .cn-sched425 .cn-sched-sub426{ grid-column:1 / -1; }
+.cn-summary .cn-sched425 .cn-sched-sub426 .k, .cn-summary .cn-sched425 .cn-sched-sub426 .v{ color:var(--ink-secondary-paper); font-weight:600; }
+/* v426 UI28：試鏡確認改通告回條（幼線、深墨主掣），只限 audition-confirm426。 */
+#app #mask.audition-confirm426 .modal{ border:1px solid #a98d4f !important; border-radius:6px !important; box-shadow:0 8px 22px rgba(26,20,16,.35) !important; }
+#app #mask.audition-confirm426 #modal-btns button.p{ background:#3a2e22 !important; color:#fff8e1 !important; border:1px solid #3a2e22 !important; box-shadow:0 2px 0 rgba(107,83,64,.35) !important; text-shadow:none !important; }
+#app #mask.audition-confirm426 #modal-btns button.g{ background:#fbf4dd !important; color:#1A1410 !important; border:1px solid rgba(60,40,20,.4) !important; box-shadow:0 2px 0 rgba(107,83,64,.2) !important; text-shadow:none !important; }
+.audition-confirm-name426{ border-bottom:1px dashed rgba(107,83,64,.45); padding-bottom:6px; }
+.nowrap426{ white-space:nowrap; }
+/* v426 UI28：手帳底部唔再漸隱遮字（捲動提示籤保留）；鎖定工作卡資訊保持可讀。 */
+#notebook{ -webkit-mask-image:none !important; mask-image:none !important; }
+#home-pane-plan .act-item[data-act424^="shoot:"]{ opacity:1 !important; }
+#home-pane-plan .act-item[data-act424^="shoot:"] .ah{ color:#4a3826 !important; }
 /* R15 衣櫃項目資料行均衡斷行，避免單字孤行 */
 #home-pane-wardrobe .wardrobe265-row .h{ text-wrap:pretty !important; line-break:strict !important; }
 /* R16 batch3：鎖定態明細文字加深（灰字疊淺金底難讀）；短屏明細標題做續頁提示、卡身唔露半截 */
@@ -8799,19 +8824,19 @@ function openClothingShop265(L){
     const why = has ? "已擁有" : (lock ? (`<span class="ward-lock415">未合要求：${lock}</span>`) : (!afford ? "不夠錢" : "有售")); /* v416：未合要求整句唔拆行 */
     return `<div class="act ${disabled?"dim":""}" data-buy265="${c.id}" ${disabled?"data-disabled396=\"1\"":""} style="width:100%;margin:0 0 8px;text-align:left">
       <div><div class="n">${c.name}</div>
-      <div class="h">${costume265BonusText(c)} · $${(Number(c.price)||0).toLocaleString()} · ${why}</div></div>
-      <div class="cost ${disabled?"cost-lock416":"cost-pick416"}">${disabled?(has?"已擁有":(lock?"鎖住":"——")):"揀"}</div>
+      <div class="h">${costume265BonusText(c)} · $${(Number(c.price)||0).toLocaleString()}${lock?`<br>${why}`:` · ${why}`}</div></div>
+      <div class="cost ${disabled?"cost-lock416":"cost-pick416"}">${disabled?(has?"已擁有":(lock?"未達標":"——")):"選擇"}</div>
     </div>`;
   }).join("") || `<p class="sub">本週暫無貨。</p>`;
   try{ closeSheet(); }catch(_e){}
   modal(`<h3>花園街成衣店</h3>
     <p class="sub shop-sub417">旺角花園街 · 買入不耗日 · 服裝加成只在試鏡時計算</p>
     <p>存款 <b class="gold">$${(S.money||0).toLocaleString()}</b></p>
-    <p class="sub">揀中一件衫之後，按「購買」確認。</p>
+    <p class="sub">選擇一件服裝後，按「購買」確認。</p>
     <div id="clothing-shop265-list">${body}</div>`,[
       {label:"購買", role:"p", cls:"shop-buy396", stay:true, on:(btn)=>{
         const sel = document.querySelector("#clothing-shop265-list .act-sel396");
-        if(!sel){ toast("請先揀一件衫"); return; }
+        if(!sel){ toast("請先選擇一件服裝"); return; }
         const id = sel.getAttribute("data-buy265");
         const c = costume265ById(id);
         confirmChoice236({
@@ -20970,7 +20995,7 @@ function gigPayExactHtml(g){
   let note="";
   if(g && Array.isArray(g.pay) && g.pay.length>1){
     const lo=Number(g.pay[0]), hi=Number(g.pay[1]);
-    if(Number.isFinite(lo) && Number.isFinite(hi) && hi>lo) note=`<span class="cn-money-note425">預計片酬範圍 $${lo.toLocaleString()}–$${hi.toLocaleString()}</span>`;
+    if(Number.isFinite(lo) && Number.isFinite(hi) && hi>lo) note=`<span class="cn-money-note425">估算範圍 $${lo.toLocaleString()}–$${hi.toLocaleString()}</span>`; /* v426 UI28：主值口徑由「預計片酬」標籤＋合約腳註交代 */
   }
   return `<span class="cn-money-main425">$${n.toLocaleString()}</span>${note}`;
 }
@@ -21288,7 +21313,7 @@ function gigBoardTeaserHtml(g, opts){
       ? (opts.featured ? `<span class="gt-pay404">${payTxt}</span>` : payTxt) /* v417：推介卡同普通卡同一欄名 */
       : "—";
     const expHtml424 = (boardState==="ready" && sortIsExp396 && exp396!=null && exp396>0)
-      ? `<span class="gt-exp416">預期 $${Math.round(exp396)}／日</span>` : "";
+      ? `<span class="gt-exp416">預期日薪 $${Math.round(exp396)}</span>` : "";
     const req424 = gigReqSummary424(g);
     const sched424 = gigSchedSummary424(g);
     let supp424 = "";
@@ -21661,7 +21686,7 @@ function castingNoticeDetailHtml(g){
   /* S-30v2：完成期限獨立行（有 ddl 先出，冇就成行隱藏）。v20a117 DEDUP117：
      底部 notice_period_bar（期間／期限 bar）隨詳細區刪除，deadlineBar30v2 死咗，一併刪。 */
   const deadline30v2=gigCastDeadlineText30v2(g);
-  const deadlineRow30v2=deadline30v2?`<div class="cn-sum-row"><span class="k">完成期限</span><span class="v">${deadline30v2}</span></div>`:"";
+  const deadlineRow30v2=deadline30v2?`<div class="cn-sum-row cn-sched-main426"><span class="k">完成期限</span><span class="v">${deadline30v2}</span></div>`:""; /* v426 UI28：完成期限做檔期主行 */
   const ddl105=gigApplyDeadlineDays(g);
   const ddlRow105 = (ddl105!=null) ? `<div class="cn-sum-row"><span class="k">報名截止</span><span class="v">還有 ${ddl105} 日截止</span></div>` : "";
   const stars=gigDifficultyStars(g);
@@ -21674,7 +21699,7 @@ function castingNoticeDetailHtml(g){
   const breachStr=gigBreachFeeHtml(g);
   /* v20a108 UI108 S-33：簽約金數字行升上摘要區（獲聘後即收；v20a115 更正：簽約金只喺公佈獲聘嗰刻入帳，見 aud91PresentOne「公佈嗰刻即付」，接通告嗰刻唔入帳）；違約金只喺有數嗰陣先出。 */
   /* v425 UI27：簽約金主金額同「獲聘後即收」分層（主金額列／附註列），同片酬主金額同基線。 */
-  const signFee108=(()=>{ try{ const ex=gigPayExact(g); return (ex!=null && ex>0) ? (`<span class="cn-money-main425">約 $${Math.round(ex*0.3).toLocaleString()}</span><span class="cn-money-note425">獲聘後即收</span>`) : `<span class="cn-money-main425">合約額三成</span><span class="cn-money-note425">獲聘後即收</span>`; }catch(_e){ return `<span class="cn-money-main425">合約額三成</span><span class="cn-money-note425">獲聘後即收</span>`; } })();
+  const signFee108=(()=>{ try{ const ex=gigPayExact(g); return (ex!=null && ex>0) ? (`<span class="cn-money-main425">約 $${Math.round(ex*0.3).toLocaleString()}</span><span class="cn-money-note425">佔片酬三成，計入總額；獲聘後即收</span>`) : `<span class="cn-money-main425">合約額三成</span><span class="cn-money-note425">佔片酬三成，計入總額；獲聘後即收</span>`; }catch(_e){ return `<span class="cn-money-main425">合約額三成</span><span class="cn-money-note425">佔片酬三成，計入總額；獲聘後即收</span>`; } })();
   const breachRow108=(()=>{ try{ return (typeof gigBreachFee==="function" && gigBreachFee(g)!=null) ? `<div class="cn-sum-row"><span class="k">違約金</span><span class="v"><span class="cn-money-main425">${breachStr}</span></span></div>` : ""; }catch(_e){ return ""; } })();
   /* v20a117 S-30 DEDUP117：condParts（詳細區「條件」表）隨詳細區刪除——同摘要區
      要求格（reqGridHtml，現／要對照）同一組數，只係冇現值，純重複。 */
@@ -21686,8 +21711,8 @@ function castingNoticeDetailHtml(g){
   const roleLabel30v2 = (typeof gigRoleLabelText==="function") ? gigRoleLabelText(g) : "";
   /* 注意：呢度在 starHtml 起出之前執行，故星星由 stars.n 即場砌，唔讀 starHtml（避 TDZ）。 */
   const starsGlyph30v2 = Array.from({length:5},(_,i)=> i<stars.n ? "★" : "☆").join("");
-  /* v424 UI26：角色職位入「角色與要求」、難易度入「試鏡與接單」（原合併行拆開，class 保留） */
-  const starsRoleRow30v2 = roleLabel30v2 ? `<div class="cn-stars-role30v2"><span class="cn-role30v2"><span class="k">角色職位</span><span class="v">${roleLabel30v2}</span></span></div>` : "";
+  /* v424 UI26：角色職位入「角色與要求」、難易度入「報名與試鏡」（原合併行拆開，class 保留） */
+  const starsRoleRow30v2 = roleLabel30v2 ? `<div class="cn-stars-role30v2"><span class="cn-role30v2"><span class="v">${roleLabel30v2}</span></span></div>` : ""; /* v426 UI28：分段標題已有「角色」，刪重複標籤「角色職位」 */
   const difficultyRow424 = `<div class="cn-stars-role30v2"><span class="cn-lab-inline">難易度</span><span class="cn-stars" role="img" aria-label="難易度 ${stars.n} 星">${starsGlyph30v2}</span></div>`;
   const reqGridHtml = (()=>{
     const cells=[];
@@ -21721,7 +21746,7 @@ function castingNoticeDetailHtml(g){
      值刪走「預計播出：」前綴，唔好 label 同值各講一次；gigReleaseLine88 本身唔郁
      （seasonTipHtml 括號入面仲要個前綴）。 */
   const relMatch115 = release88 ? String(release88).match(/^預計(播出|上映|推出)：(.*)$/) : null;
-  const releaseRow88 = release88 ? `<div class="cn-sum-row"><span class="k">${relMatch115 ? "預計"+relMatch115[1] : "預計播出"}</span><span class="v">${relMatch115 ? relMatch115[2] : release88}</span></div>` : "";
+  const releaseRow88 = release88 ? `<div class="cn-sum-row cn-sched-sub426"><span class="k">${relMatch115 ? "預計"+relMatch115[1] : "預計播出"}</span><span class="v">${relMatch115 ? relMatch115[2] : release88}</span></div>` : ""; /* v426 UI28：上映／播出做參考次要行，唔同完成期限同行爭權重 */
   const limitsHtml = gigSpecialLimitsHtml(g);
   const producerLine = gigProducerLineHtml(g);
   const boardState = (st.label==="已殺青" || st.label==="已取消" || st.label==="製作中" || st.label==="已獲聘" || st.label==="拍攝中" || st.label==="待試鏡") ? "" : gigBoardCardState(g);
@@ -21740,13 +21765,13 @@ function castingNoticeDetailHtml(g){
   const weeklyBlock = `<div class="cn-kv cn-kv-weekly">
           <div class="cn-kv-top"><span class="k">可開工</span><span class="v">每週最多 ${weekly} 日</span></div>
           ${weekdayHint?`<div class="cn-wd-sub">${weekdayHint}</div>`:""}
-          ${(total < weekly) ? `<div class="cn-wd-sub">實際只需通告 ${total} 日（不是每週做滿）</div>` : ""}
+          ${(total < weekly) ? `<div class="cn-wd-sub">不必每週做滿</div>` : ""}
         </div>`;
   /* v20a117 S-30 DEDUP117：詳細區刪除，唯一資料搬入摘要區（有料先出，冇就唔加行）。
      ①特殊限制 limitsHtml（空即 ""，gigSpecialLimitsHtml 本身守門）；②導演只出真名
      （gigDirectorRealName117 濾走職銜值——v121 關鍵字規則，實池 16 個值＋fallback）；③製作人 producerLine（空即 ""）；
      ④每週開工 weeklyBlock 只喺 total>1 先出（1 日通告「通告日數 共 1 天」已講完，
-     「每週最多 6 日」係噪音；「實際只需通告 N 日」嗰句只喺 total<weekly 跟埋出，沿用原條件）；
+     「每週最多 6 日」係噪音；「不必每週做滿」嗰句只喺 total<weekly 跟埋出，沿用原條件）；
      ⑤劇情簡介 synopsisFrame117——任務書對照漏咗呢項：佢只喺詳細區出現，係成張卡唯一
      劇情簡介（通告欄 teaser 冇簡介，gigCardHtml 只喺手帳／未能試鏡 modal 先出），刪詳細區
      唔救返就會成張卡冇晒簡介，故一併搬入摘要，markup 原樣搬（.notice_synopsis_frame CSS 照用）。
@@ -21764,7 +21789,7 @@ function castingNoticeDetailHtml(g){
     try{
       if(boardState!=="ready" || typeof chance!=="function") return "";
       const p378 = Math.round(chance(g)*100);
-      return `<div class="cn-chance378"><span class="cn-chance378-lab">試鏡成功率</span><strong class="cn-chance378-val">約 ${p378}%</strong></div><p class="cn-flow417">獲聘後才收取簽約金（片酬三成，計入片酬總額）。</p>`; /* v425 UI27：試鏡語意由底部成本句承載，流程句只講簽約金時機 */
+      return `<div class="cn-chance378"><span class="cn-chance378-lab">試鏡成功率</span><strong class="cn-chance378-val">約 ${p378}%</strong></div>`; /* v426 UI28：簽約金口徑由合約紙承載，試鏡段唔重複 */
     }catch(_e){ return ""; }
   })();
   /* v425 UI26評級修復：預期日薪數值＋精確算式合併一處（原通用公式行同 sheet 外常駐算式重複講同一數，
@@ -21821,9 +21846,10 @@ function castingNoticeDetailHtml(g){
       ${stateSub?`<p class="cn-board-sub">${stateSub}</p>`:""}
       <div class="cn-lab cn-sec424">片酬與合約</div>
       <div class="cn-contract401">
-      <div class="cn-sum-row"><span class="k">片酬</span><span class="v">${payStr}</span></div>
+      <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}</span></div>
       <div class="cn-sum-row"><span class="k">簽約金</span><span class="v">${signFee108}</span></div>
       ${breachRow108}
+      <div class="cn-money-basis426">片酬按目前條件估算，獲聘後以合約所列片酬為準；餘額於殺青後收取。</div>
       </div>
       <div class="cn-lab cn-sec424 cn-sec425">角色與要求${starsRoleRow30v2}</div>
       ${reqGridHtml}
@@ -21834,18 +21860,18 @@ function castingNoticeDetailHtml(g){
       ${(()=>{ try{ return (typeof stamina422IsActionGig==="function" && stamina422IsActionGig(g))?`<div class="cn-sum-row"><span class="k">動作底子</span><span class="v">武師班 ${stamina422Lessons()} 堂${stamina422Lessons()>=5?"（已成形）":"（5 堂成形）"}</span></div>`:""; }catch(_e){ return ""; } })()}
       <div class="cn-lab cn-sec424">檔期</div>
       <div class="cn-sched425">
-      <div class="cn-sum-row"><span class="k">通告日數</span><span class="v">${totalLabel}</span></div>
-      <div class="cn-sum-row cn-sched-wide425"><span class="k">通告期間</span><span class="v">${period}</span></div>
       ${deadlineRow30v2}
+      <div class="cn-sum-row"><span class="k">通告日數</span><span class="v">${totalLabel}</span></div>
       ${ddlRow105}
+      <div class="cn-sum-row cn-sched-wide425"><span class="k">通告期間</span><span class="v">${period}</span></div>
       ${releaseRow88}
       ${weeklyRow117}
       </div>
-      <div class="cn-lab cn-sec424">試鏡與接單</div>
+      <div class="cn-lab cn-sec424">報名與試鏡</div>
       ${difficultyRow424}
       ${chanceRow378}
       ${expRow424}
-      <p class="var-note">成數受表現／壓力／信用影響。<br>片酬為預計金額，實收按合約；餘額於殺青後收取。</p>
+      <p class="var-note">成數受表現／壓力／信用影響。</p>
       ${tape383DetailRow383}
       ${intel381DetailRow384}
       ${(()=>{ try{ const rl=(typeof ref422Label==="function")?ref422Label(g):""; if(!rl) return ""; let exp423="14 日內"; try{ const k423=(typeof ref422KeptKind==="function")?ref422KeptKind(g):""; const s423=k423&&typeof ref422Slot==="function"?ref422Slot(k423):null; if(s423&&typeof dateObj==="function"){ const d423=new Date(dateObj().getTime()+(((s423.keptDay|0)+14)-((S&&S.dayIndex)|0))*86400000); exp423=d423.getFullYear()+"年"+(d423.getMonth()+1)+"月"+d423.getDate()+"日之前（14 日內）"; } }catch(_e423){} return `<div class="cn-sum-row"><span class="k">${rl}</span><span class="v">此試鏡機會經${rl}取得，請於 ${exp423}到場試鏡</span></div>`; }catch(_e){ return ""; } })()}
@@ -22018,12 +22044,12 @@ function openCastingNoticeDetail(g, L){
       body += `<p class="gold">${ch158.hint}</p>`;
     }
     /* v425 UI27：底部層級——成本句常駐、報名試鏡為唯一主操作、人情免試鏡為次操作、返回最末。 */
-    btns.push({label:"試鏡需用 1 日，能否獲聘視乎試鏡結果。", role:"note"});
+    btns.push({label:"提交報名即用去 1 日，能否獲聘視乎試鏡結果。", role:"note"});
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
-        title:"報名試鏡",
-        bodyHtml:`<h3>報名試鏡</h3><p>「<b>${g.title||"通告"}</b>」確認報名後會用去 1 日，並進入試鏡。能否獲聘視乎試鏡結果。</p>`,
-        confirmLabel:"確認報名", cancelLabel:"取消",
+        title:"報名試鏡", auditionConfirm426:true,
+        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p>提交後會用去 <span class="nowrap426">1 日</span>，之後請等候消息。取消不會用去任何日數，並會返回通告詳情。</p>`,
+        confirmLabel:"提交報名", cancelLabel:"取消",
         onCancel:()=>openCastingNoticeDetail(g, L),
         onDismiss:()=>openCastingNoticeDetail(g, L)
       });
@@ -22142,8 +22168,8 @@ function planMeta(id){
     const rem = sh ? Math.max(0, (sh.totalDays||0)-(sh.doneDays||0)) : 0;
     const hud = sh ? (typeof shootDeadlineHud==="function" ? shootDeadlineHud(sh) : "") : "";
     const hint = sh
-      ? (`進度 ${sh.doneDays||0}/${sh.totalDays} · 剩餘 ${rem} 日` + (hud?` · ${hud}`:""))
-      : "製作中";
+      ? (`已完成 ${sh.doneDays||0} 日／共 ${sh.totalDays} 日 · 剩餘 ${rem} 日` + (hud?` · ${hud}`:""))
+      : "製作中"; /* v426 UI28：「進度 X/Y」改講已完成日數 */
     return { icon:"🎥", name: sh?`拍攝日：${sh.title}`:"拍攝日", hint, locked:true };
   }
   if(id.startsWith("audition:")){
@@ -23589,7 +23615,7 @@ function confirmSpendDay(actionLabel, onYes, opts){
     <p class="sub">${nextLine}</p>`,[
     {label:opts.cancelLabel||"取消", role:"g", on: opts.onCancel||null},
     {label:opts.confirmLabel||"確定進行", role:"p", on: onYes}
-  ], {keepScene397:true, onDismiss: opts.onDismiss||null}); /* v20a398 UI398-5：43 號確認卡用 scene 模式（場景＋淺 dim） */
+  ], {keepScene397:true, onDismiss: opts.onDismiss||null, auditionConfirm426: !!opts.auditionConfirm426}); /* v426 UI28：試鏡確認回條樣式只由呼叫方傳入先掛 */
 }
 
 /* ===== v20a236 RECONFIRM236：共用抉擇再確認 =====
@@ -23740,11 +23766,12 @@ function workItems(){
   (S.shoots||[]).forEach(sh=>{
     const hud = (typeof shootDeadlineHud==="function") ? shootDeadlineHud(sh) : "";
     const pend = (typeof shootPendingLine38==="function") ? shootPendingLine38(sh) : "";
+    const started426 = (Number(sh.doneDays)||0) > 0;
     items.push({
-      id:"shoot:"+sh.id, icon:"🎥", name:`拍攝中：${sh.title}`,
-      hint:`檔期已定：共 ${sh.totalDays} 日製作 · 進度 ${sh.doneDays||0}/${sh.totalDays} · 剩餘 ${Math.max(0,(sh.totalDays||0)-(sh.doneDays||0))} 日`+(hud?` · ${hud}`:"")+(pend?` · ${pend}`:""),
+      id:"shoot:"+sh.id, icon:"🎥", name:sh.title,
+      hint:`${started426 ? "拍攝進行中" : "已排期，尚未開拍"}`+(hud?` · ${hud}`:"")+` · 已完成 ${sh.doneDays||0} 日／共 ${sh.totalDays} 日`+(pend?` · ${pend}`:""),
       locked:true
-    });
+    }); /* v426 UI28：主狀態分開未開拍／進行中，限制先於已完成日數，唔重複「檔期已定」 */
   });
   return items;
 }
@@ -24104,7 +24131,7 @@ function renderNotebook(){
       b.disabled=!editable || selLocked || !!it.locked || String(it.id).startsWith("shoot:");
       try{ b.setAttribute("aria-label", `為週${weekdayName(planSelDay)}選擇：${it.name}`); }catch(_a){}
       /* v20a414 UI18：已排入當日嘅活動加「已安排」籤，選中狀態一眼可辨 */
-      const selTag414 = (planDraft[planSelDay]===it.id) ? `<span class="sel-tag414">已安排</span>` : "";
+      const selTag414 = (planDraft[planSelDay]===it.id && !String(it.id).startsWith("shoot:")) ? `<span class="sel-tag414">已安排</span>` : ""; /* v426 UI28：拍攝卡主狀態已講明排期，唔再疊「已安排」 */
       b.dataset.act424 = String(it.id); /* v424 UI26：重繪後還原焦點用 */
       b.innerHTML=`<span class="ai">${iconHtml112(it.icon)}</span><span><div class="at">${it.name}${selTag414}</div><div class="ah">${it.hint||""}</div></span>`;
       b.onclick=()=>{
@@ -24137,7 +24164,7 @@ function renderNotebook(){
       modeEl.hidden = false;
       if(editable){
         modeEl.className = "nb-plan-mode edit";
-        modeEl.textContent = "點選日期編輯行程；完成後按確定生效"; /* v424 UI26：收成一行（確定掣喺正下方，資訊不變） */
+        modeEl.textContent = selLocked ? ((typeof unlockedDayIndexes==="function" && unlockedDayIndexes(planDraft).length) ? "此日檔期已定，只可查閱；選擇其他日期編輯行程。" : "本週日期均已定，只可查閱行程。") : "選擇日期編輯行程，完成後按「確定本週行程」生效。"; /* v426 UI28：指示跟選中日鎖定狀態走 */
       } else if(typeof nbShowingPrevWeek37==="function" && nbShowingPrevWeek37()){
         modeEl.className = "nb-plan-mode readonly";
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
@@ -24192,7 +24219,7 @@ function renderNotebook(){
      結局鎖定嗰陣連「開始今日行程」都收起（已結局唔准離開手帳）。 */
   try{
     const ct397 = document.getElementById("cat-tabs");
-    if(ct397) ct397.style.display = editable ? "" : "none";
+    if(ct397) ct397.style.display = (editable && !selLocked) ? "" : "none"; /* v426 UI28：查閱鎖定日時收起分類掣，唔出看似可編輯嘅控制 */
     const ib397 = document.getElementById("btn-intel381");
     if(ib397) ib397.style.display = editable ? "" : "none";
     if(!editable && typeof ending78Locked==="function" && ending78Locked()){
@@ -24300,6 +24327,8 @@ function enterHome(summary, editable, initialTab){
     planDraft = S.weekPlan.slice();
   }
   planBackup = planDraft.slice();
+  /* v426 UI28：進入可編輯排程先落在首個可編輯日，唔預選鎖定日同編輯指示打架；全週鎖定才留週一查閱。 */
+  if(editable){ try{ const firstEditable426 = unlockedDayIndexes(planDraft)[0]; planSelDay = (firstEditable426==null ? 0 : firstEditable426); }catch(_e426){} }
   try{ if(typeof planCatForId==="function") planCat = planCatForId(planDraft[planSelDay]); }catch(_e){}
   show("v-home");
   const img=document.getElementById("home-awi");
@@ -27458,6 +27487,7 @@ function modal(html, buttons, opts){
   maskEl.classList.toggle("scene-paper401", scene401);
   /* v20a47：opts.paperSheet → #mask.paper-on（報紙實物化情境 class，純呈現；closeModal 清除） */
   maskEl.classList.toggle("paper-on", !!opts.paperSheet);
+  maskEl.classList.toggle("audition-confirm426", !!opts.auditionConfirm426); /* v426 UI28：試鏡確認回條；closeModal 清除 */
   maskEl.classList.add("on");
   document.getElementById("app").classList.add("mask-up");
   try{ hideMapLabelsUnderModal402(); }catch(_e402){} /* v20a402 UI402-1a：卡片避讓地名標籤 */
@@ -27483,6 +27513,7 @@ function closeModal(){
   try{ document.getElementById("mask").classList.remove("board-tall392"); }catch(_e){} /* v20a392 UI392 ③ */
   try{ document.getElementById("mask").classList.remove("scene398"); }catch(_e){} /* v20a398 UI398-5 */
   try{ document.getElementById("mask").classList.remove("scene-paper401"); }catch(_e){} /* v20a401 UI401-1 */
+  try{ document.getElementById("mask").classList.remove("audition-confirm426"); }catch(_e){} /* v426 UI28 */
   try{ restoreMapLabels402(); }catch(_e402){} /* v20a402 UI402-1a：還原卡片避讓標籤 */
   /* v19z3：清 story-play-on + 清空 #modal-inner，避免劇情結算 HTML／mask 殘留 */
   try{ document.getElementById("mask").classList.remove("story-play-on"); }catch(_e){}
@@ -50073,7 +50104,7 @@ function doScout(L){
     else lead = `不耗日查看通告 · 達標可報名試鏡（耗一日）。`;
     /* v20a396 UI396 ②：預設排序係預期日薪嗰陣，lead 行改做一行計法＋置頂說明
        （唔加行，保住第一眼 5 張卡）；其他排序沿用原 lead。 */
-    if(_boardSort392==="exp") lead = `不耗日查看 · 推介置頂`; /* v424 UI26：公式收埋板頭「預期日薪如何計算」入口（v425 改書面語），lead 收成一行 */
+    if(_boardSort392==="exp") lead = `查看通告不耗日`; /* v426 UI28：推介優先次序改由狀態行講明，lead 只講查看成本 */
     body=`<p class="board-lead">${lead}</p>`;
     const closestMark392 = g=> !!(closest34 && g && g.id===closest34);
     const lockedDetails392 = (list)=>{
@@ -50095,17 +50126,21 @@ function doScout(L){
         : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span><span class="bc-seg417">未達標 ${lockedF392.length}</span>`; /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
+      /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
+      const priority426 = featured392
+        ? `<span class="board-state-seg425 board-priority426">推介：可報名通告中片酬最高者置頂</span><span class="board-state-seg425">其餘按${sortLabel425}排序</span>`
+        : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
-        ? `<span class="board-state-seg425">排序：${sortLabel425}</span><span class="board-state-seg425">媒介：全部</span>`
-        : `<span class="board-state-seg425">排序：${sortLabel425}</span><span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`;
+        ? `${priority426}<span class="board-state-seg425">媒介：全部</span>`
+        : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`;
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
         + `<div class="board-state425" data-board-state425 tabindex="-1">${state425}</div>`
-        + (_boardSort392==="exp" ? `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details>` : "") /* v424 UI26：公式入口同總數／整理同區 */
         + `<div class="board-ctl397"><div class="board-sort392"><button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示 */
         + `<div class="board-menu397" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
         + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("")
+        + `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details><div class="board-menu-note426">未達標通告按條件差距總和由小至大排列。</div>` /* v426 UI28：公式入口移入排序選單做次要入口，板頭只留狀態與主操作 */
         + `<div class="board-menu-group397">媒介</div>`
         + `<div class="board-filter392"><button type="button" class="board-chip392${filter392==="all"?" on":""}" data-filter392="all" aria-pressed="${filter392==="all"}">全部</button>`
         + media392.map(m=>`<button type="button" class="board-chip392${filter392===m?" on":""}" data-filter392="${m}" aria-pressed="${filter392===m}">${m}</button>`).join("")
@@ -51963,7 +51998,7 @@ function openGiftShop(shopId, L){
     <div id="gift-shop-list">${body}</div>`,[
       {label:"購買", role:"p", cls:"shop-buy396", stay:true, on:(btn)=>{
         const sel = document.querySelector("#gift-shop-list .act-sel396");
-        if(!sel){ toast("請先揀一件禮物"); return; }
+        if(!sel){ toast("請先選擇一件禮物"); return; }
         const id = sel.getAttribute("data-buy");
         const it = GiftShop.itemById(id);
         /* v20a236 RECONFIRM236：買禮物先確認後扣錢（buyItem 本體唔郁，確認嗰陣再驗貨存／銀包）。 */

@@ -63,8 +63,8 @@ ok("v396 通告欄篩選總數行出「顯示 X／總數」",
 ok("v396 通告欄類別 pill 先出媒介（coarse396）再出 genre",
    "const coarse396 = gigTypeCoarse(g);" in src
    and "const genrePills396" in src)
-ok("v396 通告欄可接卡出「預期 $X／日」",
-   "預期 $" in src and "／日" in src)
+ok("v396 通告欄可接卡出「預期日薪 $X」（v426 統一用詞）",
+   "預期日薪 $" in src)
 ok("v396 通告欄 exp 計算有 typeof 守門（test sandbox 無 board392ExpDaily／_boardSort392 都唔爆）",
    'typeof board392ExpDaily==="function"' in src
    and 'typeof _boardSort392!=="undefined"' in src)
@@ -113,7 +113,7 @@ ok("v396 商店揀中行用 act-sel396 金框",
 ok("v396 商店單一購買掣 shop-buy396＋stay:true（唔關窗）",
    'cls:"shop-buy396", stay:true' in src)
 ok("v396 未揀就撳購買出 toast、唔關窗",
-   'toast("請先揀一件禮物")' in src and 'toast("請先揀一件衫")' in src)
+   'toast("請先選擇一件禮物")' in src and 'toast("請先選擇一件服裝")' in src)
 ok("v396 買衫流程不變：confirmChoice236＋buyCostume265(id)",
    'confirmChoice236({' in seg_ward and 'buyCostume265(id)' in seg_ward)
 ok("v396 禮品流程不變：confirmChoice236＋GiftShop.buyItem(shopId, id)",

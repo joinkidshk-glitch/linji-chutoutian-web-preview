@@ -61,8 +61,8 @@ ok('D2 導演：舊寫法「導演：${dir}」已刪', '導演：${dir}' not in 
 ok('D2 製作人：改行摘要區 cn-sum-row（文字不變）',
    '<div class="cn-sum-row"><span class="k">製作人</span><span class="v">${p}</span></div>' in html)
 ok('D2 每週開工：只喺 total>1 先出', '(total > 1) ? weeklyBlock' in b)
-ok('D2 每週開工：原句保留（每週最多 N 日＋實際只需 N 日條件）',
-   '每週最多 ${weekly} 日' in b and '實際只需通告 ${total} 日（不是每週做滿）' in b)
+ok('D2 每週開工：每週最多 N 日＋不必做滿（v426：日數唔重複）',
+   '每週最多 ${weekly} 日' in b and '不必每週做滿' in b)
 ok('D2 劇情簡介：搬入摘要（原樣 markup，唔係刪除）',
    'const synopsisFrame117' in b and '劇情簡介' in b and '${synopsisFrame117}' in b)
 ok('D2 POSTER90 標記註保留（詳情頁仍唔出成品海報／主演行）', 'POSTER90' in b)
@@ -79,8 +79,8 @@ ok('D3 gt-meta 容器保留（v404 模板改條件渲染）', '<div class="gt-me
 # --- 4. 紀律：v115 文字＋紅線不變 ---
 ok('D4 v115 簽約金行「獲聘後即收」仍在', '獲聘後即收' in b)
 ok('D4 v115 舊寫法「接通告後即收」仍清零', '（接通告後即收）' not in html)
-ok('D4 var-note 短句仍在（v425：改書面語＋去重，簽約金時點由簽約金行承載）',
-   '成數受表現／壓力／信用影響。<br>片酬為預計金額，實收按合約；餘額於殺青後收取。' in b)
+ok('D4 var-note 短句仍在（v426：片酬口徑由合約紙承載）',
+   '成數受表現／壓力／信用影響。</p>' in b)
 ok('D4 紅線 SAVE key 不變', 'starVolunteer_map_v19w' in html)
 ok('D4 紅線 softRev s107 不變', 's107' in html)
 ok('D4 紅線產品 ?v= v20a10 不變', 'v=20a10' in html)
