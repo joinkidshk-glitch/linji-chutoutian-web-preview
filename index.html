@@ -8175,6 +8175,56 @@ body.day-res-open .day-row{
 #app #mask.audition-confirm426 #modal-inner p{ margin:8px 0; }
 /* ===== v428 UI30 完 ===== */
 
+/* ===== v429 UI31：板頭／詳情／確認框／地圖／地點面板打磨（只改呈現層） ===== */
+/* (1) 板頭狀態行：三段之間加分隔點，唔再只靠空格分段。 */
+.board-state425 .board-state-seg425:not(:first-child)::before{ content:"·"; margin:0 3px; opacity:.55; font-weight:700; }
+.board-head392 .board-state425{ font-size:calc(var(--tx-secondary)*0.94); gap:2px 4px; letter-spacing:0; }
+.board-menu429 .board-sortrow429{ display:flex; flex-wrap:wrap; gap:6px; flex:1 1 100%; }
+/* (2) 排序與篩選選單改入流面板（唔再浮層遮板頭同首卡）：全寬紙面，推開下方通告卡。 */
+.board-menu397.board-menu429{ position:static !important; width:auto !important; transform:none !important; margin:2px 0 10px !important; padding:8px 10px 10px !important; display:flex !important; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-start; }
+.board-menu397.board-menu429[hidden]{ display:none !important; }
+.board-menu429 .board-menu-group397{ flex:1 1 100%; margin-top:2px !important; text-align:left; }
+.board-menu429 .board-chip392{ width:auto !important; flex:0 0 auto; margin:0 !important; padding:5px 10px 5px 20px !important; border-bottom:0 !important; }
+.board-menu429 .board-filter392{ display:flex !important; flex-direction:row !important; flex-wrap:wrap; gap:6px; }
+.board-menu429 .board-formula424, .board-menu429 .board-menu-note426, .board-menu429 .board-menu-note428{ flex:1 1 100%; }
+.board-menu429 .board-menu-note428{ padding-left:0; }
+/* (3) 通告卡三欄：欄距加大＋虛線分隔，片酬欄數字唔再貼住要求欄。 */
+.gig-teaser .gt-band424{ gap:3px 10px; grid-template-columns:minmax(64px,auto) minmax(0,.92fr) minmax(0,1.08fr); }
+.gig-teaser .gt-band424 .gt-col424:nth-child(2), .gig-teaser .gt-band424 .gt-col424:nth-child(3){ border-left:1px dashed rgba(107,83,64,.28); padding-left:7px; }
+/* (4) 通告清單續列提示：取消橫向淡出帶，半張卡自然切邊已可提示可捲動，避免淡帶橫切文字。 */
+.gig-board-list{ -webkit-mask-image:none !important; mask-image:none !important; }
+#mask.board-tall392 .gig-board-list::after{ content:none; display:none; }
+/* (5) 詳情肖像：全身圖收細＋肖像區加高，面孔完整露出，下巴以下先俾紙卡疊住。 */
+#mask.casting-sheet-on #modal-inner .cn-issuer30v2{ height:128px; margin-bottom:-20px; }
+#mask.casting-sheet-on #modal-inner .cn-issuer30v2 .cn-issuer-img30v2{ width:160px; max-width:160px; margin-top:6px; }
+@media (max-height:760px){
+  #mask.casting-sheet-on #modal-inner .cn-issuer30v2{ height:118px !important; margin-bottom:-18px !important; }
+  #mask.casting-sheet-on #modal-inner .cn-issuer30v2 .cn-issuer-img30v2{ width:148px; max-width:148px; }
+}
+/* (6) 詳情標題層次：通告名行先，發出人同狀態印章跟後。 */
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-work{ order:1; }
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-issuer-line428{ order:2; flex:0 1 auto; }
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-pills{ order:3; margin-left:auto; }
+/* (7) 合約區：估算範圍獨立全寬行，三欄主金額同基線；條款字重降一級。 */
+.cn-summary .cn-contract401 .cn-money-range429{ grid-column:1 / -1; font-size:var(--tx-label); font-weight:600; color:var(--ink-secondary-paper); line-height:1.35; font-variant-numeric:tabular-nums; }
+.cn-summary .cn-contract401 .cn-money-basis426{ font-weight:500; }
+/* (8) 檔期掃讀：標籤降次要色、數值加粗，行距略放。 */
+.cn-summary .cn-sched425{ gap:5px 12px; }
+.cn-summary .cn-sched425 .cn-sum-row .k{ color:var(--ink-secondary-paper); font-weight:600; font-size:var(--tx-label); }
+.cn-summary .cn-sched425 .cn-sum-row .v{ font-weight:800; color:#2a2118; }
+.cn-summary .cn-sched425 .cn-kv-weekly{ margin-top:2px; }
+/* (9) 確認框：次要掣退回中性邊框（唔再同主掣同用金框）；標題平衡斷行；試鏡確認留白再收。 */
+#mask:not(.tut-on) #modal-btns button.g{ border:1px solid rgba(60,40,20,.4) !important; }
+#modal-inner h3{ text-wrap:balance; }
+#app #mask.audition-confirm426 #modal-btns{ margin-top:10px !important; }
+#app #mask.audition-confirm426 #modal-inner p{ margin:6px 0; }
+/* (10) 地圖地點標籤：全部同一墨色（可用狀態由地點針同徽章交代，標籤唔再淡色）。 */
+#app #v-map .map-names68 .mn68-dim{ opacity:1 !important; }
+/* (11) 地點面板：捲動區底距加足，尾卡完整離開底部操作欄；取消橫向淡出帶，避免淡帶橫切文字。 */
+#loc-sheet.sheet.locpanel118 #loc-acts{ padding-bottom:64px !important; scroll-padding-bottom:66px; }
+#loc-sheet.sheet.locpanel118 #loc-acts.loc-acts-more171::after{ content:none; display:none; }
+/* ===== v429 UI31 完 ===== */
+
 </style>
 </head>
 <body>
@@ -18208,7 +18258,7 @@ function ux68OrganizeLocSheet(L){
   info.forEach(it=>{
     if(it.group === "story" && !it.locked && !it.done && /act-story/.test(it.btn.className) && !/act-ask/.test(it.btn.className)){
       const t = it.title.replace(/^播劇情：/, "");
-      it.urgent = (t && t !== it.title) ? ("劇情待觸發：《" + t + "》") : "有劇情等你觸發";
+      it.urgent = "劇情待觸發"; /* v429 UI31：卡題已有劇情名，紅字提示唔再重複一次 */
     }
   });
   urg.matchers.forEach(m=>{
@@ -21062,16 +21112,25 @@ function gigPayExactText(g, opts){
   }
   return "$"+n.toLocaleString();
 }
-function gigPayExactHtml(g){
-  /* v425 UI27：主金額同範圍分層——主金額同簽約金／違約金主金額同基線，範圍入附註列。 */
+function gigPayExactHtml(g, mainOnly429){
+  /* v425 UI27：主金額同範圍分層——主金額同簽約金／違約金主金額同基線，範圍入附註列。
+     v429 UI31：詳情合約區改主金額同範圍分開出（範圍獨立全寬行），mainOnly429 只出主金額。 */
   const n=gigPayExact(g);
   if(n==null) return "—";
   let note="";
-  if(g && Array.isArray(g.pay) && g.pay.length>1){
+  if(!mainOnly429 && g && Array.isArray(g.pay) && g.pay.length>1){
     const lo=Number(g.pay[0]), hi=Number(g.pay[1]);
     if(Number.isFinite(lo) && Number.isFinite(hi) && hi>lo) note=`<span class="cn-money-note425">估算範圍 $${lo.toLocaleString()}–$${hi.toLocaleString()}</span>`; /* v426 UI28：主值口徑由「預計片酬」標籤＋合約腳註交代 */
   }
   return `<span class="cn-money-main425">$${n.toLocaleString()}</span>${note}`;
+}
+function gigPayRangeHtml429(g){
+  /* v429 UI31：估算範圍獨立行（詳情合約區全寬次要行）；冇範圍回 ""。 */
+  if(g && Array.isArray(g.pay) && g.pay.length>1){
+    const lo=Number(g.pay[0]), hi=Number(g.pay[1]);
+    if(Number.isFinite(lo) && Number.isFinite(hi) && hi>lo) return `<div class="cn-money-range429">估算範圍 $${lo.toLocaleString()}–$${hi.toLocaleString()}</div>`;
+  }
+  return "";
 }
 function gigBreachFee(g){
   if(!g) return null;
@@ -21769,7 +21828,8 @@ function castingNoticeDetailHtml(g){
   const totalLabel = isRecordGig(g) ? `共 ${total} 個錄音日` : `共 ${total} 天`;
   let weekdayHint="";
   try{ weekdayHint=gigCastingWeekdayHint(g); }catch(_e){}
-  const payStr=gigPayExactHtml(g);
+  const payStr=gigPayExactHtml(g, true); /* v429 UI31：合約區主金額同估算範圍分開出 */
+  const payRange429=gigPayRangeHtml429(g);
   const breachStr=gigBreachFeeHtml(g);
   /* v20a108 UI108 S-33：簽約金數字行升上摘要區（獲聘後即收；v20a115 更正：簽約金只喺公佈獲聘嗰刻入帳，見 aud91PresentOne「公佈嗰刻即付」，接通告嗰刻唔入帳）；違約金只喺有數嗰陣先出。 */
   /* v425 UI27：簽約金主金額同「獲聘後即收」分層（主金額列／附註列），同片酬主金額同基線。 */
@@ -21924,6 +21984,7 @@ function castingNoticeDetailHtml(g){
       <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}</span></div>
       <div class="cn-sum-row"><span class="k">簽約金</span><span class="v">${signFee108}</span></div>
       ${breachRow108}
+      ${payRange429}
       <div class="cn-money-basis426">簽約金佔片酬三成，計入總額，獲聘後即收，<span class="nowrap426">餘額於殺青後收取</span>。片酬按目前條件估算，獲聘後以合約所列片酬為準。</div>
       </div>
       <div class="cn-lab cn-sec424 cn-sec425">角色與要求${starsRoleRow30v2}</div>
@@ -22123,7 +22184,7 @@ function openCastingNoticeDetail(g, L){
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
         title:"報名試鏡", auditionConfirm426:true,
-        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p>提交後會用去 <span class="nowrap426">1 日</span>，之後請等候消息。取消不會用去任何日數，並會返回通告詳情。</p>`,
+        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p>報名會花費 <span class="nowrap426">1 日</span>，之後請等候消息。取消則不扣日數，並返回通告詳情。</p>`, /* v429 UI31：確認文案收順（書面語，後果不變） */
         confirmLabel:"提交報名", cancelLabel:"取消",
         onCancel:()=>openCastingNoticeDetail(g, L),
         onDismiss:()=>openCastingNoticeDetail(g, L)
@@ -23712,7 +23773,7 @@ function confirmChoice236(opts){
     <p>你選擇了「<b>${esc236(label)}</b>」。</p>
     ${consequence?`<p class="sub">${consequence}</p>`:""}
     ${consequence?"":`<p class="sub">確定後便會即時生效。</p>`}</div>`,[ /* v417：有後果說明就唔再疊通用句 */
-    {label:"返去揀過", role:"g", cls:"confirm-back417", on:()=>{ if(typeof onCancel==="function") onCancel(); }},
+    {label:"返回重選", role:"g", cls:"confirm-back417", on:()=>{ if(typeof onCancel==="function") onCancel(); }}, /* v429 UI31：確認掣文案用書面語（非對白） */
     {label:"確定", role:"p", on:()=>{ if(typeof onConfirm==="function") onConfirm(); }}
   ], { onDismiss:()=>{ if(typeof onCancel==="function") onCancel(); }, scenePaper401: !!opts.scenePaper401 }); /* v20a401 UI401-1：scenePaper401 只由呼叫方傳入（醫院 46b），預設唔掛 */
 }
@@ -26206,7 +26267,7 @@ function mapMe363(box, pinPos){
     me.style.left = p.x + "%"; me.style.top = p.y + "%";
     /* v391 item 2：喺屋企嗰陣唔出「我喺呢度」tag——「阿偉屋企」標籤本身已經講明，
        兩個標示並存易混淆；其他地點保留 tag。 */
-    me.innerHTML = (id==="home" ? "" : `<span class="me363-tag">我喺呢度</span>`) + `<img src="assets/ui363/shoot.png" alt=""/>`;
+    me.innerHTML = (id==="home" ? "" : `<span class="me363-tag">目前位置</span>`) + `<img src="assets/ui363/shoot.png" alt=""/>`; /* v429 UI31：地圖狀態標籤用書面語（非對白） */
     box.appendChild(me);
   }catch(_e){}
 }
@@ -33224,7 +33285,7 @@ const MOCK_DEBT_TUTORIAL = { id:"debt_ho_tutorial", creditor:"何生", title:"�
 
 const MOCK_ASK = {
   cafe_cha:[
-    { id:"act_cha_hall_tea", title:"大堂飲茶聽八卦", hint:"花 $15 茶錢，隔籬枱可能有料。", choiceHint:"花 $15 茶錢，隔籬枱可能有料。", cost:"$15 茶錢", toast:"聽到啲碎料，似乎有搞作。", resultHint:"隔離枱講緊某當紅小生嘅軼事⋯⋯", source:"金龍茶餐廳", moneyCost:15 },
+    { id:"act_cha_hall_tea", title:"大堂飲茶聽八卦", hint:"付茶錢後可聽鄰桌消息。", choiceHint:"付茶錢後可聽鄰桌消息。", cost:"$15 茶錢", toast:"聽到啲碎料，似乎有搞作。", resultHint:"隔離枱講緊某當紅小生嘅軼事⋯⋯", source:"金龍茶餐廳", moneyCost:15 },
     { id:"act_cha_help_clear", title:"幫手執漏", hint:"老闆娘唔夠人手嗰陣，幫佢頂一陣，佢會記你一份人情。", cost:"幫手", toast:"執完枱，老闆娘記低你一份人情。", source:"金龍茶餐廳" },
     { id:"act_cha_tvb_rules", title:"打聽電視城規矩", hint:"向茶餐廳伙記打聽入廠禁忌", cost:"請伙記飲凍檸茶", toast:"伙記低聲透露廠景潛規則。", source:"金龍茶餐廳", intelText:"入廠拍劇最忌遲到及亂闖直播區，務必跟隨場記用餐。" },
     { id:"act_cha_gao_spotlight", title:"打聽高俊傑搶鏡事", hint:"向茶客打聽高俊傑片場八卦", cost:"請茶客食西多士", toast:"鄰桌燈光師爆料高俊傑所為。", source:"金龍茶餐廳", intelText:"高俊傑昨日拍戲時擅自加戲搶鏡，遭導演當場斥責。" },
@@ -33237,7 +33298,7 @@ const MOCK_ASK = {
        act_cha_tvb_rules 同一段 intelText，兩地重複——刪事務所一份，情報只留茶餐廳。 */
     { id:"act_ho_choi_news", title:"詢問采兒近況", hint:"向何生打聽采兒最新動向", cost:"免費", toast:"何生透露采兒正籌備新戲。", source:"何生事務所", intelText:"采兒最近頻密接拍賀歲片，更想物色新臨記做替身。" },
     { id:"act_ho_repay", title:"還人情 / 送禮", hint:"揀一筆何生人情債，用現金或庫存禮物還。", choiceHint:"揀一筆何生人情債，用現金或庫存禮物還。", cost:"禮物／現金", toast:"何生收低，話「大家自己人」。", resultHint:"何生心情好咗，提咗句年尾有筍盤。", source:"何生事務所", repay:true },
-    { id:"act_ho_rumor", title:"聽風聲", hint:"何生每日有一單真風聲：邊位紅星呢幾日會出沒、邊套戲就嚟開鏡。", cost:"無", toast:"何生壓低聲講咗一單真風聲。", source:"何生事務所" },
+    { id:"act_ho_rumor", title:"聽風聲", hint:"何生每日有一則真消息：哪位紅星近日會出現、哪套戲即將開鏡。", cost:"無", toast:"何生壓低聲講咗一單真風聲。", source:"何生事務所" },
     /* v20a383 TAPE383：自費試鏡帶（1991 年起每季一次；moneyCost 由 mockAskDefs 按季定價 $1,200–1,800，專屬流程 tape383OpenPicker） */
     { id:"act_ho_tape383", title:"自費拍攝試鏡帶", hint:"1991 年起，每季可使用一次。自費拍攝並寄出試鏡帶，可取得所選類別一項通告的試鏡資格；付款前會列明通告，條件已核對。試鏡按一般規則判定，不保證入選。", choiceHint:"1991 年起，每季可使用一次。自費拍攝並寄出試鏡帶，可取得所選類別一項通告的試鏡資格；付款前會列明通告，條件已核對。試鏡按一般規則判定，不保證入選。", cost:"試鏡帶費", toast:"", source:"何生事務所" },
   ],
@@ -46364,7 +46425,7 @@ function enc79PlayEncounter(starId, locId, wasMet){
           lineEl.textContent = "確定選擇「" + opt.label + "」？" + (con236 ? "（" + con236 + "）" : "");
           rowEl.innerHTML = "";
           const back236 = document.createElement("button");
-          back236.type = "button"; back236.className = "e79-btn"; back236.textContent = "返去揀過";
+          back236.type = "button"; back236.className = "e79-btn"; back236.textContent = "返回重選"; /* v429 UI31：確認掣文案用書面語（非對白） */
           back236.onclick = ()=>{ render(); };
           const ok236 = document.createElement("button");
           ok236.type = "button"; ok236.className = "e79-btn e79-choice"; ok236.textContent = "確定";
@@ -48756,9 +48817,9 @@ function openLoc(id, opts){
       if(tipDoneWho){
         try{ if(S.mapTips && S.mapTips[L.id] && S.mapTips[L.id].nodeId===tipHere.nodeId) delete S.mapTips[L.id]; }catch(_p){}
         /* v19z3：已完成事態唔再喺 who 行標「事態」 */
-      } else {
-        who += (who?" · ":"") + `劇情「${tipHere.title}」`;
       }
+      /* v429 UI31：劇情名由下方要事卡交代，在場行唔再重複一次。
+         在場行只交代邊位在場；劇情入口同標題集中喺要事區。 */
     } else {
       who += (who?" · ":"") + `💡情報「${tipHere.title}」`;
     }
@@ -48766,7 +48827,7 @@ function openLoc(id, opts){
   if(!hub && !who){
     /* v20a108 TEXT108 S-26：括號說明只喺第一次開地點板嗰陣出——之後只留短句。
        旗標落 S.flags（跟存檔走；舊檔冇旗標就當未見過，第一次照出長句）。 */
-    if(tipHere){ who = "今日有情報／劇情，點下面的行動"; }
+    if(tipHere && tipHere.kind!=="story"){ who = "今日有情報，請點按下方行動"; } /* v429 UI31：劇情由要事卡交代，唔再加泛稱行 */
     else if(S.flags && S.flags.seenLocWhoHint26){ who = "暫時未見熟人"; }
     else {
       who = "暫時未見熟人（熟人會隨日子／時段出入；地圖標亮＝在場）";
@@ -48907,7 +48968,8 @@ function openLoc(id, opts){
           const node = hit && hit.node;
           const hp = storyHintPack(node||{});
           const title = (node && (node.title||node.id)) || nid;
-          const face = (typeof storyFaceLine==="function") ? storyFaceLine(node, { playerHint: hp.playerHint, title: tipHere.title }) : (hp.playerHint || "");
+          let face = (typeof storyFaceLine==="function") ? storyFaceLine(node, { playerHint: hp.playerHint, title: tipHere.title }) : (hp.playerHint || "");
+          if(face && String(face).trim()===String(title).trim()) face=""; /* v429 UI31：副標同卡題相同就唔重複出 */
           add(`播劇情：${title}`, face,"免費", ()=>{
             if(locStoryIsDone(nid)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
             /* v19z16 B1：地點播事態前若手帳未確定，靜默提交（保留 StoryPlay homeEditable 閘） */
@@ -48930,7 +48992,8 @@ function openLoc(id, opts){
         });
         if(here){
           const n = StoryOC.findNodeRaw(here.id);
-          const face = (typeof storyFaceLine==="function") ? storyFaceLine(n||{}, here) : (here.playerHint || here.title || "");
+          let face = (typeof storyFaceLine==="function") ? storyFaceLine(n||{}, here) : (here.playerHint || here.title || "");
+          if(face && String(face).trim()===String(here.title||here.id).trim()) face=""; /* v429 UI31：副標同卡題相同就唔重複出 */
           add(`播劇情：${here.title||here.id}`, face,"免費", ()=>{
             if(locStoryIsDone(here.id)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
             try{ if(typeof ensureWeekPlanCommittedForStory==="function") ensureWeekPlanCommittedForStory(); }catch(_ec){}
@@ -48966,7 +49029,8 @@ function openLoc(id, opts){
           if(others423.length){
             const r423 = others423[0];
             const n423 = StoryOC.findNodeRaw(r423.id);
-            const face423 = (typeof storyFaceLine==="function") ? storyFaceLine(n423||{}, r423) : (r423.playerHint || r423.title || "");
+            let face423 = (typeof storyFaceLine==="function") ? storyFaceLine(n423||{}, r423) : (r423.playerHint || r423.title || "");
+            if(face423 && String(face423).trim()===String(r423.title||r423.id).trim()) face423=""; /* v429 UI31：副標同卡題相同就唔重複出 */
             add(`播劇情：${r423.title||r423.id}`, face423,"免費", ()=>{
               if(locStoryIsDone(r423.id)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
               try{ if(typeof ensureWeekPlanCommittedForStory==="function") ensureWeekPlanCommittedForStory(); }catch(_ec){}
@@ -48990,7 +49054,7 @@ function openLoc(id, opts){
       if(isRomLoc384 && present384){
         const note384 = document.createElement("div");
         note384.className = "story-pending384";
-        note384.textContent = `${L.name||"此地"}有一段待播劇情。請先播放劇情；巧遇暫時不會觸發。`;
+        note384.textContent = `${L.name||"此地"}有待播劇情。請先播放劇情；巧遇暫時不會觸發。`; /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
         if(acts.firstChild) acts.insertBefore(note384, acts.firstChild); else acts.appendChild(note384);
       }
     }
@@ -49094,10 +49158,10 @@ function openLoc(id, opts){
       const heard = !def.repay && typeof mockAskAlreadyHeard==="function" && mockAskAlreadyHeard(def);
       const isTeaAct = !def.repay && def.id!=="act_ho_tape383" && ((Number(def.moneyCost)||0)>0 || def.id==="act_cha_hall_tea"); /* v20a383：試鏡帶費唔計茶座上限 */
       let askCost = (def.moneyCost || def.repay) ? def.cost : (softPreviewOn() ? ((def.cost && def.cost!=="無" && def.cost!=="免費") ? def.cost+" · 不耗日" : "不耗日") : (def.cost||"免費"));
-      let hintFace = face + (softPreviewOn() && !def.repay && !heard ? " · 不耗日" : "");
+      let hintFace = face.replace(/。$/,"") + (softPreviewOn() && !def.repay && !heard ? " · 不耗日" : ""); /* v429 UI31：句號後唔再接分隔點 */
       if(heard){
         askCost = "已聽過";
-        hintFace = "呢單情報已經聽過。";
+        hintFace = "這則情報已經聽過。";
       } else if(isTeaAct){
         try{
           const tc = softSocialDailyCap("tea");
@@ -49365,9 +49429,9 @@ function locpanel118QuotaHtml(used, remain, spent){
   const cap=(typeof TRAVEL114_DAILY_CAP!=="undefined") ? TRAVEL114_DAILY_CAP : 2;
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
+  /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span>今日出行：<b>已用 '+used+' / '+cap+'</b></span>'
     +'<span class="lp118-l2">還可前往 '+remain+' 個地方</span>';
-  if(spent) h+='<span class="lp118-arrived">✓ 已抵達，已扣除 1 次出行額度</span>';
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -50203,7 +50267,7 @@ function doScout(L){
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
-        ? `<span class="board-state-seg425 board-priority426">最高總片酬置頂</span><span class="board-state-seg425">按${sortLabel425}排序</span>`
+        ? `<span class="board-state-seg425 board-priority426">可報名最高總片酬置頂</span><span class="board-state-seg425">${sortLabel425}排序</span>`
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}<span class="board-state-seg425">媒介：全部</span>`
@@ -50211,15 +50275,15 @@ function doScout(L){
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
         + `<div class="board-state425" data-board-state425 tabindex="-1">${state425}</div>`
-        + `<div class="board-ctl397"><div class="board-sort392"><button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示 */
-        + `<div class="board-menu397" data-board-menu-list397="organize" hidden>`
+        + `<div class="board-ctl397"><div class="board-sort392"><button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button></div></div></div>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示；v429 UI31：選單移出板頭做入流面板，唔再浮層遮板頭同首卡 */
+        + `<div class="board-menu397 board-menu429" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
-        + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("")
+        + `<div class="board-sortrow429">` + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("") + `</div>` /* v429 UI31：排序選項同列，選單面板收高 */
         + `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details><div class="board-menu-note426">未達標通告按條件差距總和由小至大排列。</div><div class="board-menu-note428">推介：可報名通告中總片酬最高者置頂。</div>` /* v426 UI28：公式入口移入排序選單做次要入口，板頭只留狀態與主操作 */
         + `<div class="board-menu-group397">媒介</div>`
         + `<div class="board-filter392"><button type="button" class="board-chip392${filter392==="all"?" on":""}" data-filter392="all" aria-pressed="${filter392==="all"}">全部</button>`
         + media392.map(m=>`<button type="button" class="board-chip392${filter392===m?" on":""}" data-filter392="${m}" aria-pressed="${filter392===m}">${m}</button>`).join("")
-        + `</div></div></div></div></div>`;
+        + `</div></div>`;
       body+=`<div class="gig-board-list" id="gig-board-list">`;
       if(featured392) body+=gigBoardTeaserHtml(featured392, { closest:false, featured:true });
       readyList392.forEach((g)=>{ body+=gigBoardTeaserHtml(g, { closest: closestMark392(g) }); });

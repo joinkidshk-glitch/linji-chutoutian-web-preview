@@ -9,7 +9,7 @@ def ok(name, cond):
 
 # 1 board head: two-row grid, priority explicit, formula in menu, tighter bottom bar
 ok('板頭兩行 grid', 'grid-template-areas:"sum ctl" "state state" !important' in html)
-ok('推介優先次序明示', '推介：可報名通告中總片酬最高者置頂' in html and '按${sortLabel425}排序' in html)  # v428 UI30：板頭短句「最高總片酬置頂／按…排序」，完整規則入選單
+ok('推介優先次序明示', '推介：可報名通告中總片酬最高者置頂' in html and '${sortLabel425}排序' in html and '可報名最高總片酬置頂' in html)  # v428 UI30：板頭短句「最高總片酬置頂／按…排序」，完整規則入選單
 ok('lead 唔再講推介置頂', '不耗日查看 · 推介置頂' not in html)
 ok('公式入口入選單', 'board-menu-note426' in html and '未達標通告按條件差距總和由小至大排列' in html)
 ok('板頭唔再掛公式 details', 'board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details>` : ""' not in html)
@@ -31,7 +31,7 @@ ok('角色職位標籤刪', '<span class="k">角色職位</span>' not in html)
 ok('每週唔重複日數', '不必每週做滿' in html and '實際只需通告' not in html)
 
 # 4 confirm receipt
-ok('確認等候消息', '之後請等候消息。取消不會用去任何日數，並會返回通告詳情' in html)
+ok('確認等候消息', '之後請等候消息。取消則不扣日數，並返回通告詳情' in html)
 ok('確認唔再講進入試鏡', '並進入試鏡' not in html)
 ok('主掣提交報名', 'confirmLabel:"提交報名"' in html)
 ok('回條 class 掛鈎', 'audition-confirm426' in html and 'maskEl.classList.toggle("audition-confirm426"' in html)

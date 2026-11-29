@@ -118,7 +118,7 @@ eval(extractConst('AWARDS188_CATEGORIES').replace('const AWARDS188_CATEGORIES ='
 function pressConfirm236(){
   ok('236：撳掣後出確認框（reconfirm236＋返去／確定兩掣）',
     !!modalCaptured && String(modalCaptured.html || '').indexOf('reconfirm236') >= 0 &&
-    (modalCaptured.btns || []).map(b=>b.label).join('/') === '返去揀過/確定');
+    (modalCaptured.btns || []).map(b=>b.label).join('/') === '返回重選/確定');
   const b = (modalCaptured.btns || []).find(x=>x.label==='確定');
   if(b && b.on) b.on();
 }

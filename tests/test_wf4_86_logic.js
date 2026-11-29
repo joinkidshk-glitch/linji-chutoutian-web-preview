@@ -50,7 +50,7 @@ function apply(fx){
   }
   return notes;
 }
-/* v20a236：確認框（reconfirm236）唔撳第一掣「返去揀過」（會無限返去抉擇）——撳「確定」；其他 modal 照舊撳第一掣。 */
+/* v20a236：確認框（reconfirm236）唔撳第一掣「返回重選」（會無限返去抉擇）——撳「確定」；其他 modal 照舊撳第一掣。 */
 function modal(h, buttons, opts){ const b = (String(h||'').indexOf('reconfirm236')>=0) ? ((buttons||[]).find(x=>x.label==='確定')||buttons[0]) : buttons[0]; if(b && b.on) b.on(); }
 function openLoc(id, opts){ _openedLocs.push([id, opts]); }
 function goToMapForBrowse(){ _mapReturns++; }

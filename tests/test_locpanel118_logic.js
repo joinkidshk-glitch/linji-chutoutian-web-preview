@@ -56,7 +56,7 @@ const MAP = api.GIG_ISSUER_FIGURE_MAP30V2;
 let h = api.locpanel118QuotaHtml(1, 1, true);
 ok('pill 入場後：已用 1 / 2', h.indexOf('已用 1 / 2') >= 0);
 ok('pill 入場後：還可前往 1 個地方', h.indexOf('還可前往 1 個地方') >= 0);
-ok('pill 入場後：有「✓ 已抵達，已扣除 1 次出行額度」', h.indexOf('✓ 已抵達，已扣除 1 次出行額度') >= 0);
+ok('pill 入場後：唔再重複交代扣額（v429）', h.indexOf('已扣除') < 0);
 ok('pill 點數：2 粒點、1 粒已用', (h.match(/lp118-dot[ "]/g) || []).length === 2 && (h.match(/lp118-dot used/g) || []).length === 1);
 h = api.locpanel118QuotaHtml(1, 1, false);
 ok('pill 免費返嚟：數字照舊（已用 1 / 2），冇「已到埗」行', h.indexOf('已用 1 / 2') >= 0 && h.indexOf('已到埗') < 0);

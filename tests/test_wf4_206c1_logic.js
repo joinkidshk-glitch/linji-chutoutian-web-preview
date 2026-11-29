@@ -46,7 +46,7 @@ function todayIsForcedDay(){ return _forced; }
 function conseq61IsSickToday(){ return _sick; }
 function saveQ(){}
 function apply(fx){ const n=[]; for(const k of Object.keys(fx||{})){ const v=fx[k]; if(typeof v!=='number'||!v) continue; n.push(k+v); } return n; }
-/* v20a236：確認框（reconfirm236）唔撳第一掣「返去揀過」（會無限返去抉擇）——撳「確定」；其他 modal 照舊撳第一掣。 */
+/* v20a236：確認框（reconfirm236）唔撳第一掣「返回重選」（會無限返去抉擇）——撳「確定」；其他 modal 照舊撳第一掣。 */
 function modal(h, buttons, opts){ const b = (String(h||'').indexOf('reconfirm236')>=0) ? ((buttons||[]).find(x=>x.label==='確定')||buttons[0]) : buttons[0]; if(b && b.on) b.on(); }
 function openLoc(id, opts){}
 function goToMapForBrowse(){}

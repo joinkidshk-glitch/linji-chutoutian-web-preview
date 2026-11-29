@@ -44,7 +44,7 @@ eval(extractFn('confirmChoice236'));
   const m = modalCalls[0];
   ok('236 確認框帶 reconfirm236 標記', m.html.indexOf('reconfirm236') >= 0);
   ok('236 確認框顯示選項原文＋後果', m.html.indexOf('留低') >= 0 && m.html.indexOf('不可更改') >= 0);
-  ok('236 掣序：返去揀過行先、確定行後', (m.buttons || []).map(b=>b.label).join('/') === '返去揀過/確定');
+  ok('236 掣序：返回重選行先、確定行後', (m.buttons || []).map(b=>b.label).join('/') === '返回重選/確定');
   m.buttons[1].on();
   ok('236 撳確定：onConfirm 行一次，onCancel 唔行', confirmed === 1 && cancelled === 0);
 
@@ -102,7 +102,7 @@ eval(['wf4Scene105', 'wf4PlayEvent', 'wf4ApplyFx', 'wf4Esc'].map(n => extractFn(
   ok('236 撳選項後先出確認框（未結算）', modalCalls.length === 4 && modalCalls[3].html.indexOf('reconfirm236') >= 0);
   ok('236 確認框顯示選項原文＋壓力後果', modalCalls[3].html.indexOf(firstLabel) >= 0 && modalCalls[3].html.indexOf('壓力') >= 0);
   ok('236 確認前 fx 未入帳（stress 仲係 30）', S.stress === 30 && S.fame === 10);
-  clickBtn(0); /* 返去揀過 */
+  clickBtn(0); /* 返回重選 */
   ok('236 撳返去：返返抉擇列（兩選項再出）', modalCalls.length === 5 && modalCalls[4].buttons.length === 2);
   ok('236 返去零副作用（fx 仲未入帳）', S.stress === 30 && S.fame === 10);
   clickBtn(0); /* 再撳同一選項 */
