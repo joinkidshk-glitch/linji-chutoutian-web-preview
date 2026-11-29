@@ -8129,6 +8129,52 @@ body.day-res-open .day-row{
 .sp-line{ text-wrap:pretty; line-break:strict; }
 /* ===== v418 UI418 完 ===== */
 
+/* ===== v428 UI30：旁白／對白呈現統一＋板頭／詳情／確認框打磨（只改呈現層） ===== */
+/* (1) 旁白板改用同對白同一紙質：同一紙紋、撕邊、陰影、傾角；旁白只唔出名牌。
+   舊旁白白底規則（v363 段）保留喺前文，呢度以同 specificity 靠後排位置覆寫。 */
+#mask.story-play-on:has(.sp-mode-narration) .story-play .dlg106-plate{
+  background:#f5e7c6 url("assets/ui-physical/notice/notice_paper.png") center / 100% 100% no-repeat !important;
+  border:0 !important; border-radius:0 !important;
+  clip-path:polygon(0 0,100% 0,100% 94%,96% 97%,92% 95%,88% 98%,83% 96%,78% 99%,72% 97%,66% 98%,60% 96%,54% 99%,48% 97%,42% 98%,36% 96%,30% 99%,24% 97%,18% 98%,12% 96%,7% 99%,2% 97%,0 95%);
+  box-shadow:none !important; filter:drop-shadow(0 6px 10px rgba(30,20,8,.35));
+  transform:rotate(-.6deg);
+}
+#mask.story-play-on:has(.sp-mode-narration) .story-play .dlg106-plate::before{ display:block !important; }
+/* 旁白貼底位置同舞台 scrim 同對白一致（舊 bust 路徑 .sp-plate 兩模式同底距） */
+#mask.story-play-on:has(.sp-mode-narration) .story-play .sp-stage-inner{ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; }
+#mask.story-play-on:has(.sp-mode-narration) .story-play .sp-bg-scrim{ background:linear-gradient(180deg,rgba(20,14,8,.18) 0%,rgba(20,14,8,.05) 40%,rgba(20,14,8,.62) 100%); }
+/* 旁白文字同對白同一字體系統（內容維持香港書面語，只統一呈現） */
+.story-play .sp-mode-narration .sp-line{
+  font-family:var(--hand363) !important; font-size:1.12rem !important; line-height:1.5 !important; color:#252c32 !important;
+}
+/* (2) 板頭：狀態行只留短句，完整推介規則移入排序與篩選選單說明行。 */
+.board-menu-note428{ font-size:var(--tx-label); color:var(--ink-secondary-paper); line-height:1.4; padding:2px 0 0 20px; }
+/* (3) 詳情：名牌移出肖像覆蓋——肖像區只留人物（面孔完整露出），
+   姓名＋機構落紙卡頂部（.cn-issuer-line428）做一行。 */
+#mask.casting-sheet-on #modal-inner .cn-issuer30v2{ height:96px; margin-bottom:-22px; }
+#mask.casting-sheet-on #modal-inner .cn-issuer-cap30v2{ display:none; }
+.cn-issuer-line428{ flex:1 1 100%; margin:0 0 2px; line-height:1.35; white-space:nowrap; }
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange{ flex-wrap:wrap; row-gap:2px; }
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-issuer-line428{ order:1; }
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-pills{ order:2; margin-left:auto; }
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-work{ flex:1 1 100%; order:3; }
+.cn-issuer-line428 b{ font-size:.98rem; color:#2a2118; }
+.cn-issuer-line428 span{ margin-left:8px; font-size:var(--tx-secondary); font-weight:700; color:var(--ink-secondary-paper); }
+@media (max-height:760px){
+  #mask.casting-sheet-on #modal-inner .cn-issuer30v2{ height:104px !important; margin-bottom:-26px !important; }
+}
+/* (4) 檔期末行拆層：「不必每週做滿」降為次要說明行。 */
+.cn-summary .cn-sched425 .cn-wd-sub428{ flex:1 1 100%; font-size:var(--tx-label); font-weight:600; color:var(--ink-secondary-paper); line-height:1.35; text-align:left; }
+/* 檔期段收緊：補償標題區新增行高，首屏保留完整檔期＋報名段名。 */
+.cn-summary .cn-sec424{ margin:2px 0 0; padding-top:2px; }
+.cn-summary .cn-sched425{ gap:0 12px; }
+.cn-summary .cn-contract401{ padding:4px 12px 5px !important; }
+/* (5) 確認框留白再收：掣高 48px、掣距 12px 維持。 */
+#app #mask.audition-confirm426 .modal{ padding:18px 18px 16px !important; }
+#app #mask.audition-confirm426 #modal-btns{ margin-top:14px !important; }
+#app #mask.audition-confirm426 #modal-inner p{ margin:8px 0; }
+/* ===== v428 UI30 完 ===== */
+
 </style>
 </head>
 <body>
@@ -21793,7 +21839,7 @@ function castingNoticeDetailHtml(g){
   const weeklyBlock = `<div class="cn-kv cn-kv-weekly">
           <div class="cn-kv-top"><span class="k">可開工</span><span class="v">每週最多 ${weekly} 日</span></div>
           ${weekdayHint?`<div class="cn-wd-sub">${weekdayHint}</div>`:""}
-          ${(total < weekly) ? `<div class="cn-wd-sub">不必每週做滿</div>` : ""}
+          ${(total < weekly) ? `<div class="cn-wd-sub cn-wd-sub428">不必每週做滿</div>` : ""}
         </div>`;
   /* v20a117 S-30 DEDUP117：詳細區刪除，唯一資料搬入摘要區（有料先出，冇就唔加行）。
      ①特殊限制 limitsHtml（空即 ""，gigSpecialLimitsHtml 本身守門）；②導演只出真名
@@ -21863,6 +21909,7 @@ function castingNoticeDetailHtml(g){
   return `${heroHtml30v2}<div class="notice_sheet_frame cn-paper30v2" data-gid="${g.id}">
     <div class="notice_poster_wall" aria-hidden="true"></div>
     <div class="notice_header_orange cn-paper30-head">
+      <div class="cn-issuer-line428"><b>${issuer30v2.name}</b><span>${issuer30v2.org} · ${issuer30v2.role}</span></div>
       <h2 class="cn-work">${work}</h2>
       <div class="cn-pills">
         ${gigGenrePillsHtml(g)}
@@ -50156,7 +50203,7 @@ function doScout(L){
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
-        ? `<span class="board-state-seg425 board-priority426">推介：可報名通告中總片酬最高者置頂</span><span class="board-state-seg425">其餘按${sortLabel425}排序</span>`
+        ? `<span class="board-state-seg425 board-priority426">最高總片酬置頂</span><span class="board-state-seg425">按${sortLabel425}排序</span>`
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}<span class="board-state-seg425">媒介：全部</span>`
@@ -50168,7 +50215,7 @@ function doScout(L){
         + `<div class="board-menu397" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
         + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("")
-        + `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details><div class="board-menu-note426">未達標通告按條件差距總和由小至大排列。</div>` /* v426 UI28：公式入口移入排序選單做次要入口，板頭只留狀態與主操作 */
+        + `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details><div class="board-menu-note426">未達標通告按條件差距總和由小至大排列。</div><div class="board-menu-note428">推介：可報名通告中總片酬最高者置頂。</div>` /* v426 UI28：公式入口移入排序選單做次要入口，板頭只留狀態與主操作 */
         + `<div class="board-menu-group397">媒介</div>`
         + `<div class="board-filter392"><button type="button" class="board-chip392${filter392==="all"?" on":""}" data-filter392="all" aria-pressed="${filter392==="all"}">全部</button>`
         + media392.map(m=>`<button type="button" class="board-chip392${filter392===m?" on":""}" data-filter392="${m}" aria-pressed="${filter392===m}">${m}</button>`).join("")
