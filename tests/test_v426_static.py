@@ -9,7 +9,7 @@ def ok(name, cond):
 
 # 1 board head: two-row grid, priority explicit, formula in menu, tighter bottom bar
 ok('板頭兩行 grid', 'grid-template-areas:"sum ctl" "state state" !important' in html)
-ok('推介優先次序明示', '推介：可報名通告中片酬最高者置頂' in html and '其餘按${sortLabel425}排序' in html)
+ok('推介優先次序明示', '推介：可報名通告中總片酬最高者置頂' in html and '其餘按${sortLabel425}排序' in html)
 ok('lead 唔再講推介置頂', '不耗日查看 · 推介置頂' not in html)
 ok('公式入口入選單', 'board-menu-note426' in html and '未達標通告按條件差距總和由小至大排列' in html)
 ok('板頭唔再掛公式 details', 'board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details>` : ""' not in html)
@@ -18,8 +18,8 @@ ok('底欄收緊', '#mask.board-tall392 #modal-btns{ margin-top:4px !important; 
 # 2 pay basis + sign fee
 ok('片酬標籤預計片酬', '<span class="k">預計片酬</span>' in html)
 ok('估算範圍', '估算範圍 $' in html)
-ok('合約口徑腳註', '片酬按目前條件估算，獲聘後以合約所列片酬為準；餘額於殺青後收取' in html)
-ok('簽約金計入總額', html.count('佔片酬三成，計入總額；獲聘後即收') == 3)
+ok('合約口徑腳註', '片酬按目前條件估算，獲聘後以合約所列片酬為準' in html and '餘額於殺青後收取' in html) # v427 UI29：簽約金附註移入全寬腳註
+ok('簽約金計入總額', html.count('簽約金佔片酬三成，計入總額，獲聘後即收') == 1 and 'cn-money-note425">佔' not in html) # v427 UI29：附註移腳註，三欄只留欄名與金額
 ok('試鏡段唔重複簽約金句', '獲聘後才收取簽約金（片酬三成，計入片酬總額）' not in html)
 ok('var-note 唔重複片酬口徑', '片酬為預計金額，實收按合約；餘額於殺青後收取' not in html)
 

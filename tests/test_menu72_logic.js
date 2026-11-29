@@ -85,8 +85,8 @@ ok('拍攝簿拍攝中：🎥 換手繪場記板圖（icon_clapper.png，無 �
 S = { booked: [], shoots: [], wrapHistory: [{ gigId: 'g9', title: '舊戲', type: '電視', totalDays: 2, pay: 3000, fame: 5, rating: '好評如潮' }], flags: {}, weekPlan: [], dayIndex: 0 };
 h = jobs72SectionHtml();
 ok('拍攝簿履歷：已殺青履歷＋戲名＋評價保留', h.indexOf('已殺青履歷') >= 0 && h.indexOf('舊戲') >= 0 && h.indexOf('好評如潮') >= 0);
-ok('拍攝簿履歷：✅ 換綠色 CSS 勾（ic-check112，無 ✅ 字面）',
-  h.indexOf('ic-check112') >= 0 && h.indexOf('✅') < 0);
+ok('拍攝簿履歷：完成狀態只留殺青印章（v427 刪重複綠剔，無 ✅ 字面）',
+  h.indexOf('clip-stamp375') >= 0 && h.indexOf('ic-check112') < 0 && h.indexOf('✅') < 0);
 GIGS = [{ id: 'gb1', loc: LOCS[0].id, title: '待試鏡戲' }];
 S = { booked: [{ gigId: 'gb1', title: '待試鏡戲' }], shoots: [], wrapHistory: [], flags: {}, weekPlan: [], dayIndex: 0 };
 h = jobs72SectionHtml();

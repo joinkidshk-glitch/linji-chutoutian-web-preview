@@ -54,7 +54,7 @@ ok('render jobs72 pending 📞', '${iconHtml112("📞")} ${rec.title}' in html)
 ok('render jobs72 log ✅/📞', '${iconHtml112(en.ok?"✅":"📞")} ${en.title}' in html)
 ok('render jobs72 shoot 🎥', '${iconHtml112("🎥")} ${sh.title}' in html)
 ok('render jobs72 gig 🎬', '${iconHtml112("🎬")} ${b.title}' in html)
-ok('render jobs72 wrap ✅', '${iconHtml112("✅")} ${h.title' in html)
+ok('render jobs72 wrap 殺青印章', 'clip-stamp375' in html and '${iconHtml112("✅")} ${h.title' not in html)  # v427：完成狀態只留殺青印章，刪重複綠剔
 ok('render gift shop', '${iconHtml112(it.emoji||"🎁")}' in html)
 # v20a185 C1：give 行名入 .gift-pick-name span（icon 呼叫本身唔郁，淨係包多層 span 做 ellipsis）
 ok('render gift give', '${iconHtml112(item.emoji||"🎁")} <span class="gift-pick-name">${item.name}</span>' in html)

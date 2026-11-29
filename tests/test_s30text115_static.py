@@ -26,8 +26,8 @@ ok('T1 舊寫法「檔期」label 唔再喺 releaseRow88', '<span class="k">檔�
 ok('T1 值刪「預計播出：」前綴（regex 拆 verb＋值）', 'match(/^預計(播出|上映|推出)：(.*)$/)' in b)
 ok('T1 gigReleaseLine88 本身唔郁（seasonTipHtml 括號仲要前綴）',
    'function gigReleaseLine88(g)' in html and 'return "預計"+verb+"："+y+" 年"+seasonWord;' in html)
-ok('T1 檔期行唔同通告期間重複：期間行仍係「通告期間」',
-   '<span class="k">通告期間</span>' in b)
+ok('T1 檔期行唔同製作檔期重複：期間行係「製作檔期」（v427 UI29 改標籤消歧義）',
+   '<span class="k">製作檔期</span>' in b)
 
 # --- 2. var-note：拆做三行短句，一行一個概念 ---
 ok('T2 var-note 一行在（v426：片酬口徑移合約紙）', '成數受表現／壓力／信用影響。</p>' in b)

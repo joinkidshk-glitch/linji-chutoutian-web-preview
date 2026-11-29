@@ -7947,7 +7947,7 @@ body.day-res-open .day-row{
 .ward-lock415{ white-space:nowrap; }
 /* v416 batch2：second opinion 覆核修復 */
 .gig-teaser .gt-badge, .gig-teaser .notice_tag_recruiting{ outline:none !important; background:rgba(179,38,30,.08) !important; border-width:1.5px !important; }
-.gig-teaser .gt-more416{ margin-left:auto; font-weight:800; color:#7a3b12; white-space:nowrap; } /* v424 UI26：固定指示取代右浮動文字 */
+.gig-teaser .gt-more416{ margin-left:auto; margin-right:10px; font-weight:800; color:#7a3b12; white-space:nowrap; } /* v424 UI26：固定指示取代右浮動文字 */ /* v427 UI29：卡尾指示與撕紙邊拉開距離 */
 .gig-board-list{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),rgba(0,0,0,.35)) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 24px),rgba(0,0,0,.35)) !important; }
 #nb-days .day-row:nth-child(7){ align-items:flex-start !important; }
 #home-pane-plan #nb-quick{ max-width:230px !important; }
@@ -8008,6 +8008,34 @@ body.day-res-open .day-row{
 #app #mask.audition-confirm426 #modal-btns button.g{ background:#fbf4dd !important; color:#1A1410 !important; border:1px solid rgba(60,40,20,.4) !important; box-shadow:0 2px 0 rgba(107,83,64,.2) !important; text-shadow:none !important; }
 .audition-confirm-name426{ border-bottom:1px dashed rgba(107,83,64,.45); padding-bottom:6px; }
 .nowrap426{ white-space:nowrap; }
+/* v427 UI29：確認框留白與掣層級——取消退為次掣（幼邊紙底），主掣獨佔深墨；框內間距分明。 */
+#app #mask.audition-confirm426 .modal{ padding:22px 20px 18px !important; }
+#app #mask.audition-confirm426 #modal-inner p{ margin:10px 0; line-height:1.55; }
+#app #mask.audition-confirm426 #modal-btns{ gap:12px !important; margin-top:18px !important; }
+#app #mask.audition-confirm426 #modal-btns button{ min-height:48px !important; }
+#app #mask.audition-confirm426 #modal-btns button.g{ border:1px solid rgba(60,40,20,.28) !important; box-shadow:none !important; }
+#app #mask.audition-confirm426 #modal-btns button:focus-visible{ outline:2px solid #8a6a2f !important; outline-offset:2px; }
+/* v427 UI29：詳情段名與內容同組——段間距收緊，段名不再獨留紙卡底部。 */
+.cn-summary .cn-sec424{ margin:3px 0 1px; padding-top:3px; }
+.cn-summary .cn-contract401{ row-gap:2px; margin:4px 0 0 !important; padding:5px 12px 6px !important; }
+.cn-summary .cn-sched425{ gap:1px 12px; }
+/* v427 UI29：排程鎖定印章下緣完整露出（旋轉印章四周留白）。 */
+#nb-actions:has(#btn-confirm-plan.is-locked){ padding-top:10px; padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px)); }
+#nb-actions #btn-confirm-plan.is-locked{ margin:2px 0; }
+/* v427 UI29：地點面板清單底部留白，最後一張卡可完整捲出。 */
+#loc-sheet.sheet .acts, #app #loc-sheet.sheet .acts{ padding-bottom:20px !important; }
+/* v427 UI29：成衣店清單底部留白＋捲動提示，不以裁切卡片代替提示。 */
+#clothing-shop265-list{ padding-bottom:16px; }
+.shop-more427{ text-align:center; margin:2px 0 0; }
+/* v427 UI29：標題簡介姓名不拆行、文字對比加強。 */
+#app #v-start .start52 .start-intro strong{ white-space:nowrap; text-shadow:0 1px 3px rgba(20,12,4,.55); }
+/* v427 UI29：頒獎空態重心下移，不加新內容。 */
+#awards-list .awd62-empty{ margin-top:5dvh; }
+/* v427 UI29：對白框貼底錨定——收緊舞台底部留白，框底接按鈕漸變欄，框下唔再露地板；
+   框頂加向上陰影＋舞台底 scrim 加深，人物企喺框後有接地層次（白邊係用戶接受風格，唔郁圖檔）。 */
+#mask.story-play-on:has(.sp-mode-dialogue) .story-play .sp-stage-inner{ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; }
+#mask.story-play-on:has(.sp-mode-dialogue) .story-play .sp-bg-scrim{ background:linear-gradient(180deg,rgba(20,14,8,.18) 0%,rgba(20,14,8,.05) 40%,rgba(20,14,8,.62) 100%); }
+#mask.story-play-on .story-play .sp-stage-inner .sp-plate{ box-shadow:0 -8px 20px rgba(20,12,4,.38), 0 3px 12px rgba(20,12,4,.25); }
 /* v426 UI28：手帳底部唔再漸隱遮字（捲動提示籤保留）；鎖定工作卡資訊保持可讀。 */
 #notebook{ -webkit-mask-image:none !important; mask-image:none !important; }
 #home-pane-plan .act-item[data-act424^="shoot:"]{ opacity:1 !important; }
@@ -8832,7 +8860,7 @@ function openClothingShop265(L){
   modal(`<h3>花園街成衣店</h3>
     <p class="sub shop-sub417">旺角花園街 · 買入不耗日 · 服裝加成只在試鏡時計算</p>
     <p>存款 <b class="gold">$${(S.money||0).toLocaleString()}</b></p>
-    <p class="sub">選擇一件服裝後，按「購買」確認。</p>
+    <p class="sub">選擇一件服裝後，按「購買」確認。上滑查看更多服裝。</p>
     <div id="clothing-shop265-list">${body}</div>`,[
       {label:"購買", role:"p", cls:"shop-buy396", stay:true, on:(btn)=>{
         const sel = document.querySelector("#clothing-shop265-list .act-sel396");
@@ -21699,7 +21727,7 @@ function castingNoticeDetailHtml(g){
   const breachStr=gigBreachFeeHtml(g);
   /* v20a108 UI108 S-33：簽約金數字行升上摘要區（獲聘後即收；v20a115 更正：簽約金只喺公佈獲聘嗰刻入帳，見 aud91PresentOne「公佈嗰刻即付」，接通告嗰刻唔入帳）；違約金只喺有數嗰陣先出。 */
   /* v425 UI27：簽約金主金額同「獲聘後即收」分層（主金額列／附註列），同片酬主金額同基線。 */
-  const signFee108=(()=>{ try{ const ex=gigPayExact(g); return (ex!=null && ex>0) ? (`<span class="cn-money-main425">約 $${Math.round(ex*0.3).toLocaleString()}</span><span class="cn-money-note425">佔片酬三成，計入總額；獲聘後即收</span>`) : `<span class="cn-money-main425">合約額三成</span><span class="cn-money-note425">佔片酬三成，計入總額；獲聘後即收</span>`; }catch(_e){ return `<span class="cn-money-main425">合約額三成</span><span class="cn-money-note425">佔片酬三成，計入總額；獲聘後即收</span>`; } })();
+  const signFee108=(()=>{ try{ const ex=gigPayExact(g); return (ex!=null && ex>0) ? (`<span class="cn-money-main425">約 $${Math.round(ex*0.3).toLocaleString()}</span>`) : `<span class="cn-money-main425">合約額三成</span>`; }catch(_e){ return `<span class="cn-money-main425">合約額三成</span>`; } })();
   const breachRow108=(()=>{ try{ return (typeof gigBreachFee==="function" && gigBreachFee(g)!=null) ? `<div class="cn-sum-row"><span class="k">違約金</span><span class="v"><span class="cn-money-main425">${breachStr}</span></span></div>` : ""; }catch(_e){ return ""; } })();
   /* v20a117 S-30 DEDUP117：condParts（詳細區「條件」表）隨詳細區刪除——同摘要區
      要求格（reqGridHtml，現／要對照）同一組數，只係冇現值，純重複。 */
@@ -21849,7 +21877,7 @@ function castingNoticeDetailHtml(g){
       <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}</span></div>
       <div class="cn-sum-row"><span class="k">簽約金</span><span class="v">${signFee108}</span></div>
       ${breachRow108}
-      <div class="cn-money-basis426">片酬按目前條件估算，獲聘後以合約所列片酬為準；餘額於殺青後收取。</div>
+      <div class="cn-money-basis426">簽約金佔片酬三成，計入總額，獲聘後即收，<span class="nowrap426">餘額於殺青後收取</span>。片酬按目前條件估算，獲聘後以合約所列片酬為準。</div>
       </div>
       <div class="cn-lab cn-sec424 cn-sec425">角色與要求${starsRoleRow30v2}</div>
       ${reqGridHtml}
@@ -21863,7 +21891,7 @@ function castingNoticeDetailHtml(g){
       ${deadlineRow30v2}
       <div class="cn-sum-row"><span class="k">通告日數</span><span class="v">${totalLabel}</span></div>
       ${ddlRow105}
-      <div class="cn-sum-row cn-sched-wide425"><span class="k">通告期間</span><span class="v">${period}</span></div>
+      <div class="cn-sum-row cn-sched-wide425"><span class="k">製作檔期</span><span class="v">${period}</span></div>
       ${releaseRow88}
       ${weeklyRow117}
       </div>
@@ -50122,13 +50150,13 @@ function doScout(L){
     if(layered392){
       /* v20a396 UI396 ②：篩選生效嗰陣，總數行出篩選後數目（顯示 X／總數），唔係成板總數。 */
       const sum392 = filter392==="all"
-        ? `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span><span class="bc-seg417">未達標 ${locked108.length} 張</span>`
-        : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span><span class="bc-seg417">未達標 ${lockedF392.length}</span>`; /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */
+        ? `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`
+        : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`; /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v427 UI29：未達標為 0 時唔列零值統計，板頭先見通告後見工具 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
-        ? `<span class="board-state-seg425 board-priority426">推介：可報名通告中片酬最高者置頂</span><span class="board-state-seg425">其餘按${sortLabel425}排序</span>`
+        ? `<span class="board-state-seg425 board-priority426">推介：可報名通告中總片酬最高者置頂</span><span class="board-state-seg425">其餘按${sortLabel425}排序</span>`
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}<span class="board-state-seg425">媒介：全部</span>`
@@ -52606,7 +52634,7 @@ function jobs72SectionHtml(){
     body += `<p class="gold" style="margin:10px 0 6px">已殺青履歷</p>`;
     hist.forEach(h=>{
       body += `<div class="req wrap-clip375" data-type="${h.type||""}" style="margin-bottom:8px">
-        <b>${iconHtml112("✅")} ${h.title||"通告"}</b> · ${h.type||""}
+        <b>${h.title||"通告"}</b> · ${h.type||""}
         <div style="font-size:.78rem;color:#b3a284;margin-top:4px">${h.totalDays||0} 日 · 片酬 $${(h.pay||0).toLocaleString()} · 聲望 +${h.fame||0}</div>
         <div style="font-size:.72rem;color:#b3a284">評價：${h.rating||"已殺青"}</div><span class="clip-stamp375">殺青</span>
       </div>`;
