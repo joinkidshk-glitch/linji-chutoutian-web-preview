@@ -8270,6 +8270,31 @@ body.day-res-open .day-row{
 .cn-summary .cn-sched425 .cn-kv-weekly .v{ font-weight:600; color:var(--ink-secondary-paper); }
 /* ===== v436 UI37 完 ===== */
 
+/* ===== v437 UI38：第三十八輪修復（只改呈現） ===== */
+/* 1 級別小字內縮：右距加大，末字離開撕紙陰影 */
+.gig-teaser .g-seal-cap436{ right:12px; }
+/* 3 普通卡片酬焦點再拉開：預期日薪再細一級、降字重，總片酬先入眼 */
+.gig-teaser .gt-exp416{ font-size:.78rem; font-weight:500; color:#8a7a5f; }
+/* 4 媒介＋解除篩選同組：狀態行媒介段加括號邊框分組，唔再同排序規則黏成一句 */
+.board-media-group437{ display:inline-flex; align-items:center; gap:2px; border:1px solid #b99b62; border-radius:3px; padding:0 2px 0 6px; background:#fbf3df; }
+.board-media-group437 .board-clear425{ padding:0 2px; }
+/* 5 詳情金額主次：預計片酬主金額加大加粗，簽約金／違約金降一級 */
+.cn-summary .cn-contract401 .cn-sum-row:first-child .cn-money-main425{ font-size:1.18rem; font-weight:900; color:#241a10; }
+.cn-summary .cn-contract401 .cn-sum-row:not(:first-child) .cn-money-main425{ font-size:.92rem; font-weight:700; color:#5a4a33; }
+/* 6 詳情肖像身分：發出人行前加「通告發出人」標籤，同應徵角色分開 */
+.cn-issuer-lab437{ display:inline-block; margin-right:8px; padding:0 5px; border:1px solid #a98d4f; border-radius:3px; background:#fbf4dd; font-size:var(--tx-label); font-weight:800; color:#6b4e2e; vertical-align:1px; }
+/* 7 檔期層級視覺化：次要行再細一級加虛線分隔，主行同次要行掃讀分明 */
+.cn-summary .cn-sched425 .cn-sched-sub426{ border-top:1px dashed rgba(107,83,64,.35); padding-top:2px; }
+.cn-summary .cn-sched425 .cn-sched-sub426 .k, .cn-summary .cn-sched425 .cn-sched-sub426 .v{ font-size:var(--tx-secondary); }
+.cn-summary .cn-sched425 .cn-kv-weekly{ border-top:1px dashed rgba(107,83,64,.35); padding-top:2px; }
+/* 2 板底捲動線索：清單底距加大＋卡距微收＋卡內上下距收窄，下一卡標題入鏡做線索 */
+#mask.board-tall392 .gig-board-list{ padding-bottom:96px !important; }
+#mask.board-tall392 .gig-teaser{ margin-bottom:5px; padding-top:8px; padding-bottom:8px; }
+/* 9 底部印章行再收佔位：印章縮細貼右，操作列高度跟住收 */
+#nb-actions #btn-confirm-plan.is-locked{ width:118px; height:30px; font-size:13px; letter-spacing:.14em; text-indent:.14em; }
+#nb-actions:has(#btn-confirm-plan.is-locked){ padding-top:4px; padding-bottom:calc(4px + env(safe-area-inset-bottom, 0px)); }
+/* ===== v437 UI38 完 ===== */
+
 </style>
 </head>
 <body>
@@ -22055,7 +22080,7 @@ function castingNoticeDetailHtml(g){
   return `${heroHtml30v2}<div class="notice_sheet_frame cn-paper30v2" data-gid="${g.id}">
     <div class="notice_poster_wall" aria-hidden="true"></div>
     <div class="notice_header_orange cn-paper30-head">
-      <div class="cn-issuer-line428"><b>${issuer30v2.name}</b><span>${issuer30v2.org} · ${issuer30v2.role}</span></div>
+      <div class="cn-issuer-line428"><span class="cn-issuer-lab437">通告發出人</span><b>${issuer30v2.name}</b><span>${issuer30v2.org} · ${issuer30v2.role}</span></div> <!-- v437 UI38：標明肖像係發出人，唔係應徵角色 -->
       <h2 class="cn-work">${work}</h2>
       <div class="cn-pills">
         ${gigGenrePillsHtml(g)}
@@ -22921,7 +22946,7 @@ function nbMapTotal400(){
     if(typeof isMapDay!=="function" || !Array.isArray(planDraft) || planDraft.length!==7) return "";
     const n423 = planDraft.filter(x=> isMapDay(x)).length;
     /* v436 UI37：講明係已排外出日數，唔再用「剩」令玩家猜係配額用完定唔可改已排活動 */
-    return n423===0 ? "本週未排外出日" : ("本週已排外出日 " + n423 + " 日");
+    return n423===0 ? "本週未排自由行動日" : ("本週已排自由行動日 " + n423 + " 日"); /* v437 UI38：外出日講明所指——自由行動日（可去地圖嘅日子） */
   }catch(_e){ return ""; }
 }
 function nbRangeWithTotal400(){
@@ -24236,7 +24261,7 @@ function planScrollHint418(){
     const sunHidden434 = sun434 ? (sun434.getBoundingClientRect().top >= nbRect.bottom - 8) : false;
     hint.textContent = (nb.dataset.editing418==="1" && !document.querySelector("#nb-days .day-row.on.locked"))
       ? (sunHidden434 ? "向下捲動查看週日與活動選項 ↓" : "向下捲動查看活動選項 ↓")
-      : (sunHidden434 ? "向下捲動查看週日與詳情 ↓" : "向下捲動查看詳情 ↓"); /* v433 UI34：選中鎖定日嗰陣都講「詳情」，唔叫玩家揀活動 */
+      : (sunHidden434 ? "向下捲動查看週日與當日詳情 ↓" : "向下捲動查看當日詳情 ↓"); /* v437 UI38：提示點明下面係當日詳情，唔再空泛講「詳情」 */
     hint.hidden = !more420;
     nb.classList.toggle("nb-end420", !more420);
   }catch(_e){}
@@ -24338,7 +24363,7 @@ function renderNotebook(){
      v424 UI26：標題升做編輯摘要——「正在編輯 週X｜目前安排：全名」，同成本行「最近變更」分開 */
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
-    ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}（只可查閱）` /* v434 UI35：摘要唔再重複「拍攝檔期已定」（日格＋模式行已講）；v435 UI36：詳情區補「只可查閱」，玩家唔使猜點解撳唔到 */
+    ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` /* v437 UI38：鎖定狀態去重——日格短標籤「檔期已定 · 不可改」已交代，標題唔再重複「只可查閱」 */
     : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}（唯讀）｜目前安排：${curName424}`);
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -50407,7 +50432,7 @@ function doScout(L){
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}`
-        : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`; /* v436 UI37：解除篩選跟媒介狀態同行做文字操作，總數行唔再俾兩個掣擠到折行 */
+        : `${priority426}<span class="board-media-group437"><span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button></span>`; /* v437 UI38：媒介＋解除篩選括做一組，唔再同排序規則黏成一句 */
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
         + `<div class="board-state425" data-board-state425 tabindex="-1">${state425}</div>`
@@ -50429,7 +50454,7 @@ function doScout(L){
       body+=`</div>`;
     } else {
       /* v425 UI27：細板若承接既有媒介篩選，照篩選出卡並顯示媒介＋解除篩選；解除後保留排序。 */
-      if(filter392!=="all") body+=`<div class="board-state425 board-state-small425" data-board-state425 tabindex="-1"><span class="board-state-seg425">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button></div>`;
+      if(filter392!=="all") body+=`<div class="board-state425 board-state-small425" data-board-state425 tabindex="-1"><span class="board-state-seg425">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="board-media-group437"><span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button></span></div>`; /* v437 UI38：細板同樣媒介＋解除篩選同組 */
       body+=`<div class="gig-board-list" id="gig-board-list">`;
       readyF392.forEach((g)=>{ body+=gigBoardTeaserHtml(g, { closest: closestMark392(g) }); });
       if(lockedF392.length) body+=lockedDetails392(lockedF392);

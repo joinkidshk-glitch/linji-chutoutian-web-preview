@@ -134,7 +134,7 @@ ok('5B 訓練格到頂：已到三級', nbDayHint400(1, planMeta("train_vocal"),
 S = mkS(14, {});
 planDraft = ["scout_all","train_vocal","scout_all","scout_all","cafe_gig","street","rest"];
 ok('5C 外出日（可編輯）：hint 空（v423 總數移週標題行）', nbDayHint400(0, planMeta("scout_all"), true, false)==='', nbDayHint400(0, planMeta("scout_all"), true, false));
-ok('5C2 全週總數 helper：本週已排外出日 3 日（v436 UI37）', nbMapTotal400()==='本週已排外出日 3 日', nbMapTotal400());
+ok('5C2 全週總數 helper：本週已排自由行動日 3 日（v437 UI38）', nbMapTotal400()==='本週已排自由行動日 3 日', nbMapTotal400());
 S = mkS(14, { trainCount:{ train_vocal:3 } });
 ok('5D 訓練格（唯讀）：原 hint＋進度', nbDayHint400(1, planMeta("train_vocal"), false, false)==='發聲／跟唱 · 再 2 堂升二級', nbDayHint400(1, planMeta("train_vocal"), false, false));
 ok('5E 鎖定格維持拍攝檔期已定', nbDayHint400(1, planMeta("train_vocal"), true, true)==='檔期已定 · 不可改');
