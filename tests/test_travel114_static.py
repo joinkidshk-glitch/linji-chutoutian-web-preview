@@ -284,14 +284,14 @@ ck("drawMap 計 travelLocked114（travel114Remain() <= 0）",
 # v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘，插入點舊 L26327 之後）；其後錨點各 +34，之前唔郁；逐行核實 openLoc( 內容相同，純漂移。
 # v375 resync：index.html 淨 +116 行（UI375 CSS 層＠舊 L6501 +115＋作品卡殺青印行 +1）；COUNT／FREE／DEF／WRAPPER 按 git hunk 段移位（＜16186 者 +115、＞16186 者 +116），54 處錨點逐行核實含 openLoc(，純漂移；openLoc( 呼叫點總數不變。
 COUNT_LINES = {
-    22309,  # v382 自備戲服鎖定 CTA「去花園街成衣店」（計出行）
-    18201,  # ux68GoLoc 手帳「前往」
-    22205,  # 訓練建議「去報名」
-    24918,  # 訓練報名導航
-    26245,  # 進度頁「去現場播劇情」
-    27311,
-    27314,  # 地圖釘 goPin（最近針／後備 L.id）
-    27345,  # 地圖底欄地點掣
+    22308,  # v382 自備戲服鎖定 CTA「去花園街成衣店」（計出行）
+    18200,  # ux68GoLoc 手帳「前往」
+    22204,  # 訓練建議「去報名」
+    24917,  # 訓練報名導航
+    26244,  # 進度頁「去現場播劇情」
+    27310,
+    27313,  # 地圖釘 goPin（最近針／後備 L.id）
+    27344,  # 地圖底欄地點掣
     34001,  # 人情債「去事務所」
     52412,  # inv72GoShop 去禮品檔
     52623,  # people72GoLoc
@@ -308,16 +308,16 @@ FREE_LINES = {
     49150,  # v423 B3a 第二段劇情卡已完成返面板（travelFree）
     47761,  # v383 tape383OpenPicker 取消／完成返去而家身處地點（travelFree，唔計額度）
     47782,  # v383 tape383Confirm 完成返去而家身處地點（travelFree，唔計額度）
-    9008,  # v265 買衫 modal「關閉」返去而家身處地點（travelFree，唔計額度；跟禮品店同例；v372 +7 CSS 漂移）
-    9009,  # v265 買衫 modal onDismiss 返去而家身處地點（travelFree，唔計額度；v372 +7）
-    10608,  # 劇情播完刷新（markDone fallback）
+    9007,  # v265 買衫 modal「關閉」返去而家身處地點（travelFree，唔計額度；跟禮品店同例；v372 +7 CSS 漂移）
+    9008,  # v265 買衫 modal onDismiss 返去而家身處地點（travelFree，唔計額度；v372 +7）
+    10607,  # 劇情播完刷新（markDone fallback）
+    17063,
     17064,
-    17065,
+    17076,
     17077,
-    17078,
-    17089,
-    17090,  # 病倒流程送去 hospital（體檢／買體檢／醫院說明 modal）
-    17185,  # 故事 seed 就緒，系統傳送去劇情地點
+    17088,
+    17089,  # 病倒流程送去 hospital（體檢／買體檢／醫院說明 modal）
+    17184,  # 故事 seed 就緒，系統傳送去劇情地點
     29875,  # wf4Fire 完（wf4Done，舊旗）
     31325,  # v159 rom159OpenDatePicker「取消」返去而家身處地點（travelFree）
     31326,  # v159 rom159OpenDatePicker onDismiss 返去而家身處地點（travelFree）

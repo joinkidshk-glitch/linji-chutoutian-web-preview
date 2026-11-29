@@ -1659,7 +1659,7 @@ button.g, .start button.g{
 }
 #btn-confirm-plan.is-locked:active{ transform:none; }
 .nb-plan-mode{
-  margin:0 0 6px; font-size:var(--tx-secondary); font-weight:700; color:var(--ink-secondary-paper); line-height:1.35; /* v424 UI26 */
+  margin:0 0 6px; font-size:var(--tx-secondary); font-weight:700; color:var(--ink-secondary-paper); line-height:1.2; /* v424 UI26；v435 UI36：行距收窄慳高度 */
   background:#f3e6c8; border:1px solid #c4a574; border-radius:8px; padding:4px 8px;
 }
 .nb-plan-mode.readonly{ color:#5a4030; background:#efe6d4; }
@@ -3021,7 +3021,6 @@ body.day-res-open #mask.day-res{
 /* v20a335：板短卡人情提示行——同詳情頁同一句金色字，短卡版式收細（跟 .gt-meta 同級 .72rem）。 */
 .gig-teaser .gold{ font-size:var(--tx-secondary); line-height:1.45; margin:6px 0 0; } /* v424 UI26 */
 .gig-teaser .g-seal{ position:absolute; top:8px; right:8px; height:28px; width:auto; }
-.gig-teaser .gt-seal-lab430{ position:absolute; top:37px; right:10px; font-size:11px; font-weight:800; color:var(--ink-on-stamp); letter-spacing:.08em; }
 
 /* sheet-first stacked casting notice — v18w polish */
 .notice_sheet_frame{
@@ -6068,7 +6067,7 @@ body.day-res-open .day-row{
 /* --- (5) 印章：只喺已確定鎖定態（#btn-confirm-plan.is-locked，disabled＋「行程已定」）先變印章；
    未定嗰陣 .is-locked 唔喺度，維持原有 .ink 確定掣；「還原」掣鎖定態本身 display:none，不變。 --- */
 #nb-actions:has(#btn-confirm-plan.is-locked){ background:#f5eddc; border-top:1px solid #cbb98d; } /* v20a197 B2：印章改 flex:1 佔滿 bar，唔再置中收窄 */
-#nb-actions #btn-confirm-plan.is-locked{ flex:1 1 auto; width:auto; height:52px; min-height:0; margin:0; padding:6px 20px 6px 22px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; cursor:default; font-family:"Songti TC","STSong","Noto Serif CJK TC",serif; font-size:24px; font-weight:700; letter-spacing:.32em; text-indent:.32em; color:#c0452c !important; background:rgba(192,69,44,.045) !important; border:3px double #c0452c !important; border-radius:8px !important; transform:rotate(-4.5deg); filter:url(#ink141); opacity:.93; box-shadow:inset 0 0 0 1px rgba(192,69,44,.3) !important; } /* v20a197 B2＋D1：鎖定態幾何同未確認掣一致（flex:1 佔滿 bar，52px 高）；24px 字唔郁（靜態測試硬計）；D1 嗰陣呢粒會由 <button> 換做 <span>，呢條規則照行 */
+#nb-actions #btn-confirm-plan.is-locked{ flex:1 1 auto; width:auto; height:44px; min-height:0; margin:0; padding:4px 16px 4px 18px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; cursor:default; font-family:"Songti TC","STSong","Noto Serif CJK TC",serif; font-size:19px; font-weight:700; letter-spacing:.22em; text-indent:.22em; color:#c0452c !important; background:rgba(192,69,44,.045) !important; border:2px double #c0452c !important; border-radius:8px !important; transform:rotate(-4.5deg); filter:url(#ink141); opacity:.82; box-shadow:inset 0 0 0 1px rgba(192,69,44,.3) !important; } /* v20a197 B2＋D1：鎖定態幾何同未確認掣一致（flex:1 佔滿 bar）；v435 UI36：印章縮細降重（頂部狀態句已講明已定，印章唔使咁搶眼；慳返嘅高度令週日格露出一角）；D1 嗰陣呢粒會由 <button> 換做 <span>，呢條規則照行 */
 /* === v20a141 BOOK141 完 === */
 /* === v20a143 BOOK143：手帳內臟紙面化（v141 review B1＋B2＋B3；用戶 2026-11-12 拍板修頭三項） ===
    只換呈現：掣嘅 id／class／onclick 綁定、subtab 切換 handler、鎖定態印章邏輯一律不變。
@@ -6105,11 +6104,11 @@ body.day-res-open .day-row{
 /* 可編輯態「確定本週行程」：改紅墨字掣（2px 實線紅框＋淡紅底＋手寫字，仍然係一個
    撳得嘅掣）。:not(.is-locked) 令鎖定態印章（3px double、24px、斜 -4.5°）完全唔受
    影響；同樣要 !important 先搶得贏 904 行 grouped .nb-actions button.ink !important。 */
-#nb-actions #btn-confirm-plan:not(.is-locked){ background:rgba(192,69,44,.07) !important; border:2px solid #c0452c !important; border-radius:6px !important; box-shadow:0 2px 0 rgba(107,78,46,.4) !important; color:#c0452c !important; font-family:"Kaiti TC","STKaiti","KaiTi","Noto Serif CJK TC",serif; font-size:18px !important; font-weight:700; letter-spacing:.14em; }
+#nb-actions #btn-confirm-plan:not(.is-locked){ background:rgba(192,69,44,.07) !important; border:2px solid #c0452c !important; border-radius:6px !important; box-shadow:0 2px 0 rgba(107,78,46,.4) !important; color:#c0452c !important; font-family:"Kaiti TC","STKaiti","KaiTi","Noto Serif CJK TC",serif; font-size:18px !important; font-weight:700; letter-spacing:.14em; white-space:nowrap; } /* v435 UI36：掣名「確定本週行程」唔拆行 */
 /* --- B3：短屏（dvh ≲780）印章收細一級，慳約 15–20px 俾多半日；932 唔入呢個
    media query，印章 24px／3px double／斜 -4.5° 原封不動。 --- */
 @media (max-height:780px){
-  #nb-actions #btn-confirm-plan.is-locked{ font-size:20px; padding:4px 14px 4px 16px; margin:0; } /* v20a197 B2：700 印章都係 flex:1 佔滿 bar，margin 歸零（舊 margin:4px auto 3px 會令 auto margin 搶走 flex 空間、印章收窄置中） */
+  #nb-actions #btn-confirm-plan.is-locked{ font-size:17px; padding:3px 12px 3px 14px; margin:0; } /* v20a197 B2：700 印章都係 flex:1 佔滿 bar，margin 歸零（舊 margin:4px auto 3px 會令 auto margin 搶走 flex 空間、印章收窄置中）；v435 UI36：跟主規則一齊縮細 */
   #nb-actions{ padding:6px 10px calc(6px + env(safe-area-inset-bottom)); }
   .notebook{ padding-bottom:61px; } /* v20a197 B7：700 短屏 bar 矮啲，padding 跟住收 */
 }
@@ -6939,7 +6938,7 @@ body.day-res-open .day-row{
   #nb-days{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; width:100% !important; min-width:0 !important; box-sizing:border-box !important; }
   #nb-days .day-row{ min-height:118px !important; height:auto !important; padding:10px 8px !important; min-width:44px !important; }
   #nb-days .day-row .wd{ font-size:var(--tx-label) !important; line-height:1.3 !important; } /* v424 UI26 */
-  #nb-days .day-row .nm .plan-main{ font-size:14px !important; line-height:1.45 !important; }
+  #nb-days .day-row .nm .plan-main{ font-size:14px !important; line-height:1.3 !important; } /* v435 UI36：活動名行距收窄，慳返高度俾週日格露出一角 */
   .nb-left, .nb-right{ min-width:0 !important; max-width:100% !important; }
 }
 /* ===== v385 SCHED385 完 ===== */
@@ -7816,16 +7815,16 @@ body.day-res-open .day-row{
 }
 /* Q2 行程首屏全週可讀：週格收緊內距（唔縮字、觸控目標仍 ≥44px），標題同日期範圍同一行；
    圖示併入星期行（星期左、圖示右、活動名下一行），格高再收一截 */
-#nb-days .day-row{ min-height:84px !important; padding:6px 8px !important; gap:3px !important;
-  display:grid !important; grid-template-columns:1fr auto; grid-template-areas:"wd ic" "nm nm"; align-items:center; }
+#nb-days .day-row{ min-height:84px !important; padding:4px 8px !important; gap:2px !important;
+  display:grid !important; grid-template-columns:1fr auto; grid-template-areas:"wd ic" "nm nm"; align-items:center; } /* v435 UI36：上下 padding 收 2px、gap 收 1px，配合印章縮細令週日格首屏露出一角（觸控目標仍 ≥44px） */
 #nb-days .day-row .wd{ grid-area:wd !important; justify-self:start !important; text-align:left !important; }
 #nb-days .day-row .nb-stk362, #nb-days .day-row .ic{ grid-area:ic !important; justify-self:end !important; }
-#nb-days .day-row .nb-stk362{ width:28px !important; height:28px !important; }
+#nb-days .day-row .nb-stk362{ width:22px !important; height:22px !important; } /* v435 UI36：貼紙收細，星期行唔再俾貼紙撐高，慳返高度俾週日格露出一角 */
 #nb-days .day-row .nm{ grid-area:nm !important; }
-#nb-days .day-row .nm .plan-hint{ line-height:1.25 !important; }
+#nb-days .day-row .nm .plan-hint{ line-height:1.15 !important; font-size:12.5px !important; } /* v435 UI36：提示行距收窄＋字級微收，慳返高度俾週日格露出一角（活動名主字不變） */
 #nb-days .day-row:nth-child(7){ min-height:56px !important; display:flex !important; }
 #nb-days .day-row:nth-child(7) .nb-stk362{ width:32px !important; height:32px !important; }
-.nb-plan-mode{ padding:3px 8px !important; margin-bottom:4px !important; }
+.nb-plan-mode{ padding:2px 8px !important; margin-bottom:2px !important; } /* v435 UI36：狀態句上下收窄，慳返高度俾週日格露出一角 */
 .nb-left .nb-title{ display:inline-block !important; margin:0 10px 4px 0 !important; vertical-align:baseline; }
 .nb-left .nb-range{ display:inline-block !important; margin:0 0 4px !important; vertical-align:baseline; }
 /* Q3 資料卡：業內信用／存款併入格列，同七圍同一對讀方式 */
@@ -7887,9 +7886,9 @@ body.day-res-open .day-row{
 #home-pane-plan .nb-left .nb-title{ margin-top:2px !important; margin-bottom:2px !important; }
 #home-pane-plan .nb-plan-mode{ padding:1px 8px !important; margin-bottom:2px !important; line-height:1.3 !important; } /* v424 UI26 */
 #home-pane-plan .nb-left .nb-range{ margin-bottom:2px !important; line-height:1.15 !important; }
-#home-pane-plan #nb-days{ gap:2px !important; } /* v431 UI33：格距收 1px，畀捲動提示籤完整入鏡 */
+#home-pane-plan #nb-days{ gap:2px !important; margin-top:2px !important; } /* v431 UI33：格距收 1px，畀捲動提示籤完整入鏡；v435 UI36：週格頂距收至 2px（原自動撐出約 43px 空白），週日格首屏露出一角 */
 #home-pane-plan #nb-days .day-row{ min-height:70px !important; } /* v420：76→70，844 入場分類掣同確定掣之間留返呼吸位（觸控仍 ≥44） */
-#home-pane-plan #nb-days .day-row:nth-child(7){ min-height:44px !important; padding:4px 8px !important; }
+#home-pane-plan #nb-days .day-row:nth-child(7){ min-height:44px !important; padding:3px 8px !important; } /* v435 UI36：週日格上下 padding 收 1px，成格入鏡 */
 #home-pane-plan #nb-right-title{ margin-bottom:3px !important; line-height:1.3 !important;
   /* v424 UI26 編輯摘要籤：紙籤底＋金邊，次文 14px，長名容許換行唔截字 */
   font-size:var(--tx-secondary) !important; font-weight:800 !important; color:var(--ink-body-paper) !important;
@@ -7928,7 +7927,7 @@ body.day-res-open .day-row{
 .home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row:nth-child(7){ min-height:38px !important; }
 .home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row .nm{ line-height:1.15 !important; font-size:.84rem !important; }
 .home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row .wd{ font-size:.8rem !important; line-height:1.1 !important; }
-.home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days{ gap:3px !important; }
+.home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days{ gap:2px !important; } /* v435 UI36：格距收 1px，週日格成格入鏡唔切提示行 */
 .home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row .nm small{ font-size:var(--tx-footnote) !important; line-height:1.3 !important; } /* v424 UI26：撤鎖定降級 */
 .home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row .plan-hint{ font-size:var(--tx-secondary) !important; line-height:1.3 !important; } /* v424 UI26：鎖定 hint 同一般提示同級可讀 */
 .home:has(#btn-confirm-plan.is-locked) #home-pane-plan .nb-title{ margin-bottom:0 !important; }
@@ -8129,8 +8128,8 @@ body.day-res-open .day-row{
 /* U3 教學步數指示 */
 .tut-step418{ font-size:.72rem; color:#6f5420; font-weight:800; letter-spacing:.08em; margin-bottom:4px; }
 /* U4 行程入場捲動提示籤（黏底、唔遮掣：pointer-events none） */
-.plan-scroll-hint418{ width:max-content; max-width:88%; margin:4px auto; padding:5px 12px; background:#fbf3df; color:#5a4632; border:1px dashed #b99b62; border-radius:3px; font-size:13px; font-weight:700; pointer-events:none; } /* v419：提示籤版面內置於週格與編輯區之間，入場即見、唔遮內容 */
-#home-pane-plan #plan-scroll-hint418{ order:4 !important; margin:2px auto 4px !important; padding:3px 10px !important; } /* v433 UI34：提示籤放日期行下、週格上入流，入場完整入鏡兼唔遮卡（原 order:5 喺摺線俾下緣截半截） */
+.plan-scroll-hint418{ width:max-content; max-width:88%; margin:0 auto; padding:0 6px; background:transparent; color:#8a7350; border:0; border-radius:0; font-size:12px; font-weight:400; line-height:1.25; pointer-events:none; } /* v419：提示籤版面內置於週格與編輯區之間，入場即見、唔遮內容；v435 UI36：降字重去框，唔再似掣（純提示文字） */
+#home-pane-plan #plan-scroll-hint418{ order:4 !important; margin:1px auto 2px !important; padding:1px 10px !important; } /* v433 UI34：提示籤放日期行下、週格上入流，入場完整入鏡兼唔遮卡；v435 UI36：邊距收窄慳高度 */
 .board-scrollhint433{ border:0 !important; background:transparent !important; box-shadow:none !important; font-size:12px !important; font-weight:600 !important; color:#7a6248 !important; padding:2px 4px !important; margin:2px 0 4px !important; width:auto !important; max-width:none !important; } /* v434 UI35：通告捲動提示降為輔助文字（去虛線框粗體，唔似掣），板頭瘦身首卡早啲出現 */
 .home:has(#btn-confirm-plan:not(.is-locked)) #home-pane-plan #nb-days .day-row .nm{ padding-right:2px !important; } /* v434 UI35：四欄緊湊格收窄右距，活動名唔再擠出孤字 */
 .home:has(#btn-confirm-plan:not(.is-locked)) #home-pane-plan #nb-days .day-row .nm .plan-main{ font-size:.8rem !important; letter-spacing:0 !important; } /* v434 UI35：四欄格活動名細一級，「街頭表演」成詞入格唔拆行 */
@@ -21523,7 +21522,7 @@ function gigBoardTeaserHtml(g, opts){
     }
     metaLine392 = `<div class="gt-band424">`
       + `<div class="gt-col424"><span class="gt-lab424">片酬</span><span class="gt-val424">${payVal424}</span>${expHtml424}</div>`
-      + `<div class="gt-col424"><span class="gt-lab424">要求</span><span class="gt-val424" data-req424="${req424.locked?"locked":"ready"}">${req424.html||req424.text}${(boardState==="locked"&&opts.closest)?`<span class="gt-closest">最接近</span>`:""}</span></div>`
+      + `<div class="gt-col424"><span class="gt-lab424">門檻</span><span class="gt-val424" data-req424="${req424.locked?"locked":"ready"}">${req424.html||req424.text}${(boardState==="locked"&&opts.closest)?`<span class="gt-closest">最接近</span>`:""}</span></div>` /* v435 UI36：欄名改「門檻」，唔同內容「演技要求 31」重複 */
       + `<div class="gt-col424"><span class="gt-lab424">檔期</span><span class="gt-val424 gt-sched433">${sched424}</span></div>`
       + `</div><div class="gt-meta-line">${supp424?`<span>${supp424}</span>`:""}<span class="gt-more416">查看詳情 ›</span></div>`;
   }
@@ -21562,9 +21561,9 @@ function gigBoardTeaserHtml(g, opts){
   const still402 = featured392
     ? `<div class="gt-still402 gt-still403 gt-still404" data-type="${coarse396}"><img class="gt-still403-img" src="assets/story/locs/bg_loc_${(g && g.loc) || "tvb_harbour"}.jpg" alt="" onerror="this.style.display='none'"><span class="gt-still402-sub">${coarse396}${(genre396 && genre396!==coarse396) ? " · " + genre396 : ""}</span></div>`
     : "";
-  const sealLab430 = ({extra:"臨記",junior:"初級",mid:"中級",senior:"高級",rare:"稀有",urgent:"急件"})[sealKey] || badge94.label || "";
+  /* v435 UI36：刪印章下級別字（「初」印章下再寫「初級」係重複；印章字本身已交代級別，完整級別名喺詳情頁有） */
   return `<div class="gig-teaser${featured392 ? " gt-featured" : ""}" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
-    <img class="g-seal" src="${sealSrc}" alt="${badge94.label||sealKey}" onerror="this.style.display='none'"/><span class="gt-seal-lab430">${sealLab430}</span>
+    <img class="g-seal" src="${sealSrc}" alt="${badge94.label||sealKey}" onerror="this.style.display='none'"/>
     ${still402}
     <div class="gt-title">${work}${featured392 ? `<span class="gt-featured-tag">推介</span>` : ""}</div>
     <div class="gt-row">${genrePills396}${trigPill}${badgeText?`<span class="${badgeCls}">${badgeText}</span>`:""}</div>
@@ -24318,7 +24317,7 @@ function renderNotebook(){
      v424 UI26：標題升做編輯摘要——「正在編輯 週X｜目前安排：全名」，同成本行「最近變更」分開 */
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
-    ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` /* v434 UI35：摘要唔再重複「拍攝檔期已定」（日格＋模式行已講），行短啲唔再擠出孤字 */
+    ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}（只可查閱）` /* v434 UI35：摘要唔再重複「拍攝檔期已定」（日格＋模式行已講）；v435 UI36：詳情區補「只可查閱」，玩家唔使猜點解撳唔到 */
     : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}（唯讀）｜目前安排：${curName424}`);
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -24384,7 +24383,7 @@ function renderNotebook(){
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
       } else {
         modeEl.className = "nb-plan-mode readonly";
-        modeEl.textContent = "本週行程已定；下週一回家結算後，再排下週行程。"; /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步），唔使掃到底部印章先知今週唔改得 */
+        modeEl.textContent = "本週行程已定；下週一結算後再排下週行程。"; /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步）；v435 UI36：收短至一行，慳返高度俾週日格露出一角 */
       }
     }
   }catch(_mode){}
@@ -27639,8 +27638,9 @@ function fold408Schedule(){
     void days.offsetHeight;
     const hit2 = rows.find(r=>{ const b = r.getBoundingClientRect(); return b.top < pr.bottom - 1 && b.bottom > pr.bottom + 1; });
     if(!hit2) return;
-    /* v20a414 UI18：短屏星期日格跨折位嗰陣唔推落去——留返星期日標題露出折位做續頁提示 */
-    if(window.innerHeight <= 740 && hit2 === rows[rows.length - 1]) return;
+    /* v20a414 UI18：短屏星期日格跨折位嗰陣唔推落去——留返星期日標題露出折位做續頁提示；
+       v435 UI36：所有高度都唔推星期日——週日格露出一角，版面本身交代捲動（GPT_PLAN434 點名） */
+    if(hit2 === rows[rows.length - 1]) return;
     const shift = Math.min(140, pr.bottom - hit2.getBoundingClientRect().top); /* v20a412 N3：兜底推至折位落排頂——寧可留白唔切字（CSS 收格為主，呢度只係字體遲載兜底） */
     if(shift > 1){
       const cur = parseFloat(getComputedStyle(days).marginTop) || 0;

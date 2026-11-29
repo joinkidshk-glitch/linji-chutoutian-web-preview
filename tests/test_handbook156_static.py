@@ -88,7 +88,7 @@ ok('B3：冇郁 chips／picker 其餘邏輯（train71PickerHtml／train71RenderP
    'function train71PickerHtml(ctx){' in src and 'function train71RenderPanel(){' in src)
 
 # --- B2 唔郁 ---
-ok('B2 唔郁：700 鎖定態收起標題行規則仲喺度', '#nb-actions #btn-confirm-plan.is-locked{ font-size:20px;' in src)
+ok('B2 唔郁：700 鎖定態收起標題行規則仲喺度', '#nb-actions #btn-confirm-plan.is-locked{ font-size:17px;' in src)
 
 print('TOTAL FAIL %d' % len(fails))
 sys.exit(1 if fails else 0)

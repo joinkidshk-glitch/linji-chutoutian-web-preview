@@ -44,8 +44,8 @@ ok('B2：各 pane 渲染函數仲喺度（renderClippingsPane／renderInvPane �
 ok('B1：鎖定態邏輯仲喺度（syncConfirmPlanStamp197 切鎖定印章＋「行程已定」）',
   html.includes('syncConfirmPlanStamp197(true)')
   && html.includes('el.textContent = "行程已定"'));
-ok('B1：提示列文字仲喺度（「下週一回家結算後，再排下週行程。」——短屏淨係 CSS 隱藏）',
-  html.includes('下週一回家結算後，再排下週行程。'));
+ok('B1：提示列文字仲喺度（「下週一結算後再排下週行程。」——短屏淨係 CSS 隱藏；v435 UI36 收短至一行）',
+  html.includes('下週一結算後再排下週行程。'));
 ok('B1：標題行／range 行 HTML 唔郁',
   html.includes('id="nb-plan-title">本週行程</p>') && html.includes('id="nb-range"'));
 

@@ -202,9 +202,9 @@ for fn in ('rom176TryIntercept', 'rom176PlayEncounter', 'rom176DoGiveStarGift', 
 # v20a206 C2 resync：index.html 淨 +3 行（WF4 覆寫表頭註解＋3，插入點舊 L41271 之後）；其後釘行各 +3（54324→54327、54692→54695、55831→55834、55925→55928）；qa206/resync206c2.py difflib 對位核實純漂移。
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；6 個釘行按 difflib 映射重寫，內容逐字核實純漂移；L6152／L31712 等名唔郁。
 # v20a207 rebase 上 main 8cecf7f（v206）resync：v206 +25（N1 +22／N2 +3，插入點 ~41129／41271 之後）＋v207 +34；/tmp/verify207.py 73 錨點對位零 mismatch，純漂移。
-ok('釘：NPCS lan 條目 L6152', line(8777).startswith('  lan:{ id:"lan", name:"藍若曦"'))
+ok('釘：NPCS lan 條目 L6152', line(8776).startswith('  lan:{ id:"lan", name:"藍若曦"'))
 ok('釘：載入點 L31712（GIFT_REACT 賦值同行呼叫注入）',
-   'GIFT_REACT = giftReact' in line(17614) and 'rom176ApplyGiftOverrides()' in line(17614))
+   'GIFT_REACT = giftReact' in line(17613) and 'rom176ApplyGiftOverrides()' in line(17613))
 ok('釘：ROM176 block 起點 L55647', line(46613).startswith('/* ===== v20a176 ROM176'))
 ok('釘：rom176ApplyGiftOverrides 定義 L56015', line(46972).startswith('function rom176ApplyGiftOverrides()'))
 ok('釘：addLocTalkGiftActs L57154', line(48670).startswith('function addLocTalkGiftActs(add, L, npcId)'))

@@ -26,15 +26,15 @@
 # v408 resync：index.html 淨 +63 行（52253→52316）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa408/resync408.py。
 # v407 resync：總行數 52373→52253；openLoc DEF lines[47753]→[47036]（內容逐字核實純漂移）。
 # v406 resync D：總行數 52373；openLoc DEF lines[47753]。
-# v406 resync：總行數 52227→52361；openLoc DEF lines[47597]→[47129]；L5356 釘 lines[5416]→[5414]（內容逐字核實純漂移）。
-# v405 resync：index.html 淨 +129 行（52085→52214）；openLoc DEF 46912→46987；L5356 釘 lines[5420]→[5410]（8 處）；見 qa405/resync405.py。
+# v406 resync：總行數 52227→52361；openLoc DEF lines[47597]→[47129]；L5356 釘 lines[5415]→[5414]（內容逐字核實純漂移）。
+# v405 resync：index.html 淨 +129 行（52085→52214）；openLoc DEF 46912→46987；L5356 釘 lines[5419]→[5410]（8 處）；見 qa405/resync405.py。
 # v404 resync：index.html 淨 +189 行（51896→52085）；openLoc DEF 按 difflib 映射重寫；見 qa404/resync404.py。
-# v403 resync：index.html 淨 +125 行（51771→51896）；openLoc DEF 46522→46647；L5356 釘 lines[5418]→[5410]（8 處）；見 qa403/resync403.py。
-# v402 resync：index.html 淨 +210 行（51561→51771）；openLoc DEF 46334→46522；L5356 釘 lines[5399]→[5412]（8 處）；見 qa402/resync402.py。
-# v401 resync：index.html 淨 +192 行（51369→51561）；openLoc DEF 46159→46334；L5356 釘 lines[5441]→[5393]（8 處）；見 qa401/resync401.py。
-# v400 resync：index.html 淨 +186 行（51183→51369）；openLoc DEF 45973→46159；L5356 釘 lines[5388]→[5389]（8 處）；見 qa400/resync400.py。
-# v399 resync：index.html 淨 +72 行（51111→51183）；openLoc DEF 45945→45973；L5356 釘 lines[5367]→[5382]（8 處）；見 qa399/resync399.py。
-# v398 resync：index.html 淨 +132 行（50979→51111）；openLoc DEF 45873→45945；L5356 釘 lines[5339]→[5361]（8 處）；見 qa398/resync398.py。
+# v403 resync：index.html 淨 +125 行（51771→51896）；openLoc DEF 46522→46647；L5356 釘 lines[5417]→[5410]（8 處）；見 qa403/resync403.py。
+# v402 resync：index.html 淨 +210 行（51561→51771）；openLoc DEF 46334→46522；L5356 釘 lines[5398]→[5412]（8 處）；見 qa402/resync402.py。
+# v401 resync：index.html 淨 +192 行（51369→51561）；openLoc DEF 46159→46334；L5356 釘 lines[5440]→[5393]（8 處）；見 qa401/resync401.py。
+# v400 resync：index.html 淨 +186 行（51183→51369）；openLoc DEF 45973→46159；L5356 釘 lines[5387]→[5389]（8 處）；見 qa400/resync400.py。
+# v399 resync：index.html 淨 +72 行（51111→51183）；openLoc DEF 45945→45973；L5356 釘 lines[5366]→[5382]（8 處）；見 qa399/resync399.py。
+# v398 resync：index.html 淨 +132 行（50979→51111）；openLoc DEF 45873→45945；L5356 釘 lines[5338]→[5361]（8 處）；見 qa398/resync398.py。
 # v397 resync：index.html 淨 +338 行（50641→50979）；見 qa397/resync397.py。
 # v396 resync：index.html 淨 +129 行（50512→50641）；見 qa396/resync396.py。
 # v395 resync：index.html 淨 +1 行（檔尾 minigame395.js script 標籤）；總行數 50511→50512，行數鏈 ＋v395 +1；其餘釘行唔郁。
@@ -231,11 +231,11 @@ ok('零行數漂移：openLoc DEF 行 45842（v193 55639＋v203 +233＋v204 +32�
    len(lines) >= 47000 and 'function openLoc(id, opts){' in lines[48816])
 # v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫，qa215 resync 核實純漂移（總行數 62352→62492；DEF 56824→56964）。
 ok('零行數漂移：L5356 仲係 v169／v171／v173 同行（v181 CSS ＋13，kwan151／tang152 釘行已一併 resync）',
-   len(lines) >= 5216 and 'loc-acts-more171::after' in lines[5462] and 'act-locked171' in lines[5462])
+   len(lines) >= 5216 and 'loc-acts-more171::after' in lines[5461] and 'act-locked171' in lines[5461])
 ok('L5356 註解平衡：/* 數＝*/ 數，鎖住底 rule 唔喺註解入面（v173 曾中招：註解入面再插 /*…*/ 令首個 */ 提早閂註解，殘尾變裸文吞咗鎖住底 rule 嘅 selector，live 底色跌返 #f5e6c0）',
-   lines[5462].count('/*') == lines[5462].count('*/')
-   and lines[5462].rfind('/*', 0, lines[5462].find('#app #loc-sheet.sheet .act.act-locked171{ background'))
-   < lines[5462].rfind('*/', 0, lines[5462].find('#app #loc-sheet.sheet .act.act-locked171{ background')))
+   lines[5461].count('/*') == lines[5461].count('*/')
+   and lines[5461].rfind('/*', 0, lines[5461].find('#app #loc-sheet.sheet .act.act-locked171{ background'))
+   < lines[5461].rfind('*/', 0, lines[5461].find('#app #loc-sheet.sheet .act.act-locked171{ background')))
 
 # --- §1. N1：淡出實色 stop 78% → 60% ---
 ok('N1：淡出漸變實色 stop 已提早到 60%',

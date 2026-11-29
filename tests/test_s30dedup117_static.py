@@ -72,8 +72,8 @@ ok('D2 POSTER90 標記註保留（詳情頁仍唔出成品海報／主演行）'
 # 推介卡片酬值保留 gt-pay404。舊 bits392「｜」串連寫法退役。
 ok('D3 meta 渲染（v424：三欄決策帶 gt-band424＋補充行 gt-meta-line＋推介片酬 gt-pay404）', 'metaLine392' in t and 'gt-band424' in t and 'gt-meta-line' in t and '.gt-meta-line{' in html and 'gt-pay404' in t)
 ok('D3 舊寫法「 · 」串連已刪', 'join(" · ")' not in t)
-ok('D3 meta 內容：片酬／要求／檔期三欄＋成功率補充（可接先出成功率，鎖定卡唔出假成功率）',
-   'gt-lab424">片酬' in t and 'gt-lab424">要求' in t and 'gt-lab424">檔期' in t and 'gigReqSummary424' in t and 'gigSchedSummary424' in t and 'if(boardState==="ready")' in t and '成功率約' in t)
+ok('D3 meta 內容：片酬／門檻／檔期三欄＋成功率補充（可接先出成功率，鎖定卡唔出假成功率；v435 UI36 欄名「要求」改「門檻」）',
+   'gt-lab424">片酬' in t and 'gt-lab424">門檻' in t and 'gt-lab424">檔期' in t and 'gigReqSummary424' in t and 'gigSchedSummary424' in t and 'if(boardState==="ready")' in t and '成功率約' in t)
 ok('D3 gt-meta 容器保留（v404 模板改條件渲染）', '<div class="gt-meta">' in t)
 
 # --- 4. 紀律：v115 文字＋紅線不變 ---

@@ -26,7 +26,7 @@
 # v408 resync：index.html 淨 +63 行（52253→52316）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa408/resync408.py。
 # v407 resync：總行數 52373→52253；openLoc DEF lines[47753]→[47036]（內容逐字核實純漂移）。
 # v406 resync D：總行數 52373；openLoc DEF lines[47753]。
-# v406 resync：總行數 52227→52361；openLoc DEF lines[47597]→[47129]；L4872 釘 lines[5416]→[5457]（內容逐字核實純漂移）。
+# v406 resync：總行數 52227→52361；openLoc DEF lines[47597]→[47129]；L4872 釘 lines[5415]→[5457]（內容逐字核實純漂移）。
 # v405 resync：index.html 淨 +129 行（52085→52214）；openLoc DEF 46912→46987；見 qa405/resync405.py。
 # v404 resync：index.html 淨 +189 行（51896→52085）；openLoc DEF 按 difflib 映射重寫；見 qa404/resync404.py。
 # v403 resync：index.html 淨 +125 行（51771→51896）；openLoc DEF 46522→46647；見 qa403/resync403.py。

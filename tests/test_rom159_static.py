@@ -226,10 +226,10 @@ def line_has(n, frag):
     return 1 <= n <= len(idx_lines) and frag in idx_lines[n - 1]
 
 ok("行號釘 ROM159 block 頭 25511", line_has(30723, "v20a159 ROM159 Phase 1"))
-ok("行號釘 bumpRel 凍結鉤 8032", line_has(10632, "rom159GainAllowed(k)"))
+ok("行號釘 bumpRel 凍結鉤 8032", line_has(10631, "rom159GainAllowed(k)"))
 ok("行號釘 CMT_lan_commit 26345", line_has(31649, "COMMIT48_NODES.CMT_lan_commit"))
-ok("行號釘 StoryPlay 預備鉤 10565", line_has(12901, "rom159PrepareNode(node)"))
-ok("行號釘載入覆寫呼叫 14889", line_has(17616, "rom159ApplyGiftOverrides()"))
+ok("行號釘 StoryPlay 預備鉤 10565", line_has(12900, "rom159PrepareNode(node)"))
+ok("行號釘載入覆寫呼叫 14889", line_has(17615, "rom159ApplyGiftOverrides()"))
 ok("行號釘 rom159SoMeetGate 26260", line_has(31504, "function rom159SoMeetGate"))
 
 # costsDay:true 殘留已拎走（code 值；註解提到舊值唔計）

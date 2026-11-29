@@ -22,12 +22,12 @@ seg = src[src.find('v20a145 BOOK145'):src.find('BOOK145 完')]
 ok('v141 plan 組手寫行原封不動（plan 專屬選擇器仲喺度）',
    '#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab.on::after' in src
    and '#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab{ ' in src)
-ok('鎖定態印章原封不動（24px、3px double 紅框、斜 -4.5°、letter-spacing .32em）',
-   '#nb-actions #btn-confirm-plan.is-locked{' in src and 'font-size:24px' in src
-   and 'border:3px double #c0452c !important' in src and 'rotate(-4.5deg)' in src
-   and 'letter-spacing:.32em' in src)
-ok('v143 B3 短屏印章 20px 規則仲喺度（唔係本票改走；v20a197 B2：margin 歸零）',
-   '#nb-actions #btn-confirm-plan.is-locked{ font-size:20px; padding:4px 14px 4px 16px; margin:0; }' in src)
+ok('鎖定態印章縮細降重（v435 UI36：19px、2px double 紅框、斜 -4.5°、letter-spacing .22em）',
+   '#nb-actions #btn-confirm-plan.is-locked{' in src and 'font-size:19px' in src
+   and 'border:2px double #c0452c !important' in src and 'rotate(-4.5deg)' in src
+   and 'letter-spacing:.22em' in src)
+ok('v143 B3 短屏印章 17px 規則仲喺度（v435 UI36 跟主規則縮細；v20a197 B2：margin 歸零）',
+   '#nb-actions #btn-confirm-plan.is-locked{ font-size:17px; padding:3px 12px 3px 14px; margin:0; }' in src)
 ok('五個大 tab／備忘紙／吊牌唔郁（v141 選擇器仲喺度；v20a197 C1：選中格改 32px）',
    '#home-tabs .home-tab.on{ height:32px' in src and 'class="memo141" id="home-stats"' in src
    and 'width:102px !important' in src)
