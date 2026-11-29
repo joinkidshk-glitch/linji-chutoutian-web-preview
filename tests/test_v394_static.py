@@ -33,8 +33,8 @@ ok("v394 ending361FloorExempt 豁免 E0",
    '"E0"' in ex)
 ok("v394 ending361FloorExempt 舊成員 E6/E4/E3/E5 齊全",
    all(x in ex for x in ['"E6"', '"E4"', '"E3"', '"E5"']))
-ok("v394 ending361FloorExempt 唔豁免 E2/E1/SS",
-   all(x not in ex for x in ['"E2"', '"E1"', '"SS"']))
+ok("v432 ending361FloorExempt 豁免 E2/ID、唔豁免 E1/SS",
+   all(x in ex for x in ['"E2"', '"ID"']) and all(x not in ex for x in ['"E1"', '"SS"']))
 
 # ---- (2) 1992 floor 數字不變，F2 覆寫照行豁免 helper ----
 ok("v394 CONSEQ61_REVIEWS 1992 floor 140／warnLine 180 不變",

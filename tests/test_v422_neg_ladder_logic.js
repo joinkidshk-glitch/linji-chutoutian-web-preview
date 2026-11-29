@@ -151,14 +151,14 @@ function neg0(r){ return r.snapshot.negTags===0; }
 }
 /* CR：信用>=55、聲望 35-110、非低活動，雙軌未到 SS */
 {
-  const st=arc(50,80,{ careerStats95: stats95({total:30, byMedium:{film:15,tv:15}}),
+  const st=arc(80,110,{ careerStats95: stats95({total:30, byMedium:{film:15,tv:15}}),
     wrapHistory:[{gigId:"g_film_com", wrappedDay:100},{gigId:"g_tv_long", wrappedDay:200},{gigId:"g_film_lead", wrappedDay:300}] });
   const r=R(st);
   ok('v422 CR 零負標籤命中', r.career==='CR' && neg0(r));
 }
 /* E2：信用>=42、聲望>=35、未入 CR 窗（聲望>110 且信用<聲望-10 避開 E3/E5 帶、雙軌<300 避 SS） */
 {
-  const st=arc(130,125,{ careerStats95: stats95({total:30, byMedium:{film:15,tv:15}}),
+  const st=arc(60,80,{ careerStats95: stats95({total:30, byMedium:{film:15,tv:15}}),
     wrapHistory:[{gigId:"g_film_com", wrappedDay:100},{gigId:"g_tv_long", wrappedDay:200},{gigId:"g_film_lead", wrappedDay:300}] });
   const r=R(st);
   ok('v422 E2 零負標籤命中', r.career==='E2' && neg0(r));

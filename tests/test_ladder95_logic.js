@@ -314,7 +314,7 @@ const SPINE95_DONE = { N1:true, N2:true, N3:true, N4:true, N5:true, N6:true, N7:
       byMedium: { film: 8, tv: 8, music: 4, variety: 3, ad: 2 },
       leadByMedium: { tv: 1 }, genreIdentified: 9, genreComedy: 2, genreAction: 2 }),
   }));
-  ok('帶位：信用 70／聲望 45（35–59 帶）→ CR 實力派演員', r.career === 'CR');
+  ok('帶位：信用 70／聲望 45（dual 115<150）→ E2（v432）', r.career === 'E2');
 }
 
 /* ============ E3 三變體（只分呈現）——v20a393：導演關係入口加職務門檻，fixture 補職務 log ============ */

@@ -186,14 +186,14 @@ const FMT = n => Math.round(n * 1000) / 1000;
 console.log("[1] 地板推導＋邊界週年份");
 ok(calib60YearOfWeek(52) === 1990 && calib60YearOfWeek(54) === 1991, "wk52 週首日仍喺 1990（評核守衛對位）、wk54 入 1991");
 ok(calib60YearOfWeek(104) === 1991 && calib60YearOfWeek(106) === 1992, "wk104 週首日仍喺 1991、wk106 入 1992");
-ok(CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1991].floor === 100, "地板 45／100");
+ok(CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1991].floor === 120, "地板 45／120（v432）");
 ok(CONSEQ61_REVIEWS[1990].boundaryWeek === 52 && CONSEQ61_REVIEWS[1991].boundaryWeek === 104, "邊界週 52／104（v20a67 對返曆法年尾）");
 ok(conseq61DualOf(heaSave()).dual === 15, "hea 弧 dual=15（實際 " + JSON.stringify(conseq61DualOf(heaSave())) + "）");
 ok(conseq61DualOf(heaDriftSave()).dual === 31, "hea+輕微漂移 dual=31（實際 " + JSON.stringify(conseq61DualOf(heaDriftSave())) + "）");
 ok(15 < 45 && 31 < 45, "兩條 hea 弧都低過 1990 地板 → 會被捉");
 ok(70 >= 45 * 1.5, "慢弧首年評核點 dual 70 ≥ 地板×1.5（餘裕 1.56×）");
 ok(183 >= 100 * 1.8, "慢弧次年評核點 dual 183 ≥ 地板×1.8（餘裕 1.83×）");
-ok(CONSEQ61_REVIEWS[1990].warnLine === 65 && CONSEQ61_REVIEWS[1991].warnLine === 130, "警告線 65／130（慢弧 70／183 都高過警告線少少）");
+ok(CONSEQ61_REVIEWS[1990].warnLine === 65 && CONSEQ61_REVIEWS[1991].warnLine === 160, "警告線 65／160（v432）");
 
 /* ---------- (2) 評核流程：警告先行 ---------- */
 console.log("[2] 評核：警告先行＋邊界判場");

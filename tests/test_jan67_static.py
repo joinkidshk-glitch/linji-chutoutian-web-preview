@@ -22,7 +22,7 @@ ok('normalizeSaveObj 照舊行 calib60／conseq61（唔依賴遷移）',
    'calib60MissedScan(o)' in body and 'conseq61LegacyMark(o)' in body)
 
 ok('評核邊界週 52／104', re.search(r'1990:\s*\{\s*floor:\s*45,\s*warnLine:\s*65,\s*boundaryWeek:\s*52\s*\}', src) is not None
-   and re.search(r'1991:\s*\{\s*floor:\s*100,\s*warnLine:\s*130,\s*boundaryWeek:\s*104\s*\}', src) is not None)
+   and re.search(r'1991:\s*\{\s*floor:\s*120,\s*warnLine:\s*160,\s*boundaryWeek:\s*104\s*\}', src) is not None)
 ok('softC10 改年內週（(week-1)%52）', '((week - 1) % 52) + 1' in src and 'wkInYear < 49 || wkInYear > 52' in src)
 m2 = re.search(r'function softC10WindowActive\(\)\{(.*?)\n\}', src, re.S)
 ok('softC10 冇舊絕對週 40–43 殘留', bool(m2) and 'w>=40' not in m2.group(1) and 'weekNumNow()>=40' not in m2.group(1))

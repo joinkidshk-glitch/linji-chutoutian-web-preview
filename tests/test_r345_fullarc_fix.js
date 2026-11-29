@@ -178,7 +178,7 @@ function mkRes(career, dual, exodus){
 }
 
 S = mkState(50, 50, 1070); S.ending410 = null;
-_stubRes = mkRes('E2', 100);
+_stubRes = mkRes('SS', 100); /* v432：E2 已豁免，改用非豁免格 SS 驗 1992 floor 改判機制 */
 _modalCalls = [];
 ending410ResolvePresent410(null, null, null, 'natural', { exodus: 'stay' });
 ok('F2: dual 100 <140 改判 E7', S.ending410.career === 'E7');
@@ -187,6 +187,12 @@ ok('F2: title 未紅先收', String(S.ending410.title).startsWith('未紅先收'
 ok('F2: earlyEnd review 1992 floor 140', !!(S.ending410.earlyEnd && S.ending410.earlyEnd.kind==='review' && S.ending410.earlyEnd.year===1992 && S.ending410.earlyEnd.floor===140));
 ok('F2: gaps95 清走（同強制 E7 一致）', Array.isArray(S.ending410.gaps95) && S.ending410.gaps95.length === 0);
 ok('F2: 場景行 E7/review1992', _modalCalls.some(h=>h.includes('SCENE:E7/review1992')));
+
+S = mkState(50, 50, 1070); S.ending410 = null;
+_stubRes = mkRes('E2', 100);
+_modalCalls = [];
+ending410ResolvePresent410(null, null, null, 'natural', { exodus: 'stay' });
+ok('F2-v432: E2 dual 100 豁免，唔改判 E7', S.ending410.career === 'E2' && !S.ending410.earlyEnd);
 
 S = mkState(100, 100, 1070); S.ending410 = null;
 _stubRes = mkRes('E2', 200);

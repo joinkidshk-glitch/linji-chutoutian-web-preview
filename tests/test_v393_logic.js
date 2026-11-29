@@ -143,7 +143,7 @@ function R(save){ S = save; return resolveEnding410(S); }
   }));
   /* v421：ID（聲望主導帶）排 SS 前——fame 170／credit 150 對照信用 150 ≤ max(60,153)，
      呢個聲望行先嘅 profile 派 ID；SS 留畀信用企得穩嘅高雙軌態。 */
-  ok('SS 截格：無專長一般路線（dual 320／聲望主導）→ ID（v421 ID 先過 SS）', r.career === 'ID');
+  ok('SS 截格：無專長一般路線（dual 320／聲望主導）→ SS（v432 SS 先過 ID）', r.career === 'SS');
 }
 {
   /* 雙專長重疊：電影＋電視都達標 → FK 排先（FK→TK 次序決勝） */
@@ -163,8 +163,8 @@ function R(save){ S = save; return resolveEnding410(S); }
   }));
   ok('GH：自選綜藝 8/16（50%）→ GH', mkSel(8, 16).career === 'GH');
   /* v421：唔入 GH 之後唔再落 SS——fame 160／credit 140 喺 ID 聲望主導帶（140 ≤ 144），派 ID。 */
-  ok('GH：自選綜藝 8/17（47%）→ 唔入 GH（落 ID）', mkSel(8, 17).career === 'ID');
-  ok('GH：自選綜藝 7/7（100% 但得 7 宗）→ 唔入 GH（落 ID）', mkSel(7, 7).career === 'ID');
+  ok('GH：自選綜藝 8/17（47%）→ 唔入 GH（落 SS，v432 SS 先過 ID）', mkSel(8, 17).career === 'SS');
+  ok('GH：自選綜藝 7/7（100% 但得 7 宗）→ 唔入 GH（落 SS，v432）', mkSel(7, 7).career === 'SS');
 }
 
 /* ============ (3) CR——fame 窗 35–110 ============ */
@@ -173,11 +173,11 @@ function R(save){ S = save; return resolveEnding410(S); }
     careerStats95: stats95({ total: 30, byMedium: { film: 8, tv: 8, music: 6, variety: 4, ad: 4 }, genreIdentified: 10, genreComedy: 2, genreAction: 2 }),
   }));
   /* 注意：ID 排喺 CR 之前，窗係 credit ≤ max(60, fame×0.9)——CR 邊界 fixture 要用高過 ID 窗嘅信用先至測到 CR 本身 */
-  ok('CR：fame 59／credit 70 → CR', mk(59, 70).career === 'CR');
-  ok('CR：fame 60／credit 70 → CR（70 > max(60,54)，唔入 ID）', mk(60, 70).career === 'CR');
+  ok('CR：fame 59／credit 70（dual 129<150）→ E2（v432）', mk(59, 70).career === 'E2');
+  ok('CR：fame 60／credit 70（dual 130<150）→ E2（v432）', mk(60, 70).career === 'E2');
   ok('CR：原 CR 路線 fame 95／credit 95 → CR（95 > 85.5，唔入 ID）', mk(95, 95).career === 'CR');
   ok('CR：fame 110／credit 105 → CR（105 > 99，唔入 ID）', mk(110, 105).career === 'CR');
-  ok('CR：fame 111／credit 105 → 唔入 CR（落 E2）', mk(111, 105).career === 'E2');
+  ok('CR：fame 111／credit 105 → CR（v432 刪 fame 上限）', mk(111, 105).career === 'CR');
 }
 
 /* ============ (4) E4——v421 曝光型（fame≥50＋曝光≥6 宗橫跨≥3 月＋影視擔正皆 0；net 已刪） ============ */
@@ -220,11 +220,11 @@ function R(save){ S = save; return resolveEnding410(S); }
 {
   const drift = { conseq61: { reviews: { 1991: { dual: 78, floor: 100, passed: true, week: 104, drift421: true } } } };
   /* 對照：冇標記 fame 68／credit 61（sum 129）→ ID（聲望帶成立） */
-  ok('E0 對照：冇浮沉標記 fame 68／credit 61 → ID', R(arc(68, 61)).career === 'ID');
+  ok('E0 對照：冇浮沉標記 fame 68／credit 61 → E2（v432 信用主導帶）', R(arc(68, 61)).career === 'E2');
   /* 有標記＋sum<140 → E0（主線強制 fame 推入 ID 窗都唔截走真浮沉） */
   ok('v421：浮沉標記＋sum 129 → E0（免 ID／CR／E2 截走）', R(arc(68, 61, drift)).career === 'E0');
   /* 有標記但 sum≥140 → 唔再係浮沉，照正常判定 */
-  ok('v421：浮沉標記＋sum 150 → ID（雙軌回升照派更好格）', R(arc(80, 70, drift)).career === 'ID');
+  ok('v421：浮沉標記＋sum 150 → CR（雙軌回升照派更好格，v432）', R(arc(80, 70, drift)).career === 'CR');
 }
 
 /* ============ (5) E3／E5 職務入口（單元） ============ */
@@ -259,7 +259,7 @@ function R(save){ S = save; return resolveEnding410(S); }
     forcedCredit392: { direct: 15, fame: 5, wraps: 5, choices: 3, backfilled: false },
     careerStats95: stats95({ total: 30, byMedium: { film: 8, tv: 8, music: 6, variety: 4, ad: 4 }, genreIdentified: 10, genreComedy: 2, genreAction: 2 }),
   }));
-  ok('ID：同數值＋強制增量 15／強制 fame 5 → 對照信用 83 → ID', rYes.career === 'ID' && rYes.snapshot.forcedCredit392.counterCredit === 83);
+  ok('ID：同數值＋強制增量 15／強制 fame 5 → 對照信用 83，但實信用主導 → CR（v432 CR 先過 ID）', rYes.career === 'CR' && rYes.snapshot.forcedCredit392.counterCredit === 83);
   /* 對照組：同終局 fame、靠自選推高信用（無強制帳）→ 唔入 ID */
   const rSelf = R(arc(100, 100, {
     careerStats95: stats95({ total: 30, byMedium: { film: 8, tv: 8, music: 6, variety: 4, ad: 4 }, genreIdentified: 10, genreComedy: 2, genreAction: 2 }),

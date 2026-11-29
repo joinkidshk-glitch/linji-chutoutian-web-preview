@@ -48,7 +48,7 @@ ok('動作試鏡歸因', 'function stamina422AudNote(g)' in html)
 ok('負標籤警告點名', '負面印記「' in html)
 ok('負標籤頁後果', '負面印記：天王與巨星兩格最多容許一個' in html)
 lad = seg('function resolveEnding410(st, opts){', 'function endingEveOptions410')
-ok('SS 兜底次序（ID 在 SS 前）', lad.index('career = "ID"') < lad.index('career = "SS"'))
+ok('SS 次序（SS 在 ID 前，v432）', lad.index('career = "SS"') < lad.index('career = "ID"'))
 ok('E3 在 SS 前', lad.index('career = "E3"') < lad.index('career = "SS"'))
 ok('E5 在 SS 前', lad.index('career = "E5"') < lad.index('career = "SS"'))
 

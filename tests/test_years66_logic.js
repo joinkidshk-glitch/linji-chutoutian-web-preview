@@ -66,9 +66,9 @@ ok('calib60YearOfWeek：wk1=1990、wk52=1990、wk54=1991、wk104=1991、wk106=19
   calib60YearOfWeek(104) === 1991 && calib60YearOfWeek(106) === 1992);
 
 /* ================= (2) 評核鍵＋生活費年份閘 ================= */
-ok('CONSEQ61_REVIEWS 鍵 = 1990/1991、地板 45/100 不變',
+ok('CONSEQ61_REVIEWS 鍵 = 1990/1991、地板 45/120（v432）',
   CONSEQ61_REVIEWS[1990] && CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1990].boundaryWeek === 52 &&
-  CONSEQ61_REVIEWS[1991] && CONSEQ61_REVIEWS[1991].floor === 100 && CONSEQ61_REVIEWS[1991].boundaryWeek === 104 &&
+  CONSEQ61_REVIEWS[1991] && CONSEQ61_REVIEWS[1991].floor === 120 && CONSEQ61_REVIEWS[1991].boundaryWeek === 104 &&
   !CONSEQ61_REVIEWS[1988] && !CONSEQ61_REVIEWS[1989]);
 S = { fame: 0, popularity: 0, industryCreditDelta: 0 };
 ok('生活費：wk50 仍係曆法 1990 → 未加級 265（v20a67：加級跟真日曆年；v390 ×1.1）', livingCostBand(50).mid === 265);

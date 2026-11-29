@@ -20,7 +20,7 @@ ok('normalizeGigRecord 掛 years66GigRemap', 'try{ years66GigRemap(o); }catch(_y
 m = re.search(r'function normalizeSaveObj\(o\)\{(.*?)\n\}', src, re.S)
 ok('normalizeSaveObj 冇遷移呼叫（v228 已刪四個 MigrateSave）', bool(m) and 'MigrateSave' not in m.group(1))
 ok('fresh() 留 years66Shifted 印（v228：遷移已刪，格式相容）', 'years66Shifted:1,' in src)
-ok('CONSEQ61_REVIEWS 鍵 1990/1991', re.search(r'1990:\s*\{\s*floor:\s*45', src) is not None and re.search(r'1991:\s*\{\s*floor:\s*100', src) is not None)
+ok('CONSEQ61_REVIEWS 鍵 1990/1991', re.search(r'1990:\s*\{\s*floor:\s*45', src) is not None and re.search(r'1991:\s*\{\s*floor:\s*120', src) is not None)
 ok('E7 場景 variant 用 review1991', 'if(v==="review1991")' in src)
 ok('冇 review1988 殘留字串', 'review1988' not in src)
 ok('生活費年份閘 1991/1992', 'if(yr>=1991){' in src and 'let up = (yr>=1992) ? 60 : 30;' in src)

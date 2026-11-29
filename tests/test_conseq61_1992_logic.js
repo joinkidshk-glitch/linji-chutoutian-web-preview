@@ -63,9 +63,9 @@ function mkState(dual, dayIndex){
   ok("calib60YearOfWeek(152)＝1992（警告週同屬 1992）", run(sb, "calib60YearOfWeek(152)") === 1992);
   const r90 = run(sb, "CONSEQ61_REVIEWS[1990]");
   const r91 = run(sb, "CONSEQ61_REVIEWS[1991]");
-  ok("1990／1991 條目數字不變（45／65／52；100／130／104）",
+  ok("1990／1991 條目數字（45／65／52；120／160／104，v432）",
     r90 && r90.floor === 45 && r90.warnLine === 65 && r90.boundaryWeek === 52
-    && r91 && r91.floor === 100 && r91.warnLine === 130 && r91.boundaryWeek === 104);
+    && r91 && r91.floor === 120 && r91.warnLine === 160 && r91.boundaryWeek === 104);
 }
 
 /* (2) 警告：152–155 週、dual < warnLine 先出聲 */

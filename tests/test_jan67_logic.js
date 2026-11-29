@@ -75,8 +75,8 @@ ok('dayIndex 45（2 月中）仍係冬', calendarSeason() === '冬');
 /* ================= (2) 評核新週位：52/104、wk43 唔觸、警告跟移 ================= */
 ok('邊界週 52／104；地板／警告線不變',
   CONSEQ61_REVIEWS[1990].boundaryWeek === 52 && CONSEQ61_REVIEWS[1991].boundaryWeek === 104 &&
-  CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1991].floor === 100 &&
-  CONSEQ61_REVIEWS[1990].warnLine === 65 && CONSEQ61_REVIEWS[1991].warnLine === 130);
+  CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1991].floor === 120 &&
+  CONSEQ61_REVIEWS[1990].warnLine === 65 && CONSEQ61_REVIEWS[1991].warnLine === 160);
 ok('守衛年份對位：yearOfWeek(52)=1990、yearOfWeek(104)=1991',
   calib60YearOfWeek(52) === 1990 && calib60YearOfWeek(104) === 1991);
 function evalSave(){ return { fame: 0, popularity: 0, industryCreditDelta: 0, money: 99999, stress: 0, shoots: [], conseq61: { reviews: {}, grace: null } }; }

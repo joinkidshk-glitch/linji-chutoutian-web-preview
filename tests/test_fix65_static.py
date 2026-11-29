@@ -70,8 +70,8 @@ ok("yr>=1992" in lcb and "f>=250" in lcb, "CALIB60 年份/聲望加級保留")
 se = fn_body("conseq61SettleEval")
 ok("weekEarnIn" in se, "conseq61SettleEval 收 weekEarnIn（第三參數保留供呼叫兼容；寬限已刪 v20a393）")
 ok("conseq61SettleEval(S, w, earned)" in src, "settleWeek 傳 earned 入評核")
-ok("floor: 45" in src and "warnLine: 65" in src and "floor: 100" in src and "warnLine: 130" in src,
-   "評核地板/警告線 45/65、100/130 冇郁")
+ok("floor: 45" in src and "warnLine: 65" in src and "floor: 120" in src and "warnLine: 160" in src,
+   "評核地板/警告線 45/65、120/160（v432）")
 
 # --- FIX65-3 跨媒介補分＋wrapHistory 上限 ---
 ok("FIX65-3" in src, "FIX65-3 標記在位")
