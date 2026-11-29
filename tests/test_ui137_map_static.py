@@ -1,3 +1,4 @@
+# v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # -*- coding: utf-8 -*-
 # v20a159 resync：地點 15→21（MAP159 B2 加 6 個約會新點：尖沙咀海傍／山頂／酒廊唱歌／旺角戲院／淺水灣／啟德機場）；.mn68 標籤數 15→21、地名 set 加 6 新名；舊 15 個 LOCS 座標逐一核實唔郁。
 # v20a137 MAP137 靜態測試：地圖 cover 放大＋拎走地區名細字層。
@@ -78,7 +79,7 @@ ok('換算讀 computed object-position（唔同 CSS 硬抄兩份）', 'getComput
 # --- (3) 地區名拎走、會場標籤保留 ---
 md = re.findall(r'<div class="md97"[^>]*>([^<]+)</div>', src)
 ok('地區名恰好 0 個', len(md) == 0)
-ok('會場標籤恰好一個（金禧大酒店保留）', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店</div>' in src)
+ok('會場標籤恰好一個（金禧大酒店保留）', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>' in src)
 ok('地區層容器仍在（淨低會場標籤）', 'id="map-districts97"' in src)
 _dist_seg = src[src.index('id="map-districts97"'):src.index('id="map-districts97"') + 800]
 ok('地區層入面淨低金禧大酒店', '金禧大酒店' in _dist_seg and '中環' not in _dist_seg

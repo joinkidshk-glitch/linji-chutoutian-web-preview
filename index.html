@@ -4037,6 +4037,27 @@ body.day-res-open .day-row{
 }
 #app #loc-sheet.sheet .act.act-priority.ux68-urgent430, #app #loc-sheet.sheet .act.ux68-urgent430{ border:2px solid var(--stamp-red) !important; background:#fbe9d7 !important; }
 .loc-scroll-hint430{ position:absolute; right:14px; bottom:84px; z-index:6; background:#2c2417; color:#f5efdd; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; pointer-events:none; }
+/* v431 UI33：地圖會場交代＋HUD 出行＋費用層級＋徽章去掣化＋檔期權重＋禮品清單 */
+.md97-venue99 .venue-sub431{ display:block; font-size:9px; font-weight:700; color:#6b5636; letter-spacing:.08em; margin-top:1px; }
+#map-dual-hud .dual-mid{ display:none; }
+#map-dual-hud .dual-mid + .dual-sep{ display:none; }
+#map-dual-hud .hud-travel431{ margin-left:8px; font-size:.72rem; font-weight:800; color:#5c3a14; white-space:nowrap; }
+#loc-sheet.sheet .act .cost.cost-free431, #app #loc-sheet.sheet .act .cost.cost-free431{ color:#3f6212 !important; }
+.gig-teaser .gt-badge{ border:0 !important; outline:0 !important; background:transparent !important; transform:none !important; color:#3f6212 !important; padding:2px 2px !important; letter-spacing:.04em; }
+.gig-teaser .gt-badge::before{ content:"✓ "; font-weight:900; }
+.gig-teaser .gt-badge.done{ color:#6a6a6a !important; }
+.gig-teaser .gt-badge.done::before{ content:""; }
+.gig-teaser .gt-val424 .gt-seg425:nth-child(n+2){ font-weight:600; }
+.gig-teaser .gt-band424{ padding-right:6px; }
+.cn-summary .cn-sched425 .cn-sum-row .v{ font-weight:600; }
+.cn-summary .cn-sched425 .cn-sched-main426 .v{ font-weight:900; }
+.cn-summary .cn-sched425 .cn-sum-row:nth-child(2) .v{ font-weight:900; }
+.cost-day431{ color:#8a2f2f; font-weight:900; }
+#gift-shop-list .act .cost{ color:#5a4328 !important; font-weight:700; }
+#gift-shop-list .act.act-sel396 .cost{ color:#A93222 !important; font-weight:900; }
+#gift-shop-list{ padding-bottom:10px; }
+.shop-scroll-hint431{ position:sticky; bottom:2px; float:right; background:#2c2417; color:#f5efdd; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; pointer-events:none; }
+#nb-actions #btn-confirm-plan.is-locked{ opacity:.86; }
 /* v20a128 A2 N13：在場星描述行（.pres105-line）本身啡色 #6b5636 蓋過咗 #loc-who 嘅
    相上米白＋陰影，落喺地點相上面對比度低、睇落似畀出行 pill 壓住一半（實測幾何
    並無重疊：描述行底 y120、pill 頂 y133）。跟返標題／描述同一套相上處理。
@@ -6926,7 +6947,7 @@ body.day-res-open .day-row{
    規則：深底容器一律用紙卡承載文字，禁透明底黑字；「確定」掣（金漸變＋深棕字）唔郁。 */
 
 /* --- (1) reconfirm236：story-play 全屏深底 modal 入面收做置中紙卡 --- */
-#app #mask.story-play-on:has(.reconfirm236){ align-items:center !important; justify-content:center !important; background:rgba(10,7,5,.86) !important; }
+#app #mask.story-play-on:has(.reconfirm236){ align-items:center !important; justify-content:center !important; background:rgba(10,7,5,.58) !important; } /* v431 UI33：遮罩降重，地圖地名仍可辨，確認卡本身不透明唔受影響 */
 #app #mask.story-play-on:has(.reconfirm236) .modal{
   height:auto !important; width:min(360px,calc(100% - 32px)) !important; max-height:min(78dvh,720px) !important;
   background:#F2EBD8 !important; border:1px solid #c9a86a !important; border-radius:16px !important;
@@ -7849,7 +7870,7 @@ body.day-res-open .day-row{
 #home-pane-plan #nb-range{ order:3 !important; }
 /* v424 UI26 首屏次序：標題→模式→範圍→七日格→編輯摘要＋活動區→提示→建議／最近變更→工具→壓力→說明 */
 #home-pane-plan #nb-days{ order:4 !important; width:auto !important; }
-#home-pane-plan .nb-right{ order:5 !important; border-top:2px dashed rgba(196,165,116,.55) !important; padding-top:6px !important; }
+#home-pane-plan .nb-right{ order:6 !important; border-top:2px dashed rgba(196,165,116,.55) !important; padding-top:6px !important; } /* v431 UI33：讓位畀捲動提示籤（order:5） */
 #home-pane-plan #nb-suggest400{ order:7 !important; }
 #home-pane-plan #nb-cost400{ order:8 !important; }
 #home-pane-plan #nb-quick{ order:9 !important; }
@@ -7863,7 +7884,7 @@ body.day-res-open .day-row{
 #home-pane-plan .nb-left .nb-title{ margin-top:2px !important; margin-bottom:2px !important; }
 #home-pane-plan .nb-plan-mode{ padding:1px 8px !important; margin-bottom:2px !important; line-height:1.3 !important; } /* v424 UI26 */
 #home-pane-plan .nb-left .nb-range{ margin-bottom:2px !important; line-height:1.15 !important; }
-#home-pane-plan #nb-days{ gap:3px !important; }
+#home-pane-plan #nb-days{ gap:2px !important; } /* v431 UI33：格距收 1px，畀捲動提示籤完整入鏡 */
 #home-pane-plan #nb-days .day-row{ min-height:70px !important; } /* v420：76→70，844 入場分類掣同確定掣之間留返呼吸位（觸控仍 ≥44） */
 #home-pane-plan #nb-days .day-row:nth-child(7){ min-height:44px !important; padding:4px 8px !important; }
 #home-pane-plan #nb-right-title{ margin-bottom:3px !important; line-height:1.3 !important;
@@ -7945,6 +7966,7 @@ body.day-res-open .day-row{
 .ward-lock415{ white-space:nowrap; }
 /* v416 batch2：second opinion 覆核修復 */
 .gig-teaser .gt-badge, .gig-teaser .notice_tag_recruiting{ outline:none !important; background:rgba(201,162,39,.22) !important; border-color:#8a6d1f !important; border-width:1.5px !important; }
+.gig-teaser .gt-badge{ background:transparent !important; border:0 !important; } /* v431 UI33：徽章去底框，唔再似掣（覆蓋上一行金底） */
 .gig-teaser .gt-more416{ margin-left:auto; margin-right:10px; font-weight:800; color:#7a3b12; white-space:nowrap; } /* v424 UI26：固定指示取代右浮動文字 */ /* v427 UI29：卡尾指示與撕紙邊拉開距離 */
 .gig-board-list{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),rgba(0,0,0,.35)) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 24px),rgba(0,0,0,.35)) !important; }
 #nb-days .day-row:nth-child(7){ align-items:flex-start !important; }
@@ -8105,7 +8127,7 @@ body.day-res-open .day-row{
 .tut-step418{ font-size:.72rem; color:#6f5420; font-weight:800; letter-spacing:.08em; margin-bottom:4px; }
 /* U4 行程入場捲動提示籤（黏底、唔遮掣：pointer-events none） */
 .plan-scroll-hint418{ width:max-content; max-width:88%; margin:4px auto; padding:5px 12px; background:#fbf3df; color:#5a4632; border:1px dashed #b99b62; border-radius:3px; font-size:13px; font-weight:700; pointer-events:none; } /* v419：提示籤版面內置於週格與編輯區之間，入場即見、唔遮內容 */
-#home-pane-plan #plan-scroll-hint418{ order:6 !important; margin-left:auto !important; margin-right:auto !important; }
+#home-pane-plan #plan-scroll-hint418{ order:5 !important; margin:2px auto 0 !important; padding:3px 10px !important; } /* v431 UI33：提示籤排喺週格（order:4）同編輯區（order:6）之間，入場即見、唔遮內容；收緊上下距令成籤入鏡，唔好半截 */
 .plan-scroll-hint418[hidden]{ display:none; }
 .prog420-scrollhint{ font-size:12px; padding:3px 10px; background:rgba(251,243,223,.94); margin:4px auto 0; width:fit-content; pointer-events:none; } /* v420：進度抽屜捲動提示放列表下方，唔遮任何文字 */
 #progress-list{ padding-bottom:44px; } /* v420：捲到底嗰陣尾行唔俾提示籤遮住 */
@@ -8296,7 +8318,7 @@ body.day-res-open .day-row{
           <span class="dual-sep" aria-hidden="true">·</span>
           <span class="dual-mid" id="c-era">1990春</span>
           <span class="dual-sep" aria-hidden="true">·</span>
-          <span class="dual-lab dual-lab-credit">信用</span><b id="c-industry-credit">0</b>
+          <span class="dual-lab dual-lab-credit">信用</span><b id="c-industry-credit">0</b><span class="hud-travel431" id="hud-travel431"></span>
         </span>
         <div class="hud-stress" id="hud-stress" title="壓力：偏高會扣打工收入同試鏡表現">
           <span class="hud-stress-lab">壓力</span>
@@ -8365,7 +8387,7 @@ body.day-res-open .day-row{
                  v20a137 MAP137：用戶 2026-11-12 21:04 拍板大地圖唔要地區名，12 個地區 div 已刪；
                  淨低金禧大酒店會場標籤（venue99），位置由 positionMapLabels137 即場換算。 -->
             <div class="map-districts97" id="map-districts97" aria-hidden="true">
-              <div class="md97 md97-venue99" style="left:86%;top:calc(24% + 30px)">金禧大酒店</div>
+              <div class="md97 md97-venue99" style="left:86%;top:calc(24% + 30px)">金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>
             </div>
           </div>
         </div>
@@ -8707,7 +8729,7 @@ const LOCS = [
   /* v20a96 LOC96：兩個新地點用返地圖成品圖上已有嘅建築 fabric（廟街夜市排檔／白十字
      大樓），唔係新畫建築。落位理據（1990 年代零售／醫療地理質地）見 NOTES_V20A96。 */
   { id:"gift_shop", name:"廟街禮品", area:"油麻地", type:"shop", region:"kln", x:24, y:16, emoji:"🎁",
-    desc:"廟街夜市最旺那檔禮品檔：花、果籃、卡帶、蛋撻，送人自用都齊，老闆娘記性好得嚇人。" },
+    desc:"廟街夜市人流最旺的禮品檔：花、果籃、卡帶、蛋撻一應俱全，老闆娘記性極佳。" /* v431 UI33：地點介紹屬非對白，改香港書面語 */ },
   { id:"hospital", name:"仁康醫院", area:"薄扶林", type:"med", region:"island", x:86, y:78, emoji:"🏥",
     desc:"白十字大樓，門口長泊著一部救護車。平時無人想來，病到燶透時，才知這裡有多重要。" },
   /* v20a265 COSTUME265：服裝店＋屋企上地圖（設計檔 ~/workspace/linji-costume-home/DESIGN.md §2／§3）。
@@ -22192,7 +22214,7 @@ function openCastingNoticeDetail(g, L){
       body += `<p class="gold">${ch158.hint}</p>`;
     }
     /* v425 UI27：底部層級——成本句常駐、報名試鏡為唯一主操作、人情免試鏡為次操作、返回最末。 */
-    btns.push({label:"提交報名即用去 1 日，能否獲聘視乎試鏡結果。", role:"note"});
+    btns.push({label:"提交報名即<b class=\"cost-day431\">用去 1 日</b>，能否獲聘視乎試鏡結果。", role:"note", html:true}); /* v431 UI33：代價突出，唔同後半句同淡色 */
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
         title:"報名試鏡", auditionConfirm426:true,
@@ -22842,7 +22864,7 @@ function nbMapTotal400(){
   try{
     if(typeof isMapDay!=="function" || !Array.isArray(planDraft) || planDraft.length!==7) return "";
     const n423 = planDraft.filter(x=> isMapDay(x)).length;
-    return "本週外出機會剩" + n423 + "日"; /* v424 UI26：收空格令日期行一行入鏡（資訊不變） */
+    return "本週外出機會剩 " + n423 + " 日"; /* v431 UI33：空格令折行唔會剩「・」起行 */
   }catch(_e){ return ""; }
 }
 function nbRangeWithTotal400(){
@@ -24144,7 +24166,8 @@ function planScrollHint418(){
       return;
     }
     nb.dataset.hintRetry419 = "0";
-    if(nb.dataset.editing418!=="1" || !first){ hint.hidden=true; return; }
+    /* v431 UI33：鎖定（唯讀）態底部詳情同樣會俾摺線切住——提示唔再限編輯態，下面仲有內容就出。 */
+    if(!first && nb.dataset.editing418==="1"){ hint.hidden=true; return; }
     /* v419：提示條件改睇成個活動列表——任何一張卡俾摺線切住都出提示，
        唔再只睇首卡（首卡完整但次卡只露頂邊嗰陣，玩家要知可以向下捲）。 */
     /* v420：提示改睇成個手帳捲動狀態——下面仲有內容就出提示籤；捲到底同時收起紙面底漸隱，
@@ -24160,7 +24183,7 @@ function renderNotebook(){
   try{
     const base425 = ((typeof nbRangeLabel37==="function") ? nbRangeLabel37() : weekRangeLabel());
     const tot425 = (typeof nbMapTotal400==="function") ? nbMapTotal400() : "";
-    document.getElementById("nb-range").innerHTML = `<span class="nb-seg425">${base425}</span>` + (tot425 ? `<span class="nb-seg425">·${tot425}</span>` : "");
+    document.getElementById("nb-range").innerHTML = `<span class="nb-seg425">${base425}${tot425 ? " ·" : ""}</span>` + (tot425 ? `<span class="nb-seg425">${tot425}</span>` : ""); /* v431 UI33：分隔點跟第一段，折行唔會「・」起行 */
   }catch(_r425){ document.getElementById("nb-range").textContent = (typeof nbRangeWithTotal400==="function") ? nbRangeWithTotal400() : weekRangeLabel(); }
   const editable=!!S.homeEditable;
   /* v19z24：唯讀（或剛揀日）令右欄分類跟左列當日安排一致 */
@@ -24318,7 +24341,7 @@ function renderNotebook(){
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
       } else {
         modeEl.className = "nb-plan-mode readonly";
-        modeEl.textContent = "行程已定，下週一回家結算後再排。";
+        modeEl.textContent = "下週一回家結算後，再排下週行程。"; /* v431 UI33：底部印章已講「行程已定」，提示列唔再重複 */
       }
     }
   }catch(_mode){}
@@ -26727,6 +26750,7 @@ function paintBar(){
       : `<span class="map-hint-travel travel-done">出行額度已用完，明日再去</span>`;
   }catch(_e135){}
   const planLine = `今日：<b>${planName135}</b>${travelBit135 ? " · " + travelBit135 : ""}`;
+  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const r431=travel114Remain(); ht431.textContent = r431>0 ? `還可去 ${r431} 處` : "今日出行已滿"; } }catch(_ht431){}
   let stressHint="";
   if(stVal>=90) stressHint=" · <span class='bad'>壓力爆表</span>";
   else if(stVal>=52) stressHint=" · <span class='bad'>壓力偏高</span>";
@@ -26953,7 +26977,7 @@ const MAP403_ANCHORS = {
 };
 function map403AnchorFor(el){
   try{
-    const t = (el && el.textContent || "").trim();
+    const t = (el && el.firstChild && el.firstChild.nodeType===3 ? el.firstChild.textContent : (el && el.textContent || "")).trim(); /* v431 UI33：會場標籤加副行後錨點查表只讀主名 */
     const a = MAP403_ANCHORS[t];
     if(!a) return null;
     const ax = Number(a[0]), ay = Number(a[1]), aoff = Number(a[2]) || 0;
@@ -27602,7 +27626,7 @@ function modal(html, buttons, opts){
     if(b && b.role==="note"){
       const note=document.createElement("div");
       note.className="modal-note202";
-      note.textContent=String(b.label||"");
+      if(b.html){ note.innerHTML=String(b.label||""); } else { note.textContent=String(b.label||""); } /* v431 UI33：note 可標 html 強調代價字眼，其餘照純文字 */
       row.appendChild(note);
       return;
     }
@@ -47078,11 +47102,11 @@ function rom183WhoLine183(L, npcId){ /* B3：地點板在場行——今日喺�
         const d = (typeof rom176WomanDef==="function") ? rom176WomanDef(k) : null;
         if(!d) continue;
         const npc = (typeof NPCS!=="undefined") ? NPCS[d.npcId] : null;
-        return "在場："+d.name+"（"+(npc ? npc.role : "")+"） · 今日已經遇見，明日再來";
+        return "巧遇："+d.name+"（"+(npc ? npc.role : "")+"） · 今日已經遇見，明日再來"; /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者 */
       }
     }
   }catch(_e){}
-  return npcId ? ("在場："+NPCS[npcId].name+"（"+NPCS[npcId].role+"）") : "";
+  return npcId ? ("巧遇："+NPCS[npcId].name+"（"+NPCS[npcId].role+"）") : "";
 }
 function rom183ApplyLineOverrides(){ /* C1：pack greet[0] 改粵語（runtime 覆寫，唔直改 pack JSON）；N6：教學加巧遇句 */
   try{
@@ -48900,7 +48924,7 @@ function openLoc(id, opts){
       }
     }catch(_e105){}
     const b=document.createElement("button"); b.type="button"; b.className="act"+(cls?" "+cls:""); /* v20a171 C2：鎖住態（費用欄「庫存空」／「今日已送」，只由 giftGateBadge 出）加 act-locked171——掣身變灰一眼分到；只做視覺區分，disabled／點擊／toast 唔郁 */ if(cost105==="庫存空"||cost105==="今日已送") b.className+=" act-locked171";
-    b.innerHTML=`${locpanel118ActIcon(title, cls)}<div class="act-txt118"><div class="n">${title}</div>${hint105?`<div class="h">${hint105}</div>`:""}${extraHtml||""}</div><div class="cost">${cost105}</div>`;
+    b.innerHTML=`${locpanel118ActIcon(title, cls)}<div class="act-txt118"><div class="n">${title}</div>${hint105?`<div class="h">${hint105}</div>`:""}${extraHtml||""}</div><div class="cost${cost105==="不耗日"?" cost-free431":""}">${cost105}</div>`;
     b.onclick=(ev)=>{
       try{
         const gate = ensureLocSheetInteractive();
@@ -52169,6 +52193,7 @@ function openGiftShop(shopId, L){
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
   const box = document.getElementById("gift-shop-list");
+  try{ const mi431=document.getElementById("modal-inner"); if(mi431 && mi431.scrollHeight-mi431.clientHeight>24){ const h431=document.createElement("div"); h431.className="shop-scroll-hint431"; h431.textContent="向下捲動 ↓"; mi431.appendChild(h431); mi431.addEventListener("scroll",()=>{ h431.style.display=(mi431.scrollHeight-(mi431.scrollTop+mi431.clientHeight)>24)?"":"none"; },{passive:true}); } }catch(_h431){}
   if(box){
     box.querySelectorAll("[data-buy]").forEach(row=>{
       row.addEventListener("click", ()=>{

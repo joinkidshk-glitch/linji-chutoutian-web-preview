@@ -1,3 +1,4 @@
+# v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # v20a159 resync：地點 15→21（MAP159 B2 加 6 個約會新點）；LOCS 總數 15→21（金禧酒店標籤唔計，LOC 數照加）。
 # -*- coding: utf-8 -*-
 # v20a99 VENUE99 靜態測試：古典大樓場地化——金禧大酒店・大禮堂。
@@ -39,7 +40,7 @@ ok('獎項頁 when 行帶場地', '(e.venue99 ? (" · " + e.venue99) : "")' in s
 ok('__awards 暴露 venue99（駕駛／除錯）', 'venue99: function(id)' in src)
 
 # --- (3) 地圖景物標籤：唔開 LOCS、只加細字標籤 ---
-ok('地圖有酒店細字標籤恰好一個', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店</div>' in src)
+ok('地圖有酒店細字標籤恰好一個', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>' in src)
 md = re.findall(r'<div class="md97"[^>]*>([^<]+)</div>', src)
 ok('地區名恰好 0 個（v137 已拎走；酒店標籤唔計入地區名）', len(md) == 0)
 locs_seg = src.split('const LOCS')[1].split('const NPCS')[0] if 'const LOCS' in src else ''

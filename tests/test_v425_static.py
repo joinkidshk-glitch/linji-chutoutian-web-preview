@@ -1,3 +1,4 @@
+# v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # -*- coding: utf-8 -*-
 # v425 UI27：篩選明示／金額對齊／試鏡語意與底部層級（只改呈現層，玩法數值不變）
 import pathlib, sys
@@ -30,7 +31,7 @@ ok("主掣報名試鏡", 'readyLabel:"報名試鏡"' in html)
 ok("印章可報名試鏡", 'readyTag:"可報名試鏡"' in html)
 ok("鎖定印章試鏡報名未開放", 'lockedTag:"試鏡報名未開放"' in html)
 ok("返回通告欄", 'leaveLabel:"返回通告欄"' in html)
-ok("底部成本句常駐", "提交報名即用去 1 日，能否獲聘視乎試鏡結果。" in html)
+ok("底部成本句常駐", "用去 1 日</b>，能否獲聘視乎試鏡結果。" in html)
 ok("確認標題與主掣（v426：主掣改提交報名）", 'title:"報名試鏡"' in html and 'confirmLabel:"提交報名"' in html)
 ok("取消/dismiss 重開詳情", "onCancel:()=>openCastingNoticeDetail(g, L)" in html and "onDismiss:()=>openCastingNoticeDetail(g, L)" in html)
 ok("ready 人情為次操作", '{label:"用人情免試鏡", role:"g", cls:"btn_favor425"' in html)

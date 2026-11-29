@@ -1,3 +1,4 @@
+# v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # v397 resync：金禧錨點 top:24%→calc(24% + 30px)（venue99 相疊修正）；見 qa397/resync397.py。
 # -*- coding: utf-8 -*-
 # v20a191：order71 顯示次序跟播次序（N6、N6F、N18、N19、N7–N17），唔再排尾扮第 18／19／20 幕；內部 n 保留。
@@ -68,7 +69,7 @@ ok('B3：.mn68 15 張標籤樣式唔郁',
    '.mn68{ position:absolute; transform:translate(-50%,0); white-space:nowrap; pointer-events:none;' in src
    and 'font-size:12.5px; font-weight:800; letter-spacing:.08em; color:#43301c; line-height:1.2;' in src)
 ok('B3：會場標籤 HTML／位置（v397：left:86%;top:calc(24% + 30px)）',
-   '<div class="md97 md97-venue99" style="left:86%;top:calc(24% + 30px)">金禧大酒店</div>' in src)
+   '<div class="md97 md97-venue99" style="left:86%;top:calc(24% + 30px)">金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>' in src)
 ok('B3：positionMapLabels137 位置邏輯唔郁',
    'document.querySelectorAll(".map-names68 .mn68, #map-districts97 .md97-venue99")' in src)
 
