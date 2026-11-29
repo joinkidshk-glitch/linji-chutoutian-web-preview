@@ -8131,6 +8131,11 @@ body.day-res-open .day-row{
 /* U4 行程入場捲動提示籤（黏底、唔遮掣：pointer-events none） */
 .plan-scroll-hint418{ width:max-content; max-width:88%; margin:4px auto; padding:5px 12px; background:#fbf3df; color:#5a4632; border:1px dashed #b99b62; border-radius:3px; font-size:13px; font-weight:700; pointer-events:none; } /* v419：提示籤版面內置於週格與編輯區之間，入場即見、唔遮內容 */
 #home-pane-plan #plan-scroll-hint418{ order:4 !important; margin:2px auto 4px !important; padding:3px 10px !important; } /* v433 UI34：提示籤放日期行下、週格上入流，入場完整入鏡兼唔遮卡（原 order:5 喺摺線俾下緣截半截） */
+.board-scrollhint433{ border:0 !important; background:transparent !important; box-shadow:none !important; font-size:12px !important; font-weight:600 !important; color:#7a6248 !important; padding:2px 4px !important; margin:2px 0 4px !important; width:auto !important; max-width:none !important; } /* v434 UI35：通告捲動提示降為輔助文字（去虛線框粗體，唔似掣），板頭瘦身首卡早啲出現 */
+.home:has(#btn-confirm-plan:not(.is-locked)) #home-pane-plan #nb-days .day-row .nm{ padding-right:2px !important; } /* v434 UI35：四欄緊湊格收窄右距，活動名唔再擠出孤字 */
+.home:has(#btn-confirm-plan:not(.is-locked)) #home-pane-plan #nb-days .day-row .nm .plan-main{ font-size:.8rem !important; letter-spacing:0 !important; } /* v434 UI35：四欄格活動名細一級，「街頭表演」成詞入格唔拆行 */
+#home-pane-plan .nb-plan-mode.readonly{ font-size:.9em !important; text-wrap:balance !important; } /* v434 UI35：鎖定整合句均衡折行，唔留孤字尾行 */
+.board-head392 .board-sort392{ display:flex !important; flex-direction:row !important; gap:6px !important; align-items:stretch !important; } /* v434 UI35：解除篩選同排序掣並排，板頭唔再疊高 */
 .plan-scroll-hint418[hidden]{ display:none; }
 .board-scrollhint433{ margin:6px auto 2px; } /* v433 UI34：通告欄捲動籤入流放清單上方，唔遮卡；捲到底由 JS 收起 */
 .prog420-scrollhint{ font-size:12px; padding:3px 10px; background:rgba(251,243,223,.94); margin:4px auto 0; width:fit-content; pointer-events:none; } /* v420：進度抽屜捲動提示放列表下方，唔遮任何文字 */
@@ -21444,13 +21449,13 @@ function gigReqSummary424(g){
       if(typeof gigGapFar37==="function" && gigGapFar37(g)) return Object.assign(seg425(["長遠目標","暫未及"]), {locked:true});
       gaps.sort((a,b)=>((b.need-b.cur)-(a.need-a.cur)) || String(a.label).localeCompare(String(b.label)));
       const b=gaps[0];
-      const segs=[`${b.label}需${b.need}`,`你有${b.cur}`,`尚欠${b.need-b.cur}`];
+      const segs=[`${b.label}要求 ${b.need}`,`目前 ${b.cur}`,`還差 ${b.need-b.cur}`]; /* v434 UI35：要求欄改自然句，唔再欄位硬拼 */
       if(gaps.length>1) segs.push(`另有${gaps.length-1}項`);
       return Object.assign(seg425(segs), {locked:true});
     }
     bits.sort((a,b)=>((a.cur-a.need)-(b.cur-b.need)) || String(a.label).localeCompare(String(b.label)));
     const b=bits[0];
-    const segs=[`${b.label}需${b.need}`,`你有${b.cur}`];
+    const segs=[`${b.label}要求 ${b.need}`,`目前 ${b.cur}`]; /* v434 UI35：要求欄改自然句 */
     if(bits.length>1) segs.push(`另有${bits.length-1}項`);
     return Object.assign(seg425(segs), {locked:false});
   }catch(_e){ return {text:"", html:"", locked:false}; }
@@ -21922,7 +21927,7 @@ function castingNoticeDetailHtml(g){
       const ok=cur>=need;
       /* v20a389 UI389（共識項＋GPT 方案）：未達標格直接標差額（「差 N」），
          取代詳情下方成版「差幾多達標」重複數字。 */
-      cells.push(`<div class="cn-req-cell ${ok?"ok":"no"}"><div class="cn-req-top"><span class="cn-req-lab">${lab}</span><span class="cn-req-mark">${ok?"✓":"✕"}</span></div><div class="cn-req-val">你有 ${cur}／需 ${need}${bonus265?`·衫+${bonus265}`:""}${ok?"":`·<b class="cn-req-gap389">尚欠 ${need-cur}</b>`}</div></div>`); /* v425：數值詞組唔拆行 */
+      cells.push(`<div class="cn-req-cell ${ok?"ok":"no"}"><div class="cn-req-top"><span class="cn-req-lab">${lab}</span><span class="cn-req-mark">${ok?"✓":"✕"}</span></div><div class="cn-req-val">目前 ${cur}／要求 ${need}${bonus265?`·衫+${bonus265}`:""}${ok?"":`·<b class="cn-req-gap389">還差 ${need-cur}</b>`}</div></div>`); /* v425：數值詞組唔拆行；v434 UI35：要求欄改自然句，同板卡一致 */
     };
     if(floor30v2>0) push30v2("fame",(STAT_LABEL&&STAT_LABEL.fame)||"幕前聲望",floor30v2);
     const ORDER30v2=["acting","vocal","stage","charm","looks","stamina","iq"];
@@ -22022,7 +22027,7 @@ function castingNoticeDetailHtml(g){
     if(gaps && gaps.length){
       sumGaps = `<div class="cn-sum-gaps">` + gaps.slice(0,4).map(x=>{
         const lab = x.label || x.key;
-        return `<span class="gap-no">✗ ${lab} 尚欠 ${x.gap}（你有 ${x.cur}／需 ${x.need}）</span>`;
+        return `<span class="gap-no">✗ ${lab} 還差 ${x.gap}（目前 ${x.cur}／要求 ${x.need}）</span>`; /* v434 UI35：要求欄改自然句 */
       }).join("<br>") + `</div>`;
     } else if(boardState==="ready" || (typeof canAudition==="function" && canAudition(g).ok)){
       sumGaps = `<div class="cn-sum-gaps"><span class="gap-ok">✓ 條件已達標，可報名試鏡</span></div>`;
@@ -24204,7 +24209,12 @@ function planScrollHint418(){
        唔好尾行文字俾漸層遮住，捲動狀態一眼可辨。 */
     const more420 = (nb.scrollHeight - nb.scrollTop - nb.clientHeight > 24);
     /* v433 UI34：提示籤文案跟狀態——編輯態先講「活動選項」，鎖定（唯讀）態只講「詳情」，唔誤導玩家以為可以揀活動 */
-    hint.textContent = (nb.dataset.editing418==="1" && !document.querySelector("#nb-days .day-row.on.locked")) ? "向下捲動查看活動選項 ↓" : "向下捲動查看詳情 ↓"; /* v433 UI34：選中鎖定日嗰陣都講「詳情」，唔叫玩家揀活動 */
+    /* v434 UI35：捲動範圍講明——週日格未入鏡嗰陣點名週日，唔好令玩家以為六格就係全週 */
+    const sun434 = document.querySelectorAll("#nb-days .day-row")[6];
+    const sunHidden434 = sun434 ? (sun434.getBoundingClientRect().top >= nbRect.bottom - 8) : false;
+    hint.textContent = (nb.dataset.editing418==="1" && !document.querySelector("#nb-days .day-row.on.locked"))
+      ? (sunHidden434 ? "向下捲動查看週日與活動選項 ↓" : "向下捲動查看活動選項 ↓")
+      : (sunHidden434 ? "向下捲動查看週日與詳情 ↓" : "向下捲動查看詳情 ↓"); /* v433 UI34：選中鎖定日嗰陣都講「詳情」，唔叫玩家揀活動 */
     hint.hidden = !more420;
     nb.classList.toggle("nb-end420", !more420);
   }catch(_e){}
@@ -24308,7 +24318,7 @@ function renderNotebook(){
      v424 UI26：標題升做編輯摘要——「正在編輯 週X｜目前安排：全名」，同成本行「最近變更」分開 */
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
-    ? `週${weekdayName(planSelDay)} · 拍攝檔期已定｜目前安排：${curName424}`
+    ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` /* v434 UI35：摘要唔再重複「拍攝檔期已定」（日格＋模式行已講），行短啲唔再擠出孤字 */
     : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}（唯讀）｜目前安排：${curName424}`);
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -24368,13 +24378,13 @@ function renderNotebook(){
       modeEl.hidden = false;
       if(editable){
         modeEl.className = "nb-plan-mode edit";
-        modeEl.textContent = selLocked ? ((typeof unlockedDayIndexes==="function" && unlockedDayIndexes(planDraft).length) ? "此日檔期已定，只可查閱；選擇其他日期編輯行程。" : "本週日期均已定，只可查閱行程。") : "選擇日期編輯行程，完成後按「確定本週行程」生效。"; /* v426 UI28：指示跟選中日鎖定狀態走 */
+        modeEl.textContent = selLocked ? ((typeof unlockedDayIndexes==="function" && unlockedDayIndexes(planDraft).length) ? `${planDraft.map((p434,i434)=>dayPlanLocked(p434)?`週${weekdayName(i434)}`:null).filter(Boolean).join("、")}檔期已定，只可查閱；其餘日子可編輯。` : "本週日期均已定，只可查閱行程。") : "選擇日期編輯行程，完成後按「確定本週行程」生效。"; /* v426 UI28：指示跟選中日鎖定狀態走；v434 UI35：列明所有已定日子（唔止選中嗰日），「其餘日子可編輯」先準確 */
       } else if(typeof nbShowingPrevWeek37==="function" && nbShowingPrevWeek37()){
         modeEl.className = "nb-plan-mode readonly";
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
       } else {
         modeEl.className = "nb-plan-mode readonly";
-        modeEl.textContent = "下週一回家結算後，再排下週行程。"; /* v431 UI33：底部印章已講「行程已定」，提示列唔再重複 */
+        modeEl.textContent = "本週行程已定；下週一回家結算後，再排下週行程。"; /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步），唔使掃到底部印章先知今週唔改得 */
       }
     }
   }catch(_mode){}
@@ -50367,20 +50377,20 @@ function doScout(L){
       /* v20a396 UI396 ②：篩選生效嗰陣，總數行出篩選後數目（顯示 X／總數），唔係成板總數。 */
       const sum392 = filter392==="all"
         ? (ready108.length===shown.length && !locked108.length ? `<span class="bc-seg417">共 ${shown.length} 張 · 全部可報名</span>` : `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`)
-        : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張 · 所顯示通告均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v427 UI29：未達標為 0 時唔列零值統計，板頭先見通告後見工具；v433 UI34：篩選後全可報名板頭交代範圍 */
+        : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">所顯示通告均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v427 UI29：未達標為 0 時唔列零值統計，板頭先見通告後見工具；v433 UI34：篩選後全可報名板頭交代範圍；v434 UI35：篩選全可報名拆兩段，窄欄折行唔再俾排序掣遮字 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
-        ? `<span class="board-state-seg425 board-priority426">可報名通告中，總片酬最高者置頂，其餘按${sortLabel425}排序</span>`
+        ? `<span class="board-state-seg425 board-priority426">總片酬最高者置頂，其餘按${sortLabel425}排序</span>` /* v434 UI35：板頭瘦身——刪「可報名通告中，」前綴（範圍已由總數籤交代），首卡早啲出現 */
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}`
-        : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`;
+        : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span>`; /* v434 UI35：解除篩選移去排序掣旁（ctl 區），狀態行唔再多佔一行 */
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
         + `<div class="board-state425" data-board-state425 tabindex="-1">${state425}</div>`
-        + `<div class="board-ctl397"><div class="board-sort392"><button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button></div></div></div>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示；v429 UI31：選單移出板頭做入流面板，唔再浮層遮板頭同首卡 */
+        + `<div class="board-ctl397"><div class="board-sort392">${filter392!=="all"?`<button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`:""}<button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button></div></div></div>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示；v429 UI31：選單移出板頭做入流面板，唔再浮層遮板頭同首卡；v434 UI35：解除篩選同排序掣同列，板頭省一行 */
         + `<div class="board-menu397 board-menu429" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
         + `<div class="board-sortrow429">` + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("") + `</div>` /* v429 UI31：排序選項同列，選單面板收高 */

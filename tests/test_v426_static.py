@@ -10,7 +10,7 @@ def ok(name, cond):
 
 # 1 board head: two-row grid, priority explicit, formula in menu, tighter bottom bar
 ok('板頭兩行 grid', 'grid-template-areas:"sum ctl" "state state" !important' in html)
-ok('推介優先次序明示', '可報名通告中，總片酬最高者置頂，其餘按' in html and '${sortLabel425}排序' in html and '總片酬最高者置頂' in html)  # v428 UI30：板頭短句「最高總片酬置頂／按…排序」，完整規則入選單
+ok('推介優先次序明示', '總片酬最高者置頂，其餘按' in html and '${sortLabel425}排序' in html and '總片酬最高者置頂' in html)  # v434 UI35：板頭瘦身刪「可報名通告中，」前綴，優先次序照舊明示
 ok('lead 唔再講推介置頂', '不耗日查看 · 推介置頂' not in html)
 ok('公式入口入選單', 'board-menu-note426' in html and '未達標通告按條件差距總和由小至大排列' in html)
 ok('板頭唔再掛公式 details', 'board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details>` : ""' not in html)
@@ -41,7 +41,7 @@ ok('1 日不可拆行', 'nowrap426' in html)
 # 5 schedule screen
 ok('手帳唔再漸隱', '#notebook{ -webkit-mask-image:none !important; mask-image:none !important; }' in html)
 ok('預選首個可編輯日', 'firstEditable426' in html)
-ok('鎖定日查閱指示', '此日檔期已定，只可查閱；選擇其他日期編輯行程' in html)
+ok('鎖定日查閱指示', '檔期已定，只可查閱；其餘日子可編輯' in html and 'weekdayName(planSelDay)' in html)  # v434 UI35：點名鎖定日＋其餘日子可編輯
 ok('全週鎖定指示', '本週日期均已定，只可查閱行程' in html)
 ok('查閱收起分類掣', '(editable && !selLocked)' in html)
 ok('未開拍狀態', '已排期，尚未開拍' in html)
