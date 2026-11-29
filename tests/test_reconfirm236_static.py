@@ -36,7 +36,7 @@ def block_between(start, end):
 ok('A helper confirmChoice236 已定義', 'function confirmChoice236(opts){' in html)
 helper = fn_block('function confirmChoice236(opts){')
 ok('A helper 有 reconfirm236 標記', 'reconfirm236' in helper)
-ok('A helper 標題＋文案係書面語', '確認選擇' in helper and '你選擇了' in helper and '確定後便會即時生效' in helper)
+ok('A helper 標題＋文案係書面語', '確認選擇' in helper and '確定要選擇' in helper and '確定後便會即時生效' in helper)
 ok('A helper 掣序：返回重選／確定', '返回重選' in helper and '"確定"' in helper)
 ok('A helper onDismiss 等同返去（行 onCancel）', 'onDismiss' in helper and 'onCancel' in helper)
 ok('A helper 選項原文有 esc', 'esc236' in helper and '&lt;' in helper)

@@ -157,7 +157,7 @@ ok('店面：只列 shop:true（filter c.shop），12 件全出', shopSrc.indexO
 ok('店面：鎖住寫明要求＋顯示「未達標」（v426 書面語）', shopSrc.indexOf('未合要求：') >= 0 && shopSrc.indexOf('"未達標"') >= 0);
 ok('店面：買前確認（confirmChoice236）＋行 buyCostume265', shopSrc.indexOf('confirmChoice236({') >= 0 && shopSrc.indexOf('buyCostume265(id)') >= 0);
 ok('店面：已擁有顯示，唔可以重複買', shopSrc.indexOf('"已擁有"') >= 0);
-ok('衣櫃：未擁有寫明去向（花園街成衣店有售）', html.indexOf('未購入嘅衫可以去花園街成衣店買') >= 0);
+ok('衣櫃：未擁有寫明去向（花園街成衣店有售）', html.indexOf('未購入的衣服可到花園街成衣店購買') >= 0);
 
 if(fails.length){ console.log('FAILURES: ' + fails.join(' | ')); process.exit(1); }
 console.log('ALL PASS');

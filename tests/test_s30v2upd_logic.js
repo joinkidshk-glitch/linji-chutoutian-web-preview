@@ -53,7 +53,7 @@ for (const f of ['resolveRoleScale', 'shootBandFor', 'effectiveShootDays',
   eval(extractFn(f));
 
 const winter = { year: 1990, season: '冬', shootDaysHint: 1, shootDeadlineDays: 10 };
-ok('period: 冬季檔只留季節', gigCastPeriodLine(winter) === '1990年冬季檔',
+ok('period: 冬季檔只留季節', gigCastPeriodLine(winter) === '1990 年冬季檔',
    JSON.stringify(gigCastPeriodLine(winter)));
 ok('period: 無獲聘後', !gigCastPeriodLine(winter).includes('獲聘後'));
 ok('period: 無工作天', !gigCastPeriodLine(winter).includes('工作天'));
@@ -62,10 +62,10 @@ ok('deadline: 獲聘後 10 日內', gigCastDeadlineText30v2(winter) === '獲聘�
 ok('period: castWindow 保留範圍寫法',
    gigCastPeriodLine({ castWindow: { startHint: '1月上旬', endHint: '2月下旬', weeks: 6 } })
      === '1月上旬 ～ 2月下旬，共 6 週');
-ok('period: 季節不限 → 1990年通告檔',
-   gigCastPeriodLine({ season: '不限', shootDaysHint: 2, shootDeadlineDays: 14 }) === '1990年通告檔');
-ok('period: 季節全年 → 1990年通告檔',
-   gigCastPeriodLine({ season: '全年', shootDaysHint: 2, shootDeadlineDays: 14 }) === '1990年通告檔');
+ok('period: 季節不限 → 1990 年通告檔',
+   gigCastPeriodLine({ season: '不限', shootDaysHint: 2, shootDeadlineDays: 14 }) === '1990 年通告檔');
+ok('period: 季節全年 → 1990 年通告檔',
+   gigCastPeriodLine({ season: '全年', shootDaysHint: 2, shootDeadlineDays: 14 }) === '1990 年通告檔');
 ok('period: castWindow＋ddl 齊晒，期間唔黐期限',
    gigCastPeriodLine({ castWindow: { startHint: '1月上旬', endHint: '2月下旬' }, shootDeadlineDays: 10 })
      === '1月上旬 ～ 2月下旬'

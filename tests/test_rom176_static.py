@@ -1,3 +1,4 @@
+# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # v428 UI30 resync：index.html 淨 +47 行（53886→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa428/resync428.py。
 # v427 UI29 resync：index.html 淨 +28 行（53858→53886）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa427/resync427.py。
 # v426 UI28 resync：index.html 淨 +35 行（53823→53858）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
@@ -199,13 +200,13 @@ for fn in ('rom176TryIntercept', 'rom176PlayEncounter', 'rom176DoGiveStarGift', 
 # v20a206 C2 resync：index.html 淨 +3 行（WF4 覆寫表頭註解＋3，插入點舊 L41271 之後）；其後釘行各 +3（54324→54327、54692→54695、55831→55834、55925→55928）；qa206/resync206c2.py difflib 對位核實純漂移。
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；6 個釘行按 difflib 映射重寫，內容逐字核實純漂移；L6152／L31712 等名唔郁。
 # v20a207 rebase 上 main 8cecf7f（v206）resync：v206 +25（N1 +22／N2 +3，插入點 ~41129／41271 之後）＋v207 +34；/tmp/verify207.py 73 錨點對位零 mismatch，純漂移。
-ok('釘：NPCS lan 條目 L6152', line(8748).startswith('  lan:{ id:"lan", name:"藍若曦"'))
+ok('釘：NPCS lan 條目 L6152', line(8746).startswith('  lan:{ id:"lan", name:"藍若曦"'))
 ok('釘：載入點 L31712（GIFT_REACT 賦值同行呼叫注入）',
-   'GIFT_REACT = giftReact' in line(17559) and 'rom176ApplyGiftOverrides()' in line(17559))
-ok('釘：ROM176 block 起點 L55647', line(46498).startswith('/* ===== v20a176 ROM176'))
-ok('釘：rom176ApplyGiftOverrides 定義 L56015', line(46857).startswith('function rom176ApplyGiftOverrides()'))
-ok('釘：addLocTalkGiftActs L57154', line(48555).startswith('function addLocTalkGiftActs(add, L, npcId)'))
-ok('釘：openLoc rom176 攔截 L57248', 'rom176TryIntercept(id)' in line(48745))
+   'GIFT_REACT = giftReact' in line(17557) and 'rom176ApplyGiftOverrides()' in line(17557))
+ok('釘：ROM176 block 起點 L55647', line(46510).startswith('/* ===== v20a176 ROM176'))
+ok('釘：rom176ApplyGiftOverrides 定義 L56015', line(46869).startswith('function rom176ApplyGiftOverrides()'))
+ok('釘：addLocTalkGiftActs L57154', line(48567).startswith('function addLocTalkGiftActs(add, L, npcId)'))
+ok('釘：openLoc rom176 攔截 L57248', 'rom176TryIntercept(id)' in line(48757))
 # v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫（31903 唔郁、55254→55394、55622→55762、56761→56901、56855→56995），核實純漂移。# v20a191 rebase 上 main b3db32f resync：v189 淨 +34 行＋v191 淨 +47 行，6 個釘行按段 +2／+9／+47 重算（6070→6072、31574→31583、53369→53416、53737→53784、54876→54923、54970→55017），difflib 對位核實純漂移。
 # v20a216 resync：釘行按 difflib 映射重寫（6322→6360、31903→31941、55394→55657、55762→56025、56901→57164、56995→57258；L6152／L31712 名唔郁），qa216/resync216.py 核實純漂移。
 # v20a217 resync：標籤遷移 ＋3 行（插入點舊 L45472 之後），釘行各 ＋3（55657→55660、56025→56028、57164→57167、57258→57261）。
@@ -256,7 +257,7 @@ ok('giveGift 回傳冇 costsDay:true 殘留', 'costsDay:true' not in nocomment) 
 dg = seg('function doGiveGift(npcKey, itemId, L){', 'function inv72Html')
 ok('doGiveGift 有星分支（唔行 giveGift）', 'enc79StarDef(npcKey)' in dg and 'rom176DoGiveStarGift(npcKey, itemId, L)' in dg)
 ok('doGiveGift／doTalk／openGiftPick 返程行 rom176BackOpts', html.count('rom176BackOpts()') >= 5)
-ok('星巧遇收尾有「送禮」掣', '送禮畀" + def.name' in html and 'rom176CanGiveStarGift(starId)' in html)
+ok('星巧遇收尾有「送禮」掣', '送禮給" + def.name' in html and 'rom176CanGiveStarGift(starId)' in html)
 ok('openGiftPick 星副標（每日每星限送 1 份）', '每日每星限送 1 份' in html)
 
 # ---- 地點板：女角掣拎走，非女角保留 ----

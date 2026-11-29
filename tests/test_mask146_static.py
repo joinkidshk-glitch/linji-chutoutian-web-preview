@@ -1,3 +1,4 @@
+# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # -*- coding: utf-8 -*-
 # v20a146 MASK146 靜態測試：WF4 舞台 modal 間歇性標題被切（A1）＋街市 banner 空白招牌（B2）。
 # 反證：喺 pristine main（f0ae995／v136）index 上行會 FAIL（.mask 仲係 absolute、冇 market 75% 分流）。
@@ -32,7 +33,7 @@ ok('A1：舊 absolute＋inset:0 已經拎走', '.mask{position:absolute;inset:0;
 ok('A1：橫向繼續跟 #app 框（390px 置中，唔係 full-viewport 闊）',
    'left:50%;width:min(390px,100%);transform:translateX(-50%);' in src)
 ok('A1：bottom-sheet 行為保留（align-items:flex-end，唔改置中）',
-   '.mask{position:fixed;top:0;bottom:0;left:50%;width:min(390px,100%);transform:translateX(-50%);background:rgba(0,0,0,.6);z-index:50;display:none;align-items:flex-end;' in src)
+   '.mask{position:fixed;top:0;bottom:0;left:50%;width:min(390px,100%);transform:translateX(-50%);background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-end;' in src)
 ok('A1：教學卡置中保留（#mask.tut-on align-items:center 唔郁）',
    '#mask.tut-on{align-items:center;padding:16px}' in src)
 ok('A1：day-res modal 規則保留（padding-top:52px 唔郁）',

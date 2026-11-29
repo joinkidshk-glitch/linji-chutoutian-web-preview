@@ -10,7 +10,7 @@ def ok(name, cond):
 
 # 篩選明示
 ok("板頭狀態行 data-board-state425", "data-board-state425" in html)
-ok("狀態行出排序與媒介", "排序：" in html and "媒介：全部" in html)
+ok("狀態行出排序先後", "其餘按" in html and "媒介：" in html)
 ok("篩選生效出媒介紙籤", "board-media-tag425" in html and "媒介：${filter392}" in html)
 ok("解除篩選掣與 handler", "data-clear-filter425" in html and '_boardFilter392 = "all"' in html)
 ok("整理掣改名排序與篩選", "排序與篩選 ▾" in html and "整理 · " not in html)

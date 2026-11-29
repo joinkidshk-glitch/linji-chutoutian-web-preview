@@ -1,3 +1,4 @@
+# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # v424 意圖更新：ux68-why 字級遷移去次文 token（display／紅字不變）。
 # v404 意圖更新：茶餐廳打聽掣合一點菜紙，organizer 早退條件加 cafe404 觸發。
 # -*- coding: utf-8 -*-
@@ -78,7 +79,7 @@ ok('B2：#loc-acts 掣 flex-shrink:0（容器唔夠高嗰陣唔壓縮卡高，�
 ok('B2：flex 直欄下掣闊度唔郁（.act width:100%＋預設 stretch）',
    '.act{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;' in src)
 ok('B2：organizer 早退條件（v404 加茶餐廳點菜紙觸發）',
-   'if(!hasUrgent && !hasLocked && groupSet.size <= 1 && !cafeSlip404) return;' in src)
+   'if(!hasUrgent && !hasLocked && groupSet.size <= 1 && !cafeSlip404 && !info.some(it=>it.done))' in src)
 
 # --- §3. N1：名筆句改字（覆寫，唔直改 pack） ---
 fn = fn_body('applyTangGift169')

@@ -451,7 +451,7 @@ html.reduce-motion *::after, body.reduce-motion *::after{
    modal y=149→-67、h3 y=-53（v134 review 壞例逐 px 吻合，qa146/probe146_scroll.py 喺 pristine 重現到；v142 喺 S-30 A1
    亦證實同一機制，嗰邊用防禦性歸零 scrollTop；呢度結構性改 fixed，同 v142 互補唔衝突）。fixed 令 mask 高永遠＝visual
    viewport，唔跟 #app scrollTop，modal 底永遠貼 viewport 底減 10px padding，標題一定見到。橫向繼續跟 #app 框（390px 置中），唔做 full-viewport 闊，免 desktop 走樣；≥480px 上下貼齊 #app 框（body padding 14px），≥900px 跟 468px 框＋desktop-rail 偏移（rail 喺 #app 之前，#app 中心＝viewport 中心＋(rail 闊＋22px gap)/2）。align-items:flex-end 唔郁，全部 modal 繼續行 bottom-sheet。 */
-.mask{position:fixed;top:0;bottom:0;left:50%;width:min(390px,100%);transform:translateX(-50%);background:rgba(0,0,0,.6);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:10px}
+.mask{position:fixed;top:0;bottom:0;left:50%;width:min(390px,100%);transform:translateX(-50%);background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:10px}
 @media(min-width:480px){.mask{top:14px;bottom:14px}}
 @media(min-width:900px){.mask{width:min(468px,100%);top:18px;bottom:18px;left:calc(50% + (min(220px,22vw) + 22px)/2)}}
 .mask.on{display:flex}
@@ -3019,6 +3019,7 @@ body.day-res-open #mask.day-res{
 /* v20a335：板短卡人情提示行——同詳情頁同一句金色字，短卡版式收細（跟 .gt-meta 同級 .72rem）。 */
 .gig-teaser .gold{ font-size:var(--tx-secondary); line-height:1.45; margin:6px 0 0; } /* v424 UI26 */
 .gig-teaser .g-seal{ position:absolute; top:8px; right:8px; height:28px; width:auto; }
+.gig-teaser .gt-seal-lab430{ position:absolute; top:37px; right:10px; font-size:11px; font-weight:800; color:var(--ink-on-stamp); letter-spacing:.08em; }
 
 /* sheet-first stacked casting notice — v18w polish */
 .notice_sheet_frame{
@@ -3154,7 +3155,7 @@ body.day-res-open #mask.day-res{
   .notice_sheet_frame.cn-paper30v2 .cn-req-cell{ padding:3px 6px 2px; }
   .notice_sheet_frame.cn-paper30v2 .cn-summary .cn-sum-row{ line-height:1.25; }
 }
-.cn-summary .cn-sched425{ display:grid; grid-template-columns:1fr 1fr; gap:3px 12px; }
+.cn-summary .cn-sched425{ display:grid; grid-template-columns:1fr 1fr; gap:3px 12px; margin-top:4px; }
 .cn-summary .cn-sched425 .cn-sum-row{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:6px; margin:0; }
 .cn-summary .cn-sched425 .cn-sum-row .v{ overflow-wrap:anywhere; word-break:normal; }
 .cn-summary .cn-sched425 .cn-sched-wide425{ grid-column:1 / -1; }
@@ -4034,6 +4035,8 @@ body.day-res-open .day-row{
 #app #loc-sheet.sheet.locpanel118.locpanel118-nobg #loc-who{
   color:#1A1410 !important; text-shadow:none;
 }
+#app #loc-sheet.sheet .act.act-priority.ux68-urgent430, #app #loc-sheet.sheet .act.ux68-urgent430{ border:2px solid var(--stamp-red) !important; background:#fbe9d7 !important; }
+.loc-scroll-hint430{ position:absolute; right:14px; bottom:84px; z-index:6; background:#2c2417; color:#f5efdd; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; pointer-events:none; }
 /* v20a128 A2 N13：在場星描述行（.pres105-line）本身啡色 #6b5636 蓋過咗 #loc-who 嘅
    相上米白＋陰影，落喺地點相上面對比度低、睇落似畀出行 pill 壓住一半（實測幾何
    並無重疊：描述行底 y120、pill 頂 y133）。跟返標題／描述同一套相上處理。
@@ -7235,11 +7238,6 @@ body.day-res-open .day-row{
   box-shadow:1px 2px 6px rgba(70,50,30,.25);
   padding:8px 12px 10px; margin:8px 0 4px; position:relative;
 }
-.cn-contract401::before{
-  content:"合約"; position:absolute; top:-9px; right:10px;
-  background:#B3261E; color:#fff8e1; font-size:.66rem; font-weight:900; letter-spacing:.14em;
-  padding:1px 8px; border-radius:2px; transform:rotate(-2deg);
-}
 .cn-contract401 .cn-sum-row{ border-bottom:1px dashed rgba(107,83,64,.3) !important; padding:3px 0 !important; }
 .cn-contract401 .cn-sum-row:last-child{ border-bottom:0 !important; }
 /* (5) 預期日薪算式降為手寫式計算備註 */
@@ -7946,7 +7944,7 @@ body.day-res-open .day-row{
 .ward-chip416.own{ background:#e7ddc4; }
 .ward-lock415{ white-space:nowrap; }
 /* v416 batch2：second opinion 覆核修復 */
-.gig-teaser .gt-badge, .gig-teaser .notice_tag_recruiting{ outline:none !important; background:rgba(179,38,30,.08) !important; border-width:1.5px !important; }
+.gig-teaser .gt-badge, .gig-teaser .notice_tag_recruiting{ outline:none !important; background:rgba(201,162,39,.22) !important; border-color:#8a6d1f !important; border-width:1.5px !important; }
 .gig-teaser .gt-more416{ margin-left:auto; margin-right:10px; font-weight:800; color:#7a3b12; white-space:nowrap; } /* v424 UI26：固定指示取代右浮動文字 */ /* v427 UI29：卡尾指示與撕紙邊拉開距離 */
 .gig-board-list{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),rgba(0,0,0,.35)) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 24px),rgba(0,0,0,.35)) !important; }
 #nb-days .day-row:nth-child(7){ align-items:flex-start !important; }
@@ -8954,7 +8952,7 @@ function openClothingShop265(L){
   }).join("") || `<p class="sub">本週暫無貨。</p>`;
   try{ closeSheet(); }catch(_e){}
   modal(`<h3>花園街成衣店</h3>
-    <p class="sub shop-sub417">旺角花園街 · 買入不耗日 · 服裝加成只在試鏡時計算</p>
+    <p class="sub shop-sub417">旺角花園街 · 購買不消耗天數 · 服裝加成只在試鏡時計算</p>
     <p>存款 <b class="gold">$${(S.money||0).toLocaleString()}</b></p>
     <p class="sub">選擇一件服裝後，按「購買」確認。上滑查看更多服裝。</p>
     <div id="clothing-shop265-list">${body}</div>`,[
@@ -8983,7 +8981,7 @@ function openClothingShop265(L){
     box.querySelectorAll("[data-buy265]").forEach(row=>{
       row.addEventListener("click", ()=>{
         if(row.getAttribute("data-disabled396")) return;
-        box.querySelectorAll(".act-sel396").forEach(r=>{ r.classList.remove("act-sel396"); const c=r.querySelector(".cost"); if(c) c.textContent="揀"; });
+        box.querySelectorAll(".act-sel396").forEach(r=>{ r.classList.remove("act-sel396"); const c=r.querySelector(".cost"); if(c) c.textContent="選擇"; });
         row.classList.add("act-sel396");
         const c=row.querySelector(".cost"); if(c) c.textContent="已揀";
         const buyBtn=document.querySelector("#modal-btns .shop-buy396");
@@ -9014,7 +9012,7 @@ function renderWardrobe265(){
   }).join("");
   box.innerHTML = `<h3 class="wardrobe265-h">衣櫃</h3>`
     + `<p class="sub">而家著緊：<b>${eqName}</b>${eqBonus?("（"+eqBonus+"）"):""}</p>`
-    + `<p class="sub ward-intro417">換衫免費、即時，唔耗日；加成只在試鏡時計算，不會寫入能力值。未購入嘅衫可以去花園街成衣店買。</p>`
+    + `<p class="sub ward-intro417">換衫免費、即時，不耗日；加成只在試鏡時計算，不會寫入能力值。未購入的衣服可到花園街成衣店購買。</p>`
     + rows;
   box.querySelectorAll("[data-equip265]").forEach(b=>{
     b.addEventListener("click", ()=>{
@@ -18248,6 +18246,17 @@ function ux68MatchBtn(it, key){
 }
 /* ---------- (2c) v20a74：目標標示已隨目標數值功能成個移除 ---------- */
 /* ---------- (2d) organizer 主體 ---------- */
+function locScrollHint430(){
+  try{
+    const sheet=document.getElementById("loc-sheet"); const box=document.getElementById("loc-acts");
+    if(!sheet||!box) return;
+    let hint=sheet.querySelector(".loc-scroll-hint430");
+    if(!hint){ hint=document.createElement("div"); hint.className="loc-scroll-hint430"; hint.textContent="向下捲動 ↓"; hint.style.display="none"; sheet.appendChild(hint); }
+    const upd=()=>{ const more=box.scrollHeight-(box.scrollTop+box.clientHeight)>24; hint.style.display=more?"":"none"; };
+    if(!box.dataset.hint430){ box.dataset.hint430="1"; box.addEventListener("scroll",upd,{passive:true}); }
+    upd();
+  }catch(_e){}
+}
 function ux68OrganizeLocSheet(L){
   const box = document.getElementById("loc-acts");
   if(!box || !L) return;
@@ -18270,7 +18279,7 @@ function ux68OrganizeLocSheet(L){
   const groupSet = new Set(info.filter(it=>!it.locked && !it.urgent).map(it=>it.group));
   /* v20a404 UI404-6：茶餐廳有 >1 個打聽掣嗰陣唔提早走——要行落去包點菜紙。 */
   const cafeSlip404 = !!(L && L.id==="cafe_cha" && info.filter(it=>!it.locked && /act-ask/.test(it.btn.className) && !/補位|飲茶|執漏/.test(it.title||"")).length>1);
-  if(!hasUrgent && !hasLocked && groupSet.size <= 1 && !cafeSlip404) return;
+  if(!hasUrgent && !hasLocked && groupSet.size <= 1 && !cafeSlip404 && !info.some(it=>it.done)){ try{ locScrollHint430(); }catch(_e){} return; }
   const frag = document.createDocumentFragment();
   const mkHead = (txt, urgent)=>{
     const d = document.createElement("div");
@@ -18287,6 +18296,7 @@ function ux68OrganizeLocSheet(L){
     });
     const urgent404 = info.filter(it=>it.urgent);
     urgent404.forEach(it=>{
+      it.btn.classList.add("ux68-urgent430");
       if(!it.btn.querySelector(".ux68-why")){
         const s = document.createElement("span");
         s.className = "ux68-why"; s.textContent = it.urgent;
@@ -18379,6 +18389,7 @@ function ux68OrganizeLocSheet(L){
   box.innerHTML = "";
   box.appendChild(frag);
   box.classList.add("ux68-organized");
+  try{ locScrollHint430(); }catch(_e){}
 }
 
 
@@ -20495,7 +20506,7 @@ function conseq61ResolveSickDay(id){
       c.sick = null;
       c.streak80 = 0;
     } else {
-      notes.push(`<span class="var-note">休養中（仲有 ${c.sick.to - today} 日）：唔好諗住偷走去開工，唞唔足，好易翻發。</span>`);
+      notes.push(`<span class="var-note">休養中（尚有 ${c.sick.to - today} 日）：不要偷偷開工，休息不足容易復發。</span>`);
     }
     try{ saveQ(); }catch(_e){}
     /* v20a105 WEEK105 S-14：病假日記名（回顧顯示病假，唔係原本排程） */
@@ -21267,7 +21278,7 @@ function gigCastPeriodLine(g, opts105){
   /* S-30v2：期間行只留季節／檔期窗（castWindow 分支原樣保留 startHint ～ endHint）。
      完成期限另見 gigCastDeadlineText30v2（詳情頁獨立行）；「約 N 個工作天」刪走——
      通告日數行已有同一數字，唔講第二次。 */
-  return withApply(`${year}年${season}`);
+  return withApply(`${year} 年${season}`);
 }
 /* S-30v2：完成期限（詳情頁獨立行）。ddl 計法同舊期間行：effectiveShootDeadlineDays，
    失敗退回 g.shootDeadlineDays；冇數回 ""，呼叫方成行隱藏，唔留空行。 */
@@ -21381,13 +21392,13 @@ function gigReqSummary424(g){
       if(typeof gigGapFar37==="function" && gigGapFar37(g)) return Object.assign(seg425(["長遠目標","暫未及"]), {locked:true});
       gaps.sort((a,b)=>((b.need-b.cur)-(a.need-a.cur)) || String(a.label).localeCompare(String(b.label)));
       const b=gaps[0];
-      const segs=[`${b.label}要求${b.need}`,`目前${b.cur}`,`尚欠${b.need-b.cur}`];
+      const segs=[`${b.label}需${b.need}`,`你有${b.cur}`,`尚欠${b.need-b.cur}`];
       if(gaps.length>1) segs.push(`另有${gaps.length-1}項`);
       return Object.assign(seg425(segs), {locked:true});
     }
     bits.sort((a,b)=>((a.cur-a.need)-(b.cur-b.need)) || String(a.label).localeCompare(String(b.label)));
     const b=bits[0];
-    const segs=[`${b.label}要求${b.need}`,`目前${b.cur}`];
+    const segs=[`${b.label}需${b.need}`,`你有${b.cur}`];
     if(bits.length>1) segs.push(`另有${bits.length-1}項`);
     return Object.assign(seg425(segs), {locked:false});
   }catch(_e){ return {text:"", html:"", locked:false}; }
@@ -21494,8 +21505,9 @@ function gigBoardTeaserHtml(g, opts){
   const still402 = featured392
     ? `<div class="gt-still402 gt-still403 gt-still404" data-type="${coarse396}"><img class="gt-still403-img" src="assets/story/locs/bg_loc_${(g && g.loc) || "tvb_harbour"}.jpg" alt="" onerror="this.style.display='none'"><span class="gt-still402-sub">${coarse396}${(genre396 && genre396!==coarse396) ? " · " + genre396 : ""}</span></div>`
     : "";
+  const sealLab430 = ({extra:"臨記",junior:"初級",mid:"中級",senior:"高級",rare:"稀有",urgent:"急件"})[sealKey] || badge94.label || "";
   return `<div class="gig-teaser${featured392 ? " gt-featured" : ""}" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
-    <img class="g-seal" src="${sealSrc}" alt="${badge94.label||sealKey}" onerror="this.style.display='none'"/>
+    <img class="g-seal" src="${sealSrc}" alt="${badge94.label||sealKey}" onerror="this.style.display='none'"/><span class="gt-seal-lab430">${sealLab430}</span>
     ${still402}
     <div class="gt-title">${work}${featured392 ? `<span class="gt-featured-tag">推介</span>` : ""}</div>
     <div class="gt-row">${genrePills396}${trigPill}<span class="${badgeCls}">${badgeText}</span></div>
@@ -21858,7 +21870,7 @@ function castingNoticeDetailHtml(g){
       const ok=cur>=need;
       /* v20a389 UI389（共識項＋GPT 方案）：未達標格直接標差額（「差 N」），
          取代詳情下方成版「差幾多達標」重複數字。 */
-      cells.push(`<div class="cn-req-cell ${ok?"ok":"no"}"><div class="cn-req-top"><span class="cn-req-lab">${lab}</span><span class="cn-req-mark">${ok?"✓":"✕"}</span></div><div class="cn-req-val">現${cur}／要${need}${bonus265?`·衫+${bonus265}`:""}${ok?"":`·<b class="cn-req-gap389">差${need-cur}</b>`}</div></div>`); /* v425：數值詞組唔拆行 */
+      cells.push(`<div class="cn-req-cell ${ok?"ok":"no"}"><div class="cn-req-top"><span class="cn-req-lab">${lab}</span><span class="cn-req-mark">${ok?"✓":"✕"}</span></div><div class="cn-req-val">你有 ${cur}／需 ${need}${bonus265?`·衫+${bonus265}`:""}${ok?"":`·<b class="cn-req-gap389">尚欠 ${need-cur}</b>`}</div></div>`); /* v425：數值詞組唔拆行 */
     };
     if(floor30v2>0) push30v2("fame",(STAT_LABEL&&STAT_LABEL.fame)||"幕前聲望",floor30v2);
     const ORDER30v2=["acting","vocal","stage","charm","looks","stamina","iq"];
@@ -21958,7 +21970,7 @@ function castingNoticeDetailHtml(g){
     if(gaps && gaps.length){
       sumGaps = `<div class="cn-sum-gaps">` + gaps.slice(0,4).map(x=>{
         const lab = x.label || x.key;
-        return `<span class="gap-no">✗ ${lab} 差 ${x.gap}（現 ${x.cur}／要 ${x.need}）</span>`;
+        return `<span class="gap-no">✗ ${lab} 尚欠 ${x.gap}（你有 ${x.cur}／需 ${x.need}）</span>`;
       }).join("<br>") + `</div>`;
     } else if(boardState==="ready" || (typeof canAudition==="function" && canAudition(g).ok)){
       sumGaps = `<div class="cn-sum-gaps"><span class="gap-ok">✓ 條件已達標，可報名試鏡</span></div>`;
@@ -23770,7 +23782,7 @@ function confirmChoice236(opts){
   const consequence = String(opts.consequence||"");
   const onConfirm = opts.onConfirm, onCancel = opts.onCancel;
   modal(`<div class="reconfirm236"><h3>確認選擇</h3>
-    <p>你選擇了「<b>${esc236(label)}</b>」。</p>
+    <p>確定要選擇「<b>${esc236(label)}</b>」嗎？</p>
     ${consequence?`<p class="sub">${consequence}</p>`:""}
     ${consequence?"":`<p class="sub">確定後便會即時生效。</p>`}</div>`,[ /* v417：有後果說明就唔再疊通用句 */
     {label:"返回重選", role:"g", cls:"confirm-back417", on:()=>{ if(typeof onCancel==="function") onCancel(); }}, /* v429 UI31：確認掣文案用書面語（非對白） */
@@ -33333,7 +33345,7 @@ function mockAskDefs(locId){
       /* v422：何生人情進度常駐事務所行動——玩家看得見信任與引薦回報的關係。 */
       const rel422=Number(S&&S.npcs&&S.npcs.agent)||0;
       out = out.map(d=> d.id==="act_ho_rumor"
-        ? Object.assign({}, d, { hint:String(d.hint||"")+" 何生信任 "+rel422+"／100；信任達 60，何生會親自引薦一次機會。", choiceHint:String(d.choiceHint||d.hint||"")+" 何生信任 "+rel422+"／100；信任達 60，何生會親自引薦一次機會。" })
+        ? Object.assign({}, d, { hint:String(d.hint||"")+" 信任達 60，何生會親自引薦一次機會。", choiceHint:String(d.choiceHint||d.hint||"")+" 信任達 60，何生會親自引薦一次機會。" })
         : d);
     }
     if(locId==="agency_ho" && typeof tape383State==="function"){
@@ -46482,7 +46494,7 @@ function enc79PlayEncounter(starId, locId, wasMet){
     /* v20a176 ROM176：收尾嗰句加「送禮」——撞到先送得（星送禮入口）；撳咗就收起巧遇 overlay 去揀禮物。 */
     if(idx >= built.steps.length-1 && typeof rom176CanGiveStarGift==="function" && rom176CanGiveStarGift(starId)){
       const gb = document.createElement("button");
-      gb.type = "button"; gb.className = "e79-btn e79-choice"; gb.textContent = "送禮畀" + def.name;
+      gb.type = "button"; gb.className = "e79-btn e79-choice"; gb.textContent = "送禮給" + def.name;
       gb.onclick = ()=>{
         try{ if(typeof rom176SetEncounter==="function") rom176SetEncounter({ kind:"star", starId:starId, locId:locId }); }catch(_g176){}
         finished = true;
@@ -47257,7 +47269,7 @@ function enc79HoTrustLine(){
     else s += "（內幕情報已全開）";
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
-    s += rel>=60 ? "（自己人——何生會親自引薦機會）" : (rel>=30 ? "（已漸熟絡；信任達 60，何生會親自引薦一次機會）" : "（仍在建立信任；多來事務所，人情會累積）");
+    if(rel>=60) s += "（自己人，何生會親自引薦機會）";
     return s;
   }catch(_e){ return ""; }
 }
@@ -48579,7 +48591,7 @@ function addLocTalkGiftActs(add, L, npcId){
         let met405 = false;
         try{ if(w405 && typeof StoryOC!=="undefined" && StoryOC.isDone && StoryOC.isDone(w405.meet)) met405 = true; }catch(_e){}
         if(w405 && met405){
-          add("送禮畀" + w405.name, "揀庫存禮物送出", (typeof giftConfirmCostLine==="function") ? giftConfirmCostLine() : "", ()=>{
+          add("送禮給" + w405.name, "選擇庫存禮物送出", (typeof giftConfirmCostLine==="function") ? giftConfirmCostLine() : "", ()=>{
             try{ if(typeof openGiftPick==="function") openGiftPick(rk405, L); }catch(_e){ toast("暫時送唔到"); }
           }, "act-priority");
         }
@@ -50261,16 +50273,16 @@ function doScout(L){
     if(layered392){
       /* v20a396 UI396 ②：篩選生效嗰陣，總數行出篩選後數目（顯示 X／總數），唔係成板總數。 */
       const sum392 = filter392==="all"
-        ? `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`
+        ? (ready108.length===shown.length && !locked108.length ? `<span class="bc-seg417">共 ${shown.length} 張 · 全部可報名</span>` : `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`)
         : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`; /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v427 UI29：未達標為 0 時唔列零值統計，板頭先見通告後見工具 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
-        ? `<span class="board-state-seg425 board-priority426">可報名最高總片酬置頂</span><span class="board-state-seg425">${sortLabel425}排序</span>`
+        ? `<span class="board-state-seg425 board-priority426">可報名通告中，總片酬最高者置頂，其餘按${sortLabel425}排序</span>`
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
-        ? `${priority426}<span class="board-state-seg425">媒介：全部</span>`
+        ? `${priority426}`
         : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`;
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
@@ -50279,7 +50291,7 @@ function doScout(L){
         + `<div class="board-menu397 board-menu429" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
         + `<div class="board-sortrow429">` + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("") + `</div>` /* v429 UI31：排序選項同列，選單面板收高 */
-        + `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details><div class="board-menu-note426">未達標通告按條件差距總和由小至大排列。</div><div class="board-menu-note428">推介：可報名通告中總片酬最高者置頂。</div>` /* v426 UI28：公式入口移入排序選單做次要入口，板頭只留狀態與主操作 */
+        + `<details class="board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details>${lockedF392.length?`<div class="board-menu-note426">未達標通告按條件差距總和由小至大排列。</div>`:""}` /* v426 UI28：公式入口移入排序選單做次要入口，板頭只留狀態與主操作 */
         + `<div class="board-menu-group397">媒介</div>`
         + `<div class="board-filter392"><button type="button" class="board-chip392${filter392==="all"?" on":""}" data-filter392="all" aria-pressed="${filter392==="all"}">全部</button>`
         + media392.map(m=>`<button type="button" class="board-chip392${filter392===m?" on":""}" data-filter392="${m}" aria-pressed="${filter392===m}">${m}</button>`).join("")
@@ -50353,8 +50365,8 @@ function doScout(L){
         if(!list) return;
         const opening = list.hasAttribute("hidden");
         document.querySelectorAll("[data-board-menu-list397]").forEach(m=>m.setAttribute("hidden",""));
-        document.querySelectorAll("[data-board-menu397]").forEach(b=>b.setAttribute("aria-expanded","false"));
-        if(opening){ list.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); }
+        document.querySelectorAll("[data-board-menu397]").forEach(b=>{ b.setAttribute("aria-expanded","false"); b.textContent=b.textContent.replace("▴","▾"); });
+        if(opening){ list.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); btn.textContent=btn.textContent.replace("▾","▴"); }
       });
     });
   }catch(_e){}
@@ -51311,17 +51323,17 @@ function giftGateBadge(gate){
 }
 function giftHintLabel(ok, reason){
   if(!ok) return reason||"暫不可送";
-  return softSocialCostsDay() ? "會用去 1 日／今日額度" : "不耗日 · 只用今日送禮次數";
+  return softSocialCostsDay() ? "送出後用去 1 日" : "不耗日 · 用今日送禮次數 1 次";
 }
 function giftConfirmCostLine(){
-  return softSocialCostsDay() ? "會用去 1 日／今日額度" : "不耗日 · 只用今日送禮次數";
+  return softSocialCostsDay() ? "送出後用去 1 日" : "不耗日 · 用今日送禮次數 1 次";
 }
 function talkHintLabel(){
   if(softTalkCostsDay()) return "寒暄一下 · 耗一日";
   try{
     const cap = softSocialDailyCap("talk");
-    return `寒暄一下 · 唔耗日（今日剩 ${cap.left} 次）`;
-  }catch(_e){ return "寒暄一下 · 唔耗日"; }
+    return `寒暄一下 · 不耗日（今日剩 ${cap.left} 次）`;
+  }catch(_e){ return "寒暄一下 · 不耗日"; }
 }
 function doTalk(npcId, L){
   try{ ensureLocSheetInteractive(); }catch(_e){}
@@ -51712,7 +51724,7 @@ function rivalTookRoleLine(gig, rec){
     if(!(typeof rivalryC3Done==="function" ? rivalryC3Done() : false)) return "";
     if(Math.random() >= 0.35) return "";
     const title = rec.title || gig.title || "";
-    return "<p>嗰個位最後畀咗高俊傑。監製收工嗰陣講，佢企位企得穩。</p>";
+    return "<p>那個位置最後給了高俊傑。監製收工時說，他的站位很穩。</p>";
   }catch(_e){ return ""; }
 }
 function aud91PresentOne(rec, next){
@@ -52090,7 +52102,7 @@ function doAudition(gig, L){
   /* v20a399 UI399-2：試鏡等消息卡用 scene 模式（同休息／訓練／病倒卡同一套 scene398
      場景／地圖背底，唔再黑背底 bottom-sheet）；標題加「・等消息」，唔再令人誤解為已出結果。 */
   modal(`<h3>試鏡完畢・等消息 ${gig.title}</h3>
-    <p>你照住要求演咗一輪，評判點頭抄低你個名，最後講咗句「返去等消息啦」——呢行唔興即場拍板，劇組要開完會先定到人。</p>
+    <p>你按要求演了一輪，評判點頭記下你的名字，最後說了一句「返去等消息啦」——這一行不興即場拍板，劇組要開完會才定人選。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
     <p class="gold">何生話：${aud91WaitPhrase(rec.wait)}，佢一收到風就會打嚟通知你；真係獲聘嗰陣，先簽約收簽約金，之後先排拍攝日開工。</p>
@@ -52123,16 +52135,16 @@ function openGiftShop(shopId, L){
     const left = row.left;
     const afford = (S.money||0) >= (it.price||0);
     const disabled = left<=0 || !afford;
-    const why = left<=0 ? "沽清" : (!afford ? "不夠錢" : `餘 ${left}`);
+    const why = left<=0 ? "沽清" : (!afford ? "不夠錢" : `存貨 ${left}`);
     return `<div class="act ${disabled?"dim":""}" data-buy="${it.itemId}" ${disabled?"data-disabled396=\"1\"":""} style="width:100%;margin:0 0 8px;text-align:left">
       <div><div class="n">${iconHtml112(it.emoji||"🎁")} ${rarityDot(it.rarity)}${it.name}</div>
       <div class="h">$${(it.price||0).toLocaleString()} · ${rarityLabelZh(it.rarity)} · ${why}</div></div>
-      <div class="cost">${disabled?(left<=0?"沽清":"——"):"揀"}</div>
+      <div class="cost">${disabled?(left<=0?"沽清":"——"):"選擇"}</div>
     </div>`;
   }).join("") || `<p class="sub">本週暫無貨。</p>`;
   closeSheet();
   modal(`<h3>${shop.name||"廟街禮品檔"}</h3>
-    <p class="sub">油麻地廟街夜市 · 買入不耗日 · 每週補貨</p>
+    <p class="sub">油麻地廟街夜市 · 購買不消耗天數 · 每週補貨</p>
     <p>存款 <b class="gold">$${(S.money||0).toLocaleString()}</b></p>
     <div id="gift-shop-list">${body}</div>`,[
       {label:"購買", role:"p", cls:"shop-buy396", stay:true, on:(btn)=>{
@@ -52161,7 +52173,7 @@ function openGiftShop(shopId, L){
     box.querySelectorAll("[data-buy]").forEach(row=>{
       row.addEventListener("click", ()=>{
         if(row.getAttribute("data-disabled396")) return;
-        box.querySelectorAll(".act-sel396").forEach(r=>{ r.classList.remove("act-sel396"); const c=r.querySelector(".cost"); if(c) c.textContent="揀"; });
+        box.querySelectorAll(".act-sel396").forEach(r=>{ r.classList.remove("act-sel396"); const c=r.querySelector(".cost"); if(c) c.textContent="選擇"; });
         row.classList.add("act-sel396");
         const c=row.querySelector(".cost"); if(c) c.textContent="已揀";
         const buyBtn=document.querySelector("#modal-btns .shop-buy396");

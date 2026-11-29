@@ -1,3 +1,4 @@
+# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # -*- coding: utf-8 -*-
 # v427 UI29 static checks: board density, detail section grouping, confirm
 # whitespace/hierarchy, common B-screen fixes.
@@ -10,7 +11,7 @@ def ok(name, cond):
 # 1 board density: zero locked count hidden, priority wording unambiguous
 ok('零值未達標唔列', '${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}' in html)
 ok('篩選零值未達標唔列', '${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}' in html)
-ok('推介措辭加總字', '推介：可報名通告中總片酬最高者置頂' in html)
+ok('推介措辭加總字', '可報名通告中，總片酬最高者置頂' in html)
 ok('卡尾指示留邊', '.gig-teaser .gt-more416{ margin-left:auto; margin-right:10px;' in html)
 
 # 2 detail: sign-fee note in full-width basis, period label disambiguated

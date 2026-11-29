@@ -1,3 +1,4 @@
+# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # v20a401 UI401（第八輪 GPT 頭五項）靜態釘：modal 實物紙卡／教學遮罩挖空／金掣清陰影／
 # 35c 主標對調＋小檔案旁註／通告欄索引紙＋合約紙。
 # 內容錨點（唔釘行號，免漂移）；行為驗證見 tests/test_v401_logic.js＋真駕。
@@ -94,7 +95,7 @@ chk('⑤ 整理選單改索引紙（紙底＋微斜）', '.board-menu397' in src
 chk('⑤ 選中用紅筆剔號', '.board-chip392.on::after' in src and 'content:"✓"' in src)
 chk('⑤ 選項改文字行（唔再膠囊掣）', 'background:transparent' in css_block('.board-menu397 .board-chip392'))
 chk('⑤ 詳情三行錢包合約紙（castingNoticeDetailHtml）', 'cn-contract401' in slice_fn('castingNoticeDetailHtml'))
-chk('⑤ 合約紙 CSS（「合約」印章）', '.cn-contract401::before' in src and 'content:"合約"' in src)
+chk('⑤ 合約紙 CSS（印章已刪，區題交代）', '.cn-contract401::before' not in src and '片酬與合約' in src)
 chk('⑤ 預期日薪算式改手寫備註', 'var(--hand363' in css_block('.board-calc397'))
 chk('⑤ 詳情頁捲底留白 28px（陣容最後一行捲得出）', 'padding-bottom:28px' in src)
 chk('⑤ v399 釘死嘅三條原規則保留', '.board-ctl397{ display:flex; justify-content:flex-end; margin-top:4px; }' in src and '.board-menu397{ display:flex; flex-direction:column; gap:4px; margin-top:4px; width:200px; align-self:flex-end; }' in src)

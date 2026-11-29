@@ -91,7 +91,7 @@ function dayIndexOf(y, m, d){ return Math.round((Date.UTC(y, m-1, d) - Date.UTC(
      lr.indexOf('聲望現 3／需要 16') >= 0 && lr.indexOf('演技現 8／需要 20') >= 0 && lr.indexOf('智商現 10／需要 15') >= 0);
 
   const tLock = gigBoardTeaserHtml(gigLocked);
-  ok('a5 teaser locked shows gap line', tLock.indexOf('幕前聲望要求16') >= 0 && tLock.indexOf('目前3') >= 0 && tLock.indexOf('尚欠13') >= 0 && tLock.indexOf('另有2項') >= 0); /* v425：分段逐行，內容不變 */
+  ok('a5 teaser locked shows gap line', tLock.indexOf('幕前聲望需16') >= 0 && tLock.indexOf('你有3') >= 0 && tLock.indexOf('尚欠13') >= 0 && tLock.indexOf('另有2項') >= 0); /* v425：分段逐行，內容不變 */
   ok('a6 teaser locked no closest by default', tLock.indexOf('最接近') < 0);
   const tClose = gigBoardTeaserHtml(gigLocked, { closest:true });
   ok('a7 teaser closest marker when flagged', tClose.indexOf('最接近') >= 0);
