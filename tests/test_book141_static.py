@@ -67,9 +67,9 @@ ok('syncHomeTabExit 唔郁吊牌窿（窿係 ::before，textContent 唔會清走
    'btn.textContent = "返回地圖";' in src and '.tag141-hole' not in src)
 
 # --- (5) 印章：只喺已確定鎖定態出現 ---
-ok('印章樣式：印泥紅 #c0452c 雙線框、斜 -4.5°、letter-spacing .22em（border／radius／shadow 要 !important 先搶得贏 904 行 grouped !important 規則）',
-   '#nb-actions #btn-confirm-plan.is-locked{' in src and 'border:2px double #c0452c !important' in src
-   and 'rotate(-4.5deg)' in src and 'letter-spacing:.22em' in src)
+ok('印章樣式：印泥紅 #c0452c 右下小印（v436 UI37：148×38、單框 1.5px、斜 -2.5°、letter-spacing .18em，去內陰影）',
+   '#nb-actions #btn-confirm-plan.is-locked{' in src and 'border:1.5px solid #c0452c !important' in src
+   and 'rotate(-2.5deg)' in src and 'letter-spacing:.18em' in src and 'width:148px' in src)
 ok('印章只綁 .is-locked（未定嗰陣唔出；裸 #btn-confirm-plan 無印章規則）',
    '#btn-confirm-plan.is-locked' in src and '#btn-confirm-plan{ font-family:"Songti TC"' not in src)
 ok('鎖定態邏輯仲喺度（v20a197 B2＋D1：經 syncConfirmPlanStamp197 互換 button／span；唔 editable → 鎖定印章「行程已定」；editable →「確定本週行程」）',

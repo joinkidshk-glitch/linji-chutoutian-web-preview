@@ -19,10 +19,10 @@ ok('BOOK143 段在場', 'v20a143 BOOK143' in src and 'BOOK143 完' in src)
 ok('v141 plan 組手寫行原封不動（plan 專屬選擇器仲喺度）',
    '#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab.on::after' in src
    and '#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab{ ' in src)
-ok('鎖定態印章縮細降重（v435 UI36：19px、2px double 紅框、斜 -4.5°、letter-spacing .22em）',
-   '#nb-actions #btn-confirm-plan.is-locked{' in src and 'font-size:19px' in src
-   and 'border:2px double #c0452c !important' in src and 'rotate(-4.5deg)' in src
-   and 'letter-spacing:.22em' in src)
+ok('鎖定態印章右下小印（v436 UI37：16px、1.5px 單框、斜 -2.5°、letter-spacing .18em）',
+   '#nb-actions #btn-confirm-plan.is-locked{' in src and 'font-size:16px' in src
+   and 'border:1.5px solid #c0452c !important' in src and 'rotate(-2.5deg)' in src
+   and 'letter-spacing:.18em' in src)
 ok('五個大 tab／備忘紙／吊牌唔郁（v141 選擇器仲喺度；v20a197 C1：選中格改 32px）',
    '#home-tabs .home-tab.on{ height:32px' in src and 'class="memo141" id="home-stats"' in src
    and 'width:102px !important' in src)
@@ -72,9 +72,9 @@ ok('B1：全部掣 id／class 仲齊（全日休息／全日訓練／清空本�
                               '>複製到…</button>', '>套用複製</button>', '>還原</button>', '>確定本週行程</button>']))
 
 # --- B3：短屏印章收細，932 唔變 ---
-ok('B3：短屏 media query（max-height:780px）印章 19px→17px、收窄 padding／margin（v435 UI36 跟主規則縮細）',
+ok('B3：短屏 media query（max-height:780px）印章 16px→15px、收窄 padding／margin（v436 UI37 跟主規則縮細）',
    '@media (max-height:780px){' in src
-   and '#nb-actions #btn-confirm-plan.is-locked{ font-size:17px; padding:3px 12px 3px 14px; margin:0; }' in src)  # v20a197 B2：700 印章都係 flex:1 佔滿 bar，margin 歸零（舊 margin:4px auto 3px 會令印章收窄置中）
+   and '#nb-actions #btn-confirm-plan.is-locked{ font-size:15px; padding:3px 12px 3px 14px; margin:0; }' in src)
 ok('B3：短屏 nb-actions padding 一併收窄（慳多約 8px）',
    '#nb-actions{ padding:6px 10px calc(6px + env(safe-area-inset-bottom)); }' in src)
 ok('B3：932 印章規則無全局改動（v435 UI36 印章改 19px；24px 只剩 v214 NP214 報頭）',

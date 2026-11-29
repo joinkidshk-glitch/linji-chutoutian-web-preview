@@ -8,12 +8,12 @@ def ok(name, cond):
         fails.append(name)
     print(('PASS ' if cond else 'FAIL ') + name)
 
-ok('印章縮細（19px／44px 高／2px double）',
-   '#nb-actions #btn-confirm-plan.is-locked{ flex:1 1 auto; width:auto; height:44px;' in src
-   and 'font-size:19px' in src and 'border:2px double #c0452c !important' in src)
-ok('提示籤降字重去框（400／border:0）',
-   '.plan-scroll-hint418{ width:max-content; max-width:88%; margin:0 auto; padding:0 6px; background:transparent; color:#8a7350; border:0;' in src
-   and 'font-weight:400; line-height:1.25; pointer-events:none; }' in src)
+ok('印章右下小印（v436 UI37：148px／38px 高／單框）',
+   '#nb-actions #btn-confirm-plan.is-locked{ flex:0 0 auto; width:148px; height:38px;' in src
+   and 'font-size:16px' in src and 'border:1.5px solid #c0452c !important' in src)
+ok('提示籤加強（v436 UI37：800／#7a3b12）',
+   '.plan-scroll-hint418{ width:max-content; max-width:88%; margin:0 auto; padding:0 6px; background:transparent; color:#7a3b12; border:0;' in src
+   and 'font-weight:800; letter-spacing:.06em; line-height:1.25; pointer-events:none; }' in src)
 ok('要求欄欄名改「門檻」', 'gt-lab424">門檻' in src and 'gt-lab424">要求' not in src)
 ok('印章下級別字已刪', 'gt-seal-lab430' not in src and 'sealLab430' not in src)
 ok('鎖定日詳情標題補「只可查閱」', '（只可查閱）`' in src)

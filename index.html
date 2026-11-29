@@ -6066,8 +6066,8 @@ body.day-res-open .day-row{
 #home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab.on::after{ content:""; position:absolute; left:-11px; top:-9px; width:calc(100% + 22px); height:calc(100% + 18px); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44' preserveAspectRatio='none'%3E%3Cpath d='M7 22 C 15 5, 85 4, 94 19 C 96 33, 78 42, 48 41 C 20 40, 4 35, 7 22' fill='none' stroke='%23c0452c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; filter:url(#inkSoft141); pointer-events:none; }
 /* --- (5) 印章：只喺已確定鎖定態（#btn-confirm-plan.is-locked，disabled＋「行程已定」）先變印章；
    未定嗰陣 .is-locked 唔喺度，維持原有 .ink 確定掣；「還原」掣鎖定態本身 display:none，不變。 --- */
-#nb-actions:has(#btn-confirm-plan.is-locked){ background:#f5eddc; border-top:1px solid #cbb98d; } /* v20a197 B2：印章改 flex:1 佔滿 bar，唔再置中收窄 */
-#nb-actions #btn-confirm-plan.is-locked{ flex:1 1 auto; width:auto; height:44px; min-height:0; margin:0; padding:4px 16px 4px 18px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; cursor:default; font-family:"Songti TC","STSong","Noto Serif CJK TC",serif; font-size:19px; font-weight:700; letter-spacing:.22em; text-indent:.22em; color:#c0452c !important; background:rgba(192,69,44,.045) !important; border:2px double #c0452c !important; border-radius:8px !important; transform:rotate(-4.5deg); filter:url(#ink141); opacity:.82; box-shadow:inset 0 0 0 1px rgba(192,69,44,.3) !important; } /* v20a197 B2＋D1：鎖定態幾何同未確認掣一致（flex:1 佔滿 bar）；v435 UI36：印章縮細降重（頂部狀態句已講明已定，印章唔使咁搶眼；慳返嘅高度令週日格露出一角）；D1 嗰陣呢粒會由 <button> 換做 <span>，呢條規則照行 */
+#nb-actions:has(#btn-confirm-plan.is-locked){ background:#f5eddc; border-top:1px solid #cbb98d; justify-content:flex-end; } /* v436 UI37：印章改右下小印，唔再全寬同瞓覺掣爭視線 */
+#nb-actions #btn-confirm-plan.is-locked{ flex:0 0 auto; width:148px; height:38px; min-height:0; margin:0; padding:4px 16px 4px 18px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; cursor:default; font-family:"Songti TC","STSong","Noto Serif CJK TC",serif; font-size:16px; font-weight:700; letter-spacing:.18em; text-indent:.18em; color:#c0452c !important; background:rgba(192,69,44,.045) !important; border:1.5px solid #c0452c !important; border-radius:8px !important; transform:rotate(-2.5deg); filter:url(#ink141); opacity:.78; box-shadow:none !important; } /* v436 UI37：底部印章再降重——右下小印（148×38、單框、去內陰影），頂部狀態句已交代已定＋下一步，印章只做落款；D1 嗰陣呢粒會由 <button> 換做 <span>，呢條規則照行 */
 /* === v20a141 BOOK141 完 === */
 /* === v20a143 BOOK143：手帳內臟紙面化（v141 review B1＋B2＋B3；用戶 2026-11-12 拍板修頭三項） ===
    只換呈現：掣嘅 id／class／onclick 綁定、subtab 切換 handler、鎖定態印章邏輯一律不變。
@@ -6108,7 +6108,7 @@ body.day-res-open .day-row{
 /* --- B3：短屏（dvh ≲780）印章收細一級，慳約 15–20px 俾多半日；932 唔入呢個
    media query，印章 24px／3px double／斜 -4.5° 原封不動。 --- */
 @media (max-height:780px){
-  #nb-actions #btn-confirm-plan.is-locked{ font-size:17px; padding:3px 12px 3px 14px; margin:0; } /* v20a197 B2：700 印章都係 flex:1 佔滿 bar，margin 歸零（舊 margin:4px auto 3px 會令 auto margin 搶走 flex 空間、印章收窄置中）；v435 UI36：跟主規則一齊縮細 */
+  #nb-actions #btn-confirm-plan.is-locked{ font-size:15px; padding:3px 12px 3px 14px; margin:0; } /* v436 UI37：矮屏跟主規則一齊縮細（右下小印） */
   #nb-actions{ padding:6px 10px calc(6px + env(safe-area-inset-bottom)); }
   .notebook{ padding-bottom:61px; } /* v20a197 B7：700 短屏 bar 矮啲，padding 跟住收 */
 }
@@ -7960,7 +7960,7 @@ body.day-res-open .day-row{
 #home-pane-plan #plan-teach105{ margin-left:58px !important; }
 #home-pane-plan #stress-scale363{ margin-left:58px !important; margin-right:18px !important; }
 /* S2 通告欄預期日薪加粗（排序鍵一眼可比） */
-.gig-teaser .gt-exp416{ font-weight:800; color:#7a3b12; }
+.gig-teaser .gt-exp416{ font-weight:600; color:#6b5a44; } /* v436 UI37：預期日薪係推導數，降做次要資訊，總片酬先係主數字 */
 /* S3 衣櫃狀態 chip＋未合要求唔拆行 */
 .ward-chip416{ display:inline-block; padding:1px 7px; border-radius:999px; font-size:.68rem; font-weight:800; border:1px solid #a98d4f; background:#fbf4dd; color:#5a4328; }
 .ward-chip416.on{ background:#2e5d3a; border-color:#2e5d3a; color:#f5efdd; }
@@ -8006,8 +8006,8 @@ body.day-res-open .day-row{
 .board-state425{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-size:var(--tx-secondary); color:var(--ink-secondary-paper); line-height:1.4; }
 .board-state425:focus{ outline:2px solid #8a6a2f; outline-offset:2px; }
 .board-state-seg425{ white-space:nowrap; }
-.board-media-tag425{ display:inline-block; padding:2px 8px; border-radius:3px; font-weight:800; color:var(--ink-body-paper); background:#fbf4dd; border:1px dashed #a98d4f; box-shadow:0 1px 2px rgba(60,40,10,.25); white-space:nowrap; }
-.board-clear425{ min-height:44px; padding:6px 10px; font-size:var(--tx-secondary); font-weight:800; color:#8a3028; background:transparent; border:1px solid #8a3028; border-radius:3px; cursor:pointer; }
+.board-media-tag425{ display:inline-block; padding:0; font-weight:700; color:var(--ink-secondary-paper); background:transparent; border:0; box-shadow:none; white-space:nowrap; } /* v436 UI37：媒介改純文字狀態，唔再做紙籤同掣爭層級 */
+.board-clear425{ min-height:44px; padding:0 2px; font-size:var(--tx-secondary); font-weight:700; color:#8a3028; background:transparent; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; } /* v436 UI37：解除篩選降做文字操作（觸控高仍 44px），板頭狀態／規則／操作分層 */
 .board-state-small425{ margin:0 0 8px; }
 /* v426 UI28：板頭收成兩行（總數＋整理／狀態），公式入口移入排序選單；底欄收緊。 */
 .board-head392{ grid-template-areas:"sum ctl" "state state" !important; gap:3px 8px !important; padding-bottom:4px !important; }
@@ -8106,7 +8106,7 @@ body.day-res-open .day-row{
 .awd62-stage{ background:radial-gradient(120% 55% at 50% 0%,#2c2148 0%,#14101f 55%,#0c0913 100%),radial-gradient(90% 30% at 50% 108%,rgba(216,164,65,.16) 0%,rgba(216,164,65,0) 70%) !important; }
 /* T10 GPT 覆核修復：頒獎主提示做膠囊、推介片酬再降、總數行去警示色、購買掣未揀更似停用、選單分隔、速度掣唔拆字、kicker 唔拆詞、標題導語均衡 */
 .awd62-tap{ background:rgba(20,14,8,.72) !important; padding:5px 10px !important; border-radius:999px !important; font-size:13px !important; color:#ffe9b0 !important; }
-.gt-pay404{ font-size:.88rem !important; font-weight:600 !important; color:#6b4a2f !important; }
+.gt-pay404{ font-size:1.05rem !important; font-weight:900 !important; color:#7c1d12 !important; } /* v436 UI37：推介卡總片酬做主數字，同板頭「總片酬最高者置頂」對齊 */
 .board-sum392{ color:#5a4632 !important; border-color:#b39b6d !important; font-weight:700 !important; display:flex !important; flex-wrap:wrap !important; gap:0 10px !important; }
 #modal-btns button.shop-buy396:not(.ready){ filter:grayscale(.7) saturate(.3) !important; opacity:.55 !important; box-shadow:none !important; }
 #v-map .menu button{ border-bottom:1px dashed #c9b183 !important; }
@@ -8128,15 +8128,13 @@ body.day-res-open .day-row{
 /* U3 教學步數指示 */
 .tut-step418{ font-size:.72rem; color:#6f5420; font-weight:800; letter-spacing:.08em; margin-bottom:4px; }
 /* U4 行程入場捲動提示籤（黏底、唔遮掣：pointer-events none） */
-.plan-scroll-hint418{ width:max-content; max-width:88%; margin:0 auto; padding:0 6px; background:transparent; color:#8a7350; border:0; border-radius:0; font-size:12px; font-weight:400; line-height:1.25; pointer-events:none; } /* v419：提示籤版面內置於週格與編輯區之間，入場即見、唔遮內容；v435 UI36：降字重去框，唔再似掣（純提示文字） */
+.plan-scroll-hint418{ width:max-content; max-width:88%; margin:0 auto; padding:0 6px; background:transparent; color:#7a3b12; border:0; border-radius:0; font-size:13px; font-weight:800; letter-spacing:.06em; line-height:1.25; pointer-events:none; } /* v419：提示籤版面內置於週格與編輯區之間，入場即見、唔遮內容；v436 UI37：提示加強（800 字重＋深棕字），頁面唔再似已完結；仍係純文字，唔似掣 */
 #home-pane-plan #plan-scroll-hint418{ order:4 !important; margin:1px auto 2px !important; padding:1px 10px !important; } /* v433 UI34：提示籤放日期行下、週格上入流，入場完整入鏡兼唔遮卡；v435 UI36：邊距收窄慳高度 */
-.board-scrollhint433{ border:0 !important; background:transparent !important; box-shadow:none !important; font-size:12px !important; font-weight:600 !important; color:#7a6248 !important; padding:2px 4px !important; margin:2px 0 4px !important; width:auto !important; max-width:none !important; } /* v434 UI35：通告捲動提示降為輔助文字（去虛線框粗體，唔似掣），板頭瘦身首卡早啲出現 */
 .home:has(#btn-confirm-plan:not(.is-locked)) #home-pane-plan #nb-days .day-row .nm{ padding-right:2px !important; } /* v434 UI35：四欄緊湊格收窄右距，活動名唔再擠出孤字 */
 .home:has(#btn-confirm-plan:not(.is-locked)) #home-pane-plan #nb-days .day-row .nm .plan-main{ font-size:.8rem !important; letter-spacing:0 !important; } /* v434 UI35：四欄格活動名細一級，「街頭表演」成詞入格唔拆行 */
 #home-pane-plan .nb-plan-mode.readonly{ font-size:.9em !important; text-wrap:balance !important; } /* v434 UI35：鎖定整合句均衡折行，唔留孤字尾行 */
 .board-head392 .board-sort392{ display:flex !important; flex-direction:row !important; gap:6px !important; align-items:stretch !important; } /* v434 UI35：解除篩選同排序掣並排，板頭唔再疊高 */
 .plan-scroll-hint418[hidden]{ display:none; }
-.board-scrollhint433{ margin:6px auto 2px; } /* v433 UI34：通告欄捲動籤入流放清單上方，唔遮卡；捲到底由 JS 收起 */
 .prog420-scrollhint{ font-size:12px; padding:3px 10px; background:rgba(251,243,223,.94); margin:4px auto 0; width:fit-content; pointer-events:none; } /* v420：進度抽屜捲動提示放列表下方，唔遮任何文字 */
 #progress-list{ padding-bottom:44px; } /* v420：捲到底嗰陣尾行唔俾提示籤遮住 */
 /* U5 壓力刻度加 0／100 端標 */
@@ -8252,6 +8250,25 @@ body.day-res-open .day-row{
 #loc-sheet.sheet.locpanel118 #loc-acts{ padding-bottom:64px !important; scroll-padding-bottom:66px; }
 #loc-sheet.sheet.locpanel118 #loc-acts.loc-acts-more171::after{ content:none; display:none; }
 /* ===== v429 UI31 完 ===== */
+
+/* ===== v436 UI37：第三十七輪修復（只改呈現） ===== */
+/* 1 印章級別就地說明 */
+.gig-teaser .g-seal-cap436{ position:absolute; top:38px; right:6px; font-size:var(--tx-label); font-weight:800; color:#8a3028; letter-spacing:.02em; text-align:right; pointer-events:none; }
+/* 4 片酬主數字（普通卡總片酬同推介一致做主） */
+.gig-teaser .gt-col424:first-child .gt-val424{ font-weight:900; color:#241a10; }
+/* 6 鎖定詳情工具完整入鏡：日格上下 padding 收 1px＋詳情卡行距收窄（觸控高仍 ≥44px） */
+#nb-days .day-row{ padding:3px 8px !important; }
+#act-list .act-item.on{ line-height:1.32; }
+/* 7 詳情紅印純狀態：ready 態單框唔旋轉，唔似掣 */
+.notice_sheet_frame.cn-paper30v2 .notice_tag_recruiting.cn-stamp30[data-board-state="ready"]{ border:1px solid #b3261e; outline:none; transform:none; font-weight:800; }
+/* 9 導覽主次：子分頁只留紅圈、進度改輔助文字入口 */
+#v-home .home-subtabs .home-tab.on{ box-shadow:none !important; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] .prog389-badge{ background:transparent !important; border:0 !important; box-shadow:none !important; color:#7a6248 !important; font-weight:700 !important; text-decoration:underline dotted; text-underline-offset:4px; }
+/* 10 詳情檔期層級：完成期限＋通告日數主行，其餘次要 */
+.cn-summary .cn-sched425 .cn-sched-main426 .v{ font-weight:900; color:#241a10; }
+.cn-summary .cn-sched425 .cn-sched-sub426 .v{ font-weight:600; color:var(--ink-secondary-paper); }
+.cn-summary .cn-sched425 .cn-kv-weekly .v{ font-weight:600; color:var(--ink-secondary-paper); }
+/* ===== v436 UI37 完 ===== */
 
 </style>
 </head>
@@ -21561,9 +21578,10 @@ function gigBoardTeaserHtml(g, opts){
   const still402 = featured392
     ? `<div class="gt-still402 gt-still403 gt-still404" data-type="${coarse396}"><img class="gt-still403-img" src="assets/story/locs/bg_loc_${(g && g.loc) || "tvb_harbour"}.jpg" alt="" onerror="this.style.display='none'"><span class="gt-still402-sub">${coarse396}${(genre396 && genre396!==coarse396) ? " · " + genre396 : ""}</span></div>`
     : "";
-  /* v435 UI36：刪印章下級別字（「初」印章下再寫「初級」係重複；印章字本身已交代級別，完整級別名喺詳情頁有） */
+  /* v436 UI37：印章下加完整級別名就地說明（新玩家唔使靠一字印章猜級別）；急件印章講明係急件，唔冒充級別 */
+  const sealCap436 = ({ extra:"級別：臨記級", junior:"級別：初級", mid:"級別：中級", senior:"級別：高級", rare:"級別：稀有", urgent:"急件" })[sealKey] || "";
   return `<div class="gig-teaser${featured392 ? " gt-featured" : ""}" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
-    <img class="g-seal" src="${sealSrc}" alt="${badge94.label||sealKey}" onerror="this.style.display='none'"/>
+    <img class="g-seal" src="${sealSrc}" alt="${sealCap436 || badge94.label || sealKey}" onerror="this.style.display='none'"/>${sealCap436?`<span class="g-seal-cap436" aria-hidden="true">${sealCap436}</span>`:""}
     ${still402}
     <div class="gt-title">${work}${featured392 ? `<span class="gt-featured-tag">推介</span>` : ""}</div>
     <div class="gt-row">${genrePills396}${trigPill}${badgeText?`<span class="${badgeCls}">${badgeText}</span>`:""}</div>
@@ -21953,10 +21971,10 @@ function castingNoticeDetailHtml(g){
   const producerLine = gigProducerLineHtml(g);
   const boardState = (st.label==="已殺青" || st.label==="已取消" || st.label==="製作中" || st.label==="已獲聘" || st.label==="拍攝中" || st.label==="待試鏡") ? "" : gigBoardCardState(g);
   const castCopy = phase3CastCopy();
-  const stateLabel = boardState==="locked" ? castCopy.lockedTag : (boardState==="ready" ? castCopy.readyTag : st.label);
+  const stateLabel = boardState==="locked" ? castCopy.lockedTag : (boardState==="ready" ? "符合試鏡資格" : st.label); /* v436 UI37：詳情印章改純狀態措辭，同主掣「報名試鏡」分開讀（板卡 readyTag 不變） */
   const stateSub = boardState==="locked"
     ? gigLockReasonLine(g)
-    : (boardState==="ready" ? castCopy.readySub : "");
+    : ""; /* v436 UI37：ready 態由印章＋達標行交代，唔再重複一句「可報名試鏡」 */
   const statusCls = (st.alt || boardState==="locked") ? "notice_tag_recruiting alt" : "notice_tag_recruiting";
   let starHtml="";
   for(let i=1;i<=5;i++){
@@ -22029,7 +22047,7 @@ function castingNoticeDetailHtml(g){
         return `<span class="gap-no">✗ ${lab} 還差 ${x.gap}（目前 ${x.cur}／要求 ${x.need}）</span>`; /* v434 UI35：要求欄改自然句 */
       }).join("<br>") + `</div>`;
     } else if(boardState==="ready" || (typeof canAudition==="function" && canAudition(g).ok)){
-      sumGaps = `<div class="cn-sum-gaps"><span class="gap-ok">✓ 條件已達標，可報名試鏡</span></div>`;
+      sumGaps = `<div class="cn-sum-gaps"><span class="gap-ok">✓ 條件已達標</span></div>`; /* v436 UI37：達標行只講狀態，行動交主掣 */
     }
   }catch(_e){}
   /* v20a267：傳聞拼合已刪，詳情頁唔出情報行。 */
@@ -22065,9 +22083,9 @@ function castingNoticeDetailHtml(g){
       <div class="cn-lab cn-sec424">檔期</div>
       <div class="cn-sched425">
       ${deadlineRow30v2}
-      <div class="cn-sum-row"><span class="k">通告日數</span><span class="v">${totalLabel}</span></div>
+      <div class="cn-sum-row cn-sched-main426"><span class="k">通告日數</span><span class="v">${totalLabel}</span></div>
       ${ddlRow105}
-      <div class="cn-sum-row cn-sched-wide425"><span class="k">製作檔期</span><span class="v">${period}</span></div>
+      <div class="cn-sum-row cn-sched-wide425 cn-sched-sub426"><span class="k">製作檔期</span><span class="v">${period}</span></div>
       ${releaseRow88}
       ${weeklyRow117}
       </div>
@@ -22555,7 +22573,11 @@ function shootWeekdayLabel(weekdays, gig){
   const verb = gigScheduleVerb(gig);
   const uniq=[...new Set(arr.map(d=>((Number(d)-1)%7+7)%7))];
   if(uniq.length>=7) return verb==="錄音" ? "每日可錄" : "每日可拍";
-  const names = uniq.sort((a,b)=>a-b).map(d=>weekdayName(d));
+  const sorted436 = uniq.sort((a,b)=>a-b);
+  const names = sorted436.map(d=>weekdayName(d));
+  /* v436 UI37：連續日子用「週一至五」短寫，詳情卡唔再逐字列日子撐高版面 */
+  const consec436 = sorted436.length>2 && sorted436.every((d,ix436)=> ix436===0 || d===sorted436[ix436-1]+1);
+  if(consec436) return `逢週${names[0]}至${names[names.length-1]}${verb}`;
   return "逢週"+names.join("、")+verb;
 }
 function effectiveShootDeadlineDays(gig, days){
@@ -22874,7 +22896,7 @@ function freeDays400(){
 }
 function nbDayHint400(i, meta, editable, locked){
   /* v20a400 細改 3：日格 hint 寫明機會成本——訓練格「再 N 堂升 X 級」／到頂「已到三級」；
-     外出日「本週外出機會剩 X 日」（X＝planDraft 入面 scout_* 格數）。可編輯態只寫成本行；
+     外出日「本週已排外出日 X 日」（X＝planDraft 入面 scout_* 格數）。可編輯態只寫成本行；
      唯讀態保留原有 hint 再加成本行；鎖定格維持「拍攝檔期已定」。 */
   try{
     if(locked) return "檔期已定 · 不可改"; /* v425 UI27：緊湊日格縮短鎖定標籤（全句喺編輯摘要可讀），唔再左右裁切 */
@@ -22892,13 +22914,14 @@ function nbDayHint400(i, meta, editable, locked){
   }catch(_e){}
   return editable ? "" : (meta.hint||"");
 }
-/* v423 UI25 A1：本週外出機會總數（planDraft 內 scout_* 格數，計數邏輯同舊版一致）——
+/* v423 UI25 A1：本週已排外出日總數（planDraft 內 scout_* 格數，計數邏輯同舊版一致）——
    出喺週標題日期行尾，唔再冒充單日 hint。 */
 function nbMapTotal400(){
   try{
     if(typeof isMapDay!=="function" || !Array.isArray(planDraft) || planDraft.length!==7) return "";
     const n423 = planDraft.filter(x=> isMapDay(x)).length;
-    return "本週外出機會剩 " + n423 + " 日"; /* v431 UI33：空格令折行唔會剩「・」起行 */
+    /* v436 UI37：講明係已排外出日數，唔再用「剩」令玩家猜係配額用完定唔可改已排活動 */
+    return n423===0 ? "本週未排外出日" : ("本週已排外出日 " + n423 + " 日");
   }catch(_e){ return ""; }
 }
 function nbRangeWithTotal400(){
@@ -23973,7 +23996,7 @@ function workItems(){
     const started426 = (Number(sh.doneDays)||0) > 0;
     items.push({
       id:"shoot:"+sh.id, icon:"🎥", name:sh.title,
-      hint:`${started426 ? "拍攝進行中" : "已排期，尚未開拍"}`+(hud?` · ${hud}`:"")+` · 已完成 ${sh.doneDays||0} 日／共 ${sh.totalDays} 日`+(pend?` · ${pend}`:""),
+      hint:`${started426 ? "拍攝進行中" : "已排期，尚未開拍"}`+(hud?` · ${hud}`:"")+` · 進度 ${sh.doneDays||0}／${sh.totalDays} 日`+(pend?` · ${pend}`:""), /* v436 UI37：進度短寫，詳情卡唔再撐高到工具截半 */
       locked:true
     }); /* v426 UI28：主狀態分開未開拍／進行中，限制先於已完成日數，唔重複「檔期已定」 */
   });
@@ -24258,9 +24281,7 @@ function renderNotebook(){
     const hintHtml = hint ? (locked
       ? `<span class="plan-hint plan-hint-locked425">${String(hint).split("·").map(s=>`<span class="hint-seg414">${s.trim()}</span>`).join("")}</span>`
       : `<span class="plan-hint">${String(hint).split("·").map(s=>`<span class="hint-seg414">${s.trim()}</span>`).join(" ")}</span>`) : ""; /* v433 UI34：段間空格分隔，折行唔再行尾留「・」 */
-    /* v362 UI362：像素貼紙——有對應 fx 片嘅活動用細片做貼紙（真資產 assets/fx/），
-       取代靜態 icon；冇片嘅活動（逛逛／街頭／咖啡店）照舊 icon。 */
-    const stk362 = nbStickerHtml362(nbStickerKind362(planDraft[i]));
+    /* v436 UI37：日格統一用線描圖示——影片縮圖喺 22px 難以辨認，同其餘日格風格不一；fx 片仍喺結果場景播放 */
     /* v425 UI26評級修復：刪「編輯中」小籤——選中狀態已由金框＋編輯摘要講明，同一狀態唔重複講三次 */
     btn.dataset.day424 = String(i); /* v424 UI26：重繪後還原焦點用 */
     /* v424 UI26：日格短名（全名喺編輯摘要＋aria-label 可讀，唔截字唔失資訊）
@@ -24270,7 +24291,7 @@ function renderNotebook(){
     if(locked) short424 = String(short424).replace(/^拍攝[日中]?[:：]/,"").replace(/《([^》]+)》/,"$1");
     const isToday433 = (nbMon105 + i === S.dayIndex); /* v433 UI34：今日格加「今日」小籤，金框（選中）之外再交代邊格係今日 */
     try{ btn.setAttribute("aria-label", `週${weekdayName(i)}${isToday433?"（今日）":""}：${meta.name}`); }catch(_a424){}
-    btn.innerHTML=`<span class="wd">週${weekdayName(i)}${isToday433?`<span class="nb-today433">今日</span>`:""}</span>${stk362||`<span class="ic">${iconHtml112(meta.icon)}</span>`}<span class="nm"><span class="plan-main">${short424}</span>${hintHtml}</span>`;
+    btn.innerHTML=`<span class="wd">週${weekdayName(i)}${isToday433?`<span class="nb-today433">今日</span>`:""}</span><span class="ic">${iconHtml112(meta.icon)}</span><span class="nm"><span class="plan-main">${short424}</span>${hintHtml}</span>`;
     /* v362 UI362：逐行「⧉ 複製」刪走（7 粒 45×21 細目標，同「複製到…」批次功能重疊）；
        複製改行頂部「複製到…」一個入口。openCopyFromDay 函數保留（批次面板仍用）。 */
     btn.onclick=()=>{
@@ -50377,7 +50398,7 @@ function doScout(L){
       /* v20a396 UI396 ②：篩選生效嗰陣，總數行出篩選後數目（顯示 X／總數），唔係成板總數。 */
       const sum392 = filter392==="all"
         ? (ready108.length===shown.length && !locked108.length ? `<span class="bc-seg417">共 ${shown.length} 張 · 全部可報名</span>` : `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`)
-        : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">所顯示通告均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v427 UI29：未達標為 0 時唔列零值統計，板頭先見通告後見工具；v433 UI34：篩選後全可報名板頭交代範圍；v434 UI35：篩選全可報名拆兩段，窄欄折行唔再俾排序掣遮字 */
+        : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v436 UI37：篩選全可報名第二段收短做「均可報名」，總數一行入鏡，板頭瘦身 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
@@ -50386,11 +50407,11 @@ function doScout(L){
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}`
-        : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span>`; /* v434 UI35：解除篩選移去排序掣旁（ctl 區），狀態行唔再多佔一行 */
+        : `${priority426}<span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`; /* v436 UI37：解除篩選跟媒介狀態同行做文字操作，總數行唔再俾兩個掣擠到折行 */
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
         + `<div class="board-state425" data-board-state425 tabindex="-1">${state425}</div>`
-        + `<div class="board-ctl397"><div class="board-sort392">${filter392!=="all"?`<button type="button" class="board-clear425" data-clear-filter425>解除篩選</button>`:""}<button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button></div></div></div>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示；v429 UI31：選單移出板頭做入流面板，唔再浮層遮板頭同首卡；v434 UI35：解除篩選同排序掣同列，板頭省一行 */
+        + `<div class="board-ctl397"><div class="board-sort392"><button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button></div></div></div>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示；v429 UI31：選單移出板頭做入流面板，唔再浮層遮板頭同首卡 */
         + `<div class="board-menu397 board-menu429" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
         + `<div class="board-sortrow429">` + ["exp","pay","chance"].map(k=>`<button type="button" class="board-chip392${_boardSort392===k?" on":""}" data-sort392="${k}" aria-pressed="${_boardSort392===k}">${k==="exp"?"預期日薪":(k==="pay"?"總片酬":"成功率")}</button>`).join("") + `</div>` /* v429 UI31：排序選項同列，選單面板收高 */
@@ -50434,21 +50455,7 @@ function doScout(L){
   modal(`<h3>通告欄 · ${L.name}</h3>${body}`,[
     {label:"返回地點",role:"g",on:reopenLoc}
   ], { onDismiss: reopenLoc, keepSheetContent: true, boardTall: true });
-  /* v433 UI34：通告欄捲動提示籤——放喺清單上方入流（唔黏底遮卡），未到底就講明下面仲有通告；捲到底自動收起 */
-  try{
-    const sc433=document.getElementById("modal-inner"); const list433=sc433 ? sc433.querySelector(".gig-board-list") : null;
-    if(sc433 && list433 && !sc433.querySelector(".board-scrollhint433")){
-      const hint433=document.createElement("p");
-      hint433.className="plan-scroll-hint418 board-scrollhint433";
-      hint433.textContent="向下捲動查看更多通告 ↓";
-      hint433.hidden=true;
-      list433.parentNode.insertBefore(hint433, list433);
-      const upd433=()=>{ hint433.hidden = !(sc433.scrollHeight - sc433.scrollTop - sc433.clientHeight > 24); };
-      sc433.addEventListener("scroll", upd433, {passive:true});
-      requestAnimationFrame(upd433);
-      setTimeout(upd433, 350);
-    }
-  }catch(_bh433){}
+  /* v436 UI37：通告欄捲動提示籤已刪——清單底部半張卡露出本身交代可以捲動，提示同版面重複；首卡提早入鏡 */
   document.getElementById("modal-inner").querySelectorAll(".gig-teaser").forEach(card=>{
     const open=()=>{
       const gid=card.dataset.gid;

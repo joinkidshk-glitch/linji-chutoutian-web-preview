@@ -29,12 +29,12 @@ ok('B1：對話盒底 padding 收 9px（掣底同主線一樣離 viewport 底 9p
    'padding:12px 14px calc(9px + env(safe-area-inset-bottom));color:#2a2118;' in src)
 
 # --- B2＋D1：手帳確認掣唔變形＋鎖定印章唔再係掣 ---
-ok('B2：鎖定印章 flex:1 佔滿 bar、52px 高（同未確認掣同一幾何）',
-   '#nb-actions #btn-confirm-plan.is-locked{ flex:1 1 auto; width:auto; height:44px;' in src
-   and '#nb-actions #btn-confirm-plan.is-locked{ flex:0 0 auto; width:fit-content;' not in src)
-ok('B2：印章縮細降重（v435 UI36：19px、2px double 紅框、斜 -4.5°、.22em）',
-   'font-size:19px' in src and 'border:2px double #c0452c !important' in src
-   and 'rotate(-4.5deg)' in src and 'letter-spacing:.22em' in src)
+ok('B2：鎖定印章右下小印（v436 UI37：148×38，唔再全寬）',
+   '#nb-actions #btn-confirm-plan.is-locked{ flex:0 0 auto; width:148px; height:38px;' in src
+   and '#nb-actions:has(#btn-confirm-plan.is-locked){ background:#f5eddc; border-top:1px solid #cbb98d; justify-content:flex-end; }' in src)
+ok('B2：印章降重（v436 UI37：16px、1.5px 單框、斜 -2.5°、.18em）',
+   'font-size:16px' in src and 'border:1.5px solid #c0452c !important' in src
+   and 'rotate(-2.5deg)' in src and 'letter-spacing:.18em' in src)
 ok('B2：「還原」鎖定態唔消失（永遠 inline-block＋disabled 灰態）',
    'resetBtn.style.display = "inline-block"' in src
    and '#nb-tools397-menu #btn-reset-plan:disabled{ opacity:.35; cursor:not-allowed; }' in src
