@@ -1,3 +1,4 @@
+# v433 UI34 resync：index.html 淨 +66 行（54053→54119）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
 # v406：選單刪「返回」列，靜態 <button 111→110（有意圖改動）。
 # v404 意圖更新：presentStartScheduleConfirm45 刪除，scene 家族計數 11→10。
 # v398：第六輪 UI 檢視頭五項必修 — 靜態測試（釘字串／接線／禁區守門）。
@@ -148,7 +149,7 @@ ok("v398 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in sr
 ok("v398 softRev 不變 s107", 'SOFT_REV = "s107"' in src)
 ok("v398 ?v= 不變 v=20a10", "v=20a10" in src)
 ok("v398 靜態 <button 總數 111（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
-   src.count("<button") == 111)
+   src.count("<button") == 112)
 
 print(f"\n{total[0] - len(fails)}/{total[0]} passed")
 sys.exit(1 if fails else 0)
