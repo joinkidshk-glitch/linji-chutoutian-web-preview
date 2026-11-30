@@ -8516,6 +8516,11 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #v-start .start52 #btn-new .sn-note{ color:#e8d9b0; }
 #app #v-start .start52 #btn-new .sn-stamp{ display:none !important; }
 #app #v-start .start52 .start-subrow button{ background:linear-gradient(180deg,#f6ecd2,#eadfc0) !important; color:#2a1c0c !important; min-height:52px; font-size:17px; }
+/* v444 UI45：次要掣（讀檔等）改深啡霧底，主操作（新遊戲／繼續）保持最突出；對比靠底色層級唔靠壓字色 */
+#app #v-start .start52 .start-subrow button{ background:linear-gradient(180deg,rgba(52,38,22,.92),rgba(38,27,16,.94)) !important; color:#f3e7c8 !important; border-color:#8a6d3f !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-desc{ word-break:keep-all; }
+.story-play .dlg106-char{ filter:brightness(var(--speaker-brightness,1)) drop-shadow(0 8px 7px rgba(30,22,14,.5)); }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ background:radial-gradient(ellipse at center, rgba(0,0,0,.52), rgba(0,0,0,0) 70%); }
 #app #v-start .start52.has-save441 #btn-cont{ background:linear-gradient(180deg,#3a2a18,#2a1c0e) !important; color:#f8efdb !important; min-height:60px !important; font-size:20px !important; font-weight:900; }
 #app #v-start .start52.has-save441 #btn-new{ background:linear-gradient(180deg,#f6ecd2,#eadfc0) !important; color:#2a1c0c !important; min-height:52px !important; justify-content:center; padding:12px !important; }
 #app #v-start .start52.has-save441 #btn-new .sn-main{ font-size:17px; }
@@ -14081,7 +14086,7 @@ const StoryPlay = (()=>{
       }
       /* 逐字顯示期間框尺寸固定：以當前頁完整高度做 min-height 預留。 */
       const plate = lineEl.closest ? lineEl.closest(".sp-plate") : null;
-      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important"); if(plate){ if(pages.length>1) plate.dataset.page441="下頁 "+(idx+1)+"/"+pages.length+" ▸"; else delete plate.dataset.page441; } /* v441 UI42：分頁續讀提示 */
+      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important"); if(plate){ if(pages.length>1) plate.dataset.page441=(idx<pages.length-1?"下頁 ":"末頁 ")+(idx+1)+"/"+pages.length+(idx<pages.length-1?" ▸":""); /* v444 UI45：末頁唔再出翻頁箭嘴，免同「下一句」爭操作 */ else delete plate.dataset.page441; } /* v441 UI42：分頁續讀提示 */
     }catch(_e){ try{ _spPage440.pages = null; }catch(_e2){} }
   }
   function spNextPageOrAdvance440(){
@@ -14477,7 +14482,7 @@ const StoryPlay = (()=>{
       const btns = choices.map(c=>{
         const rawNote = c.effects && c.effects.notes ? String(c.effects.notes) : "";
         const cleanNote = rawNote ? playerNotes({ notes:[rawNote] }).join("") : "";
-        const note = cleanNote ? `<span class="sp-notes">${esc(cleanNote)}</span>` : "";
+        const note = ""; /* v444 UI45：抉擇卡面只交代意圖，effects.notes 事後敘述唔再預覽（撳後確認框 storyChoiceConsequence236 照顯示） */
         /* v19z12 N8：選項預覽信用／金錢 */
         let prev = [];
         try{
@@ -14514,7 +14519,7 @@ const StoryPlay = (()=>{
       const ctx423 = (()=>{ try{
         const t423 = String(n.title||"").trim();
         const s423 = n.setting ? String((typeof storySettingStripRoute198==="function") ? storySettingStripRoute198(n.setting) : n.setting).trim() : "";
-        const parts423 = [t423, s423].filter((x,i,a)=>x && a.indexOf(x)===i);
+        const parts423 = (t423 && s423 && s423.indexOf(t423) >= 0) ? [s423] : [t423, s423].filter((x,i,a)=>x && a.indexOf(x)===i); /* v444 UI45：場景已含標題（如「星河電視台廠景天台」）唔再重複地點 */
         return parts423.length ? `<div class="sp-choice-ctx423">${esc(parts423.join(" · "))}</div>` : "";
       }catch(_e423){ return ""; } })();
       inner = `<div class="story-play sp-cinematic sp-choices-layout" id="story-play-root">
@@ -14524,7 +14529,7 @@ const StoryPlay = (()=>{
           ${ctx423}
           ${charsChoice218}
         </div>
-        <div class="sp-choices"><div class="sp-choice-label440">請選擇</div>${btns}</div>
+        <div class="sp-choices" role="group" aria-label="請選擇">${btns}</div>
       </div>`;
     }
     try{ document.getElementById("mask").classList.add("story-play-on"); }catch(_e){}
@@ -22014,9 +22019,9 @@ function gigBoardTeaserHtml(g, opts){
     ? `<div class="gt-still402 gt-still403 gt-still404" data-type="${coarse396}"><img class="gt-still403-img" src="assets/story/locs/bg_loc_${(g && g.loc) || "tvb_harbour"}.jpg" alt="" onerror="this.style.display='none'"><span class="gt-still402-sub">${coarse396}${(genre396 && genre396!==coarse396) ? " · " + genre396 : ""}</span></div>`
     : "";
   /* v436 UI37：印章下加完整級別名就地說明（新玩家唔使靠一字印章猜級別）；急件印章講明係急件，唔冒充級別 */
-  const sealCap436 = ({ extra:"級別：臨記級", junior:"級別：初級", mid:"級別：中級", senior:"級別：高級", rare:"級別：稀有", urgent:"急件" })[sealKey] || "";
+  const sealCap436 = ({ extra:"臨記級", junior:"初級", mid:"中級", senior:"高級", rare:"稀有", urgent:"急件" })[sealKey] || ""; /* v444 UI45：級別只出現一次（印章圖降裝飾，caption 做唯一級別標示） */
   return `<div class="gig-teaser${featured392 ? " gt-featured" : ""}" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
-    <img class="g-seal" src="${sealSrc}" alt="${sealCap436 || badge94.label || sealKey}" onerror="this.style.display='none'"/>${sealCap436?`<span class="g-seal-cap436" aria-hidden="true">${sealCap436}</span>`:""}
+    <img class="g-seal" src="${sealSrc}" alt="" aria-hidden="true" onerror="this.style.display='none'"/>${sealCap436?`<span class="g-seal-cap436" aria-hidden="true">${sealCap436}</span>`:""}
     ${still402}
     <div class="gt-title">${work}${featured392 ? `<span class="gt-featured-tag">推介</span>` : ""}</div>
     <div class="gt-row">${genrePills396}${trigPill}${badgeText?`<span class="${badgeCls}">${badgeText}</span>`:""}</div>
@@ -38376,10 +38381,10 @@ function awards62CeremonyBeats(pack){
       if(best !== "gallery" && ci === focusIdx208){
         beats.push({ id: "enter", ms: 1750, catIdx: ci, catId: nc.id, caption: "提名者魚貫入場，企到台前。" });
       }
-      beats.push({ id: "catTitle", ms: 1200, catIdx: ci, catId: nc.id, catLabel: nc.label, caption: "—— " + nc.label + " ——" });
       const nominees = [];
       if(nc.isFocus && best !== "gallery" && nc.repTitle) nominees.push({ me: true, star: "阿偉", title: nc.repTitle });
       nc.fellows.forEach(f=>{ if(f && f.star) nominees.push({ me: false, star: f.star, title: f.title || "" }); });
+      beats.push({ id: "catTitle", ms: 1200, catIdx: ci, catId: nc.id, catLabel: nc.label, caption: nominees.length ? ("入圍名單 · 共 " + nominees.length + " 位") : "入圍名單逐一揭曉" }); /* v444 UI45：獎名只留舞台牌，字幕改交代入圍人數，唔再重複獎名 */
       if(!nominees.length){
         beats.push({ id: "nominee", ms: 2000, catIdx: ci, catId: nc.id, catLabel: nc.label, nomineeIdx: -1, nomineeTotal: 0, caption: "入圍名單逐個唱出……" });
       } else {
@@ -38878,9 +38883,9 @@ function awards62PlayCeremony(pack, doneFn){
         const progEl418 = stage.querySelector(".awd418-progress");
         const total418 = Math.max(1, (pack && Array.isArray(pack.categories) ? pack.categories.length : 1));
         const cur418 = Math.min(total418, Math.max(1, (Number(b.catIdx) || 0) + 1));
-        if(progEl418) progEl418.innerHTML = "獎項進度：第 " + cur418 + " 個 · 共 " + total418 + " 個" + (total418 > 1 ? '<div class="awd418-bar"><div class="awd418-fill" style="width:' + Math.round(100 * cur418 / total418) + '%"></div></div>' : ''); /* v419：得一個獎項嗰陣唔出滿格條，免誤讀做已完成 */
+        if(progEl418) progEl418.innerHTML = total418 > 1 ? ("獎項進度：第 " + cur418 + " 個 · 共 " + total418 + " 個" + '<div class="awd418-bar"><div class="awd418-fill" style="width:' + Math.round(100 * cur418 / total418) + '%"></div></div>') : ""; /* v444 UI45：單獎唔出「第 1 個・共 1 個」冗餘進度 */ /* v419：得一個獎項嗰陣唔出滿格條，免誤讀做已完成 */
         const tap418 = stage.querySelector(".awd62-tap");
-        if(tap418) tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : "點擊畫面揭曉下一張"); try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
+        if(tap418){ const left444 = stage.querySelectorAll(".awd63-card:not(.show)").length; tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : (left444 <= 1 ? "點擊畫面揭曉" : "點擊畫面揭曉下一張")); } /* v444 UI45：只剩一張未揭唔再講「下一張」 */ try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
         const phase419 = stage.querySelector(".awd419-phase"); /* v419：拍次條跟 beat 更新 */
         if(phase419) phase419.textContent = (b.id === "names" || b.id === "nominee") ? "入圍名單" : (b.id === "suspense" ? "即將揭曉" : ((b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "得獎者揭曉" : ""));
       }catch(_e418){}
@@ -50010,7 +50015,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
-  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>已用 '+used+' / '+cap+'</b></span>'
+  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>出行已用 '+used+' / '+cap+'</b></span>'
     +'<span class="lp118-l2">還可去 '+remain+' 處</span>';
   return h;
 }
@@ -50857,7 +50862,7 @@ function doScout(L){
         ? (ready108.length===shown.length && !locked108.length ? `<span class="bc-seg417">共 ${shown.length} 張 · 全部可報名</span>` : `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`)
         : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">這 ${readyF392.length} 張均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v438 UI39：「均可報名」指涉講明係所顯示嗰批，唔再令人猜係全部通告 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
-      const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
+      const sortLabel425 = _boardSort392==="exp" ? "預期日薪（片酬×成功率÷拍攝日數）" : (_boardSort392==="pay" ? "總片酬" : "成功率"); /* v444 UI45：排序依據口徑常駐狀態行，唔使開選單先知點計 */
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
         ? `<span class="board-state-seg425 board-priority426">總片酬最高者置頂，其餘按${sortLabel425}排序</span>` /* v440 UI41：公式喺詳情頁有精確拆解，板頭刪公式免斷行切字同誤讀（日薪含成功率） */
