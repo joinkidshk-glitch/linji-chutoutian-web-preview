@@ -111,7 +111,7 @@ const ICON_CASES = [
   ['試鏡入口：《夜班廠景》', '', 'icon_clapper.png'],
   ['報名：旁聽對戲／綵排', 'act-priority', 'icon_fitness.png'],
   ['進行演技訓練', 'act-priority', 'icon_fitness.png'],
-  ['休息室休息', 'act-priority', 'icon_sleep.png'],
+  ['休息室', 'act-priority', 'icon_sleep.png'],
   ['買禮物', 'act-priority', 'icon_gift.png'],
   ['身體檢查', '', 'icon_hospital.png'],
   ['醫院有咩用？', '', 'icon_book.png'],

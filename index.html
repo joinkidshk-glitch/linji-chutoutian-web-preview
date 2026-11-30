@@ -8612,6 +8612,43 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 .ending375-sheet p{ line-height:1.65; margin:8px 0; font-weight:500; }
 .ending375-sheet .e375-grp{ margin-top:14px; }
 /* ===== v441 UI42 完 ===== */
+/* ===== v446 UI47：通告欄卡距截位＋地點面板交接＋典禮問號＋抉擇盤收邊 ===== */
+/* 1 通告欄：卡距統一 8px（list gap，卡唔再自帶外距）、卡面收緊、底欄截位完整 */
+#mask.board-tall392 .gig-board-list{ gap:8px; padding-bottom:28px !important; }
+#mask.board-tall392 .gig-teaser{ margin-bottom:0 !important; padding:8px 12px !important; }
+#mask.board-tall392 .gig-teaser:last-child{ scroll-snap-align:end; }
+#mask.board-tall392 .gig-teaser .gt-title{ font-size:15px; line-height:1.25; margin:0 0 3px !important; }
+#mask.board-tall392 .gig-teaser .gt-row{ margin:0 0 3px; gap:4px; }
+#mask.board-tall392 .gig-teaser:not(.gt-featured){ display:grid; grid-template-columns:minmax(0,1fr) auto 72px; grid-template-areas:"title pill seal" "meta meta meta"; column-gap:6px; }
+#mask.board-tall392 .gig-teaser:not(.gt-featured) .gt-title{ grid-area:title; padding-right:0; margin:0 !important; align-self:start; }
+#mask.board-tall392 .gig-teaser:not(.gt-featured) .gt-row{ grid-area:pill; margin:0; align-self:start; justify-content:flex-end; max-width:118px; }
+#mask.board-tall392 .gig-teaser:not(.gt-featured) > .gt-meta{ grid-area:meta; min-width:0; }
+#mask.board-tall392 .gig-teaser:not(.gt-featured) > .gold{ grid-column:1 / -1; }
+#mask.board-tall392 .board-head392{ grid-template-areas:"sum ctl" "state state" "ddl ddl" !important; }
+#mask.board-tall392 .board-ddl446{ grid-area:ddl; justify-self:start; font-size:12px; color:#6b5636; margin-top:1px; }
+#mask.board-tall392 .gig-teaser .gt-pill, #mask.board-tall392 .gig-teaser .notice_tag_type, #mask.board-tall392 .gig-teaser .notice_tag_genre{ padding:1px 6px; font-size:11px; }
+#mask.board-tall392 .gig-teaser .gt-band424{ margin-top:4px; }
+#mask.board-tall392 .gig-teaser .gt-lab424{ font-size:11px; line-height:1.2; align-self:flex-start; }
+#mask.board-tall392 .gig-teaser .gt-val424{ font-size:13px; line-height:1.22; }
+#mask.board-tall392 .gig-teaser .gt-meta-line{ margin-top:3px; font-size:12px; }
+#mask.board-tall392 .modal h3{ height:44px; box-sizing:border-box; display:flex; align-items:center; padding:0 2px; margin:0; }
+#mask.board-tall392 .board-head392{ top:44px !important; padding:4px 2px !important; margin-bottom:6px !important; box-shadow:0 -8px 0 var(--paper); }
+#mask.board-tall392 .board-lead{ margin:2px 2px 4px; font-size:13px; }
+#mask.board-tall392 #modal-btns{ padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); }
+#mask.board-tall392 #modal-btns button{ min-height:44px; border-width:1px; font-size:15px; font-weight:600; box-shadow:none; }
+/* 2 地點面板：NPC 腳部喺面板頂邊前漸隱、巧遇紀錄深色底襯 */
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner img{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--npc-tuck443,28px) - 26px),transparent calc(100% - var(--npc-tuck443,28px) - 2px)); mask-image:linear-gradient(180deg,#000 calc(100% - var(--npc-tuck443,28px) - 26px),transparent calc(100% - var(--npc-tuck443,28px) - 2px)); }
+#app #loc-sheet.sheet.locpanel118 .enc446{ display:inline-block; white-space:nowrap; font-size:12px; background:rgba(24,17,9,.82); border:1px solid rgba(201,168,106,.55); border-radius:6px; padding:6px 9px; color:#f8f1de; text-shadow:none; }
+/* 3 典禮：問號提亮、頂部數值條降重、提示移近卡牌、跳過再降重 */
+.awd63-card:not(.show)::before{ color:#FFE4A3; font-size:52px; background:linear-gradient(180deg,#2c2140,#241A34); text-shadow:0 0 12px rgba(255,209,117,.35); }
+.awd181-strip{ background:#3A303D; border:1px solid #8A7450; height:6.4%; }
+.awd181-strip .lab{ color:#d8c9a3; }
+.awd181-strip .num{ background:transparent; border:0; color:#F6E7C8; }
+.awd62-frame > .awd62-tap{ position:static; text-align:center; margin:8px auto 0; background:transparent !important; padding:0 !important; color:#F6E7C8 !important; font-size:15px !important; font-weight:600; }
+.awd62-skip{ background:transparent !important; border:0 !important; color:#cbbfa5 !important; font-weight:500 !important; }
+/* 4 抉擇：選項盤去外框、掣只留一圈描邊 */
+.story-play.sp-choices-layout .sp-choices{ background:linear-gradient(180deg,transparent,#f3e8cc 18px); border:0; box-shadow:none; border-radius:0; }
+#mask.story-play-on .story-play.sp-choices-layout .sp-choice{ box-shadow:0 1px 2px rgba(54,39,18,.10); border:1px solid rgba(146,110,44,.35); border-radius:8px; }
 </style>
 </head>
 <body>
@@ -18532,7 +18569,7 @@ function train71PickerHtml(ctx){
       + '</div>';
   } else if(stat === "stress"){
     h += '<div class="guide68-row"><div class="guide68-cname">壓力靠休息減</div>'
-      + '<div class="guide68-meta">全日休息一日，壓力清空歸零（在行程排「休息」）；各大片場／電視台／唱片公司／廣告公司的「休息室休息」也可減壓。過度操勞會病倒，病倒期間行程作廢——壓力高時應休息。</div></div>';
+      + '<div class="guide68-meta">全日休息一日，壓力清空歸零（在行程排「休息」）；各大片場／電視台／唱片公司／廣告公司的「休息室」也可減壓。過度操勞會病倒，病倒期間行程作廢——壓力高時應休息。</div></div>';
   } else {
     const split = book70SplitForStat(stat);
     /* v20a73 三分流：已報名出卡／細行；未報名出純文字句；未開放成課隱藏。 */
@@ -18686,7 +18723,7 @@ function ux68ClassifyAct(btn){
   if(title.indexOf("暫未能報") === 0) return { group:"work", locked:true, title };
   if(title.indexOf("報名：") === 0 || (title.indexOf("進行") === 0 && title.indexOf("訓練") >= 0))
     return { group:"train", locked, title };
-  if(title === "休息室休息" || title === "買禮物" || title.indexOf("小賣") === 0) return { group:"rest", locked, title };
+  if(title === "休息室" || title === "休息室休息" || title === "買禮物" || title.indexOf("小賣") === 0) return { group:"rest", locked, title };
   if(locked && title.indexOf("：") >= 0) return { group:"work", locked, title };
   return { group:"rest", locked, title };
 }
@@ -21930,7 +21967,7 @@ function gigReqSummary424(g){
   }catch(_e){ return {text:"", html:"", locked:false}; }
 }
 /* v424 UI26：短卡檔期摘要——只用現有資料可支持嘅排期（日數／逢週幾／截止／獲聘後期限），唔虛構日期。 */
-function gigSchedSummary424(g){
+function gigSchedSummary424(g, hideDdl446){
   try{
     const parts=[];
     const verb=(typeof gigScheduleVerb==="function")?gigScheduleVerb(g):"拍攝";
@@ -21939,7 +21976,7 @@ function gigSchedSummary424(g){
     if(daysN!=null) parts.push(`${verb}約${daysN}日`);
     try{ const hint424=(typeof gigCastingWeekdayHint==="function")?gigCastingWeekdayHint(g):""; const lab=hint424?(hint424+verb):shootWeekdayLabel(effectiveShootWeekdays(g), g); if(lab) parts.push(lab); }catch(_e){} /* v424 UI26：連續日用「逢週一至五」短寫，窄欄唔逐字折 */
     try{ const at=gigApplyDeadlineText(g); if(at) parts.push(at); }catch(_e){}
-    try{ const ddl=effectiveShootDeadlineDays(g, effectiveShootDays(g)); if(ddl) parts.push(`聘後${ddl}日內完成`); }catch(_e){} /* v425：短寫令完整詞組入欄唔拆 */
+    try{ const ddl=effectiveShootDeadlineDays(g, effectiveShootDays(g)); if(ddl && !hideDdl446) parts.push(`獲聘後${ddl}日內完成`); }catch(_e){} /* v446 UI47：「聘後」改「獲聘後」較自然；全板同一期限時改板頭共用註記，卡面唔重複 */
     /* v425 UI26評級修復：檔期逐段一行，完整詞組唔拆（「拍攝約4日」唔再斷「日」） */
     return parts.map(s=>`<span class="gt-seg425">${s}</span>`).join("");
   }catch(_e){ return ""; }
@@ -21985,7 +22022,7 @@ function gigBoardTeaserHtml(g, opts){
     const expHtml424 = (boardState==="ready" && sortIsExp396 && exp396!=null && exp396>0)
       ? `<span class="gt-exp416">預期日薪 $${Math.round(exp396)}</span>` : "";
     const req424 = gigReqSummary424(g);
-    const sched424 = gigSchedSummary424(g);
+    const sched424 = gigSchedSummary424(g, !!(opts && opts.hideDdl446));
     let supp424 = "";
     if(boardState==="ready"){
       try{ if(typeof chance==="function") supp424 = `成功率約 ${Math.round(chance(g)*100)}%`; }catch(_e){} /* v20a398 UI398-4：成功率加「約」 */
@@ -30979,13 +31016,13 @@ const COMMIT48_NODES = {
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，呢行入面嗰種「見到又扮見唔到」就完；企喺度，嗰一步就可能永遠都行唔到。）" }
     ],
     choices:[
-      { id:"CMT_hiu_a", label:"行前一步：同佢講明，以後唔止係同事",
+      { id:"CMT_hiu_a", label:"向她表明，希望兩人的關係不只於同事",
         effects:{ flags:["flag_hiu_commit"], notes:"你向曉晴表明了心意。天台的風很大，但那句話，兩個人都聽得清清楚楚。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"……好。咁以後殺青，你唔准自己一個走——等埋我。" },
           { speakerId:"", speaker:"", kind:"system", text:"落天台嗰陣，佢行喺你側邊，冇再避開人哋嘅眼光。" }
         ] },
-      { id:"CMT_hiu_b", label:"再諗下：先唔答，等自己諗清楚先",
+      { id:"CMT_hiu_b", label:"暫不回答，先想清楚再作決定",
         effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
@@ -31006,13 +31043,13 @@ const COMMIT48_NODES = {
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"（成個故事，好似由呢間茶餐廳開始。而家嗰杯奶茶就喺我面前——飲唔飲，係我嘅事。）" }
     ],
     choices:[
-      { id:"CMT_choi_a", label:"行前一步：拎起嗰杯奶茶，同佢講明",
+      { id:"CMT_choi_a", label:"拿起那杯奶茶，向她表明心意",
         effects:{ flags:["flag_choi_commit"], notes:"你拎起嗰杯奶茶。采兒笑到眼濕濕——佢支筆寫過咁多人，嗰晚，佢咩都冇寫低。" },
         resultBeats:[
           { speakerId:"chow_choiyi", speaker:"周采兒", kind:"npc", text:"好。咁以後你啲新聞，我唔獨家喇——我淨係獨家你個人。" },
           { speakerId:"", speaker:"", kind:"system", text:"茶餐廳打烊嗰陣，伙記冇催佢哋。嗰兩隻杯，最後一齊洗。" }
         ] },
-      { id:"CMT_choi_b", label:"再諗下：杯茶，留返下次先飲",
+      { id:"CMT_choi_b", label:"暫不回答，這杯茶留待下次再喝",
         effects:{ notes:"你冇拎起嗰杯茶。采兒點下頭，將嗰杯奶茶推返去水吧嗰邊——記住數都冇，笑笑口，好似咩都冇發生過。" },
         resultBeats:[
           { speakerId:"chow_choiyi", speaker:"周采兒", kind:"npc", text:"得，唔急。記者最叻等消息——等你嗰個答案，我等得起。" },
@@ -32141,13 +32178,13 @@ COMMIT48_NODES.CMT_lan_commit = {
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「場記阿藍」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
-    { id:"CMT_lan_a", label:"行前一步：同佢講明，以後唔止係拍檔",
+    { id:"CMT_lan_a", label:"向她表明，希望兩人的關係不只於拍檔",
       effects:{ flags:["flag_lan_commit"], notes:"你同若曦講明咗。佢第一次唔係叫你埋位，而係同你講：「你今日唔使等我嗌，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_lan_b", label:"再諗下：先唔答，等自己諗清楚先",
+    { id:"CMT_lan_b", label:"暫不回答，先想清楚再作決定",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
@@ -32168,13 +32205,13 @@ COMMIT48_NODES.CMT_xu_commit = {
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「廣告公司嗰個徐小姐」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
-    { id:"CMT_xu_a", label:"行前一步：同佢講明，以後唔止係合作關係",
+    { id:"CMT_xu_a", label:"向她表明，希望兩人的關係不只於合作",
       effects:{ flags:["flag_xu_commit"], notes:"你同寶珊講明咗。佢第一次唔係同你講數，而係同你講：「你今日唔使扮客，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_xu_b", label:"再諗下：先唔答，等自己諗清楚先",
+    { id:"CMT_xu_b", label:"暫不回答，先想清楚再作決定",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等客、等開會、等人諗清楚。" },
@@ -32195,13 +32232,13 @@ COMMIT48_NODES.CMT_yip_commit = {
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「選美嗰個葉敏芝」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
-    { id:"CMT_yip_a", label:"行前一步：同佢講明，以後都企佢嗰邊",
+    { id:"CMT_yip_a", label:"向她表明，以後都會站在她那邊",
       effects:{ flags:["flag_yip_commit"], notes:"你同敏芝講明咗。佢第一次唔係扮唔在乎，而係同你講：「你今日唔使擋記者，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_yip_b", label:"再諗下：先唔答，等自己諗清楚先",
+    { id:"CMT_yip_b", label:"暫不回答，先想清楚再作決定",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
@@ -32222,13 +32259,13 @@ COMMIT48_NODES.CMT_so_commit = {
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「玉女蘇芷茵」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
-    { id:"CMT_so_a", label:"行前一步：同佢講明，以後唔止係識咗咁簡單",
+    { id:"CMT_so_a", label:"向她表明，希望兩人的關係不只於相識",
       effects:{ flags:["flag_so_commit"], notes:"你同芷茵講明咗。佢第一次唔係笑住做玉女，而係同你講：「你今日唔使擋鏡頭，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_so_b", label:"再諗下：先唔答，等自己諗清楚先",
+    { id:"CMT_so_b", label:"暫不回答，先想清楚再作決定",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等出碟、等人諗清楚。" },
@@ -38898,7 +38935,7 @@ function awards62PlayCeremony(pack, doneFn){
         const cur418 = Math.min(total418, Math.max(1, (Number(b.catIdx) || 0) + 1));
         if(progEl418) progEl418.innerHTML = total418 > 1 ? ("獎項進度：第 " + cur418 + " 個 · 共 " + total418 + " 個" + '<div class="awd418-bar"><div class="awd418-fill" style="width:' + Math.round(100 * cur418 / total418) + '%"></div></div>') : ""; /* v444 UI45：單獎唔出「第 1 個・共 1 個」冗餘進度 */ /* v419：得一個獎項嗰陣唔出滿格條，免誤讀做已完成 */
         const tap418 = stage.querySelector(".awd62-tap");
-        if(tap418){ const left444 = stage.querySelectorAll(".awd63-card:not(.show)").length; tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : (left444 <= 1 ? "點擊畫面揭曉" : "點擊畫面揭曉下一張")); } /* v444 UI45：只剩一張未揭唔再講「下一張」 */ try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
+        if(tap418){ const left444 = stage.querySelectorAll(".awd63-card:not(.show)").length; tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : (left444 <= 1 ? "點擊畫面揭曉" : "點擊畫面揭曉下一張")); try{ const cards446=stage.querySelector(".awd63-cards"); if(cards446 && tap418.parentNode && tap418.parentNode.classList.contains("awd62-canvaswrap")) cards446.after(tap418); }catch(_e446){} } /* v444 UI45：只剩一張未揭唔再講「下一張」；v446 UI47：提示移去卡牌正下方，唔再同卡牌分隔 */ try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
         const phase419 = stage.querySelector(".awd419-phase"); /* v419：拍次條跟 beat 更新 */
         if(phase419) phase419.textContent = (b.id === "names" || b.id === "nominee") ? "入圍名單" : (b.id === "suspense" ? "即將揭曉" : ((b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "得獎者揭曉" : ""));
       }catch(_e418){}
@@ -49432,7 +49469,18 @@ function openLoc(id, opts){
       S.flags = S.flags || {}; S.flags.seenLocWhoHint26 = true;
     }
   }
-  document.getElementById("loc-who").textContent = who;
+  /* v446 UI47：巧遇紀錄加深色底襯，同窗框牆線分開、唔同 NPC 名牌爭視線；紀錄原文不變 */
+  try{
+    const whoEl446=document.getElementById("loc-who");
+    const recAt446=who.indexOf("巧遇紀錄：");
+    if(recAt446>=0){
+      const esc446=(s)=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const recEnd446=who.indexOf("\n", recAt446);
+      const rec446=recEnd446>=0 ? who.slice(recAt446,recEnd446) : who.slice(recAt446);
+      const rest446=recEnd446>=0 ? who.slice(recEnd446) : "";
+      whoEl446.innerHTML=esc446(who.slice(0,recAt446))+'<span class="enc446">'+esc446(rec446)+'</span>'+esc446(rest446);
+    } else whoEl446.textContent = who;
+  }catch(_e446){ document.getElementById("loc-who").textContent = who; }
   try{
     const titleEl=document.getElementById("loc-title");
     if(titleEl && !L){ /* noop */ }
@@ -49652,7 +49700,7 @@ function openLoc(id, opts){
       if(isRomLoc384 && present384){
         const note384 = document.createElement("div");
         note384.className = "story-pending384";
-        note384.textContent = `${L.name||"此地"}有待播劇情，建議先播放。`; /* v443 UI44：巧遇狀態已由在場行交代；其他行動仍可操作，語氣改建議 */ /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
+        note384.textContent = `${L.name||"此地"}有待播劇情，建議先播放，播放後巧遇才會出現。`; /* v446 UI47：補推薦理由——待播劇情擋巧遇，播完先觸發；其他行動仍可操作 */ /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
         if(acts.firstChild) acts.insertBefore(note384, acts.firstChild); else acts.appendChild(note384);
       }
     }
@@ -49870,7 +49918,7 @@ function openLoc(id, opts){
     add(label, trainHint, dayCostLabel(true), ()=>doEnroll(L), "act-priority");
   }
   if(L.type==="film" || L.type==="tv" || L.type==="music" || L.type==="ad")
-    add("休息室休息","減壓","耗時 1 日", ()=>doRest(L), "act-priority");
+    add("休息室","減壓","耗時 1 日", ()=>doRest(L), "act-priority"); /* v446 UI47：短標籤，減壓與耗時保留次行 */
   /* v20a101 QA101-BOARD：非 hub sheet 只讀 S.board 快取；快取俾 advanceDay 隨機成地刪除後
      冇路徑補返（hub 分支係即場生成、非 hub 唔係），長推進後首開會空板，要撳通告欄先恢復。
      修法：快取空而且係工作地點嗰陣，用 doScout/hub 同一句 gigsForLocSeasonBoard 補寫返——
@@ -50051,7 +50099,7 @@ function locpanel118ActIcon(title, cls){
     else if(/^通告欄/.test(t) || /^查看檔期/.test(t)) em="💼";
     else if(/試鏡入口/.test(t) || /^接通告/.test(t)) em="🎬";
     else if(/報名/.test(t) || /訓練/.test(t)) em="💪";
-    else if(t==="休息室休息") em="😴";
+    else if(t==="休息室" || t==="休息室休息") em="😴";
     else if(t==="買禮物") em="🎁";
     else if(/身體檢查/.test(t)) em="🏥";
     else if(t==="醫院有咩用？") em="📖";
@@ -50883,9 +50931,18 @@ function doScout(L){
       const state425 = filter392==="all"
         ? `${priority426}`
         : `<span class="board-state-seg425">排序：${sortLabel425}</span><span class="board-media-group437"><span class="board-media-tag425">媒介：${filter392}</span><button type="button" class="board-clear425" data-clear-filter425>解除篩選</button></span>`; /* v437 UI38：媒介＋解除篩選括做一組，唔再同排序規則黏成一句 */
+      /* v446 UI47：全板可報名通告同一獲聘期限時，期限改板頭一行共用註記，卡面唔再逐張重複（GPT 方案） */
+      let sharedDdl446 = null;
+      try{
+        const ddls446 = new Set();
+        let allDdl446 = true;
+        [featured392, ...readyList392].filter(Boolean).forEach(g446=>{ const d446=effectiveShootDeadlineDays(g446, effectiveShootDays(g446)); if(d446) ddls446.add(d446); else allDdl446=false; });
+        if(allDdl446 && ddls446.size===1) sharedDdl446 = [...ddls446][0];
+      }catch(_e446){}
       body+=`<div class="board-head392">`
         + `<div class="board-sum392">${sum392}</div>`
         + `<div class="board-state425" data-board-state425 tabindex="-1">${state425}</div>`
+        + (sharedDdl446 ? `<div class="board-ddl446">獲聘後 ${sharedDdl446} 日內完成</div>` : "")
         + `<div class="board-ctl397"><div class="board-sort392"><button type="button" class="board-chip392 board-ctl397-btn" data-board-menu397="organize" aria-haspopup="true" aria-expanded="false">排序與篩選 ▾</button></div></div></div>` /* v425 UI27：掣名講明排序同篩選，狀態由狀態行顯示；v429 UI31：選單移出板頭做入流面板，唔再浮層遮板頭同首卡 */
         + `<div class="board-menu397 board-menu429" data-board-menu-list397="organize" hidden>`
         + `<div class="board-menu-group397">排序</div>`
@@ -50897,8 +50954,8 @@ function doScout(L){
         + `</div></div>`;
       body+=`<div class="gig-board-list" id="gig-board-list">`;
       const allReady433 = (readyF392.length>0 && !lockedF392.length); /* v433 UI34：所顯示通告全部可報名（連篩選後）先收起逐卡資格籤，板頭交代範圍 */
-      if(featured392) body+=gigBoardTeaserHtml(featured392, { closest:false, featured:true, hideReadyBadge433: allReady433, hideMedium439: filter392!=="all" });
-      readyList392.forEach((g)=>{ body+=gigBoardTeaserHtml(g, { closest: closestMark392(g), hideReadyBadge433: allReady433, hideMedium439: filter392!=="all" }); });
+      if(featured392) body+=gigBoardTeaserHtml(featured392, { closest:false, featured:true, hideReadyBadge433: allReady433, hideMedium439: filter392!=="all", hideDdl446: !!sharedDdl446 });
+      readyList392.forEach((g)=>{ body+=gigBoardTeaserHtml(g, { closest: closestMark392(g), hideReadyBadge433: allReady433, hideMedium439: filter392!=="all", hideDdl446: !!sharedDdl446 }); });
       /* v20a397 UI397-3：鎖定摘要由推介卡之後、移去可接清單最尾，唔再插斷清單。 */
       if(lockedF392.length) body+=lockedDetails392(lockedF392);
       body+=`</div>`;
@@ -50979,7 +51036,7 @@ function doScout(L){
         document.querySelectorAll("[data-board-menu397]").forEach(b=>{ b.setAttribute("aria-expanded","false"); b.textContent=b.textContent.replace("▴","▾"); });
         if(opening){ list.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); btn.textContent=btn.textContent.replace("▾","▴"); }
         try{ const hd443=document.querySelector(".board-head392"); const mi443=document.getElementById("modal-inner"); if(hd443&&mi443) mi443.style.setProperty("--board-head-h443", (hd443.offsetHeight+8)+"px"); }catch(_e443){} /* v443 UI44：吸附邊距跟板頭實際高度，卡頂唔俾黏頂欄半遮 */
-        try{ const mi443b=document.getElementById("modal-inner"); if(mi443b && !mi443b.dataset.boardSnap443){ mi443b.dataset.boardSnap443="1"; mi443b.addEventListener("scrollend", ()=>{ try{ for(let i443=0;i443<5;i443++){ const hd=document.querySelector(".board-head392"); if(!hd) return; const hb=hd.getBoundingClientRect().bottom; const ts=[...mi443b.querySelectorAll(".gig-teaser")]; let moved443=false; for(const t of ts){ const r=t.getBoundingClientRect(); if(r.top<hb && r.bottom>hb+8){ const up=r.top-hb-6, down=r.bottom-hb-6; const max443=mi443b.scrollHeight-mi443b.clientHeight; const d443=(Math.abs(down)<Math.abs(up) && mi443b.scrollTop+down<=max443) ? down : up; if(Math.abs(d443)>2){ mi443b.scrollBy({top:d443, behavior:"instant"}); moved443=true; } break; } } if(!moved443) break; } }catch(_e){} }, {passive:true}); } }catch(_e443b){} /* v443 UI44：捲動結束後同步迭代對齊卡邊界到板頭下，唔再半遮卡名 */
+        try{ const mi443b=document.getElementById("modal-inner"); if(mi443b && !mi443b.dataset.boardSnap443){ mi443b.dataset.boardSnap443="1"; mi443b.addEventListener("scrollend", ()=>{ try{ const maxB446=mi443b.scrollHeight-mi443b.clientHeight; if(mi443b.scrollTop >= maxB446-2){ const hdB=document.querySelector(".board-head392"); if(hdB){ const hbB=hdB.getBoundingClientRect().bottom; for(const tB of mi443b.querySelectorAll(".gig-teaser")){ const rB=tB.getBoundingClientRect(); if(rB.top<hbB && rB.bottom>hbB+8){ const upB=rB.top-hbB-6; if(upB>=-30 && Math.abs(upB)>2) mi443b.scrollBy({top:upB, behavior:"instant"}); break; } } } return; } /* v446 UI47：捲到底只准用底部留白對齊頂卡，尾卡保持全見 */ for(let i443=0;i443<5;i443++){ const hd=document.querySelector(".board-head392"); if(!hd) return; const hb=hd.getBoundingClientRect().bottom; const ts=[...mi443b.querySelectorAll(".gig-teaser")]; let moved443=false; for(const t of ts){ const r=t.getBoundingClientRect(); if(r.top<hb && r.bottom>hb+8){ const up=r.top-hb-6, down=r.bottom-hb-6; const max443=mi443b.scrollHeight-mi443b.clientHeight; const d443=(Math.abs(down)<Math.abs(up) && mi443b.scrollTop+down<=max443) ? down : up; if(Math.abs(d443)>2){ mi443b.scrollBy({top:d443, behavior:"instant"}); moved443=true; } break; } } if(!moved443) break; } }catch(_e){} }, {passive:true}); } }catch(_e443b){} /* v443 UI44：捲動結束後同步迭代對齊卡邊界到板頭下，唔再半遮卡名 */
       });
     });
   }catch(_e){}
@@ -51343,7 +51400,7 @@ try{
 }catch(_e){}
 
 function doRest(L){
-  confirmSpendDay("休息室休息", ()=>{
+  confirmSpendDay("休息室", ()=>{
     const wd = weekdayName(weekdayIdx(S.dayIndex));
     S.weekRestDone370 = (Number(S.weekRestDone370)||0) + 1; /* v20a370 P3-11 */
     const notes=apply({stress:-S.stress}); /* v20a65 FIX65-1（用戶 2026-11-10 拍板）：全日休息（doRest）＝壓力清零（舊 −(14+R(0,8)) 平均 −18） */
