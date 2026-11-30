@@ -118,10 +118,10 @@ ck("全庫 residentNpc 只得 agency_ho 一處（LOCS 定義）",
 
 # ---------- 3. 額度 pill ----------
 quota_src = extract_fn("locpanel118QuotaHtml")
-ck("pill 有「今日出行：已用 N / 2」", "今日出行：" in quota_src and "已用 " in quota_src)
-ck("pill 有「還可前往 N 個地方」", "還可前往 " in quota_src and "個地方" in quota_src)
+ck("pill 有「已用 N / 2」（v442 單行短文案）", "已用 " in quota_src)
+ck("pill 有「還可去 N 處」（v442）", "還可去 " in quota_src and " 處" in quota_src)
 ck("pill 唔再重複交代扣額（v429：已用數已反映）", "已扣除" not in quota_src)
-ck("pill 兩行交代已用同剩餘（v429）", "還可前往" in quota_src and "已用" in quota_src)
+ck("pill 交代已用同剩餘（v429／v442 單行）", "還可去" in quota_src and "已用" in quota_src)
 ck("pill 讀 TRAVEL114_DAILY_CAP（唔 hardcode 2）", "TRAVEL114_DAILY_CAP" in quota_src)
 ck("pill 有兩粒點（dots loop＋used 填金）",
    "lp118-dot" in quota_src and '" used"' in quota_src)
@@ -144,11 +144,11 @@ ck("locpanel118ArrivedNow：spent 即出；否則認探訪記憶（同地點＋�
 ck("探訪記憶係 transient（let 變量，唔入 S／唔入 save）",
    "let locpanel118SpentVisit = null;" in src and "S.locpanel118SpentVisit" not in src)
 anchor_src = extract_fn("locpanel118AnchorOwner")
-ck("錨定：腳部收 120px 入選項卡（遮腿，跟樣本；v120-fix1，舊 8px 已改）", "- 120" in anchor_src)
+ck("錨定：腳底落選項卡頂上 12px（v442 落地，唔再收腳入卡）", "actsTop + 12" in anchor_src)
 # v20a120 LOCFULL120：全屏幕之後 sheet 高變咗（~844px），人物高度上限 230→400（貼近
 # Phase 1 樣本 400px）；下限 120 不變。舊 230 斷言由呢條取代。
-ck("錨定：人物高度上限 400、下限 120（唔頂穿 sheet 頂）",
-   "Math.min(400" in anchor_src and "Math.max(120" in anchor_src)
+ck("錨定：人物高度上限 340、下限 120（v442，唔頂穿 sheet 頂）",
+   "Math.min(340" in anchor_src and "Math.max(120" in anchor_src)
 
 # ---------- 4. openLoc／closeSheet 接線 ----------
 i = src.find("function openLoc(id, opts){")

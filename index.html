@@ -8458,6 +8458,104 @@ body[data-more440="1"] .nb-fade440{ display:block; }
 #app #v-start .start52.has-save441 #btn-cont{ grid-column:1 / -1; order:1; min-height:60px; font-size:1.15rem; font-weight:900; }
 #app #v-start .start52.has-save441 #btn-new{ order:2; min-height:56px; align-items:center; justify-content:center; }
 #app #v-start .start52.has-save441 #btn-load{ order:3; }
+/* ===== v442 UI43：清餘下 8 屏 C（通告欄吸附／手帳淡出／典禮／何生／E7） ===== */
+#mask.board-tall392 .gig-board-list{ padding-bottom:16px !important; }
+#mask.board-tall392 .modal #modal-inner{ scroll-snap-type:y mandatory; }
+#mask.board-tall392 .gig-teaser{ scroll-snap-align:start; scroll-margin-top:136px; margin-bottom:4px !important; padding-top:6px !important; padding-bottom:6px !important; }
+.nb-fade440{ opacity:0; transition:opacity .25s; }
+body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
+#home-pane-memory .clippings389-wrap{ margin-top:20px; border-top:1px dashed rgba(232,220,192,.45); padding-top:10px; }
+#home-pane-memory .empty156-wide{ min-height:0 !important; }
+.mem-hint442{ width:max-content; margin:8px 2px 0 auto; background:#f5e6c0; color:#4a3826; border:1px solid rgba(107,83,64,.45); font-size:12px; font-weight:700; padding:3px 8px; border-radius:2px; }
+.mem-hint442[hidden]{ display:none; }
+.awd63-cards.on .awd63-card:not(.show){ opacity:.6; }
+.awd63-card:not(.show)::before{ box-shadow:0 0 0 2px rgba(242,193,78,.4), inset 0 0 0 1px rgba(242,193,78,.25); }
+.awd63-card.next442:not(.show)::before{ animation:awdNext442 1.6s ease-in-out infinite; }
+@keyframes awdNext442{ 0%,100%{ box-shadow:0 0 0 2px rgba(242,193,78,.35);} 50%{ box-shadow:0 0 0 4px rgba(242,193,78,.85);} }
+.awd418-progress{ margin-top:6px; }
+#loc-sheet.sheet .btnrow{ border-top:2px solid rgba(185,138,47,.55) !important; margin-top:8px !important; padding-top:8px !important; }
+.ux68-done442-head{ width:100%; text-align:left; background:transparent; border:0; border-top:1px dashed rgba(107,83,64,.4); padding:10px 2px; font-size:13px; font-weight:700; color:#6b4e2e; cursor:pointer; }
+.ux68-done442-body[hidden]{ display:none !important; }
+#mask .modal #modal-inner{ scroll-padding-bottom:24px; }
+#mask .modal #modal-inner:has(.ending375-sheet, .ending410-scene){ padding-bottom:28px; scroll-padding-bottom:28px; }
+.ending375-sheet p{ margin:0 0 10px !important; line-height:1.65; }
+.ending375-sheet .e375-grp{ margin-top:16px !important; padding-top:10px !important; }
+#mask .modal:has(.ending410-title-card) #modal-btns{ flex-wrap:wrap; }
+#mask .modal:has(.ending410-title-card) #modal-btns button.p{ flex:1 1 100%; min-height:48px; }
+#mask .modal:has(.ending410-title-card) #modal-btns button.g{ flex:1 1 40%; }
+/* ===== v442 UI43 追加：用戶實機截圖——地點面板票件化＋標題屏海報化 ===== */
+#app #loc-sheet.sheet.locpanel118::before{ height:170px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ display:grid !important; grid-template-columns:1fr 1fr; gap:8px; align-content:start; max-height:44dvh; padding:12px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .ux68-ghead{ display:none !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act{ grid-column:span 1; display:flex !important; flex-direction:column !important; align-items:flex-start !important; gap:2px !important; min-height:64px !important; padding:10px 12px !important; background:#fff8e8 !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; box-shadow:0 1px 3px rgba(60,40,10,.18) !important; text-align:left; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act:first-of-type{ grid-column:1 / -1; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .ask-slip404, #app #loc-sheet.sheet.locpanel118 #loc-acts .ux68-locked-toggle, #app #loc-sheet.sheet.locpanel118 #loc-acts .ux68-locked-body, #app #loc-sheet.sheet.locpanel118 #loc-acts .ux68-note, #app #loc-sheet.sheet.locpanel118 #loc-acts > .hint{ grid-column:1 / -1; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .nm{ font-size:15px; line-height:1.3; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .hint{ font-size:12.5px; line-height:1.4; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ margin-top:4px; padding:1px 6px; border:1px dashed rgba(107,83,64,.55); border-radius:2px; font-size:11.5px !important; font-weight:700 !important; color:#6b4e2e !important; text-align:left; }
+#app #loc-sheet.sheet.locpanel118 .btnrow{ background:transparent !important; border:0 !important; margin:8px 0 0 !important; padding:0 !important; justify-content:flex-end; }
+#app #loc-sheet.sheet.locpanel118 .btnrow #loc-close{ width:112px !important; min-height:44px !important; background:#f8f1de !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; color:#2a1c0c !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota{ padding:5px 9px !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l2{ display:inline; padding-left:6px; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner{ width:190px; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner img{ max-width:190px !important; max-height:340px !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ content:""; position:absolute; left:50%; bottom:-6px; transform:translateX(-50%); width:72px; height:14px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(20,12,4,.45), rgba(20,12,4,0) 70%); pointer-events:none; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-title, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 204px); }
+/* 標題屏：海報排字＋人物漸隱＋三掣同一紙卡系統 */
+#app #v-start .start52 .start-title{ background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#fff3d6; -webkit-text-fill-color:#fff3d6; filter:drop-shadow(0 2px 0 rgba(66,40,6,.55)) drop-shadow(0 10px 22px rgba(0,0,0,.5)); }
+#app #v-start .start52 .start-stamp{ display:none !important; }
+#app #v-start .start52 .start-sub::before, #app #v-start .start52 .start-sub::after{ display:none !important; }
+#app #v-start .start52 .start-sub{ margin-top:10px; }
+#app #v-start .start52 .start-intro{ max-width:186px; background:none !important; border-radius:0; padding:0; font-size:15px; line-height:1.55; }
+#app #v-start .start52 .start-standee{ bottom:148px; -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 99%); mask-image:linear-gradient(180deg,#000 70%,transparent 99%); }
+#app #v-start .start52 .start-menu{ padding:18px 24px 0; }
+#app #v-start .start52 .start-menu button{ transform:none !important; border-radius:6px !important; border:1px solid #2e2114 !important; box-shadow:0 2px 0 rgba(46,33,20,.8), 0 10px 20px rgba(0,0,0,.42) !important; }
+#app #v-start .start52 #btn-new::before{ display:none !important; }
+#app #v-start .start52 #btn-new{ background:linear-gradient(180deg,#3a2a18,#2a1c0e) !important; color:#f8efdb !important; min-height:60px; }
+#app #v-start .start52 #btn-new .sn-main{ font-size:20px; }
+#app #v-start .start52 #btn-new .sn-note{ color:#e8d9b0; }
+#app #v-start .start52 #btn-new .sn-stamp{ display:none !important; }
+#app #v-start .start52 .start-subrow button{ background:linear-gradient(180deg,#f6ecd2,#eadfc0) !important; color:#2a1c0c !important; min-height:52px; font-size:17px; }
+#app #v-start .start52.has-save441 #btn-cont{ background:linear-gradient(180deg,#3a2a18,#2a1c0e) !important; color:#f8efdb !important; min-height:60px !important; font-size:20px !important; font-weight:900; }
+#app #v-start .start52.has-save441 #btn-new{ background:linear-gradient(180deg,#f6ecd2,#eadfc0) !important; color:#2a1c0c !important; min-height:52px !important; justify-content:center; padding:12px !important; }
+#app #v-start .start52.has-save441 #btn-new .sn-main{ font-size:17px; }
+#app #v-start .start52.has-save441 #btn-new .sn-note{ display:none; }
+#app #v-start .start52.has-save441 #btn-load{ min-height:52px !important; }
+/* v442 整屏關卡修訂：額度單行、場景招牌避開文字區、副標去黑帶、人物頭頂留距 */
+#app #loc-sheet.sheet.locpanel118 .loc-bg{ background-position:center 12% !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-desc{ font-size:13.5px; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota{ flex-direction:row !important; align-items:center; gap:6px; max-width:none; border-radius:4px; background:rgba(28,20,12,.62) !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l2{ padding-left:0; }
+#app #v-start .start52 .start-sub{ background:none !important; padding:0 !important; }
+#app #v-start .start52 .start-standee{ height:min(48%,400px); bottom:140px; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 196px); }
+#app #loc-sheet.sheet.locpanel118 #loc-desc{ font-size:13px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ align-self:flex-start; margin-left:0; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 124px); }
+.awd62-caption{ height:auto !important; min-height:52px; }
+.awd63-card img{ aspect-ratio:3/4 !important; }
+.awd62-caption{ min-height:40px !important; padding:6px 10px !important; }
+.awd63-card{ width:96px !important; }
+.awd63-card img{ aspect-ratio:4/5 !important; }
+#mask.board-tall392 .modal #modal-inner{ scroll-padding-top:158px !important; }
+#mask.board-tall392 .gig-teaser{ scroll-margin-top:158px !important; }
+#mask .modal #modal-inner:has(.ending375-sheet){ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),rgba(0,0,0,.35)); mask-image:linear-gradient(180deg,#000 calc(100% - 28px),rgba(0,0,0,.35)); }
+#mask .modal:has(.ending375-sheet, .ending410-scene) #modal-btns button.p{ flex:1 1 100%; min-height:48px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act{ min-height:0 !important; padding-bottom:12px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ margin-top:6px; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 184px); }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner .locpanel118-quota{ max-width:none; font-size:12.5px !important; position:relative; z-index:7; }
+@media (min-width:420px){ #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 150px); } }
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ align-items:stretch !important; grid-auto-rows:minmax(min-content,auto) !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act{ overflow:visible !important; height:auto !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .nm{ white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+#app #loc-sheet.sheet.locpanel118 h2{ font-size:18px !important; white-space:nowrap !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ content:""; position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); width:64%; height:14px; background:radial-gradient(ellipse at center, rgba(0,0,0,.38), rgba(0,0,0,0) 70%); z-index:-1; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota{ width:fit-content !important; white-space:nowrap !important; }
+#mask.board-tall392 .board-head392{ top:46px !important; }
+#mask.board-tall392 .modal h3{ position:sticky; top:0; z-index:6; background:var(--paper); }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .shop-scroll-hint431{ position:static !important; float:none !important; grid-column:1 / -1; justify-self:center; margin:2px 0 0 !important; }
+.shop-scroll-hint431{ position:static !important; float:none !important; display:block !important; width:max-content; margin:6px auto 0 !important; }
 #app #v-start .start52.has-save441 #btn-new .sn-note, #app #v-start .start52.has-save441 #btn-new .sn-stamp{ display:none; }
 #app #v-start .start52.has-save441 #btn-new .sn-main{ font-size:1rem; }
 .start52 .start-intro{ max-width:132px; }
@@ -8513,7 +8611,7 @@ body[data-more440="1"] .nb-fade440{ display:block; }
             <div class="start-stamp" aria-hidden="true">一九九零</div>
           </div>
           <p class="start-sub">1990 · 片場星途</p>
-          <p class="start-intro">港產新人<strong>陳偉翔（阿偉）</strong>，自己跑通告——臨記埋位，一步一步上。</p>
+          <p class="start-intro">港產新人<strong>陳偉翔（阿偉）</strong><br>自己跑通告——<br>臨記埋位，一步一步上。</p>
         </div>
         <div class="btnrow start-menu">
           <button class="p" id="btn-new"><span class="sn-main">新遊戲</span><span class="sn-note">1990 年冬 · 由零開始</span><span class="sn-stamp" aria-hidden="true">開工</span></button>
@@ -8794,6 +8892,7 @@ body[data-more440="1"] .nb-fade440{ display:block; }
       <div class="home-pane" id="home-pane-memory">
         <div class="journal-scroll" id="memory-list" aria-label="回憶"></div>
         <!-- v20a389 UI389：剪報併入回憶頁（消息組取消；容器 id 不變） -->
+        <p class="mem-hint442" id="mem-hint442" hidden>向下捲動查看剪報 ↓</p>
         <div class="clippings389-wrap">
           <h3 class="clippings389-h">剪報</h3>
           <div id="clippings-list" aria-label="剪報"></div>
@@ -16654,8 +16753,8 @@ function endingSummaryHtml410(){
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"e375-grp\"><b>回望那一格：</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(g) + "</p>").join("") : "")
     + (rumor ? "<p class=\"sub\">茶餐廳那邊有人說：「" + endingEsc410(rumor) + "」——聽聽就算，不必當真。</p>" : "")
     + (rec.career==="E7"
-      ? "<p class=\"sub\">結局已記入手帳。這次收場，不是你選的，是數字和荷包選的。這一局到這裡埋單——日子不會再走下去。下次，不要等何生出聲才著急。</p>"
-      : "<p class=\"sub\">結局已記入手帳。這一局已經埋單——日子不會再走下去。</p>") + "</div>";
+      ? "<p class=\"sub\">結局已記入手帳。這次收場不是你選的，是數字和荷包選的。這一局到此結束，日子不會再走下去。下次不要等何生出聲才著急。</p>"
+      : "<p class=\"sub\">結局已記入手帳。這一局到此結束，日子不會再走下去。</p>") + "</div>";
 }
 function showEndingSummary410(){
   /* v20a78 LOCK78：已結局之後，總結頁出口只准回顧類（手帳唯讀）／開新一局／讀檔，
@@ -16783,7 +16882,7 @@ function ending410ResolvePresent410(node, choice, result, key, opts){
     const page1 = "<div class=\"ending410-scene\"><h3>三年埋單</h3>" + endingCareerScene410(res) + "</div>";
     const page2 = "<div class=\"ending410-scene\"><h3>埋單之後</h3>" + endingRomanceScene410(res) + endingExodusScene410(res, favor)
       + (inserts.length ? ("<p class=\"sub\">——呢三年——</p>" + inserts.map(t=>"<p>"+endingEsc410(t)+"</p>").join("")) : "") + "</div>";
-    modal(page1 + "<p class=\"sub\">總結在下一頁。</p>", [{ label: "下一頁", role: "s", on: ()=>{
+    modal(page1, [{ label: "下一頁", role: "s", on: ()=>{
       modal(page2, [{ label: "睇手帳總結", role: "p", on: ()=>{ showEndingSummary410(); } }]);
     } }]);
     return true;
@@ -18753,12 +18852,15 @@ function ux68OrganizeLocSheet(L){
   const doneItems418 = info.filter(it=>it.done);
   if(doneItems418.length && !(L && L.id==="cafe_cha")){
     const wrap418 = document.createElement("div");
-    const head418 = document.createElement("div");
-    head418.className = "ux68-locked-toggle ux68-locked-static404";
-    head418.setAttribute("role", "note");
-    head418.textContent = "已完成（" + doneItems418.length + "）";
+    const head418 = document.createElement("button");
+    head418.type = "button";
+    head418.className = "ux68-locked-toggle ux68-done442-head";
+    head418.setAttribute("aria-expanded", "false");
+    head418.textContent = "已完成（" + doneItems418.length + "）▸";
     const body418 = document.createElement("div");
-    body418.className = "ux68-locked-body";
+    body418.className = "ux68-locked-body ux68-done442-body";
+    body418.hidden = true;
+    head418.addEventListener("click", function(){ const open442 = body418.hidden; body418.hidden = !open442; head418.setAttribute("aria-expanded", open442 ? "true" : "false"); head418.textContent = "已完成（" + doneItems418.length + "）" + (open442 ? "▾" : "▸"); try{ locScrollHint430(); }catch(_e){} }); /* v442 UI43：「已完成」改摺疊列，唔再貼底欄同捲動提示重疊 */
     doneItems418.forEach(it=>body418.appendChild(it.btn));
     wrap418.appendChild(head418); wrap418.appendChild(body418);
     frag.appendChild(wrap418);
@@ -20774,7 +20876,7 @@ function conseq61PresentForcedEnding(){
     const page1 = "<div class=\"ending410-scene\"><h3>" + (pend.kind==="review" ? (pend.year + " 年尾 · 事務所評核") : "寬限期滿 · 荷包見底") + "</h3>" + endingCareerScene410(rec) + "</div>";
     const page2 = "<div class=\"ending410-scene\"><h3>收場之後</h3>" + endingRomanceScene410(rec) + endingExodusScene410(rec, favor)
       + (inserts.length ? ("<p class=\"sub\">——呢段日子——</p>" + inserts.map(t=>"<p>"+endingEsc410(t)+"</p>").join("")) : "") + "</div>";
-    modal(page1 + "<p class=\"sub\">總結在下一頁。</p>", [{ label: "下一頁", role: "s", on: ()=>{
+    modal(page1, [{ label: "下一頁", role: "s", on: ()=>{
       modal(page2, [{ label: "睇手帳總結", role: "p", on: ()=>{ showEndingSummary410(); } }]);
     } }]);
     return true;
@@ -24522,9 +24624,9 @@ function planScrollHint418(){
       if(!document.body.querySelector(".nb-fade440")){ const fd=document.createElement("div"); fd.className="nb-fade440"; document.body.appendChild(fd); }
       const se440 = document.scrollingElement || document.documentElement;
       const homeOn440 = document.getElementById("v-home") && document.getElementById("v-home").classList.contains("on");
-      document.body.dataset.more440 = (homeOn440 && ((nb.scrollHeight - nb.scrollTop - nb.clientHeight > 12) || (se440.scrollHeight - se440.scrollTop - se440.clientHeight > 12))) ? "1" : "0";
+      document.body.dataset.more440 = (homeOn440 && ((nb.scrollHeight - nb.scrollTop - nb.clientHeight > 12) || (se440.scrollHeight - se440.scrollTop - se440.clientHeight > 12))) ? "1" : "0"; try{ const mh442=document.getElementById("mem-hint442"); const mp442=document.getElementById("home-pane-memory"); if(mh442 && mp442) mh442.hidden = !(document.body.dataset.more440==="1" && mp442.offsetParent!==null); }catch(_e442){} /* v442 UI43：回憶頁有下文先出捲動紙籤 */
       try{ const fd441=document.body.querySelector(".nb-fade440"); if(fd441){ const r441=nb.getBoundingClientRect(); fd441.style.left=r441.left+"px"; fd441.style.right="auto"; fd441.style.width=r441.width+"px"; fd441.style.bottom=Math.max(0, window.innerHeight-r441.bottom)+"px"; } }catch(_e441){} /* v441 UI42：淡出層貼手帳底緣，唔再貼 viewport 底遮印章 */
-      if(!nb.dataset.fade440){ nb.dataset.fade440="1"; window.addEventListener("scroll", function(){ planScrollHint418(); }, {passive:true}); }
+      if(!nb.dataset.fade440){ nb.dataset.fade440="1"; window.addEventListener("scroll", function(){ planScrollHint418(); document.body.dataset.scrolling442="1"; clearTimeout(window.__fade442t); window.__fade442t=setTimeout(function(){ document.body.dataset.scrolling442="0"; }, 800); }, {passive:true}); } /* v442 UI43：淡出只喺捲動中顯示，靜止 800ms 後淡走，靜圖唔再橫切剪報 */
     }
     if(!nb || !hint) return;
     if(!nb.dataset.hint418){
@@ -38755,7 +38857,7 @@ function awards62PlayCeremony(pack, doneFn){
         const cur418 = Math.min(total418, Math.max(1, (Number(b.catIdx) || 0) + 1));
         if(progEl418) progEl418.innerHTML = "獎項進度：第 " + cur418 + " 個 · 共 " + total418 + " 個" + (total418 > 1 ? '<div class="awd418-bar"><div class="awd418-fill" style="width:' + Math.round(100 * cur418 / total418) + '%"></div></div>' : ''); /* v419：得一個獎項嗰陣唔出滿格條，免誤讀做已完成 */
         const tap418 = stage.querySelector(".awd62-tap");
-        if(tap418) tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : "點擊畫面揭曉下一張"); /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
+        if(tap418) tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : "點擊畫面揭曉下一張"); try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
         const phase419 = stage.querySelector(".awd419-phase"); /* v419：拍次條跟 beat 更新 */
         if(phase419) phase419.textContent = (b.id === "names" || b.id === "nominee") ? "入圍名單" : (b.id === "suspense" ? "即將揭曉" : ((b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "得獎者揭曉" : ""));
       }catch(_e418){}
@@ -47709,10 +47811,10 @@ function enc79HoTrustLine(){
     let s = "何生信任：" + rel + "／100";
     const hint = (typeof npcNextTierHint==="function") ? npcNextTierHint("agent", rel) : null;
     if(hint) s += "（再加 " + hint.need + " 到「" + hint.label + "」）";
-    else s += "（內幕情報已全開）";
+    else s += " · 內幕情報已全開";
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
-    if(rel>=60) s += "（自己人，何生會親自引薦機會）";
+    if(rel>=60) s += "。自己人，何生會親自引薦機會。";
     return s;
   }catch(_e){ return ""; }
 }
@@ -49885,8 +49987,8 @@ function locpanel118QuotaHtml(used, remain, spent){
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
-  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span>今日出行：<b>已用 '+used+' / '+cap+'</b></span>'
-    +'<span class="lp118-l2">還可前往 '+remain+' 個地方</span>';
+  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>已用 '+used+' / '+cap+'</b></span>'
+    +'<span class="lp118-l2">還可去 '+remain+' 處</span>';
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -49970,10 +50072,10 @@ function locpanel118AnchorOwner(){
        （貼近樣本 400px）；腳部收 120px 入選項卡後面（遮腿，跟樣本腳入卡 120px 做法，
        個人可以放大、淨係頭＋身喺卡上面見到）；矮屏嗰陣收細個人，唔好頂穿 sheet 頂——
        上限由 actsTop（選項卡頂）本身限住，公式不變（+120 係 tuck 量）。 */
-    const imgH=Math.max(120, Math.min(400, actsTop - tagH - 12 + 120));
+    const imgH=Math.max(120, Math.min(340, actsTop - tagH - 24)); /* v442 UI43：腳底落喺選項卡頂上 12px 地面，唔再收腳入卡 */
     if(img) img.style.height=imgH+"px";
     owner.style.height=(imgH+tagH+4)+"px";
-    owner.style.bottom=Math.max(0, sheet.clientHeight - actsTop - 120)+"px";
+    owner.style.bottom=Math.max(0, sheet.clientHeight - actsTop + 12)+"px";
   }catch(_e){}
 }
 function locpanel118Hide(){
