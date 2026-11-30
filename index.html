@@ -8589,6 +8589,19 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #mask.board-tall392 .modal #modal-inner{ scroll-padding-top:var(--board-head-h443,158px) !important; scroll-snap-type:none; }
 #mask.story-play-on .story-play.sp-choices-layout .sp-stage.sp-mode-choices{ flex:1 1 auto !important; max-height:none !important; }
 .story-play.sp-choices-layout .dlg106-char{ bottom:4% !important; height:66% !important; }
+/* ===== v445 UI46：全字印章＋榜面摘要＋額度避立繪＋典禮集中＋抉擇露腳 ===== */
+.gig-teaser .g-seal445{ position:absolute; top:12px; right:14px; z-index:2; min-width:52px; height:30px; padding:0 8px; display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; letter-spacing:.06em; color:#7c241a; background:rgba(251,240,216,.92); border:2px solid #a33b2e; border-radius:15px; transform:rotate(-3deg); pointer-events:none; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner{ width:172px; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner img{ max-width:172px !important; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner .locpanel118-quota{ font-size:12px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.ux68-urgent430{ border:1.5px solid #b8862f !important; background:#fdf3da !important; box-shadow:inset 4px 0 0 #c9a86a, 0 1px 3px rgba(60,40,10,.18) !important; }
+.awd62-frame{ justify-content:space-between; }
+.awd63-card{ width:128px !important; }
+.awd62-caption{ margin-top:14px; }
+.awd62-skip{ border:1px solid #8a6d2f !important; background:rgba(20,14,8,.55) !important; box-shadow:none !important; font-size:13px !important; padding:6px 10px !important; }
+.awd62-tap{ font-size:14px !important; }
+.story-play.sp-choices-layout .dlg106-char{ bottom:6% !important; height:58% !important; -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 99%); mask-image:linear-gradient(180deg,#000 88%,transparent 99%); }
+.story-play.sp-choices-layout .sp-choices{ border-radius:10px; }
 .story-play .sp-choice .sp-notes{ font-size:13px !important; line-height:1.45; } .sp-plate[data-page441]::after{ content:attr(data-page441); position:absolute; right:10px; bottom:5px; font-size:12.5px; font-weight:800; color:#5a3d1e; background:rgba(245,230,192,.9); border:1px solid rgba(107,83,64,.5); padding:1px 7px; border-radius:2px; }
 .story-play.sp-choices-layout .sp-choice{ min-height:56px; padding:10px 12px; }
 #mask:has(.sp-result){ background:rgba(20,14,8,.74); }
@@ -22021,7 +22034,7 @@ function gigBoardTeaserHtml(g, opts){
   /* v436 UI37：印章下加完整級別名就地說明（新玩家唔使靠一字印章猜級別）；急件印章講明係急件，唔冒充級別 */
   const sealCap436 = ({ extra:"臨記級", junior:"初級", mid:"中級", senior:"高級", rare:"稀有", urgent:"急件" })[sealKey] || ""; /* v444 UI45：級別只出現一次（印章圖降裝飾，caption 做唯一級別標示） */
   return `<div class="gig-teaser${featured392 ? " gt-featured" : ""}" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
-    <img class="g-seal" src="${sealSrc}" alt="" aria-hidden="true" onerror="this.style.display='none'"/>${sealCap436?`<span class="g-seal-cap436" aria-hidden="true">${sealCap436}</span>`:""}
+    ${sealCap436?`<span class="g-seal445" aria-hidden="true">${sealCap436}</span>`:""}<!-- v445 UI46：全字印章做唯一級別標示，刪單字章圖＋caption 雙讀 -->
     ${still402}
     <div class="gt-title">${work}${featured392 ? `<span class="gt-featured-tag">推介</span>` : ""}</div>
     <div class="gt-row">${genrePills396}${trigPill}${badgeText?`<span class="${badgeCls}">${badgeText}</span>`:""}</div>
@@ -30972,7 +30985,7 @@ const COMMIT48_NODES = {
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"……好。咁以後殺青，你唔准自己一個走——等埋我。" },
           { speakerId:"", speaker:"", kind:"system", text:"落天台嗰陣，佢行喺你側邊，冇再避開人哋嘅眼光。" }
         ] },
-      { id:"CMT_hiu_b", label:"再諗下：呢啲嘢，等我諗清楚先",
+      { id:"CMT_hiu_b", label:"再諗下：先唔答，等自己諗清楚先",
         effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
@@ -32134,7 +32147,7 @@ COMMIT48_NODES.CMT_lan_commit = {
         { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_lan_b", label:"再諗下：呢啲嘢，等我諗清楚先",
+    { id:"CMT_lan_b", label:"再諗下：先唔答，等自己諗清楚先",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
@@ -32161,7 +32174,7 @@ COMMIT48_NODES.CMT_xu_commit = {
         { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_xu_b", label:"再諗下：呢啲嘢，等我諗清楚先",
+    { id:"CMT_xu_b", label:"再諗下：先唔答，等自己諗清楚先",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等客、等開會、等人諗清楚。" },
@@ -32188,7 +32201,7 @@ COMMIT48_NODES.CMT_yip_commit = {
         { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_yip_b", label:"再諗下：呢啲嘢，等我諗清楚先",
+    { id:"CMT_yip_b", label:"再諗下：先唔答，等自己諗清楚先",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
@@ -32215,7 +32228,7 @@ COMMIT48_NODES.CMT_so_commit = {
         { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
         { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
       ] },
-    { id:"CMT_so_b", label:"再諗下：呢啲嘢，等我諗清楚先",
+    { id:"CMT_so_b", label:"再諗下：先唔答，等自己諗清楚先",
       effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
       resultBeats:[
         { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等出碟、等人諗清楚。" },
@@ -50015,7 +50028,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
-  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>出行已用 '+used+' / '+cap+'</b></span>'
+  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>已用 '+used+' / '+cap+'</b></span>' /* v445 UI46：額度條收短，右端唔再壓 NPC 手臂 */
     +'<span class="lp118-l2">還可去 '+remain+' 處</span>';
   return h;
 }
@@ -50862,7 +50875,7 @@ function doScout(L){
         ? (ready108.length===shown.length && !locked108.length ? `<span class="bc-seg417">共 ${shown.length} 張 · 全部可報名</span>` : `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`)
         : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">這 ${readyF392.length} 張均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v438 UI39：「均可報名」指涉講明係所顯示嗰批，唔再令人猜係全部通告 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
-      const sortLabel425 = _boardSort392==="exp" ? "預期日薪（片酬×成功率÷拍攝日數）" : (_boardSort392==="pay" ? "總片酬" : "成功率"); /* v444 UI45：排序依據口徑常駐狀態行，唔使開選單先知點計 */
+      const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率"); /* v445 UI46：榜面只留排序摘要，完整算式留喺「排序與篩選」面板（board-formula424） */
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
         ? `<span class="board-state-seg425 board-priority426">總片酬最高者置頂，其餘按${sortLabel425}排序</span>` /* v440 UI41：公式喺詳情頁有精確拆解，板頭刪公式免斷行切字同誤讀（日薪含成功率） */
