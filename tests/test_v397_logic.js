@@ -50,8 +50,8 @@ function statRow(nm, val, cls){
      out.indexOf('演技 +7') >= 0 && out.indexOf('壓力 +10') >= 0);
   ok('ledger 一行齊：現金 −$20、台風 +1',
      out.indexOf('現金 −$20') >= 0 && out.indexOf('台風 +1') >= 0);
-  ok('ledger 用 dayres-ledger397 class（一行手帳記錄）',
-     out.indexOf('class="dayres-ledger397"') >= 0);
+  ok('ledger 用 dayres-ledger397 class（手帳記錄，每行最多三項）',
+     out.indexOf('class="dayres-ledger397"') >= 0 && out.indexOf('<br>') >= 0);
   ok('ledger 刪走個別 stat 框（res-stat374 歸零）',
      (out.match(/res-stat374/g) || []).length === 0);
   ok('ledger 敘事行唔郁（res-note374 保留）',

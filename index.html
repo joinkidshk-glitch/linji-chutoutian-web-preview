@@ -2145,7 +2145,7 @@ button.g, .start button.g{
   overflow: hidden !important;
 }
 /* v20a335：接通告掣人情提示行——同詳情頁同一句金色字，掣內描述尺寸（.66rem），深金免同米白掣底撞色。 */
-#loc-sheet.sheet .act .gold{ color:#8a5a00; font-weight:700; font-size:var(--tx-secondary); line-height:1.4; margin-top:2px; } /* v424 UI26：決策提示唔降級 */
+#loc-sheet.sheet .act .gold{ color:#6d5715; font-weight:700; font-size:var(--tx-secondary); line-height:1.4; margin-top:2px; } /* v424 UI26：決策提示唔降級 */
 #loc-sheet.sheet .act .cost,
 #app #loc-sheet.sheet .act .cost{
   flex: 0 0 auto !important;
@@ -2196,7 +2196,7 @@ button.g, .start button.g{
   color: #c62828 !important;
   font-weight: 800 !important;
 }
-#mask:not(.tut-on) .modal .gold{ color: #8a5a00 !important; font-weight: 800 !important; }
+#mask:not(.tut-on) .modal .gold{ color: #6d5715 !important; font-weight: 800 !important; }
 /* keep dlg stage readable on cream shell — portrait band stays dark intentional */
 #mask:not(.tut-on) .modal .dlg-stage{
   background: linear-gradient(180deg,#1a2a44,#0d1828) !important;
@@ -2224,7 +2224,7 @@ button.g, .start button.g{
 }
 #v-home .home-summary .good{ color: #1f7a5c !important; font-weight: 800 !important; }
 #v-home .home-summary .bad{ color: #c62828 !important; font-weight: 800 !important; }
-#v-home .home-summary .gold{ color: #8a5a00 !important; font-weight: 800 !important; }
+#v-home .home-summary .gold{ color: #6d5715 !important; font-weight: 800 !important; }
 #v-home .home-top .txt h2{ color: #F2EBD8 !important; }
 #v-home .home-top .txt p{ color: #E6D2A8 !important; }
 #v-home .home-top .txt .home-money{ color: #C9A227 !important; }
@@ -2248,10 +2248,10 @@ button.g, .start button.g{
 .sp-lock-week{
   display:inline-block; margin:2px 0 4px; padding:1px 7px; border-radius:999px;
   background:rgba(232,184,109,.18); border:1px solid rgba(232,184,109,.4);
-  color:#8a5a00; font-size:.68rem; font-weight:800; letter-spacing:.02em;
+  color:#6d5715; font-size:.68rem; font-weight:800; letter-spacing:.02em;
 }
 .sp-row.locked .sp-row-txt span{ display:block; }
-.board-lead-mix{ color:#8a5a00; font-weight:700; }
+.board-lead-mix{ color:#6d5715; font-weight:700; }
 /* v18a: day-result modal — keep map HUD bar readable above dim */
 body.day-res-open #v-map .bar{ position:relative; z-index:60; }
 body.day-res-open #mask.day-res{
@@ -4054,7 +4054,7 @@ body.day-res-open .day-row{
 .cn-summary .cn-sched425 .cn-sum-row .v{ font-weight:600; }
 .cn-summary .cn-sched425 .cn-sched-main426 .v{ font-weight:900; }
 .cn-summary .cn-sched425 .cn-sum-row:nth-child(2) .v{ font-weight:900; }
-.cost-day431{ color:#8a2f2f; font-weight:900; }
+.cost-day431{ color:#a13122; font-weight:700; } /* v440 UI41：代價提示降重，唔同主操作搶焦點 */
 #gift-shop-list .act .cost{ color:#5a4328 !important; font-weight:700; }
 #gift-shop-list .act.act-sel396 .cost{ color:#A93222 !important; font-weight:900; }
 #gift-shop-list{ padding-bottom:10px; }
@@ -4297,7 +4297,7 @@ body.day-res-open .day-row{
 #home-pane-ledger .stats-grid .stat .l{ color:var(--ink-label-paper); } /* v424 UI26 */
 #home-pane-ledger .stats-grid .stat .v{ color:#1A1410; }
 #home-pane-ledger .ledger-money{ margin:10px 0 6px; font-weight:800; }
-#home-pane-ledger .ledger-money .gold{ color:#8a5a00; } /* v424 UI26：紙面金字加深保對比 */
+#home-pane-ledger .ledger-money .gold{ color:#6d5715; } /* v424 UI26：紙面金字加深保對比 */
 #home-pane-ledger .ledger-enroll{ font-size:var(--tx-secondary); margin:0; } /* v424 UI26：次文 14px；顏色由紙面規則承載 */
 .ending410-title-card{ background:#fff8e8; border:1px solid #c4a574; border-radius:10px; padding:10px 12px; margin:8px 0; }
 /* v20a380（第五輪評估 P2-6，GPT 方案）：結局頭兩頁場景框實色米紙底——觸發時 mask 帶 story-play-on，紙底規則被排除，啡字壓近黑遮罩對比極低；內容框自己帶紙底，唔改轉頁流程（原生版對應 Color Assets EndingPaper/EndingInk/EndingGold） */
@@ -5830,7 +5830,7 @@ body.day-res-open .day-row{
 
 /* ===== v20a108 UI108 視覺統一包（B 級）===== */
 #app #v-start .start52 #start-soft-tip{ background:rgba(243,231,200,.93); color:#3a2e22 !important; text-shadow:none; padding:6px 10px; border-radius:8px; box-shadow:0 1px 6px rgba(0,0,0,.28); }
-#app #v-start .start52 #start-soft-tip strong{ color:#8a5a00; }
+#app #v-start .start52 #start-soft-tip strong{ color:#6d5715; }
 #app #v-start .start52 #btn-load-mini{ font-size:.75rem; padding:5px 14px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; background:rgba(20,18,14,.5); color:#f5e6c0; border:1px solid rgba(201,162,39,.5); } /* v20a387（第八輪評估 W2 P2-7）：觸控高 30→44px（GPT 規格） */
 /* S-4：dim 只落內容／地圖區——殼底（--tut-shell-bottom，setTutMask 量度）以上透明 */
 #mask.tut-on{ background:linear-gradient(180deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) var(--tut-shell-bottom,110px), rgba(0,0,0,.78) var(--tut-shell-bottom,110px), rgba(0,0,0,.78) 100%) !important; }
@@ -7788,7 +7788,7 @@ body.day-res-open .day-row{
 /* P14 劇情通用背景加地面分界 */
 .story-play .sp-bg-layer.bg_loc_soft, .story-play .sp-bg-layer.bg_generic_interior{ background:linear-gradient(180deg,#ece1cf 0%,#e2d4ba 58%,#c9b48d 58.5%,#b7a37e 100%) !important; }
 /* P15 設定頁 checkbox 放大＋紙色 */
-.settings-row input[type="checkbox"]{ width:22px !important; height:22px !important; accent-color:#8a5a00; }
+.settings-row input[type="checkbox"]{ width:22px !important; height:22px !important; accent-color:#6d5715; }
 /* P16 頒獎舞台腳燈略加強（佈局不變） */
 .awd62-stage{ background:radial-gradient(90% 30% at 50% 100%,rgba(180,150,82,.22) 0%,rgba(12,9,19,0) 70%),radial-gradient(120% 55% at 50% 0%,#2c2148 0%,#14101f 55%,#0c0913 100%) !important; }
 /* ===== v20a413 UI413 完 ===== */
@@ -7828,7 +7828,7 @@ body.day-res-open .day-row{
 .nb-left .nb-title{ display:inline-block !important; margin:0 10px 4px 0 !important; vertical-align:baseline; }
 .nb-left .nb-range{ display:inline-block !important; margin:0 0 4px !important; vertical-align:baseline; }
 /* Q3 資料卡：業內信用／存款併入格列，同七圍同一對讀方式 */
-#home-pane-stats389 .stats-grid .stat .v.gold414{ color:#8a5a00 !important; }
+#home-pane-stats389 .stats-grid .stat .v.gold414{ color:#6d5715 !important; }
 /* Q4 hint 分段唔拆字：· 分段各自 nowrap，換行落段界，唔再剩單字孤行 */
 #nb-days .day-row .nm .plan-hint .hint-seg414{ display:inline-block; max-width:100%; white-space:normal; overflow-wrap:anywhere; } /* v433 UI34：提示段整段換行唔拆詞，超寬先緊急斷 */
 /* v425 UI26評級修復：鎖定日標籤兩段各一行＋短名均衡斷行（唔拆到剩單字）；日期行分段唔拆詞組 */
@@ -8366,6 +8366,58 @@ body.day-res-open .day-row{
 #home-pane-plan .cat-tabs{ margin-bottom:2px !important; }
 /* ===== v438 UI39 完 ===== */
 
+
+/* ===== v440 UI41：對比／重複／捲動／層級／密度（GPT_PLAN439 六項，只改呈現） ===== */
+:root{ --tx-title:21px; --tx-mainnum:19px; --gold-paper:#6d5715; --good-paper:#326153; --red-paper:#a13122; --cyan-paper:#3a5c7a; }
+/* 1 對比：紙面狀態字加深至 ≥4.5:1；深底次要字改淺色；資訊字級下限 12px */
+.gold{ color:var(--gold-paper); }
+.good{ color:var(--good-paper); }
+.bad{ color:var(--red-paper); }
+.act .cost{ color:var(--cyan-paper); }
+.req{ color:var(--ink-secondary-dark); }
+.req .ok{ color:#8fd0b2; }
+.req .no{ color:#f0a08e; }
+.chip{ color:var(--ink-secondary-dark); font-size:12px; }
+.map-legend{ color:var(--ink-secondary-dark); font-size:12px; }
+.dlg-role{ color:var(--ink-secondary-dark); }
+.start p{ color:var(--ink-secondary-dark); }
+.gig-card .syn{ color:var(--ink-secondary-dark); }
+.slot-row .slot-meta{ color:var(--ink-secondary-dark); }
+.sheet .sub, .act .h{ color:var(--ink-secondary-paper); }
+.modal p{ color:var(--ink-secondary-paper); }
+.week-accel-hint{ color:var(--ink-secondary-paper); }
+.home-summary{ color:var(--ink-secondary-paper); }
+.md97-venue99 .venue-sub431{ font-size:12px; }
+.pin.travel-locked{ opacity:.85; filter:saturate(.5); }
+.map-area-list button.idle-loc{ opacity:.85; filter:saturate(.5); }
+#app #loc-sheet.sheet.locpanel118 #loc-desc, #app #loc-sheet.sheet.locpanel118 #loc-who{ text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.55); }
+#app #loc-sheet.sheet.locpanel118 .pres105-line{ text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.55); }
+/* 2 重複：不耗日降次要、行程已定印章收細 */
+#loc-sheet.sheet .act .cost.cost-free431, #app #loc-sheet.sheet .act .cost.cost-free431{ font-weight:600; }
+#nb-actions #btn-confirm-plan.is-locked{ width:104px; height:26px; font-size:12px; }
+/* 3 捲動：地點面板刪深底浮籤（保留紙邊淡出）；商店提示改紙籤 */
+.loc-scroll-hint430{ background:#f8f1de !important; color:#4a3826 !important; border:1px solid #c9a227; font-size:12px !important; bottom:78px !important; box-shadow:0 2px 8px rgba(30,20,8,.25); } /* v440 UI41：捲動提示改紙籤置於返回欄之上，唔靠淡出猜測 */
+.shop-scroll-hint431{ position:static; float:none; display:block; width:max-content; margin:2px 2px 8px auto; background:#f5e6c0; color:#4a3826; border:1px solid rgba(107,83,64,.45); font-size:12px; border-radius:2px; box-shadow:0 1px 2px rgba(60,40,10,.18); }
+/* 4 層級：三級字級制度 */
+.ending410-title{ font-size:var(--tx-title); font-weight:900; }
+.ending410-title-card .sub{ font-size:12px; font-weight:600; color:var(--ink-secondary-paper); letter-spacing:.08em; }
+.gig-teaser .gt-pay404{ font-size:var(--tx-mainnum); }
+.gig-teaser .gt-exp416{ font-weight:600; }
+.favor-badge369{ font-weight:600; padding:2px 4px; box-shadow:none; }
+#modal-btns button.shop-buy396:not(.ready){ border-width:1px !important; font-weight:600 !important; }
+#mask:not(.tut-on) #modal-btns button.g{ border:1px solid rgba(107,83,64,.55) !important; font-weight:600; }
+/* 5 密度：結局尾段分區間距、日結數值分行 */
+.ending375-sheet p{ margin:0 0 7px !important; }
+.ending375-sheet .e375-grp{ margin-top:12px !important; padding-top:8px !important; }
+.ending410-title-card{ margin-bottom:12px !important; }
+#mask.day-res .result-notes{ row-gap:6px; }
+#home-pane-plan .nb-right{ margin-top:12px; }
+/* 6 抉擇提示＋手帳捲動紙籤 */
+.sp-choice-label440{ font-size:12px; font-weight:700; color:#4a3826; letter-spacing:.12em; text-align:center; margin:0 0 2px; }
+.nb-fade440{ position:fixed; left:0; right:0; bottom:0; height:26px; pointer-events:none; z-index:5; background:linear-gradient(to bottom, rgba(248,241,222,0), #f8f1de 75%); display:none; }
+body[data-more440="1"] .nb-fade440{ display:block; }
+.board-scroll-hint440{ width:max-content; margin:2px 2px 8px auto; background:#f5e6c0; color:#4a3826; border:1px solid rgba(107,83,64,.45); font-size:12px; font-weight:700; padding:3px 8px; border-radius:2px; box-shadow:0 1px 2px rgba(60,40,10,.18); }
+/* ===== v440 UI41 完 ===== */
 </style>
 </head>
 <body>
@@ -12950,7 +13002,7 @@ const StoryPlay = (()=>{
       if(!_spAuto362 || !_sess || _sess.mode!=="beats") return;
       /* 打字未完就等多陣再試；打完先推進（advance 會 render，render 尾再 arm）。 */
       try{ if(typeof _spReveal!=="undefined" && !_spReveal.done){ spAutoArm362(); return; } }catch(_e){}
-      advance();
+      spNextPageOrAdvance440();
     }, 1200);
   }
 
@@ -13760,6 +13812,112 @@ const StoryPlay = (()=>{
     render();
   }
 
+  /* v440 UI41：長文分頁推進（只改呈現層）。頁碼狀態留閉包暫存、唔入存檔；
+     currentLine()/advance() 本體不動，「下一句」先翻頁、最後一頁先推進劇情。
+     量度以 Range 實量行界為準；任何異常退回單頁（現行捲動兜底），永不截字。 */
+  let _spPage440 = { sessRef:null, key:"", pages:null, idx:0 };
+  function spPageBucket440(){ const h = window.innerHeight || 844; return h <= 760 ? 4 : (h <= 879 ? 5 : 6); }
+  function spPageKey440(){
+    let t = ""; try{ t = (currentLine() || {}).text || ""; }catch(_e){}
+    return [_sess.beatIdx, _sess.lineIdx, spPageBucket440(), t.length, t.slice(0, 12)].join("|");
+  }
+  function spMeasureLines440(el){
+    const node = el && el.firstChild;
+    if(!node || node.nodeType !== 3) return null;
+    const text = node.textContent || "";
+    if(!text) return null;
+    const range = document.createRange();
+    const lines = []; let lineStart = 0, prevTop = null;
+    for(let i = 0; i < text.length; i++){
+      range.setStart(node, i); range.setEnd(node, i + 1);
+      const rects = range.getClientRects();
+      const r = rects && rects[0];
+      if(!r) continue;
+      if(prevTop === null){ prevTop = r.top; continue; }
+      if(Math.abs(r.top - prevTop) > 2){ lines.push({ start: lineStart, end: i }); lineStart = i; prevTop = r.top; }
+    }
+    lines.push({ start: lineStart, end: text.length });
+    return lines;
+  }
+  function spPageApply440(root){
+    try{
+      if(!_sess || _sess.mode !== "beats") return;
+      const lineEl = root.querySelector(".sp-line");
+      if(!lineEl) return;
+      const full = lineEl.textContent || "";
+      if(!full) return;
+      /* 每頁行數：視口分桶封頂；定高對白板再按板內可容行數封頂，唔准板內捲動。 */
+      let perPage440 = spPageBucket440();
+      try{
+        const plate0 = lineEl.closest ? lineEl.closest(".sp-plate") : null;
+        if(plate0){
+          const pcs = getComputedStyle(plate0);
+          if(pcs.height && pcs.height !== "auto" && plate0.clientHeight > 0){
+            const lcs = getComputedStyle(lineEl);
+            let lh = parseFloat(lcs.lineHeight);
+            if(!lh || isNaN(lh)) lh = (parseFloat(lcs.fontSize) || 16) * 1.5;
+            const spk = plate0.querySelector(".sp-speaker");
+            const spkH = spk ? spk.offsetHeight + 4 : 0;
+            const padV = (parseFloat(pcs.paddingTop) || 0) + (parseFloat(pcs.paddingBottom) || 0);
+            const fit = Math.floor((plate0.clientHeight - padV - spkH) / lh);
+            if(fit >= 1) perPage440 = Math.min(perPage440, fit);
+          }
+        }
+      }catch(_e){}
+      const key = spPageKey440();
+      if(_spPage440.sessRef !== _sess || _spPage440.key !== key){
+        _spPage440 = { sessRef: _sess, key: key, pages: null, idx: 0 };
+        const per0 = perPage440;
+        if(document.fonts && document.fonts.status !== "loaded"){
+          _spPage440.pages = [full];
+        } else {
+          const lines = spMeasureLines440(lineEl);
+          if(!lines || lines.length <= per0){
+            _spPage440.pages = [full];
+          } else {
+            const pages = [];
+            for(let i = 0; i < lines.length; i += per0){
+              const seg = lines.slice(i, i + per0);
+              pages.push(full.slice(seg[0].start, seg[seg.length - 1].end));
+            }
+            _spPage440.pages = pages.length ? pages : [full];
+          }
+        }
+      }
+      const pages = _spPage440.pages || [full];
+      const per = perPage440;
+      let idx = Math.min(_spPage440.idx, pages.length - 1);
+      if(idx < 0) idx = 0;
+      _spPage440.idx = idx;
+      lineEl.textContent = pages[idx];
+      /* 重排校正：頁面子字串單獨排版若多出一行，尾行移入續頁（最多兩次）。 */
+      for(let guard = 0; guard < 2; guard++){
+        const ls = spMeasureLines440(lineEl);
+        if(!ls || ls.length <= per) break;
+        const cut = ls[per].start;
+        const cur = lineEl.textContent || "";
+        const keep = cur.slice(0, cut), rest = cur.slice(cut);
+        if(!keep || !rest) break;
+        pages[idx] = keep;
+        if(idx + 1 < pages.length) pages[idx + 1] = rest + pages[idx + 1]; else pages.push(rest);
+        lineEl.textContent = keep;
+      }
+      /* 逐字顯示期間框尺寸固定：以當前頁完整高度做 min-height 預留。 */
+      const plate = lineEl.closest ? lineEl.closest(".sp-plate") : null;
+      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important");
+    }catch(_e){ try{ _spPage440.pages = null; }catch(_e2){} }
+  }
+  function spNextPageOrAdvance440(){
+    try{
+      if(_sess && _sess.mode === "beats" && _spPage440.sessRef === _sess && _spPage440.pages && _spPage440.idx < _spPage440.pages.length - 1){
+        _spPage440.idx++;
+        render();
+        return;
+      }
+    }catch(_e){}
+    advance();
+  }
+
   /* v20a236 RECONFIRM236：抉擇後果提示——選項 effects.notes（經 playerNotes 過濾工程字眼）
      ＋數值預覽（跟抉擇屏同一寫法：演技→業內信用提升／金錢→金錢增加）；N17 前夕加不可更改提示。 */
   function storyChoiceConsequence236(n, choice){
@@ -14189,7 +14347,7 @@ const StoryPlay = (()=>{
           ${ctx423}
           ${charsChoice218}
         </div>
-        <div class="sp-choices">${btns}</div>
+        <div class="sp-choices"><div class="sp-choice-label440">請選擇</div>${btns}</div>
       </div>`;
     }
     try{ document.getElementById("mask").classList.add("story-play-on"); }catch(_e){}
@@ -14202,7 +14360,7 @@ const StoryPlay = (()=>{
     if(_sess.mode==="beats"){
       modalBtns.push({ label:"下一句", role:"p", stay:true, on:()=>{
         try{ if(typeof spRevealSkipOrDone==="function" && !spRevealSkipOrDone()) return; }catch(_e){}
-        advance();
+        spNextPageOrAdvance440();
       }});
       /* v362 UI362：「跳至選項」開放畀所有故事（連強制主線）——快進只跳對白，
          抉擇同 reconfirm 照舊，玩家唔會錯過決定位。 */
@@ -14243,7 +14401,7 @@ const StoryPlay = (()=>{
       const root = document.getElementById("story-play-root");
       if(!root) return;
       try{ if(window.__spApplyBgPhotos) window.__spApplyBgPhotos(root); }catch(_bg){}
-      try{ if(typeof spApplyTextReveal==="function") spApplyTextReveal(root); }catch(_rev){}
+      try{ spPageApply440(root); }catch(_pg440){} try{ if(typeof spApplyTextReveal==="function") spApplyTextReveal(root); }catch(_rev){}
       /* v19z24：內層「下一句」隱藏；唯一主 CTA 在 #modal-btns（防雙掣搶點）。
          v20a128 A3 N4：抉擇紙卡（.sp-choices）唔再隱藏——紙卡就係選項本身，
          恢復可撳（root click handler 接 data-sp-choice → pickChoice）。 */
@@ -14263,7 +14421,7 @@ const StoryPlay = (()=>{
             e.preventDefault();
             e.stopPropagation();
             try{ if(typeof spRevealSkipOrDone==="function" && !spRevealSkipOrDone()) return; }catch(_e){}
-            advance();
+            spNextPageOrAdvance440();
           }
           return;
         }
@@ -14277,7 +14435,7 @@ const StoryPlay = (()=>{
         const act = t.getAttribute("data-sp");
         if(act==="next"){
           try{ if(typeof spRevealSkipOrDone==="function" && !spRevealSkipOrDone()) return; }catch(_e){}
-          advance();
+          spNextPageOrAdvance440();
         }
         else if(act==="skip"){ try{ if(typeof spRevealCancel==="function") spRevealCancel(); }catch(_e){} skipToChoices(); }
         else if(act==="finish-empty"){
@@ -16441,8 +16599,8 @@ function endingSummaryHtml410(){
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"e375-grp\"><b>回望那一格：</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(g) + "</p>").join("") : "")
     + (rumor ? "<p class=\"sub\">茶餐廳那邊有人說：「" + endingEsc410(rumor) + "」——聽聽就算，不必當真。</p>" : "")
     + (rec.career==="E7"
-      ? "<p class=\"sub\">結局已記入手帳。這次收場，不是你選的，是數字和荷包選的。這一局到這裡埋單——日子不會再走下去；你可以在手帳回顧這段日子，或者開新一局再來過：下次，不要等何生出聲才著急。</p>"
-      : "<p class=\"sub\">結局已記入手帳。這一局已經埋單——日子不會再走下去。這頁和手帳隨時可以回來看；想再玩，就開新一局。</p>") + "</div>";
+      ? "<p class=\"sub\">結局已記入手帳。這次收場，不是你選的，是數字和荷包選的。這一局到這裡埋單——日子不會再走下去。下次，不要等何生出聲才著急。</p>"
+      : "<p class=\"sub\">結局已記入手帳。這一局已經埋單——日子不會再走下去。</p>") + "</div>";
 }
 function showEndingSummary410(){
   /* v20a78 LOCK78：已結局之後，總結頁出口只准回顧類（手帳唯讀）／開新一局／讀檔，
@@ -18421,7 +18579,7 @@ function locScrollHint430(){
     if(!sheet||!box) return;
     let hint=sheet.querySelector(".loc-scroll-hint430");
     if(!hint){ hint=document.createElement("div"); hint.className="loc-scroll-hint430"; hint.textContent="向下捲動 ↓"; hint.style.display="none"; sheet.appendChild(hint); }
-    const upd=()=>{ const more=box.scrollHeight-(box.scrollTop+box.clientHeight)>24; hint.style.display=more?"":"none"; };
+    const upd=()=>{ const acts=box.querySelectorAll(".act"); const last=acts.length?acts[acts.length-1]:null; const more=last ? (last.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 8) : false; hint.style.display=more?"":"none"; }; /* v440 UI41：以最後一張卡底邊判準，容器底部留白唔再誤觸提示 */
     if(!box.dataset.hint430){ box.dataset.hint430="1"; box.addEventListener("scroll",upd,{passive:true}); }
     upd();
   }catch(_e){}
@@ -18436,7 +18594,7 @@ function ux68OrganizeLocSheet(L){
   info.forEach(it=>{
     if(it.group === "story" && !it.locked && !it.done && /act-story/.test(it.btn.className) && !/act-ask/.test(it.btn.className)){
       const t = it.title.replace(/^播劇情：/, "");
-      it.urgent = "劇情待觸發"; /* v429 UI31：卡題已有劇情名，紅字提示唔再重複一次 */
+      it.urgent = "要事"; /* v440 UI41：組標題已交代要事，逐卡唔再重複紅字「劇情待觸發」 */
     }
   });
   urg.matchers.forEach(m=>{
@@ -18466,7 +18624,7 @@ function ux68OrganizeLocSheet(L){
     const urgent404 = info.filter(it=>it.urgent);
     urgent404.forEach(it=>{
       it.btn.classList.add("ux68-urgent430");
-      if(!it.btn.querySelector(".ux68-why")){
+      if(it.urgent !== "要事" && !it.btn.querySelector(".ux68-why")){ /* v440 UI41：要事組標題已交代，逐卡唔再出 why 紅字；只留紅框 */
         const s = document.createElement("span");
         s.className = "ux68-why"; s.textContent = it.urgent;
         (it.btn.querySelector(".act-txt118")||it.btn).appendChild(s); /* v20a169：badge 入文字欄（簡介之下橫排紅字），唔再做 row flex item——舊位會被擠到 min-content 闊度變 7 行直欄、縱跨兩卡；卡高隨內容增長靠 #loc-acts 轉 flex 直欄（見 .ux68-why 行旁註） */
@@ -20071,7 +20229,8 @@ function dayResLedger397(html){
       const n = Math.abs(r.v);
       return r.nm + " " + sign + (r.dollar?"$":"") + (Number.isInteger(n) ? String(n) : String(n));
     };
-    const ledger = `<p class="dayres-ledger397">${merged.map(fmt).join(" ／ ")}</p>`;
+    const parts440=[]; for(let i440=0;i440<merged.length;i440+=3) parts440.push(merged.slice(i440,i440+3).map(fmt).join(" ／ ")); /* v440 UI41：日結數值每行最多三項 */
+    const ledger = `<p class="dayres-ledger397">${parts440.join("<br>")}</p>`;
     let first = true;
     const out = s.replace(/<div class="result-line res-stat374[^"]*"><span class="res-stat-n374">([\s\S]*?)<\/span><span class="res-stat-v374[^"]*">([\s\S]*?)<\/span><\/div>/g, (whole, nmRaw, valRaw)=>{
       if(!parseRow(nmRaw, valRaw)) return whole;
@@ -24304,6 +24463,13 @@ function planScrollHint418(){
   try{
     const nb=document.getElementById("notebook");
     const hint=document.getElementById("plan-scroll-hint418");
+    if(nb){ /* v440 UI41：手帳所有分頁共用底緣淡出，下面仲有內容先顯示 */
+      if(!document.body.querySelector(".nb-fade440")){ const fd=document.createElement("div"); fd.className="nb-fade440"; document.body.appendChild(fd); }
+      const se440 = document.scrollingElement || document.documentElement;
+      const homeOn440 = document.getElementById("v-home") && document.getElementById("v-home").classList.contains("on");
+      document.body.dataset.more440 = (homeOn440 && ((nb.scrollHeight - nb.scrollTop - nb.clientHeight > 12) || (se440.scrollHeight - se440.scrollTop - se440.clientHeight > 12))) ? "1" : "0";
+      if(!nb.dataset.fade440){ nb.dataset.fade440="1"; window.addEventListener("scroll", function(){ planScrollHint418(); }, {passive:true}); }
+    }
     if(!nb || !hint) return;
     if(!nb.dataset.hint418){
       nb.dataset.hint418="1";
@@ -24340,6 +24506,7 @@ function planScrollHint418(){
   }catch(_e){}
 }
 function renderNotebook(){
+  try{ requestAnimationFrame(function(){ planScrollHint418(); }); }catch(_e){} /* v440 UI41：所有分頁渲染後重計捲動淡出 */
   if(!planDraft || planDraft.length!==7) planDraft = (S.weekPlan && S.weekPlan.length===7) ? S.weekPlan.slice() : defaultWeekPlan();
   /* v425 UI26評級修復：日期行分段 nowrap——折行只落段界，「剩3日」唔再拆開（文字內容不變） */
   try{
@@ -24502,7 +24669,7 @@ function renderNotebook(){
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
       } else {
         modeEl.className = "nb-plan-mode readonly";
-        modeEl.textContent = "本週行程已定；下週一結算後再排下週行程。"; /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步）；v435 UI36：收短至一行，慳返高度俾週日格露出一角 */
+        modeEl.textContent = "下週一結算後再排下週行程。"; /* v440 UI41：已定狀態由底部印章交代，狀態句只講下一步 */ /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步）；v435 UI36：收短至一行，慳返高度俾週日格露出一角 */
       }
     }
   }catch(_mode){}
@@ -26901,14 +27068,12 @@ function paintBar(){
   try{ refreshMoneyHud(); }catch(_e){ const moneyEl=document.getElementById("c-money"); if(moneyEl) moneyEl.textContent = (Number(S.money)||0).toLocaleString(); }
   const pid=todayPlanId();
   /* v20a135 MAP135：計劃＋出行合併做一行——「今日：〈計劃〉 · 仲可以去 N 個地方」；
-     額度用完變體同樣併入（「出行額度已用完，明日再去」）。 */
+     額度用完變體同樣併入（v440 起出行次數只留頂欄，頁底唔再報數）。 */
   const planName135 = pid ? planLabel(pid) : "自由行動";
   let travelBit135 = "";
   try{
     const rem135 = travel114Remain();
-    travelBit135 = rem135 > 0
-      ? `<span class="map-hint-travel">還可以去 ${rem135} 個地方</span>`
-      : `<span class="map-hint-travel travel-done">出行額度已用完，明日再去</span>`;
+    travelBit135 = ""; /* v440 UI41：出行次數只留頂欄 #hud-travel431 一處，頁底唔再重複報數 */
   }catch(_e135){}
   const planLine = `今日：<b>${planName135}</b>${travelBit135 ? " · " + travelBit135 : ""}`;
   try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const r431=travel114Remain(); ht431.textContent = r431>0 ? `還可去 ${r431} 處` : "今日出行已滿"; } }catch(_ht431){}
@@ -46407,7 +46572,7 @@ function enc79EnsureCss(){
       /* v20a108 合併：DLG108 幾何（absolute 疊人物＋固定行高）＋D-5 米紙框配色 */
       "#enc79-overlay .e79-name.phone{color:#2f6fed;}",
       "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(168deg,#f8f0dd 0%,#f2e6cc 58%,#ebdfc1 100%);border-top:2px solid #92702c;padding:12px 14px calc(9px + env(safe-area-inset-bottom));color:#2a2118;}",
-      "#enc79-overlay .e79-name{font-weight:800;color:#8a5a00;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
+      "#enc79-overlay .e79-name{font-weight:800;color:#6d5715;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
       "#enc79-overlay .e79-line{margin:0 0 10px;line-height:1.55;font-size:1rem;height:4.65em;min-height:4.65em;overflow-y:auto;white-space:pre-wrap;}",
       "#enc79-overlay .e79-row{display:flex;gap:8px;flex-wrap:wrap;}",
       "#enc79-overlay .e79-btn{flex:0 1 370px;width:370px;max-width:100%;margin:0 auto;min-height:44px;border-radius:10px;border:1px solid #a97f2f;background:#2e2113;color:#f3e8d5;font-weight:700;font-size:.95rem;padding:10px 14px;text-decoration:none;text-align:center;}",
@@ -49105,7 +49270,7 @@ function openLoc(id, opts){
     let hint105 = String(hint||"");
     try{
       const moneyM = cost105.match(/\$\s?[\d,]+/);
-      const dayM = cost105.match(/\+\s?1\s?日/);
+      const dayM = cost105.match(/(\+\s?1\s?日|耗時\s?1\s?日|用去\s?1\s?日|耗一日)/); /* v440 UI41：耗時字串同屬日數成本，唔再跌入 flavor 變「不耗日」自相矛盾 */
       const known105 = ["免費","無","不耗日","已聽過","今日已滿","未開放","—","-","沽清","買下","禮物／現金","幫手","庫存空","今日已送"];
       if(moneyM){
         cost105 = moneyM[0].replace(/\s/g,"");
@@ -50501,7 +50666,7 @@ function doScout(L){
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */
       const priority426 = featured392
-        ? `<span class="board-state-seg425 board-priority426">總片酬最高者置頂，其餘按${sortLabel425}排序（預期日薪＝片酬÷拍攝日數估算）</span>` /* v434 UI35：板頭瘦身——刪「可報名通告中，」前綴（範圍已由總數籤交代），首卡早啲出現 */
+        ? `<span class="board-state-seg425 board-priority426">總片酬最高者置頂，其餘按${sortLabel425}排序</span>` /* v440 UI41：公式喺詳情頁有精確拆解，板頭刪公式免斷行切字同誤讀（日薪含成功率） */
         : `<span class="board-state-seg425">排序：${sortLabel425}</span>`;
       const state425 = filter392==="all"
         ? `${priority426}`
@@ -50553,7 +50718,17 @@ function doScout(L){
   modal(`<h3>通告欄 · ${L.name}</h3>${body}`,[
     {label:"返回地點",role:"g",on:reopenLoc}
   ], { onDismiss: reopenLoc, keepSheetContent: true, boardTall: true });
-  /* v436 UI37：通告欄捲動提示籤已刪——清單底部半張卡露出本身交代可以捲動，提示同版面重複；首卡提早入鏡 */
+  /* v440 UI41：通告欄捲動提示籤——清單未捲到底先顯示，入流紙籤唔遮卡 */
+  try{
+    const mi440=document.getElementById("modal-inner"); const bl440=document.getElementById("gig-board-list");
+    if(mi440 && bl440){
+      const tag440=document.createElement("div"); tag440.className="board-scroll-hint440"; tag440.textContent="向下捲動 ↓"; tag440.style.display="none";
+      bl440.parentNode.insertBefore(tag440, bl440);
+      const upd440=()=>{ const cards440=bl440.querySelectorAll(".gig-teaser"); const last440=cards440.length?cards440[cards440.length-1]:null; const more440=last440 ? (last440.getBoundingClientRect().bottom > mi440.getBoundingClientRect().bottom + 8) : false; tag440.style.display=more440?"":"none"; };
+      mi440.addEventListener("scroll", upd440, {passive:true});
+      requestAnimationFrame(upd440);
+    }
+  }catch(_e440){}
   document.getElementById("modal-inner").querySelectorAll(".gig-teaser").forEach(card=>{
     const open=()=>{
       const gid=card.dataset.gid;
@@ -52393,7 +52568,7 @@ function openGiftShop(shopId, L){
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
   const box = document.getElementById("gift-shop-list");
-  try{ const mi431=document.getElementById("modal-inner"); if(mi431 && mi431.scrollHeight-mi431.clientHeight>24){ const h431=document.createElement("div"); h431.className="shop-scroll-hint431"; h431.textContent="向下捲動 ↓"; mi431.appendChild(h431); mi431.addEventListener("scroll",()=>{ h431.style.display=(mi431.scrollHeight-(mi431.scrollTop+mi431.clientHeight)>24)?"":"none"; },{passive:true}); } }catch(_h431){}
+  try{ const mi431=document.getElementById("modal-inner"); if(mi431 && mi431.scrollHeight-mi431.clientHeight>24){ const h431=document.createElement("div"); h431.className="shop-scroll-hint431"; h431.textContent="向下捲動 ↓"; const list431=mi431.querySelector("#gift-shop-list"); if(list431) mi431.insertBefore(h431,list431); else mi431.appendChild(h431); mi431.addEventListener("scroll",()=>{ const rows=mi431.querySelectorAll("#gift-shop-list .act"); const last=rows.length?rows[rows.length-1]:null; const more=last ? (last.getBoundingClientRect().bottom > mi431.getBoundingClientRect().bottom + 8) : (mi431.scrollHeight-(mi431.scrollTop+mi431.clientHeight)>24); h431.style.display=more?"":"none"; },{passive:true}); /* v440 UI41：以最後一列底邊判準 */ } }catch(_h431){}
   if(box){
     box.querySelectorAll("[data-buy]").forEach(row=>{
       row.addEventListener("click", ()=>{

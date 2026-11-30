@@ -13,7 +13,7 @@ ok('板卡要求自然句', '要求 ${b.need}' in html and '目前 ${b.cur}' in 
 ok('詳情要求自然句', '目前 ${cur}／要求 ${need}' in html and '還差 ${need-cur}' in html)
 ok('通告捲動提示已刪（v436 UI37）', 'board-scrollhint433' not in html and '向下捲動查看更多通告' not in html)
 ok('手帳捲動範圍點名週日', '向下捲動查看週日與當日詳情 ↓' in html and '向下捲動查看週日與活動選項 ↓' in html and 'sunHidden434' in html)
-ok('鎖定週訊息整合頂部', '本週行程已定；下週一結算後再排下週行程。' in html)
+ok('鎖定週訊息只講下一步（v440 去重，狀態由印章交代）', '下週一結算後再排下週行程。' in html and '本週行程已定；' not in html)
 ok('鎖定日點名', '檔期已定，只可查閱；其餘日子可編輯' in html)
 ok('摘要唔重複檔期已定', '拍攝檔期已定｜目前安排' not in html)
 ok('四欄活動名唔拆行', '.plan-main{ font-size:.8rem !important' in html)

@@ -1,3 +1,4 @@
+# v440 UI41：紙面金 #8a5a00→#6d5715（對比 ≥4.5:1），字面釘同步。
 # v20a195 resync：加 2 張 angry 表情（awi_s2／s3_angry），fullbody 總數 207→209、真檔 182→184。
 # v20a108 DLG108 靜態守門：60% 排位＋對話框遮腿＋對話框定高＋下一句文字鏈＋
 # 地面錨線零殘留（04:18 統籌追加取代舊方案）＋ v106/v107 真檔重測（96 張闊高比）。
@@ -68,7 +69,7 @@ def enc_css(s):
         "#enc79-overlay .e79-char{position:absolute;bottom:10%;height:var(--dlg108-char-h,60%)",
         "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:5;",
         "#enc79-overlay .e79-line{margin:0 0 10px;line-height:1.55;font-size:1rem;height:4.65em;min-height:4.65em;overflow-y:auto;",
-        "#enc79-overlay .e79-name{font-weight:800;color:#8a5a00;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
+        "#enc79-overlay .e79-name{font-weight:800;color:#6d5715;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
     ])
 ck("巧遇 CSS 齊全（人物 60%＋bottom:10%＋盒 absolute 疊底 z-index:5＋對白行定 3 行＋名牌行定高）",
    enc_css(src))

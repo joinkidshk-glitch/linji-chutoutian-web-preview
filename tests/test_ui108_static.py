@@ -24,7 +24,7 @@ def body_of(fname, span=3000):
 # D-5 巧遇對話框改米紙框（JS 注入 CSS 字串）
 ok('D-5 e79-box 米紙漸變', 'linear-gradient(168deg,#f8f0dd 0%,#f2e6cc 58%,#ebdfc1 100%)' in html)
 ok('D-5 e79-box 冇舊深啡木框漸變', 'linear-gradient(180deg,#241a10,#1a120a)' not in html)
-ok('D-5 e79-name 深金色', '#enc79-overlay .e79-name{font-weight:800;color:#8a5a00' in html)
+ok('D-5 e79-name 深金色', '#enc79-overlay .e79-name{font-weight:800;color:#6d5715' in html)  # v440 UI41：紙面金加深 #8a5a00→#6d5715 達對比
 ok('D-5 e79-name phone 紙底可讀藍', '#enc79-overlay .e79-name.phone{color:#2f6fed' in html)
 
 # S-1 主頁規則字加半透明紙底

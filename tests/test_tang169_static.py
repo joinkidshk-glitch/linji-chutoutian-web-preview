@@ -69,7 +69,7 @@ ok('B2：organizer 將 badge append 入 .act-txt118（有就入欄，冇先退�
 ok('B2：舊寫法（badge 直接 append 入 .act）已無',
    'it.btn.appendChild(s);' not in src)
 ok('B2：badge 仍然只加一次（querySelector 守門仲喺度）',
-   'if(!it.btn.querySelector(".ux68-why")){' in src)
+   'if(it.urgent !== "要事" && !it.btn.querySelector(".ux68-why")){' in src)  # v440 UI41：要事組標題已交代，逐卡 why 只在非要事時加；守門保留
 ok('B2：.ux68-why 樣式唔郁（display:block、紅字，入欄後即係簡介之下橫排一行）',
    '.ux68-why{ display:block; font-size:var(--tx-secondary); font-weight:700; color:#9c3d1e;' in src)
 ok('B2：#loc-acts 由 grid 轉 flex 直欄（卡高隨內容增長，唔再被 grid 行高夾住）',

@@ -68,7 +68,7 @@ ok('accel link readable (underlined, .85rem)', 'text-decoration: underline;' in 
 
 # ---- 6：版面——hint 行拎走＋矮屏放寬 ----
 ok('week-accel-hint no longer emitted in day-end bodies (css rule only)',
-   html.count('week-accel-hint') == 1)
+   html.count('week-accel-hint') == 2 and 'class="week-accel-hint"' not in html)  # v440 UI41：紙面次要字覆寫多一條 CSS 規則，仍無 body 發出
 ok('day-end modal gets day-res class (wrap path, for short-screen relief)',
    seg('function resolvePlannedDay(', 'function autoPushC1IfNeeded(').count('classList.add("day-res")') >= 3)
 # v20a197 B4：92dvh 矮屏放寬唔再排除 tut-on——舊版 :not(.tut-on) 令成條規則喺
