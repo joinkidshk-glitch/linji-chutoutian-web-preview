@@ -162,8 +162,8 @@ ok(modalCalls[0].btns.length === 2, "選擇有兩個掣（醫／唞）");
 modalCalls[0].btns[0].on();
 /* v20a236：揀醫先彈確認框，撳「確定」先扣 $60。 */
 ok(modalCalls.length === 2 && modalCalls[1].html.indexOf("reconfirm236") >= 0, "236：揀醫出確認框");
-const treatOk236 = (modalCalls[1].btns || []).find(b => b.label === "確定");
-ok(!!treatOk236 && modalCalls[1].btns.map(b => b.label).join("/") === "返回重選/確定", "236：確認框有返去／確定兩掣");
+const treatOk236 = (modalCalls[1].btns || []).find(b => b.label === "確定選擇");
+ok(!!treatOk236 && modalCalls[1].btns.map(b => b.label).join("/") === "返回重選/確定選擇", "236：確認框有返去／確定兩掣");
 treatOk236.on();
 ok(S.money === 5000 - LOC96_CFG.treatFee, "揀醫：扣 $60");
 ok(S.conseq61.sick === null, "揀醫：今日結算後病程完結（聽日好返）");

@@ -62,7 +62,7 @@ ok('B1 result dest line only peeks slot (唔消費 _story165AfterCont)',
    'FREEPLAY_FW._story165AfterCont || null' in fn_helpers
    and 'story165AfterContTake' not in fn_helpers)
 ok('B1 result dest line uses 今日 framing for schedule slot',
-   '關閉之後：繼續跑今日行程' in fn_helpers and '關閉：返地圖' in fn_helpers)
+   '關閉之後：繼續跑今日行程' in fn_helpers)
 
 # ---- B1/B2：三塊日結板都掛咗去向行＋dismiss note ----
 ok('B1 afterDayModal: next line right after <h3>',
@@ -103,14 +103,8 @@ ok('N1 old confirm title gone (開始今日行程？唔再出現喺玩家面)',
    '<h3>開始今日行程？</h3>' not in html)
 
 # ---- C2：故事鎖死提示 ----
-ok('N2 StoryPlay render pushes lock hint note into modalBtns',
-   '劇情進行中：完成本段後才可離開' in fn_render
-   and 'modalBtns.push({ label:"劇情進行中：完成本段後才可離開", role:"note" });' in fn_render)
-ok('N2 hint is pushed after the beats/choices branch (兩種 mode 都有)',
-   idx(fn_render, 'modalBtns.push({ label:"劇情進行中：完成本段後才可離開", role:"note" });')
-   > idx(fn_render, 'modalBtns.push({ label:"下一句"')
-   and idx(fn_render, 'modalBtns.push({ label:"劇情進行中：完成本段後才可離開", role:"note" });')
-   > idx(fn_render, 'modalBtns.push({ label:"完成這一節"'))
+ok('N2 StoryPlay render lock hint note removed (v439: 離場限制改嘗試離場先提示)',
+   '劇情進行中：完成本段後才可離開' not in fn_render)
 ok('N2 enc79 overlay NOT given the lock hint (佢有「點頭離開」出口，唔係鎖死)',
    '劇情進行中：完成本段後才可離開' not in fn_enc79
    and '點頭離開' in fn_enc79)

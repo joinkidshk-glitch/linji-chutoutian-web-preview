@@ -34,7 +34,7 @@ ok('C02_masthead_a', '.np214-name' in html and '#b32020' in html and 'VICTORIA H
 ok('C03_two_columns', '.np214-body2' in html and 'column-count:2' in html)
 ok('C04_photo_halftone', '.np214-photo' in html and 'grayscale(1)' in html and 'contrast(1.28)' in html)
 ok('C05_fact_ad_boxes', '.np214-factbox' in html and '.np214-adbox' in html)
-ok('C06_filler', '.np214-filler' in html and 'blur(1.1px)' in html)
+ok('C06_filler', '.np214-filler' in html and 'blur(1.1px)' not in html)
 ok('C07_sidebar', '.np214-sidebar' in html and '影視娛樂' in html)
 ok('C08_page_switch_css', '.np214-page' in html and '.np214-switch' in html)
 ok('C09_pagefoot', '.np214-pagefoot' in html)

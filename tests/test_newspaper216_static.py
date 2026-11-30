@@ -63,7 +63,7 @@ ok('R3_edition_passthrough', 'workTitle: head.workTitle' in html and 'roleLabel:
 ok('R4_no_negative_btn_margin', 'margin-top:-7px' not in html)
 ok('R4_76px_after_34px', html.index('padding-bottom:76px') > html.index('padding-bottom:34px'))
 ok('R4_paper_modal_88dvh', re.search(r'#mask\.paper-on:not\(\.tut-on\) \.modal\{\n  max-height:min\(88dvh,88svh,760px\)', html) is not None)
-ok('R4_switchrow_sticky', '.paper-sheet .np214-switchrow{ position:sticky; bottom:0;' in html)
+ok('R4_switchrow_sticky', '.paper-sheet .np214-switchrow{ position:static;' in html)
 ok('R4_present_clears_story_play', 'story-play-on' in seg('function presentDueMorningPaper(', 'function renderClippingsPane(')
    and 'classList.remove("story-play-on")' in seg('function presentDueMorningPaper(', 'function renderClippingsPane('))
 

@@ -42,7 +42,7 @@ function conseq61IsSickToday(){ return false; }
 function saveQ(){}
 function apply(fx){ const n=[]; for(const k of Object.keys(fx||{})){ const v=fx[k]; if(typeof v!=='number'||!v) continue; S[k]=Math.max(0,(S[k]||0)+v); n.push(k+v); } return n; }
 /* v20a236：確認框（reconfirm236）唔撳第一掣「返回重選」（會無限返去抉擇）——撳「確定」；其他 modal 照舊撳第一掣。 */
-function modal(h, buttons, opts){ const b = (String(h||'').indexOf('reconfirm236')>=0) ? ((buttons||[]).find(x=>x.label==='確定')||buttons[0]) : buttons[0]; if(b && b.on) b.on(); }
+function modal(h, buttons, opts){ const b = (String(h||'').indexOf('reconfirm236')>=0) ? ((buttons||[]).find(x=>x.label==='確定選擇')||buttons[0]) : buttons[0]; if(b && b.on) b.on(); }
 function openLoc(id, opts){}
 function goToMapForBrowse(){}
 function enc79StoryPendingAt(){ return false; }

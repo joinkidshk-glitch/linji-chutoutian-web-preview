@@ -317,7 +317,7 @@ console.log("[5] 呈現：E7 寫入＋總結頁＋判定表紀律");
   ok(modalCalls.length === 1 && modalCalls[0].html.includes("事務所評核") && modalCalls[0].html.includes("記數簿"), "事業場景第一頁（評核文案）");
   ok(conseq61PresentForcedEnding() === false, "冪等：第二次 present 唔重出");
   const sum = endingSummaryHtml410();
-  ok(sum.includes("1990 年尾評核・提早埋單・手帳總結"), "總結頁標題跟收場原因");
+  ok(sum.includes("1990 年尾評核・手帳總結"), "總結頁標題跟收場原因");
   ok(!sum.includes(">三年埋單・手帳總結<") && sum.includes("不是你選的"), "唔扮三年埋單＋講明唔係自願");
 }
 {

@@ -315,8 +315,8 @@ function findDay(pred, max){
   /* v20a236：撳傾談先出確認框，撳「確定」先行 doTalk。 */
   ok('D5a 撳傾談先出確認框（reconfirm236＋返去／確定兩掣）', __modals.length === 2
     && __modals[1].body.indexOf('reconfirm236') >= 0
-    && __modals[1].btns.map(b=>b.label).join('/') === '返回重選/確定');
-  __modals[1].btns.find(b=>b.label==='確定').on();
+    && __modals[1].btns.map(b=>b.label).join('/') === '返回重選/確定選擇');
+  __modals[1].btns.find(b=>b.label==='確定選擇').on();
   ok('D5 撳傾談 → doTalk（npcId lan）＋設返程旗', __doTalkCalls.length === 1 && __doTalkCalls[0].npcId === 'lan'
     && rom176BackOpts().encDone === true);
   __modals = []; __openLocCalls = [];

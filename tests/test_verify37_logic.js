@@ -202,8 +202,8 @@ function makeEl(){
     const m = __modals[__modals.length - 1];
     ok('236：撳選項後出確認框（reconfirm236＋返去／確定兩掣）',
       !!m && m.body.indexOf('reconfirm236') >= 0 &&
-      (m.btns || []).map(b=>b.label).join('/') === '返回重選/確定');
-    const b = (m.btns || []).find(x=>x.label==='確定');
+      (m.btns || []).map(b=>b.label).join('/') === '返回重選/確定選擇');
+    const b = (m.btns || []).find(x=>x.label==='確定選擇');
     if(b && b.on) b.on();
   }
 

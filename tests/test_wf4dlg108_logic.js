@@ -80,7 +80,7 @@ eval(__wf4code108); /* 頂層直接 eval：function 宣告入模組作用域（f
 function clickConfirm236(){
   const c = modalCalls[modalCalls.length - 1];
   ok('236：撳選項後出確認框（reconfirm236＋返去／確定兩掣）',
-    c.html.indexOf('reconfirm236') >= 0 && c.labels.join('/') === '返回重選/確定');
+    c.html.indexOf('reconfirm236') >= 0 && c.labels.join('/') === '返回重選/確定選擇');
   clickBtn(1);
 }
 

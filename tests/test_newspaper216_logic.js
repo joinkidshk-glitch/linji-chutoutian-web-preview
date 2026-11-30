@@ -203,7 +203,7 @@ ok('R4b 76px short-screen padding comes after 34px (later wins)',
   html.indexOf('padding-bottom:76px') > html.indexOf('padding-bottom:34px'));
 ok('R4c paper-on modal widened to 88dvh',
   /#mask\.paper-on:not\(\.tut-on\) \.modal\{\n  max-height:min\(88dvh,88svh,760px\)/.test(html));
-ok('R4d switch row sticky at visible bottom', html.indexOf('.paper-sheet .np214-switchrow{ position:sticky; bottom:0;') >= 0);
+ok('R4d switch row sticky at visible bottom', html.indexOf('.paper-sheet .np214-switchrow{ position:static;') >= 0);
 
 console.log('');
 if(fails.length){ console.log('FAILED: ' + fails.join(' | ')); process.exit(1); }

@@ -46,7 +46,7 @@ chk('提早休息 apply 冇 stamina（只減壓）', bool(m) and 'stamina' not i
 chk('休息 hint 改減壓向', 'name:"休息", hint:"休息一整天 · 大幅減壓"' in src)
 chk('收拾房間 hint 改減壓向', 'name:"收拾房間", hint:"執屋 · 小減壓"' in src)
 chk('舊 hint「大回復體能」已清', '大回復體能' not in src)
-chk('doRest 掣標籤改「減壓」', 'add("休息室休息","減壓","+1日"' in src)
+chk('doRest 掣標籤改「減壓」', 'add("休息室休息","減壓","耗時 1 日"' in src)
 
 # --- 目標建議映射 ---
 chk('courseForStatKey: stamina 指去武師班（v58 擴展：有真課程，唔再係 rest/null）', 'stamina:"train_stamina"' in src)
