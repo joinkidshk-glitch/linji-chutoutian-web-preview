@@ -22,7 +22,7 @@ ok("細板承接篩選出狀態行", "board-state-small425" in html)
 # 金額對齊
 ok("範圍用預計片酬範圍", "預計片酬範圍 $" in html)
 ok("合約主金額/附註分層", "cn-money-main425" in html and "cn-money-note425" in html)
-ok("簽約金主金額與即收分層", "簽約金佔片酬三成，計入總額，獲聘後即收" in html)  # v427：附註移全寬腳註，主金額只出數字
+ok("簽約金主金額與即收分層", "簽約金佔片酬三成，獲聘後即收" in html)  # v427：附註移全寬腳註，主金額只出數字
 ok("金額寫法無 $ 空格", "$ ${" not in html and '"$ "+' not in html)
 ok("預期日薪值不疊約", '<span class="v">$${Math.round(e424)}／日</span>' in html)
 

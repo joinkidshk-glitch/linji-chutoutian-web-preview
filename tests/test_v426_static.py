@@ -19,8 +19,8 @@ ok('底欄收緊', '#mask.board-tall392 #modal-btns{ margin-top:4px !important; 
 # 2 pay basis + sign fee
 ok('片酬標籤預計片酬', '<span class="k">預計片酬</span>' in html)
 ok('估算範圍', '估算範圍 $' in html)
-ok('合約口徑腳註', '片酬按目前條件估算，獲聘後以合約所列片酬為準' in html and '餘額於殺青後收取' in html) # v427 UI29：簽約金附註移入全寬腳註
-ok('簽約金計入總額', html.count('簽約金佔片酬三成，計入總額，獲聘後即收') == 1 and 'cn-money-note425">佔' not in html) # v427 UI29：附註移腳註，三欄只留欄名與金額
+ok('合約口徑腳註', '片酬按目前條件估算，獲聘後以合約為準' in html and '餘額殺青後收取' in html) # v427 UI29：簽約金附註移入全寬腳註
+ok('簽約金計入總額', html.count('簽約金佔片酬三成，獲聘後即收') == 1 and 'cn-money-note425">佔' not in html) # v427 UI29：附註移腳註，三欄只留欄名與金額
 ok('試鏡段唔重複簽約金句', '獲聘後才收取簽約金（片酬三成，計入片酬總額）' not in html)
 ok('var-note 唔重複片酬口徑', '片酬為預計金額，實收按合約；餘額於殺青後收取' not in html)
 

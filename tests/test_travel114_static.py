@@ -284,19 +284,19 @@ ck("drawMap 計 travelLocked114（travel114Remain() <= 0）",
 # v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘，插入點舊 L26327 之後）；其後錨點各 +34，之前唔郁；逐行核實 openLoc( 內容相同，純漂移。
 # v375 resync：index.html 淨 +116 行（UI375 CSS 層＠舊 L6501 +115＋作品卡殺青印行 +1）；COUNT／FREE／DEF／WRAPPER 按 git hunk 段移位（＜16186 者 +115、＞16186 者 +116），54 處錨點逐行核實含 openLoc(，純漂移；openLoc( 呼叫點總數不變。
 COUNT_LINES = {
-    22351,  # v382 自備戲服鎖定 CTA「去花園街成衣店」（計出行）
-    18242,  # ux68GoLoc 手帳「前往」
-    22247,  # 訓練建議「去報名」
-    24963,  # 訓練報名導航
-    26290,  # 進度頁「去現場播劇情」
-    27356,
-    27359,  # 地圖釘 goPin（最近針／後備 L.id）
-    27390,  # 地圖底欄地點掣
-    34047,  # 人情債「去事務所」
-    52444,  # inv72GoShop 去禮品檔
-    52655,  # people72GoLoc
-    52822,  # jobs72GoBoard
-    52843,  # jobs72GoLoc
+    22385,  # v382 自備戲服鎖定 CTA「去花園街成衣店」（計出行）
+    18276,  # ux68GoLoc 手帳「前往」
+    22281,  # 訓練建議「去報名」
+    25000,  # 訓練報名導航
+    26327,  # 進度頁「去現場播劇情」
+    27393,
+    27396,  # 地圖釘 goPin（最近針／後備 L.id）
+    27427,  # 地圖底欄地點掣
+    34084,  # 人情債「去事務所」
+    52481,  # inv72GoShop 去禮品檔
+    52692,  # people72GoLoc
+    52859,  # jobs72GoBoard
+    52880,  # jobs72GoLoc
 }
 # v20a361 resync：index.html 淨 +93 行（P1 平衡修復：合約信用／結局次序／負標籤預警／頒獎 q 表）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v20a358 resync：index.html 淨 −441 行（soft 層鄧麗萍清理：WF5 −59＠舊 L7466／DengLine IIFE −296＠舊 L9305／呼叫點散刪）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
@@ -306,55 +306,55 @@ COUNT_LINES = {
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重算，內容逐字核實純漂移；呼叫點總數不變。
 # v436 UI37 resync：index.html 淨 +7 行；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 FREE_LINES = {
-    49196,  # v423 B3a 第二段劇情卡已完成返面板（travelFree）
-    47807,  # v383 tape383OpenPicker 取消／完成返去而家身處地點（travelFree，唔計額度）
-    47828,  # v383 tape383Confirm 完成返去而家身處地點（travelFree，唔計額度）
-    9049,  # v265 買衫 modal「關閉」返去而家身處地點（travelFree，唔計額度；跟禮品店同例；v372 +7 CSS 漂移）
-    9050,  # v265 買衫 modal onDismiss 返去而家身處地點（travelFree，唔計額度；v372 +7）
-    10649,  # 劇情播完刷新（markDone fallback）
-    17105,
-    17106,
-    17118,
-    17119,
-    17130,
-    17131,  # 病倒流程送去 hospital（體檢／買體檢／醫院說明 modal）
-    17226,  # 故事 seed 就緒，系統傳送去劇情地點
-    29921,  # wf4Fire 完（wf4Done，舊旗）
-    31371,  # v159 rom159OpenDatePicker「取消」返去而家身處地點（travelFree）
-    31372,  # v159 rom159OpenDatePicker onDismiss 返去而家身處地點（travelFree）
-    31462,  # v159 rom159DateScene go fallback（runScheduleFromToday 失敗）返去而家身處地點（travelFree）
-    33828,  # 人情債流程尾，返去而家身處地點
-    33861,  # 人情債「取消」，返去而家身處地點（brief 未列，同一理據）
-    46432,
-    46559,  # 巧遇播完（encDone，舊旗）
-    46651,  # v176 星巧遇送禮掣 fallback（encDone）
-    46858,  # v176 女角巧遇 def-missing（encDone）
-    46902,  # v176 女角巧遇「行開」（encDone）
-    46908,  # v176 女角巧遇 onDismiss（encDone）
-    46975,  # v176 星送禮 canGive-fail（encDone）
-    46977,  # v176 星送禮冇 item（encDone）
-    46980,  # v176 星送禮冇庫存（encDone）
-    47007,  # v176 星送禮結果 modal go（encDone）
-    48679,  # 劇情播完刷新（refreshLocAfterStory）
-    48761,  # v236 傾談確認「返去」重開地點（travelFree，唔計額度）
-    48825,  # v397 約會揀人 modal「返回」掣（forceRestore，唔再扣額度）
-    48826,  # v397 約會揀人 modal onDismiss（forceRestore，唔再扣額度）
-    49135,
-    49159,  # 「劇情已完成」toast 後重開而家身處地點
-    49351,  # v236 打聽確認「返去」重開地點（travelFree，唔計額度）
-    49356,  # 聽完傳聞後 reopen 而家身處地點
-    50478,  # forceRestore（舊旗）
-    52197,  # doAudition fail branch：首次教學 toast back（v329 由死函數搬入，travelFree）
-    52320,
-    52321,
+    49233,  # v423 B3a 第二段劇情卡已完成返面板（travelFree）
+    47844,  # v383 tape383OpenPicker 取消／完成返去而家身處地點（travelFree，唔計額度）
+    47865,  # v383 tape383Confirm 完成返去而家身處地點（travelFree，唔計額度）
+    9083,  # v265 買衫 modal「關閉」返去而家身處地點（travelFree，唔計額度；跟禮品店同例；v372 +7 CSS 漂移）
+    9084,  # v265 買衫 modal onDismiss 返去而家身處地點（travelFree，唔計額度；v372 +7）
+    10683,  # 劇情播完刷新（markDone fallback）
+    17139,
+    17140,
+    17152,
+    17153,
+    17164,
+    17165,  # 病倒流程送去 hospital（體檢／買體檢／醫院說明 modal）
+    17260,  # 故事 seed 就緒，系統傳送去劇情地點
+    29958,  # wf4Fire 完（wf4Done，舊旗）
+    31408,  # v159 rom159OpenDatePicker「取消」返去而家身處地點（travelFree）
+    31409,  # v159 rom159OpenDatePicker onDismiss 返去而家身處地點（travelFree）
+    31499,  # v159 rom159DateScene go fallback（runScheduleFromToday 失敗）返去而家身處地點（travelFree）
+    33865,  # 人情債流程尾，返去而家身處地點
+    33898,  # 人情債「取消」，返去而家身處地點（brief 未列，同一理據）
+    46469,
+    46596,  # 巧遇播完（encDone，舊旗）
+    46688,  # v176 星巧遇送禮掣 fallback（encDone）
+    46895,  # v176 女角巧遇 def-missing（encDone）
+    46939,  # v176 女角巧遇「行開」（encDone）
+    46945,  # v176 女角巧遇 onDismiss（encDone）
+    47012,  # v176 星送禮 canGive-fail（encDone）
+    47014,  # v176 星送禮冇 item（encDone）
+    47017,  # v176 星送禮冇庫存（encDone）
+    47044,  # v176 星送禮結果 modal go（encDone）
+    48716,  # 劇情播完刷新（refreshLocAfterStory）
+    48798,  # v236 傾談確認「返去」重開地點（travelFree，唔計額度）
+    48862,  # v397 約會揀人 modal「返回」掣（forceRestore，唔再扣額度）
+    48863,  # v397 約會揀人 modal onDismiss（forceRestore，唔再扣額度）
+    49172,
+    49196,  # 「劇情已完成」toast 後重開而家身處地點
+    49388,  # v236 打聽確認「返去」重開地點（travelFree，唔計額度）
+    49393,  # 聽完傳聞後 reopen 而家身處地點
+    50515,  # forceRestore（舊旗）
+    52234,  # doAudition fail branch：首次教學 toast back（v329 由死函數搬入，travelFree）
     52357,
-    52358,  # 禮物店／送禮 modal 關閉／dismiss 後重開而家身處地點
-    52387,  # doGiveGift 失敗後重開而家身處地點
-    53437,  # v183 C9 開局 intro「去睇劇情」掣（travelFree，唔計額度）
+    52358,
+    52394,
+    52395,  # 禮物店／送禮 modal 關閉／dismiss 後重開而家身處地點
+    52424,  # doGiveGift 失敗後重開而家身處地點
+    53474,  # v183 C9 開局 intro「去睇劇情」掣（travelFree，唔計額度）
 }
 FREE_FLAGS = ("travelFree:true", "encDone:true", "forceRestore:true", "wf4Done:true")
-DEF_LINE = 48863      # function openLoc(id, opts){
-WRAPPER_LINE = 34727  # window.__phase2.openLoc：轉發 opts
+DEF_LINE = 48900      # function openLoc(id, opts){
+WRAPPER_LINE = 34764  # window.__phase2.openLoc：轉發 opts
 # v241b resync：index.html 淨 −6 行（刪四個內嵌 fallback 表：NPC_LINES_CORE／EVENTS_ZH_HK／STORY_BEATS_PHASE1／TUTORIAL_ZH_HK；UI 201 對逐句重寫行數不變）；COUNT／FREE／DEF／WRAPPER 按 difflib 對位映射重寫，47 處錨點內容逐行相同（3 處錨點行內 toast／reason 字串隨 RW-5 改寫：41148→41142、41170→41164「唔使再播」→「不必再播」，43932→43926「送唔成」→「送不成」）；openLoc( 呼叫點總數 53 不變；DEF 40874→40868、WRAPPER 28882→28878。
 # v20a241 resync：index.html 淨 −859 行（刪 WF4 覆寫表全數＋WF2 hiu/choi/xu 15 條；見 qa241/resync241.js）；COUNT／FREE／DEF／WRAPPER 按映射重寫（中段 −646、WF4 塊之後 −859；DEF 40868→40009、WRAPPER 28878→28019），47 處錨點內容逐行相同，純漂移；openLoc( 呼叫點總數 53 不變。
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表：表 139→8 行、函數 21→6 行、CONTRA98 ＋3 行、載入呼叫 8→7 行；刪除區間舊 L6597–6735／7559–7579／15038–15045）；COUNT／FREE／DEF／WRAPPER 按段 shift 重算（＜6597 唔郁、6736–7558 −131、7580–14865 −146、14872–15037 −143、≥15046 −144），47 處錨點內容逐行相同，純漂移；openLoc( 呼叫點總數 53 不變；DEF 40009→39865、WRAPPER 28019→27875。

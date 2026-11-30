@@ -8295,6 +8295,40 @@ body.day-res-open .day-row{
 #nb-actions:has(#btn-confirm-plan.is-locked){ padding-top:4px; padding-bottom:calc(4px + env(safe-area-inset-bottom, 0px)); }
 /* ===== v437 UI38 完 ===== */
 
+/* ===== v438 UI39：第三十九輪修復（只改呈現） ===== */
+/* 1 預期日薪對比回升：排序依據要方便掃讀，但仍次於總片酬主數字 */
+.gig-teaser .gt-exp416{ font-size:.84rem; font-weight:750; color:#4f3b24; letter-spacing:.01em; font-variant-numeric:tabular-nums; }
+/* 2/12 級別標示去重＋小字再內縮：完整級別名做主，圓章降做裝飾 */
+.gig-teaser .g-seal{ height:22px; right:14px; opacity:.68; filter:contrast(1.05) saturate(.85) brightness(.92) drop-shadow(0 1px 1px rgba(26,20,16,.22)) !important; }
+.gig-teaser .g-seal-cap436{ top:32px; right:16px; color:#6b4e2e; font-weight:800; }
+/* 3 第四卡露出乾淨度：收緊板頭與卡距，下一卡標題連印章完整入鏡 */
+#mask.board-tall392 .modal{ max-height:min(94dvh,94svh,800px) !important; }
+#mask.board-tall392 .board-head392{ gap:2px 8px !important; padding-bottom:2px !important; margin-bottom:3px !important; }
+#mask.board-tall392 .gig-teaser{ margin-bottom:4px; padding-top:6px; padding-bottom:6px; }
+#mask.board-tall392 .gig-teaser .gt-title{ margin-bottom:2px; }
+#mask.board-tall392 .gig-teaser .gt-row{ margin-bottom:3px; }
+#mask.board-tall392 .gig-teaser .gt-band424{ gap:2px 10px; }
+#mask.board-tall392 .gig-teaser .gt-val424{ line-height:1.25; }
+#mask.board-tall392 .gig-teaser .gt-meta-line{ margin-top:2px; }
+/* 5 符合試鏡資格改正面色：同達標綠剔號同一訊號，不再似警告 */
+.notice_sheet_frame.cn-paper30v2 .notice_tag_recruiting.cn-stamp30[data-board-state="ready"]{ color:#1e6b3a; border-color:#2e5d3a; background:rgba(46,93,58,.08); }
+/* 6 片酬區密度：合約紙收緊，條款降重，畀檔期首屏多一截 */
+.cn-summary .cn-contract401{ gap:1px 10px; padding:4px 11px 5px !important; }
+.cn-summary .cn-contract401 .cn-money-basis426{ line-height:1.3; padding-top:1px; }
+.cn-summary .cn-sched425{ gap:3px 12px; }
+/* 7 媒介分組再分明：媒介狀態同解除操作拉開距離，不再像同一句 */
+.board-state425{ gap:3px 10px; }
+.board-media-group437{ gap:8px; padding:0 4px 0 8px; }
+.board-media-group437 .board-clear425{ margin-left:2px; padding:0 3px; }
+/* 9 手帳提示存在感：降字重與色重，提示只做路標不搶日格 */
+.plan-scroll-hint418{ color:#6b4e2e; font-size:12px; font-weight:650; letter-spacing:.03em; opacity:.88; }
+/* 11 活動選項截斷：活動卡收緊，第二張卡完整離開操作列 */
+#home-pane-plan .act-list{ gap:6px; padding-bottom:10px; }
+#home-pane-plan .act-item{ padding:7px 10px; }
+#home-pane-plan .act-item .ah{ line-height:1.3; }
+#home-pane-plan .cat-tabs{ margin-bottom:2px !important; }
+/* ===== v438 UI39 完 ===== */
+
 </style>
 </head>
 <body>
@@ -22096,7 +22130,7 @@ function castingNoticeDetailHtml(g){
       <div class="cn-sum-row"><span class="k">簽約金</span><span class="v">${signFee108}</span></div>
       ${breachRow108}
       ${payRange429}
-      <div class="cn-money-basis426">簽約金佔片酬三成，計入總額，獲聘後即收，<span class="nowrap426">餘額於殺青後收取</span>。片酬按目前條件估算，獲聘後以合約所列片酬為準。</div>
+      <div class="cn-money-basis426">簽約金佔片酬三成，獲聘後即收；<span class="nowrap426">餘額殺青後收取</span>。片酬按目前條件估算，獲聘後以合約為準。</div>
       </div>
       <div class="cn-lab cn-sec424 cn-sec425">角色與要求${starsRoleRow30v2}</div>
       ${reqGridHtml}
@@ -22946,7 +22980,7 @@ function nbMapTotal400(){
     if(typeof isMapDay!=="function" || !Array.isArray(planDraft) || planDraft.length!==7) return "";
     const n423 = planDraft.filter(x=> isMapDay(x)).length;
     /* v436 UI37：講明係已排外出日數，唔再用「剩」令玩家猜係配額用完定唔可改已排活動 */
-    return n423===0 ? "本週未排自由行動日" : ("本週已排自由行動日 " + n423 + " 日"); /* v437 UI38：外出日講明所指——自由行動日（可去地圖嘅日子） */
+    return n423===0 ? "本週未排自由行動日（可外出）" : ("本週已排自由行動日 " + n423 + " 日（可外出）"); /* v438 UI39：自由行動日講明係可外出，同「休息」減壓分開讀 */
   }catch(_e){ return ""; }
 }
 function nbRangeWithTotal400(){
@@ -24262,7 +24296,10 @@ function planScrollHint418(){
     hint.textContent = (nb.dataset.editing418==="1" && !document.querySelector("#nb-days .day-row.on.locked"))
       ? (sunHidden434 ? "向下捲動查看週日與活動選項 ↓" : "向下捲動查看活動選項 ↓")
       : (sunHidden434 ? "向下捲動查看週日與當日詳情 ↓" : "向下捲動查看當日詳情 ↓"); /* v437 UI38：提示點明下面係當日詳情，唔再空泛講「詳情」 */
-    hint.hidden = !more420;
+    /* v438 UI39：當日詳情／首張活動卡已完整入鏡時收起提示，唔再同內容爭視線 */
+    const target438 = first || document.querySelector("#nb-right .act-item, #act-list .act-empty");
+    const targetVisible438 = target438 ? (target438.getBoundingClientRect().bottom <= nbRect.bottom - 4 && target438.getBoundingClientRect().top >= nbRect.top) : false;
+    hint.hidden = !more420 || targetVisible438;
     nb.classList.toggle("nb-end420", !more420);
   }catch(_e){}
 }
@@ -50423,7 +50460,7 @@ function doScout(L){
       /* v20a396 UI396 ②：篩選生效嗰陣，總數行出篩選後數目（顯示 X／總數），唔係成板總數。 */
       const sum392 = filter392==="all"
         ? (ready108.length===shown.length && !locked108.length ? `<span class="bc-seg417">共 ${shown.length} 張 · 全部可報名</span>` : `<span class="bc-seg417">共 ${shown.length} 張</span><span class="bc-seg417">可報名 ${ready108.length} 張</span>${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}`)
-        : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v436 UI37：篩選全可報名第二段收短做「均可報名」，總數一行入鏡，板頭瘦身 */
+        : (readyF392.length && !lockedF392.length ? `<span class="bc-seg417">顯示 ${readyF392.length}／${shown.length} 張</span><span class="bc-seg417">這 ${readyF392.length} 張均可報名</span>` : `<span class="bc-seg417">顯示 ${readyF392.length+lockedF392.length}／${shown.length} 張</span><span class="bc-seg417">可報名 ${readyF392.length}</span>${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}`); /* v417：分段 nowrap，折行唔留分隔點喺行尾／行首 */ /* v416：縮短總數行，唔再俾整理掣截字 */ /* v438 UI39：「均可報名」指涉講明係所顯示嗰批，唔再令人猜係全部通告 */
       /* v425 UI27：板頭常駐狀態行——排序同媒介一眼睇明；篩選生效時出媒介紙籤＋解除篩選。 */
       const sortLabel425 = _boardSort392==="exp" ? "預期日薪" : (_boardSort392==="pay" ? "總片酬" : "成功率");
       /* v426 UI28：推介與排序優先次序明示——推介（片酬最高可報名）置頂，其餘按所選排序。 */

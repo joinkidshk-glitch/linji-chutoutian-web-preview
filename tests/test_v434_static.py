@@ -8,7 +8,7 @@ def ok(name, cond):
     if not cond: fails.append(name)
 
 ok('板頭優先次序短句', '總片酬最高者置頂，其餘按${sortLabel425}排序' in html and '可報名通告中，總片酬最高者置頂' not in html)
-ok('篩選全可報名拆段', '<span class="bc-seg417">均可報名</span>' in html)  # v436 UI37：第二段收短，總數一行入鏡
+ok('篩選全可報名拆段', '這 ${readyF392.length} 張均可報名' in html)  # v438 UI39：指涉講明係所顯示嗰批
 ok('板卡要求自然句', '要求 ${b.need}' in html and '目前 ${b.cur}' in html and '還差 ${b.need-b.cur}' in html and '你有${b.cur}' not in html)
 ok('詳情要求自然句', '目前 ${cur}／要求 ${need}' in html and '還差 ${need-cur}' in html)
 ok('通告捲動提示已刪（v436 UI37）', 'board-scrollhint433' not in html and '向下捲動查看更多通告' not in html)

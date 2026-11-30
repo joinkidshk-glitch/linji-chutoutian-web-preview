@@ -46,7 +46,7 @@ ok('T4 機制：doAudition 接通告嗰刻唔入帳（body 無 apply({money／S.
    (lambda _b: ('apply({money' not in _b) and ('S.money' not in _b))(html[html.find('function doAudition('):html.find('function rarityDot(', html.find('function doAudition('))]))
 ok('T4 摘要行寫「獲聘後即收」', '獲聘後即收' in b)
 ok('T4 舊寫法「接通告後即收」全檔清零', '（接通告後即收）' not in html)
-ok('T4 詳細區「簽約即付」已隨詳細區刪除（v20a117 S-30 DEDUP117；v425：時點由簽約金行「獲聘後即收」＋簽約金行三成口徑＋「餘額於殺青後收取」承載，機制不變）', '簽約即付，餘額殺青入帳' not in b and '餘額於殺青後收取' in b and '獲聘後即收' in b and '佔片酬三成，計入總額' in b)
+ok('T4 詳細區「簽約即付」已隨詳細區刪除（v20a117 S-30 DEDUP117；v425：時點由簽約金行「獲聘後即收」＋簽約金行三成口徑＋「餘額於殺青後收取」承載，機制不變）', '簽約即付，餘額殺青入帳' not in b and '餘額殺青後收取' in b and '獲聘後即收' in b and '簽約金佔片酬三成，獲聘後即收' in b)
 
 print('---')
 print('PASS' if not fails else 'FAIL: ' + '; '.join(fails))

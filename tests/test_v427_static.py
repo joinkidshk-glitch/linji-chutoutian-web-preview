@@ -15,9 +15,9 @@ ok('推介措辭加總字', '總片酬最高者置頂，其餘按' in html)  # v
 ok('卡尾指示留邊', '.gig-teaser .gt-more416{ margin-left:auto; margin-right:10px;' in html)
 
 # 2 detail: sign-fee note in full-width basis, period label disambiguated
-ok('簽約金附註入腳註', html.count('簽約金佔片酬三成，計入總額，獲聘後即收') == 1)
+ok('簽約金附註入腳註', html.count('簽約金佔片酬三成，獲聘後即收') == 1)
 ok('三欄唔再掛附註', 'cn-money-note425">佔' not in html)
-ok('餘額不可拆行', '<span class="nowrap426">餘額於殺青後收取</span>' in html)
+ok('餘額不可拆行', '<span class="nowrap426">餘額殺青後收取</span>' in html)
 ok('製作檔期標籤', '<span class="k">製作檔期</span>' in html and '<span class="k">通告期間</span>' not in html)
 ok('段間距收緊', '.cn-summary .cn-sec424{ margin:3px 0 1px; padding-top:3px; }' in html)
 
