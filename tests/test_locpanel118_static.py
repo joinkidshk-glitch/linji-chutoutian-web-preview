@@ -144,11 +144,11 @@ ck("locpanel118ArrivedNow：spent 即出；否則認探訪記憶（同地點＋�
 ck("探訪記憶係 transient（let 變量，唔入 S／唔入 save）",
    "let locpanel118SpentVisit = null;" in src and "S.locpanel118SpentVisit" not in src)
 anchor_src = extract_fn("locpanel118AnchorOwner")
-ck("錨定：腳底落選項卡頂上 12px（v442 落地，唔再收腳入卡）", "actsTop + 12" in anchor_src)
+ck("錨定：逐場收腳入面板（v443 LOC443_NPC_ANCHOR tuck）", "LOC443_NPC_ANCHOR" in anchor_src and "anc443.tuck" in anchor_src)
 # v20a120 LOCFULL120：全屏幕之後 sheet 高變咗（~844px），人物高度上限 230→400（貼近
 # Phase 1 樣本 400px）；下限 120 不變。舊 230 斷言由呢條取代。
-ck("錨定：人物高度上限 340、下限 120（v442，唔頂穿 sheet 頂）",
-   "Math.min(340" in anchor_src and "Math.max(120" in anchor_src)
+ck("錨定：人物高度上限 360、下限 120（v443，唔頂穿 sheet 頂）",
+   "Math.min(360" in anchor_src and "Math.max(120" in anchor_src)
 
 # ---------- 4. openLoc／closeSheet 接線 ----------
 i = src.find("function openLoc(id, opts){")

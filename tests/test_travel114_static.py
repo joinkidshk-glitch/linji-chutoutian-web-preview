@@ -1,18 +1,19 @@
+# v443 UI44 resync：index.html 淨 +38 行；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v442 UI43 resync：COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa442/resync442.py。
 # v432 ending-fix resync：index.html 淨 +19 行（54034→54053）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa432/resync432.py。
 # v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # v428 UI30 resync：index.html 淨 +47 行（53886→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa428/resync428.py。
 # v427 UI29 resync：index.html 淨 +28 行（53858→53886）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa427/resync427.py。
-# v426 UI28 resync：index.html 淨 +35 行（53823→53858）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
+# v426 UI28 resync：index.html 淨 +38 行（53823→53858）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
 # v425 UI27 resync：index.html 淨 +64 行（53759→53823）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa425/resync425.py。
 # v425 resync：index.html 淨 +38 行（53721→53759）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync425.py。
 # v424 resync：index.html 淨 +187 行（53534→53721）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync424.py。
 # v423 resync：index.html 淨 +113 行（53420→53533）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa423/resync423.py。
-# v422C resync：index.html 淨 +29 行（53391→53420）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422c.py。
+# v422C resync：index.html 淨 +38 行（53391→53420）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422c.py。
 # v422B resync：index.html 淨 +179 行（53212→53391）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422b.py。
 # v422 resync：index.html 淨 +113 行（53099→53212）；FREE／COUNT／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa422/resync422.py。
-# v421 resync：index.html 淨 +29 行（53070→53099）；FREE／COUNT／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa421/resync421.py。
+# v421 resync：index.html 淨 +38 行（53070→53099）；FREE／COUNT／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa421/resync421.py。
 # v420 resync：index.html 淨 +14 行（53056→53070）；FREE／COUNT／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa420/resync420.py。
 # v419 resync：index.html 淨 +61 行（52995→53056）；FREE／COUNT／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa419/resync419.py。
 # v418 resync：index.html 淨 +110 行（52885→52995）；FREE／COUNT／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；見 qa418/resync418.py。
@@ -74,7 +75,7 @@
 # v20a309 resync：index.html 淨 +33 行（Q22：pang_n17_cold ＋29 @舊 L38159 前／dispatch 冷版分支 ＋4 @舊 L40117 前；總行數 47242→47275；其後釘行按段 ＋29／＋33，difflib 對位核實純漂移，見 qa309/resync309.py）。
 # v20a308 resync：index.html 淨 +3 行（Q20：cover 版關鍵句換懷疑版，1 行→4 行＠舊 L40239；其後錨點各 ＋3），difflib 對位核實純漂移（唯一 hunk 係 L40239 舊插入行→新 4 行 block；37 處錨點內容逐字相同）。
 # v20a306 resync：index.html 淨 +10 行（Q19，插入點見 qa306/resync306.py）；COUNT／FREE／DEF／WRAPPER 按段重算（≤37881 唔郁、37882–40073 ＋4、40074–40247 ＋7、≥40248 ＋10；命中嘅全部喺 ≥40248 段，一律 ＋10；DEF 42438→42448、WRAPPER 29103 唔郁），內容逐行核實純漂移；openLoc( 呼叫點總數不變。
-# v20a305 resync：index.html 淨 +35 行（Q18，插入點見 qa305/resync305.py）；COUNT／FREE／DEF／WRAPPER 按段重算（＜36874 唔郁、36874–37537 ＋9、37538–37843 ＋18、37844–40171 ＋28、40172–41711 ＋32、41712–41732 ＋33、41733–41740 ＋34、≥41741 ＋35；DEF 42403→42438、WRAPPER 29103 唔郁），內容逐行核實純漂移；openLoc( 呼叫點總數不變。
+# v20a305 resync：index.html 淨 +38 行（Q18，插入點見 qa305/resync305.py）；COUNT／FREE／DEF／WRAPPER 按段重算（＜36874 唔郁、36874–37537 ＋9、37538–37843 ＋18、37844–40171 ＋28、40172–41711 ＋32、41712–41732 ＋33、41733–41740 ＋34、≥41741 ＋35；DEF 42403→42438、WRAPPER 29103 唔郁），內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v20a304 resync：index.html 淨 +38 行（Q17：ngai heartCold ＋11 @舊 L36673 後／lok heartCold ＋11 @舊 L37305 後／chai heartCold ＋11 @舊 L37648 後／dispatch 冷版分支 ＋5 @舊 L40140 前；總行數 47156→47194；其後釘行按段 ＋11／＋22／＋33／＋38，difflib 對位核實純漂移，見 qa304/resync304.py）。
 # v20a302 resync：index.html 淨 +19 行（Q15：buildNewspaperEdition 告別花邊注入 ＋14 @舊 L34343 後／commitMorningPaper 記已出旗 ＋5 @舊 L34621 後；總行數 47137→47156；其後釘行按段 ＋14／＋19，difflib 對位核實純漂移，見 qa302/resync302.py）。
 # v20a300 resync：index.html 淨 +44 行（Q13：詳情頁 ＋7 @舊 L18723 後／158 頭註解 ＋1／helper＋重寫 ＋36 淨；總行數 47093→47137；其後釘行按段 ＋7／＋44，difflib 對位核實純漂移，見 qa300/resync300.py）。
@@ -85,7 +86,7 @@
 # v20a297 resync：index.html 淨 −64 行（Vera＋關海媚成個移除，刪除點散佈全檔）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫（DEF 41976→41917、WRAPPER 28712→28674；內容逐行核實純漂移；openLoc( 呼叫點總數不變）。
 # v20a294 resync：index.html 淨 +17 行（Q7：CMT 閘 ＋2 @舊 L25060 後／HE 換選擇 ＋14 @舊 L25906 後／危機改寫 ＋1 @舊 L27342）；COUNT／FREE／DEF／WRAPPER 按段重算（＜25061 唔郁、25061–25906 ＋2、25907–27341 ＋16、≥27342 ＋17；DEF 41959→41976、WRAPPER 28695→28712），內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v20a290 resync：index.html 淨 +461 行；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫（內容逐字核實純漂移；openLoc( 呼叫點序列逐字一致，總數不變；DEF 41498→41959、WRAPPER 28695 唔郁）。
-# v20a289 resync：index.html 淨 +36 行（Q1 劣評判定 enc79WrapPerf＋註解，插入點舊 L40373 起）；COUNT／FREE／DEF 其後錨點各 +36（FREE 14 處、COUNT 4 處、DEF 41462→41498；WRAPPER 28695 喺插入點之前唔郁），內容逐行核實純漂移。
+# v20a289 resync：index.html 淨 +38 行（Q1 劣評判定 enc79WrapPerf＋註解，插入點舊 L40373 起）；COUNT／FREE／DEF 其後錨點各 +36（FREE 14 處、COUNT 4 處、DEF 41462→41498；WRAPPER 28695 喺插入點之前唔郁），內容逐行核實純漂移。
 # v20a288 resync：index.html 淨 −90 行（A1 刪 DUR90 整組，刪除點舊 L15773–15928；COUNT／FREE／DEF／WRAPPER 其後錨點各 −90（COUNT 15398 喺刪除點之前唔郁、FREE ≤14376 10 處唔郁），內容逐行核實純漂移；DEF 41552→41462、WRAPPER 28785→28695）。
 # v20a286 resync：index.html 淨 +9 行（contFromSlot sync＋6＠舊 L45704 之後／softSeed sync＋3＠舊 L14392 之後；釘行按段重算：＜14392 唔郁、14392–45703 各 ＋3、≥45704 各 ＋9；內容逐字核實純漂移）。 COUNT／FREE／DEF／WRAPPER 按段重算；DEF 41549→41552、WRAPPER 28782→28785。
 # v20a284 resync：index.html 淨 +58 行（F 註解＋1／BR89 film_114＋1／C2 註解＋1／mockAskDefs hint＋10／E helpers＋20／TeaListen cap＋6／強制風聲＋11／消耗＋5／G tick＋3；COUNT／FREE／DEF／WRAPPER 按段重算：＜26425 唔郁、26425–26433 ＋1、26434–26534 ＋2、26535–27679 ＋3、27680–40570 ＋13、40571–40573 ＋33、40574–40577 ＋39、40578–40613 ＋50、40614–40745 ＋55、≥40746 ＋58；DEF 41491→41549、WRAPPER 28769→28782），內容逐行核實純漂移。
@@ -285,19 +286,19 @@ ck("drawMap 計 travelLocked114（travel114Remain() <= 0）",
 # v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘，插入點舊 L26327 之後）；其後錨點各 +34，之前唔郁；逐行核實 openLoc( 內容相同，純漂移。
 # v375 resync：index.html 淨 +116 行（UI375 CSS 層＠舊 L6501 +115＋作品卡殺青印行 +1）；COUNT／FREE／DEF／WRAPPER 按 git hunk 段移位（＜16186 者 +115、＞16186 者 +116），54 處錨點逐行核實含 openLoc(，純漂移；openLoc( 呼叫點總數不變。
 COUNT_LINES = {
-    22738,  # v382 自備戲服鎖定 CTA「去花園街成衣店」（計出行）
-    18625,  # ux68GoLoc 手帳「前往」
-    22634,  # 訓練建議「去報名」
-    25361,  # 訓練報名導航
-    26688,  # 進度頁「去現場播劇情」
-    27752,
-    27755,  # 地圖釘 goPin（最近針／後備 L.id）
-    27786,  # 地圖底欄地點掣
-    34443,  # 人情債「去事務所」
-    52850,  # inv72GoShop 去禮品檔
-    53061,  # people72GoLoc
-    53228,  # jobs72GoBoard
-    53249,  # jobs72GoLoc
+22761,  # v382 自備戲服鎖定 CTA「去花園街成衣店」（計出行）
+18648,  # ux68GoLoc 手帳「前往」
+22657,  # 訓練建議「去報名」
+25384,  # 訓練報名導航
+26711,  # 進度頁「去現場播劇情」
+27775,
+27778,  # 地圖釘 goPin（最近針／後備 L.id）
+27809,  # 地圖底欄地點掣
+34466,  # 人情債「去事務所」
+52888,  # inv72GoShop 去禮品檔
+53099,  # people72GoLoc
+53266,  # jobs72GoBoard
+53287,  # jobs72GoLoc
 }
 # v20a361 resync：index.html 淨 +93 行（P1 平衡修復：合約信用／結局次序／負標籤預警／頒獎 q 表）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v20a358 resync：index.html 淨 −441 行（soft 層鄧麗萍清理：WF5 −59＠舊 L7466／DengLine IIFE −296＠舊 L9305／呼叫點散刪）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
@@ -307,55 +308,55 @@ COUNT_LINES = {
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重算，內容逐字核實純漂移；呼叫點總數不變。
 # v436 UI37 resync：index.html 淨 +7 行；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 FREE_LINES = {
-    49592,  # v423 B3a 第二段劇情卡已完成返面板（travelFree）
-    48203,  # v383 tape383OpenPicker 取消／完成返去而家身處地點（travelFree，唔計額度）
-    48224,  # v383 tape383Confirm 完成返去而家身處地點（travelFree，唔計額度）
-    9326,  # v265 買衫 modal「關閉」返去而家身處地點（travelFree，唔計額度；跟禮品店同例；v372 +7 CSS 漂移）
-    9327,  # v265 買衫 modal onDismiss 返去而家身處地點（travelFree，唔計額度；v372 +7）
-    10926,  # 劇情播完刷新（markDone fallback）
-    17488,
-    17489,
-    17501,
-    17502,
-    17513,
-    17514,  # 病倒流程送去 hospital（體檢／買體檢／醫院說明 modal）
-    17609,  # 故事 seed 就緒，系統傳送去劇情地點
-    30317,  # wf4Fire 完（wf4Done，舊旗）
-    31767,  # v159 rom159OpenDatePicker「取消」返去而家身處地點（travelFree）
-    31768,  # v159 rom159OpenDatePicker onDismiss 返去而家身處地點（travelFree）
-    31858,  # v159 rom159DateScene go fallback（runScheduleFromToday 失敗）返去而家身處地點（travelFree）
-    34224,  # 人情債流程尾，返去而家身處地點
-    34257,  # 人情債「取消」，返去而家身處地點（brief 未列，同一理據）
-    46828,
-    46955,  # 巧遇播完（encDone，舊旗）
-    47047,  # v176 星巧遇送禮掣 fallback（encDone）
-    47254,  # v176 女角巧遇 def-missing（encDone）
-    47298,  # v176 女角巧遇「行開」（encDone）
-    47304,  # v176 女角巧遇 onDismiss（encDone）
-    47371,  # v176 星送禮 canGive-fail（encDone）
-    47373,  # v176 星送禮冇 item（encDone）
-    47376,  # v176 星送禮冇庫存（encDone）
-    47403,  # v176 星送禮結果 modal go（encDone）
-    49075,  # 劇情播完刷新（refreshLocAfterStory）
-    49157,  # v236 傾談確認「返去」重開地點（travelFree，唔計額度）
-    49221,  # v397 約會揀人 modal「返回」掣（forceRestore，唔再扣額度）
-    49222,  # v397 約會揀人 modal onDismiss（forceRestore，唔再扣額度）
-    49531,
-    49555,  # 「劇情已完成」toast 後重開而家身處地點
-    49747,  # v236 打聽確認「返去」重開地點（travelFree，唔計額度）
-    49752,  # 聽完傳聞後 reopen 而家身處地點
-    50874,  # forceRestore（舊旗）
-    52603,  # doAudition fail branch：首次教學 toast back（v329 由死函數搬入，travelFree）
-    52726,
-    52727,
-    52763,
-    52764,  # 禮物店／送禮 modal 關閉／dismiss 後重開而家身處地點
-    52793,  # doGiveGift 失敗後重開而家身處地點
-    53843,  # v183 C9 開局 intro「去睇劇情」掣（travelFree，唔計額度）
+49615,  # v423 B3a 第二段劇情卡已完成返面板（travelFree）
+48226,  # v383 tape383OpenPicker 取消／完成返去而家身處地點（travelFree，唔計額度）
+48247,  # v383 tape383Confirm 完成返去而家身處地點（travelFree，唔計額度）
+9349,  # v265 買衫 modal「關閉」返去而家身處地點（travelFree，唔計額度；跟禮品店同例；v372 +7 CSS 漂移）
+9350,  # v265 買衫 modal onDismiss 返去而家身處地點（travelFree，唔計額度；v372 +7）
+10949,  # 劇情播完刷新（markDone fallback）
+17511,
+17512,
+17524,
+17525,
+17536,
+17537,  # 病倒流程送去 hospital（體檢／買體檢／醫院說明 modal）
+17632,  # 故事 seed 就緒，系統傳送去劇情地點
+30340,  # wf4Fire 完（wf4Done，舊旗）
+31790,  # v159 rom159OpenDatePicker「取消」返去而家身處地點（travelFree）
+31791,  # v159 rom159OpenDatePicker onDismiss 返去而家身處地點（travelFree）
+31881,  # v159 rom159DateScene go fallback（runScheduleFromToday 失敗）返去而家身處地點（travelFree）
+34247,  # 人情債流程尾，返去而家身處地點
+34280,  # 人情債「取消」，返去而家身處地點（brief 未列，同一理據）
+46851,
+46978,  # 巧遇播完（encDone，舊旗）
+47070,  # v176 星巧遇送禮掣 fallback（encDone）
+47277,  # v176 女角巧遇 def-missing（encDone）
+47321,  # v176 女角巧遇「行開」（encDone）
+47327,  # v176 女角巧遇 onDismiss（encDone）
+47394,  # v176 星送禮 canGive-fail（encDone）
+47396,  # v176 星送禮冇 item（encDone）
+47399,  # v176 星送禮冇庫存（encDone）
+47426,  # v176 星送禮結果 modal go（encDone）
+49098,  # 劇情播完刷新（refreshLocAfterStory）
+49180,  # v236 傾談確認「返去」重開地點（travelFree，唔計額度）
+49244,  # v397 約會揀人 modal「返回」掣（forceRestore，唔再扣額度）
+49245,  # v397 約會揀人 modal onDismiss（forceRestore，唔再扣額度）
+49554,
+49578,  # 「劇情已完成」toast 後重開而家身處地點
+49770,  # v236 打聽確認「返去」重開地點（travelFree，唔計額度）
+49775,  # 聽完傳聞後 reopen 而家身處地點
+50910,  # forceRestore（舊旗）
+52641,  # doAudition fail branch：首次教學 toast back（v329 由死函數搬入，travelFree）
+52764,
+52765,
+52801,
+52802,  # 禮物店／送禮 modal 關閉／dismiss 後重開而家身處地點
+52831,  # doGiveGift 失敗後重開而家身處地點
+53881,  # v183 C9 開局 intro「去睇劇情」掣（travelFree，唔計額度）
 }
 FREE_FLAGS = ("travelFree:true", "encDone:true", "forceRestore:true", "wf4Done:true")
-DEF_LINE = 49259      # function openLoc(id, opts){
-WRAPPER_LINE = 35123  # window.__phase2.openLoc：轉發 opts
+DEF_LINE = 49282
+WRAPPER_LINE = 35146
 # v241b resync：index.html 淨 −6 行（刪四個內嵌 fallback 表：NPC_LINES_CORE／EVENTS_ZH_HK／STORY_BEATS_PHASE1／TUTORIAL_ZH_HK；UI 201 對逐句重寫行數不變）；COUNT／FREE／DEF／WRAPPER 按 difflib 對位映射重寫，47 處錨點內容逐行相同（3 處錨點行內 toast／reason 字串隨 RW-5 改寫：41148→41142、41170→41164「唔使再播」→「不必再播」，43932→43926「送唔成」→「送不成」）；openLoc( 呼叫點總數 53 不變；DEF 40874→40868、WRAPPER 28882→28878。
 # v20a241 resync：index.html 淨 −859 行（刪 WF4 覆寫表全數＋WF2 hiu/choi/xu 15 條；見 qa241/resync241.js）；COUNT／FREE／DEF／WRAPPER 按映射重寫（中段 −646、WF4 塊之後 −859；DEF 40868→40009、WRAPPER 28878→28019），47 處錨點內容逐行相同，純漂移；openLoc( 呼叫點總數 53 不變。
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表：表 139→8 行、函數 21→6 行、CONTRA98 ＋3 行、載入呼叫 8→7 行；刪除區間舊 L6597–6735／7559–7579／15038–15045）；COUNT／FREE／DEF／WRAPPER 按段 shift 重算（＜6597 唔郁、6736–7558 −131、7580–14865 −146、14872–15037 −143、≥15046 −144），47 處錨點內容逐行相同，純漂移；openLoc( 呼叫點總數 53 不變；DEF 40009→39865、WRAPPER 28019→27875。

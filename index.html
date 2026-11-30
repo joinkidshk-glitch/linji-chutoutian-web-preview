@@ -8559,6 +8559,29 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #v-start .start52.has-save441 #btn-new .sn-note, #app #v-start .start52.has-save441 #btn-new .sn-stamp{ display:none; }
 #app #v-start .start52.has-save441 #btn-new .sn-main{ font-size:1rem; }
 .start52 .start-intro{ max-width:132px; }
+/* ===== v443 UI44：NPC 收腳落點＋捲動提示入底欄＋左上資訊對比 ===== */
+#app #loc-sheet.sheet.locpanel118::before{ height:262px; background:linear-gradient(rgba(20,14,8,.78), rgba(20,14,8,.42) 62%, transparent); }
+#app #loc-sheet.sheet.locpanel118 #loc-desc, #app #loc-sheet.sheet.locpanel118 #loc-who{ text-wrap:balance; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ bottom:calc(var(--npc-tuck443,28px) - 9px); width:58%; height:13px; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l2::before{ content:"· "; }
+#app #loc-sheet.sheet.locpanel118 .btnrow .loc-scroll-hint430{ position:static !important; left:auto !important; transform:none !important; margin-right:auto; align-self:center; height:fit-content; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .ask-slip404{ padding:6px 8px 2px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .ask-slip404-h{ padding-bottom:3px; margin-bottom:4px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .ask-slip404 .act{ padding:5px 12px !important; position:relative; margin-bottom:4px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .ask-slip404 .act .cost{ position:absolute; right:12px; top:10px; margin-top:0; }
+#app #loc-sheet.sheet.locpanel118 #loc-desc, #app #loc-sheet.sheet.locpanel118 #loc-who{ white-space:pre-line; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner img{ max-height:360px !important; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 210px); }
+#app #loc-sheet.sheet.locpanel118 .pres105-line{ display:block; text-wrap:balance; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.ux68-urgent430{ border:2px solid var(--stamp-red) !important; background:#fbe9d7 !important; }
+.awd63-cards.single443 .awd63-card:not(.show) ~ .awd63-card:not(.show){ display:none; }
+/* v443 UI44 C 修復：抉擇卡組加紙面底，卡縫唔再露鞋；「請選擇」入紙籤保對比 */
+.story-play.sp-choices-layout .sp-choices{ background:linear-gradient(100deg,#f8f0dd,#f3e8cc 75%,#e9d9b4); border:1px solid #b99b62; border-radius:4px; box-shadow:0 2px 6px rgba(60,40,20,.35); padding:8px; }
+.sp-choice-label440{ width:fit-content; margin:0 auto 4px; background:#fdf6e0; border:1px solid #b99b62; border-radius:3px; padding:2px 10px; color:#3a2e22; }
+/* v443 UI44 C 修復：通告卡捲動吸附，靜止時卡頂唔再俾黏頂欄半遮 */
+#modal-inner{ scroll-snap-type:y mandatory; }
+#app .gig-teaser{ scroll-snap-align:start; scroll-margin-top:var(--board-head-h443,118px); }
+#mask.board-tall392 .modal #modal-inner{ scroll-padding-top:var(--board-head-h443,158px) !important; scroll-snap-type:none; }
 #mask.story-play-on .story-play.sp-choices-layout .sp-stage.sp-mode-choices{ flex:1 1 auto !important; max-height:none !important; }
 .story-play.sp-choices-layout .dlg106-char{ bottom:4% !important; height:66% !important; }
 .story-play .sp-choice .sp-notes{ font-size:13px !important; line-height:1.45; } .sp-plate[data-page441]::after{ content:attr(data-page441); position:absolute; right:10px; bottom:5px; font-size:12.5px; font-weight:800; color:#5a3d1e; background:rgba(245,230,192,.9); border:1px solid rgba(107,83,64,.5); padding:1px 7px; border-radius:2px; }
@@ -9050,7 +9073,7 @@ const LOCS = [
   { id:"rec_star", name:"天星音樂", area:"銅鑼灣", type:"music", region:"island", x:70, y:81, emoji:"⭐",
     desc:"銅鑼灣潮流廠牌，MV 與宣傳活動。" },
   { id:"cafe_cha", name:"金龍茶餐廳", area:"油麻地", type:"cafe", region:"kln", x:29, y:27, emoji:"☕", lab:"lab-down",
-    desc:"人聲鼎沸，卡座隱密，後巷煙霧彌漫，是劇組收工後吹水食花生的聖地。" },
+    desc:"人聲鼎沸，卡座隱密，後巷煙霧瀰漫，是劇組收工後閒聊小聚的熱門去處。" },
   { id:"agency_ho", name:"何生事務所", area:"中環", type:"agency", region:"island", x:29, y:84, emoji:"🏢", lab:"lab-up lab-left", residentNpc:"agent",
     desc:"煙灰缸滿瀉，枱面疊著劇本與通告單，電話響個不停，充滿江湖味與壓迫感。" },
   /* v20a96 LOC96：兩個新地點用返地圖成品圖上已有嘅建築 fabric（廟街夜市排檔／白十字
@@ -18732,7 +18755,7 @@ function locScrollHint430(){
     const sheet=document.getElementById("loc-sheet"); const box=document.getElementById("loc-acts");
     if(!sheet||!box) return;
     let hint=sheet.querySelector(".loc-scroll-hint430");
-    if(!hint){ hint=document.createElement("div"); hint.className="loc-scroll-hint430"; hint.textContent="向下捲動 ↓"; hint.style.display="none"; sheet.appendChild(hint); }
+    if(!hint){ hint=document.createElement("div"); hint.className="loc-scroll-hint430"; hint.textContent="向下捲動 ↓"; hint.style.display="none"; const brow443=sheet.querySelector(".btnrow"); if(brow443) brow443.insertBefore(hint, brow443.firstChild); else sheet.appendChild(hint); } /* v443 UI44：提示入底欄左側，唔再浮壓卡片下緣 */
     const upd=()=>{ const acts=box.querySelectorAll(".act"); const last=acts.length?acts[acts.length-1]:null; const more=(box.scrollHeight > box.clientHeight + 8 && last) ? (last.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 8) : false; /* v441 UI42：真的可捲先出提示 */ hint.style.display=more?"":"none"; }; /* v440 UI41：以最後一張卡底邊判準，容器底部留白唔再誤觸提示 */
     if(!box.dataset.hint430){ box.dataset.hint430="1"; box.addEventListener("scroll",upd,{passive:true}); window.addEventListener("resize",upd,{passive:true}); }
     upd(); setTimeout(upd, 600); /* v441 UI42：版面安定後重判，唔好喺圖片未載入時誤出提示 */
@@ -18776,8 +18799,8 @@ function ux68OrganizeLocSheet(L){
       frag.appendChild(d);
     });
     const urgent404 = info.filter(it=>it.urgent);
-    urgent404.forEach(it=>{
-      it.btn.classList.add("ux68-urgent430");
+    urgent404.forEach((it, idx443)=>{
+      if(idx443===0) it.btn.classList.add("ux68-urgent430"); /* v443 UI44：紅框只標第一件要事，下一步一眼可辨；其餘要事保留 why 紅字 */
       if(it.urgent !== "要事" && !it.btn.querySelector(".ux68-why")){ /* v440 UI41：要事組標題已交代，逐卡唔再出 why 紅字；只留紅框 */
         const s = document.createElement("span");
         s.className = "ux68-why"; s.textContent = it.urgent;
@@ -18794,9 +18817,9 @@ function ux68OrganizeLocSheet(L){
         slipU404.className = "ask-slip404";
         const hdU404 = document.createElement("div");
         hdU404.className = "ask-slip404-h";
-        hdU404.textContent = "向霞姐打聽";
+        hdU404.textContent = "茶餐廳情報"; /* v443 UI44：卡內對象各異（伙記／茶客／化妝師），欄標唔再寫向霞姐打聽 */
         slipU404.appendChild(hdU404);
-        askU404.forEach(it=>slipU404.appendChild(it.btn));
+        askU404.slice().sort((a,b)=>(/act-ask-heard/.test(a.btn.className)?1:0)-(/act-ask-heard/.test(b.btn.className)?1:0)).forEach(it=>slipU404.appendChild(it.btn)); /* v443：已聽過排後，唔佔首位 */
         frag.appendChild(slipU404);
         restU404.forEach(it=>frag.appendChild(it.btn));
       } else {
@@ -18821,9 +18844,9 @@ function ux68OrganizeLocSheet(L){
         slip404.className = "ask-slip404";
         const hd404 = document.createElement("div");
         hd404.className = "ask-slip404-h";
-        hd404.textContent = "向霞姐打聽";
+        hd404.textContent = "茶餐廳情報"; /* v443 UI44：同上 */
         slip404.appendChild(hd404);
-        ask404.forEach(it=>slip404.appendChild(it.btn));
+        ask404.slice().sort((a,b)=>(/act-ask-heard/.test(a.btn.className)?1:0)-(/act-ask-heard/.test(b.btn.className)?1:0)).forEach(it=>slip404.appendChild(it.btn)); /* v443：已聽過排後 */
         frag.appendChild(slip404);
         rest404.forEach(it=>frag.appendChild(it.btn));
         return;
@@ -30939,13 +30962,13 @@ const COMMIT48_NODES = {
     ],
     choices:[
       { id:"CMT_hiu_a", label:"行前一步：同佢講明，以後唔止係同事",
-        effects:{ flags:["flag_hiu_commit"], notes:"你同曉晴講明咗。天台嗰陣風好大，但嗰句說話，兩個人都聽得清清楚楚。" },
+        effects:{ flags:["flag_hiu_commit"], notes:"你向曉晴表明了心意。天台的風很大，但那句話，兩個人都聽得清清楚楚。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"……好。咁以後殺青，你唔准自己一個走——等埋我。" },
           { speakerId:"", speaker:"", kind:"system", text:"落天台嗰陣，佢行喺你側邊，冇再避開人哋嘅眼光。" }
         ] },
       { id:"CMT_hiu_b", label:"再諗下：呢啲嘢，等我諗清楚先",
-        effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
+        effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
           { speakerId:"", speaker:"", kind:"system", text:"佢自己一個落咗天台。你嗰句『諗清楚』，仲有冇機會講第二次，冇人知。" }
@@ -30984,12 +31007,12 @@ const COMMIT48_NODES = {
 const COMMIT48_DEFS = {
   CMT_hiu_commit: { loc:"tvb_longmen", relKey:"rel_hiu", crisis:"R_hiu_crisis",
     flag:"flag_hiu_commit", otherFlag:"flag_choi_commit",
-    actTitle:"曉晴喺廠景天台等你",
-    actHint:"殺青之後佢冇跟大隊走——有句說話，佢想同你講清楚。" },
+    actTitle:"曉晴在廠景天台等你",
+    actHint:"殺青後，她沒有隨眾人離開——有句話想和你說清楚。" },
   CMT_choi_commit: { loc:"cafe_cha", relKey:"rel_choi", crisis:"R_choi_crisis",
     flag:"flag_choi_commit", otherFlag:"flag_hiu_commit",
-    actTitle:"采兒喺茶餐廳老位等你",
-    actHint:"佢收埋咗支筆，檯面放住兩杯奶茶——一杯係等你嘅。" }
+    actTitle:"采兒在茶餐廳老位等你",
+    actHint:"她收起筆，桌上放著兩杯奶茶——其中一杯是留給你的。" }
 };
 function commit48Rel(relKey){
   try{
@@ -32198,20 +32221,20 @@ COMMIT48_NODES.CMT_so_commit = {
 };
 COMMIT48_DEFS.CMT_lan_commit = { loc:"rec_hk", relKey:"rel_lan", crisis:"R_lan_crisis",
   flag:"flag_lan_commit", otherFlag:null,
-  actTitle:"若曦喺錄音室門口等你",
-  actHint:"錄完半首歌之後佢冇跟大隊走——有句說話，佢想同你講清楚。" };
+  actTitle:"若曦在錄音室門口等你",
+  actHint:"錄完半首歌後，她沒有隨眾人離開——有句話想和你說清楚。" };
 COMMIT48_DEFS.CMT_xu_commit = { loc:"ad_central", relKey:"rel_xu", crisis:"R_xu_crisis",
   flag:"flag_xu_commit", otherFlag:null,
-  actTitle:"寶珊喺中環廣告大堂等你",
-  actHint:"收工時分佢冇即刻走——有句說話，佢想同你講清楚。" };
+  actTitle:"寶珊在中環廣告大堂等你",
+  actHint:"收工時分，她沒有立即離開——有句話想和你說清楚。" };
 COMMIT48_DEFS.CMT_yip_commit = { loc:"tvb_kowloon", relKey:"rel_yip", crisis:"R_yip_crisis",
   flag:"flag_yip_commit", otherFlag:null,
-  actTitle:"敏芝喺選美後台等你",
-  actHint:"決賽之後佢冇跟大隊走——有句說話，佢想同你講清楚。" };
+  actTitle:"敏芝在選美後台等你",
+  actHint:"決賽後，她沒有隨眾人離開——有句話想和你說清楚。" };
 COMMIT48_DEFS.CMT_so_commit = { loc:"rec_wanchai", relKey:"rel_so", crisis:"R_so_crisis",
   flag:"flag_so_commit", otherFlag:null,
-  actTitle:"芷茵喺灣仔唱片大堂等你",
-  actHint:"錄完轉型嗰首歌之後佢冇跟大隊走——有句說話，佢想同你講清楚。" };
+  actTitle:"芷茵在灣仔唱片大堂等你",
+  actHint:"錄完轉型那首歌後，她沒有隨眾人離開——有句話想和你說清楚。" };
 /* ===== Weave Phase 4-8（v20a31）：主幹節點債權結算 tick（掛 advanceDay，喺 story46SettleTick 之後）。
    跟 4-6 pattern（mockCredits＋favorLedger 雙重冪等）：
    1) N12 揀「做高危替身」→ 動作組／武指欠玩家一份人情：credit_c15_stunt。
@@ -33826,7 +33849,7 @@ const MOCK_ASK = {
     /* v20a389 UI389（共識項）：act_ho_tvb_rules（請教何生入廠守則）與茶餐廳
        act_cha_tvb_rules 同一段 intelText，兩地重複——刪事務所一份，情報只留茶餐廳。 */
     { id:"act_ho_choi_news", title:"詢問采兒近況", hint:"向何生打聽采兒最新動向", cost:"免費", toast:"何生透露采兒正籌備新戲。", source:"何生事務所", intelText:"采兒最近頻密接拍賀歲片，更想物色新臨記做替身。" },
-    { id:"act_ho_repay", title:"還人情 / 送禮", hint:"揀一筆何生人情債，用現金或庫存禮物還。", choiceHint:"揀一筆何生人情債，用現金或庫存禮物還。", cost:"禮物／現金", toast:"何生收低，話「大家自己人」。", resultHint:"何生心情好咗，提咗句年尾有筍盤。", source:"何生事務所", repay:true },
+    { id:"act_ho_repay", title:"還人情 / 送禮", hint:"以現金或庫存禮物償還一筆人情債。", choiceHint:"以現金或庫存禮物償還一筆人情債。", cost:"禮物／現金", toast:"何生收低，話「大家自己人」。", resultHint:"何生心情好咗，提咗句年尾有筍盤。", source:"何生事務所", repay:true },
     { id:"act_ho_rumor", title:"聽風聲", hint:"每日一則真消息：紅星動向或開鏡消息。", cost:"無", toast:"何生壓低聲講咗一單真風聲。", source:"何生事務所" },
     /* v20a383 TAPE383：自費試鏡帶（1991 年起每季一次；moneyCost 由 mockAskDefs 按季定價 $1,200–1,800，專屬流程 tape383OpenPicker） */
     { id:"act_ho_tape383", title:"自費拍攝試鏡帶", hint:"每季一次（1991 年起）。付款前列明通告與資格；試鏡按一般規則，不保證入選。", choiceHint:"每季一次；付款前列明通告與資格。", cost:"試鏡帶費", toast:"", source:"何生事務所" },
@@ -38610,7 +38633,7 @@ function awards62PlayCeremony(pack, doneFn){
       }).join("");
     };
     if(cardsData.length){
-      cardsHtml = '<div class="awd63-cards awd63-cards418">' + cardsInnerHtmlFor208(cardsData) + "</div>"; /* v418：揭曉態 class 掛點 */ /* v20a212 C1：外殼喺呢度加——applyCatState208 只換內層，唔可以成個容器塞入 cardsEl.innerHTML（會巢狀，內層 visibility:hidden 令第 2 格起卡片全隱形） */
+      cardsHtml = '<div class="awd63-cards awd63-cards418' + ((night208 && night208.filter(function(n){ return n && n.isFocus; }).length===1) ? " single443" : "") + '">' + cardsInnerHtmlFor208(cardsData) + "</div>"; /* v418：揭曉態 class 掛點 */ /* v20a212 C1：外殼喺呢度加——applyCatState208 只換內層，唔可以成個容器塞入 cardsEl.innerHTML（會巢狀，內層 visibility:hidden 令第 2 格起卡片全隱形） */ /* v443 UI44：單角逐格之夜只出已揭曉＋下一張，收起其餘「？」卡（CSS .single443） */
     }
     let glamHtml = "";
     if(beats.some(b=> b.id === "glamour")){
@@ -47623,11 +47646,11 @@ function rom183WhoLine183(L, npcId){ /* B3：地點板在場行——今日喺�
         const d = (typeof rom176WomanDef==="function") ? rom176WomanDef(k) : null;
         if(!d) continue;
         const npc = (typeof NPCS!=="undefined") ? NPCS[d.npcId] : null;
-        return "巧遇："+d.name+"（"+(npc ? npc.role : "")+"） · 今日已經遇見，明日再來"; /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者 */
+        return "巧遇："+d.name+(npc && npc.role ? "\n"+npc.role : "")+"\n巧遇紀錄：今日已遇見，明日再來"; /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者；v443：職銜另起一行，已遇見標明係紀錄 */
       }
     }
   }catch(_e){}
-  return npcId ? ("巧遇："+NPCS[npcId].name+"（"+NPCS[npcId].role+"）") : "";
+  return npcId ? ("巧遇："+NPCS[npcId].name+"\n"+NPCS[npcId].role) : ""; /* v443 UI44：職銜另起一行，唔再括號／分隔點孤字斷行 */
 }
 function rom183ApplyLineOverrides(){ /* C1：pack greet[0] 改粵語（runtime 覆寫，唔直改 pack JSON）；N6：教學加巧遇句 */
   try{
@@ -47810,7 +47833,7 @@ function enc79HoTrustLine(){
     const rel = (typeof S!=="undefined" && S && S.npcs && Number(S.npcs.agent)) || 0;
     let s = "何生信任：" + rel + "／100";
     const hint = (typeof npcNextTierHint==="function") ? npcNextTierHint("agent", rel) : null;
-    if(hint) s += "（再加 " + hint.need + " 到「" + hint.label + "」）";
+    if(hint) s += "\n再加 " + hint.need + " 點到" + hint.label; /* v443 UI44：另起一行兼去引號，成行唔拆字 */
     else s += " · 內幕情報已全開";
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
@@ -49611,7 +49634,7 @@ function openLoc(id, opts){
       if(isRomLoc384 && present384){
         const note384 = document.createElement("div");
         note384.className = "story-pending384";
-        note384.textContent = `${L.name||"此地"}有待播劇情。請先播放劇情；巧遇暫時不會觸發。`; /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
+        note384.textContent = `${L.name||"此地"}有待播劇情，建議先播放。`; /* v443 UI44：巧遇狀態已由在場行交代；其他行動仍可操作，語氣改建議 */ /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
         if(acts.firstChild) acts.insertBefore(note384, acts.firstChild); else acts.appendChild(note384);
       }
     }
@@ -49626,12 +49649,12 @@ function openLoc(id, opts){
     try{
       const fav422=(typeof intel381LukFav==="function")?intel381LukFav():0;
       const whoEl=document.getElementById("loc-who");
-      const clue422 = fav422>=25 ? "補位情報：可在此購買獨家補位試鏡消息（每月一次，已按你現時條件核對）。" : ("補位情報：陸柏言好感達 25 後，可在此購買獨家補位試鏡消息（現 "+fav422+"／25）。");
-      if(whoEl) whoEl.textContent = (whoEl.textContent ? whoEl.textContent+" " : "") + clue422;
+      const clue422 = fav422>=25 ? "補位情報：可在此購買獨家補位試鏡消息（每月一次）。" : ("補位情報\n陸柏言好感 "+fav422+"／25\n達 25 後可購買獨家補位試鏡消息。"); /* v443 UI44：標籤／人名數字／條件分行，人名唔跨行 */
+      if(whoEl) whoEl.textContent = (whoEl.textContent ? whoEl.textContent+"\n" : "") + clue422; /* v443 UI44：補位情報另起一行 */
     }catch(_c422){}
   }
   if(L.id==="agency_ho"){
-    document.getElementById("loc-who").textContent = "何生提醒：練好基本功，條件未合就暫未能報，不要硬闖。" + ((typeof enc79HoTrustLine==="function" && enc79HoTrustLine()) ? " " + enc79HoTrustLine() : "");
+    document.getElementById("loc-who").textContent = "何生提醒：先練好基本功；未符合資格，暫不可報名，不要硬闖。" + ((typeof enc79HoTrustLine==="function" && enc79HoTrustLine()) ? "\n" + enc79HoTrustLine() : ""); /* v443 UI44：信任行另起一行，數字唔跨行 */
   }
   try{
     /* v20a164：鄧麗萍送禮入口——見面後（flag_tang_open）先出，行現成 openGiftPick；
@@ -49783,7 +49806,7 @@ function openLoc(id, opts){
       if(hubGigs && hubGigs.length){
         /* v20a389 UI389（用戶 2026-11-23 拍板）：逐張通告掣收埋入通告欄，
            面板只留「通告欄（N）」一粒入口（GPT 方案）。 */
-        add(`通告欄（${hubGigs.length}）`,"","不耗日", ()=>doScout(L), "act-priority");
+        add(`通告欄（${hubGigs.length}）`,"查看可接通告","不耗日", ()=>doScout(L), "act-priority");
         try{ if(typeof softPreviewOn==="function" && softPreviewOn() && typeof pinSoftBridgeOnBoard==="function") pinSoftBridgeOnBoard(L.id); }catch(_br389){}
       }
     }catch(_hb){}
@@ -49815,7 +49838,7 @@ function openLoc(id, opts){
     /* v20a389：板數要同 advanceDay 一樣先 sync 通告庫，讀檔後未翻日都唔會顯示（0）。 */
     try{ if(typeof syncGigsForCalendarYear==="function") syncGigsForCalendarYear(false); }catch(_sg389){}
     let n389=0; try{ n389=(gigsForLocSeasonBoard(L.id, calendarSeason())||[]).length; }catch(_n389){}
-    add(`通告欄（${n389}）`,"","不耗日", ()=>doScout(L), "act-priority");
+    add(`通告欄（${n389}）`,"查看可接通告","不耗日", ()=>doScout(L), "act-priority");
   }
   try{ if(typeof softPreviewOn==="function" && softPreviewOn() && typeof pinSoftBridgeOnBoard==="function") pinSoftBridgeOnBoard(L.id); }catch(_br389){}
   /* v19z20：報名／休息室釘喺通告列表前（首屏可點），避免被多張通告壓到 fold 下 */
@@ -49825,7 +49848,7 @@ function openLoc(id, opts){
     const already=!!(S.enrolled && S.enrolled[tr.courseId]) || trained;
     const nTrain = (S.trainCount && S.trainCount[tr.courseId]) || 0;
     const label = already ? enrolledCourseCta(tr.courseId) : tr.name;
-    const trainHint = already ? (`已報名 · ${LEVELS75_NAMES[levels75Level(S, tr.courseId)]} · 已練 ${nTrain} 次 · 可再練`) : "報名後可練";
+    const trainHint = already ? (`已報名 · ${LEVELS75_NAMES[levels75Level(S, tr.courseId)]} · 已練 ${nTrain} 次 · 可再練`) : "報名後可在此上課練習";
     add(label, trainHint, dayCostLabel(true), ()=>doEnroll(L), "act-priority");
   }
   if(L.type==="film" || L.type==="tv" || L.type==="music" || L.type==="ad")
@@ -50027,6 +50050,7 @@ function locpanel118Render(L, spent){
   const owner=document.getElementById("loc-owner118");
   const tagrow=document.getElementById("loc-tagrow118");
   sheet.classList.add("locpanel118");
+  sheet.dataset.loc443=L.id||""; /* v443 UI44：逐場 NPC 錨用 */
   const hasBg=!!(typeof LOC_SHEET_BG!=="undefined" && LOC_SHEET_BG && LOC_SHEET_BG[L.id]);
   sheet.classList.toggle("locpanel118-nobg", !hasBg);
   let used=0, remain=2;
@@ -50056,7 +50080,7 @@ function locpanel118Render(L, spent){
     if(tagrow){ tagrow.hidden=true; const tt=document.getElementById("loc-tagrow-tag118"); if(tt) tt.innerHTML=""; }
     sheet.classList.remove("locpanel118-has-owner");
   }
-  try{ requestAnimationFrame(function(){ locpanel118AnchorOwner(); }); }catch(_e){}
+  try{ requestAnimationFrame(function(){ locpanel118AnchorOwner(); setTimeout(locpanel118AnchorOwner, 90); }); }catch(_e){} /* v443 UI44：organizer 重建 acts 後再錨一次，腳位唔漂移 */
 }
 function locpanel118AnchorOwner(){
   try{
@@ -50068,14 +50092,26 @@ function locpanel118AnchorOwner(){
     const img=document.getElementById("loc-owner-img118");
     const actsTop=acts.offsetTop||0;
     const tagH=tag ? tag.offsetHeight||0 : 0;
-    /* v20a120 LOCFULL120-fix1：全屏幕之後 sheet 高變咗（~844px），負責人上限 230→400
-       （貼近樣本 400px）；腳部收 120px 入選項卡後面（遮腿，跟樣本腳入卡 120px 做法，
-       個人可以放大、淨係頭＋身喺卡上面見到）；矮屏嗰陣收細個人，唔好頂穿 sheet 頂——
-       上限由 actsTop（選項卡頂）本身限住，公式不變（+120 係 tuck 量）。 */
-    const imgH=Math.max(120, Math.min(340, actsTop - tagH - 24)); /* v442 UI43：腳底落喺選項卡頂上 12px 地面，唔再收腳入卡 */
+    /* v443 UI44：逐場 NPC 落點錨——通用錨（腳底停喺面板頂上）令鞋底浮喺窗框／門板／
+       桌面前面，GPT 第四十三輪點名六屏。改返收腳入面板（面板 z 高過負責人，鞋同腳踝
+       藏喺面板頂邊後面，人物似企喺櫃枱後面），每場按場景透視定 tuck（藏幾多）、
+       dx（橫移避開門框／枱邊）同 scale；面板頂邊加接觸影（CSS var --npc-tuck443）。 */
+    const LOC443_NPC_ANCHOR={
+      cafe_cha:{tuck:30,dx:0,scale:1}, agency_ho:{tuck:30,dx:0,scale:1},
+      ad_central:{tuck:30,dx:12,scale:1}, tvb_longmen:{tuck:46,dx:20,scale:.9},
+      rec_wanchai:{tuck:44,dx:0,scale:1}, rec_hk:{tuck:28,dx:0,scale:1},
+      rec_star:{tuck:28,dx:0,scale:1}, tvb_kowloon:{tuck:28,dx:16,scale:1},
+      tvb_harbour:{tuck:28,dx:0,scale:1}, film_lion:{tuck:28,dx:0,scale:1},
+      film_cotton:{tuck:28,dx:0,scale:1}, film_harbour:{tuck:28,dx:0,scale:1},
+      ad_adm:{tuck:28,dx:8,scale:1}
+    };
+    const anc443=LOC443_NPC_ANCHOR[(sheet.dataset&&sheet.dataset.loc443)||""]||{tuck:28,dx:0,scale:1};
+    const imgH=Math.max(120, Math.min(360, (actsTop - tagH - 24 + anc443.tuck) * anc443.scale));
     if(img) img.style.height=imgH+"px";
     owner.style.height=(imgH+tagH+4)+"px";
-    owner.style.bottom=Math.max(0, sheet.clientHeight - actsTop + 12)+"px";
+    owner.style.bottom=Math.max(0, sheet.clientHeight - actsTop - anc443.tuck)+"px";
+    owner.style.right=(8+anc443.dx)+"px";
+    if(owner.style.setProperty) owner.style.setProperty("--npc-tuck443", anc443.tuck+"px");
   }catch(_e){}
 }
 function locpanel118Hide(){
@@ -50924,6 +50960,8 @@ function doScout(L){
         document.querySelectorAll("[data-board-menu-list397]").forEach(m=>m.setAttribute("hidden",""));
         document.querySelectorAll("[data-board-menu397]").forEach(b=>{ b.setAttribute("aria-expanded","false"); b.textContent=b.textContent.replace("▴","▾"); });
         if(opening){ list.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); btn.textContent=btn.textContent.replace("▾","▴"); }
+        try{ const hd443=document.querySelector(".board-head392"); const mi443=document.getElementById("modal-inner"); if(hd443&&mi443) mi443.style.setProperty("--board-head-h443", (hd443.offsetHeight+8)+"px"); }catch(_e443){} /* v443 UI44：吸附邊距跟板頭實際高度，卡頂唔俾黏頂欄半遮 */
+        try{ const mi443b=document.getElementById("modal-inner"); if(mi443b && !mi443b.dataset.boardSnap443){ mi443b.dataset.boardSnap443="1"; mi443b.addEventListener("scrollend", ()=>{ try{ for(let i443=0;i443<5;i443++){ const hd=document.querySelector(".board-head392"); if(!hd) return; const hb=hd.getBoundingClientRect().bottom; const ts=[...mi443b.querySelectorAll(".gig-teaser")]; let moved443=false; for(const t of ts){ const r=t.getBoundingClientRect(); if(r.top<hb && r.bottom>hb+8){ const up=r.top-hb-6, down=r.bottom-hb-6; const max443=mi443b.scrollHeight-mi443b.clientHeight; const d443=(Math.abs(down)<Math.abs(up) && mi443b.scrollTop+down<=max443) ? down : up; if(Math.abs(d443)>2){ mi443b.scrollBy({top:d443, behavior:"instant"}); moved443=true; } break; } } if(!moved443) break; } }catch(_e){} }, {passive:true}); } }catch(_e443b){} /* v443 UI44：捲動結束後同步迭代對齊卡邊界到板頭下，唔再半遮卡名 */
       });
     });
   }catch(_e){}
@@ -51886,7 +51924,7 @@ function giftConfirmCostLine(){
   return softSocialCostsDay() ? "送出後用去 1 日" : "不耗日 · 用今日送禮次數 1 次";
 }
 function talkHintLabel(){
-  if(softTalkCostsDay()) return "寒暄一下 · 耗一日";
+  if(softTalkCostsDay()) return "寒暄一下"; /* v443 UI44：代價由卡面印章交代，唔再重複寫耗一日 */
   try{
     const cap = softSocialDailyCap("talk");
     return `寒暄一下 · 不耗日（今日剩 ${cap.left} 次）`;

@@ -45,33 +45,33 @@ function run(sheetH, actsTop, tagH, ownerHidden){
 
 // ---- (1) 上限 400：actsTop 夠高嗰陣唔再限 230 ----
 let els = run(844, 600, 28, false);
-ok('上限 340：actsTop 600、tagH 28 → img 高 340px（v442）',
-   els['loc-owner-img118'].style.height === '340px');
-ok('上限 340：owner 高＝img＋tag＋4',
-   els['loc-owner118'].style.height === (340 + 28 + 4) + 'px');
+ok('上限 360：actsTop 600、tagH 28 → img 高 360px（v443 逐場錨）',
+   els['loc-owner-img118'].style.height === '360px');
+ok('上限 360：owner 高＝img＋tag＋4',
+   els['loc-owner118'].style.height === (360 + 28 + 4) + 'px');
 // ---- (2) 中間值：actsTop＋tuck 限住（唔頂穿 sheet 頂） ----
 els = run(844, 200, 28, false);
-ok('中間值：actsTop 200、tagH 28 → img 高 148px（actsTop-tagH-24）',
-   els['loc-owner-img118'].style.height === '148px');
+ok('中間值：actsTop 200、tagH 28 → img 高 176px（actsTop-tagH-24+tuck28）',
+   els['loc-owner-img118'].style.height === '176px');
 // ---- (3) 下限 120 不變 ----
 els = run(844, 30, 28, false);
 ok('下限 120：actsTop 30 → img 高 120px（唔穿底）',
    els['loc-owner-img118'].style.height === '120px');
 // ---- (4) 腳部收 120px 入選項卡（遮腿，跟樣本）：bottom＝sheet 高－actsTop－120 ----
 els = run(844, 400, 28, false);
-ok('落地：844 屏、actsTop 400 → owner bottom 456px',
-   els['loc-owner118'].style.bottom === '456px');
-ok('落地：封頂嗰陣 owner 頂 ≥ 0（actsTop 400、img 340）',
-   (844 - 456 - (340 + 28 + 4)) >= 0);
+ok('落地：844 屏、actsTop 400 → owner bottom 416px（收腳 tuck28 入面板）',
+   els['loc-owner118'].style.bottom === '416px');
+ok('落地：封頂嗰陣 owner 頂 ≥ 0（actsTop 400、img 360）',
+   (844 - 416 - (360 + 28 + 4)) >= 0);
 els = run(844, 200, 28, false);
-ok('落地：未封頂嗰陣 owner 頂 y=8（唔頂穿 sheet 頂）',
+ok('落地：未封頂嗰陣 owner 頂 y=20（唔頂穿 sheet 頂）',
    (844 - parseInt(els['loc-owner118'].style.bottom, 10)
-    - parseInt(els['loc-owner118'].style.height, 10)) === 8);
+    - parseInt(els['loc-owner118'].style.height, 10)) === 20);
 // ---- (5) 短屏同一公式 ----
 els = run(700, 300, 28, false);
-ok('短屏 700px：actsTop 300 → img 高 248px、bottom 412px',
-   els['loc-owner-img118'].style.height === '248px' &&
-   els['loc-owner118'].style.bottom === '412px');
+ok('短屏 700px：actsTop 300 → img 高 276px、bottom 372px',
+   els['loc-owner-img118'].style.height === '276px' &&
+   els['loc-owner118'].style.bottom === '372px');
 // ---- (6) owner hidden 早退，唔郁 style ----
 els = run(844, 400, 28, true);
 ok('owner hidden 嗰陣早退（img／owner 無 style 寫入）',

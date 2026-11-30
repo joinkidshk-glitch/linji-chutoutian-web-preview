@@ -112,10 +112,10 @@ ck("有負責人嗰陣標題／描述收窄 164px",
 ck("標題 1.15rem（11 字地名＋164px 收窄都唔換行）",
    "font-size:1.15rem" in css120)
 anchor_src = extract_fn("locpanel118AnchorOwner")
-ck("錨定：人物高度上限 340（v442）",
-   "Math.min(340" in anchor_src)
+ck("錨定：人物高度上限 360（v443）",
+   "Math.min(360" in anchor_src)
 ck("錨定：人物高度下限 120 不變", "Math.max(120" in anchor_src)
-ck("錨定：腳底落選項卡頂上 12px（v442 落地）", "actsTop + 12" in anchor_src)
+ck("錨定：逐場收腳入面板（v443 tuck）", "anc443.tuck" in anchor_src)
 
 # ---------- 7. 冇圖素底態全屏幕有實底 ----------
 ck("素底態：全屏幕還原米紙底（唔可以透明見到地圖）",
