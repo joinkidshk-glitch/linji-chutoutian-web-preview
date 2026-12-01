@@ -8788,6 +8788,16 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #loc-sheet.sheet.locpanel118 #loc-who .pres105{ margin-top:8px; background:#f4ead4; color:#514331; border:1px solid rgba(81,67,49,.35); border-radius:8px; padding:6px 8px; text-shadow:none; }
 #app #loc-sheet.sheet.locpanel118 #loc-who .pres105 .pres105-line{ color:#514331 !important; text-shadow:none; }
 #app #loc-sheet.sheet.locpanel118 #loc-who .pres105 b{ color:#3a2c1c; }
+/* v460 UI59：巧遇／紀錄各自成籤、主卡動作列、醫院成本標示去掣感（GPT 方案） */
+#app #loc-sheet.sheet.locpanel118 .enc446{ display:block; width:fit-content; }
+#app #loc-sheet.sheet.locpanel118 .enc460-enc{ display:block; width:fit-content; max-width:100%; background:rgba(24,17,9,.85); border:1px solid rgba(201,168,106,.55); border-left:4px solid #c9a86a; border-radius:6px; padding:5px 8px; color:#f8f1de; text-shadow:none; font-size:12.5px; line-height:1.45; }
+.ho460-line{ display:block; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act-go460{ margin-top:8px; padding-top:7px; border-top:1px solid rgba(150,118,62,.4); font-weight:800; color:#6a4210; font-size:14px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act-go460 span{ display:block; font-weight:400; font-size:12px; color:#6b5636; margin-top:2px; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460, #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460{ position:relative; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460 .cost, #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460 .cost{ position:absolute; right:12px; bottom:10px; margin-top:0 !important; border:none !important; background:transparent !important; font-size:13px !important; font-weight:800 !important; color:#5a3c10 !important; padding:0 !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460.act-paid457 .cost{ background:#f3dfae !important; border:1px solid #a67c2e !important; border-radius:3px; padding:1px 7px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460:active, #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460:active{ filter:brightness(.96); }
 #mask.day-res .act-fx102 video, #mask.day-res .dayres-still374 img{ filter:saturate(.58) sepia(.06) brightness(.98) !important; object-position:center 32% !important; } /* v458 UI57：訓練圖地墊再降存在感，人物輪廓保留 */
 #mask.day-res .dayres-newcourse457{ font-weight:800; color:#7a4a12; }
 #mask.day-res .dayres-cost457{ display:inline-block; margin-left:4px; padding:0 5px; border-radius:3px; background:#f3d9d2; color:#8a332d; font-size:.78em; font-weight:800; vertical-align:1px; }
@@ -17709,7 +17719,7 @@ function loc96AddSheetActs(add, L){
       const left = h.checkupUntil - today;
       add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點</span></span><span class="hosp458-line">不耗日 · 到訪已計入出行額度</span>`, "生效中", ()=>{ /* v459 UI58：生效中紙章取代「—」＋不耗日／到訪額度交代；v458 UI57：期間與效果分行 */
         toast(`體檢效果尚餘 ${left} 日：這段期間計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點。`);
-      }, "act-priority act-wide456 act-paid457");
+      }, "act-priority act-wide456 act-paid457 act-hosp460", "<div class=\"act-go460\">查看效果 ›</div>"); /* v460 UI59：整卡動作列，成本章只做標示 */
     } else {
       add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點</span></span><span class="hosp458-line">不耗日 · 到訪已計入出行額度</span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v459 UI58：不耗日＋到訪額度入描述行（成本章按 v105 只留金額；不寫免費，守 v389）；v458 UI57：期間與效果分行；v457 UI56：付費卡分層＋「10 點」整組唔拆 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
@@ -17721,7 +17731,7 @@ function loc96AddSheetActs(add, L){
             { label:"不用了", role:"g", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } } ],
           { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
         return;
-      }, "act-priority act-wide456 act-paid457");
+      }, "act-priority act-wide456 act-paid457 act-hosp460", "<div class=\"act-go460\">接受身體檢查 ›</div>"); /* v460 UI59：整卡動作列，金章只標示費用 */
       function buyCheckup105(){
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         S.money = (Number(S.money)||0) - LOC96_CFG.checkupFee;
@@ -17745,7 +17755,7 @@ function loc96AddSheetActs(add, L){
         <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，效果維持 ${LOC96_CFG.checkupDays} 日；這段期間計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點。點擊「身體檢查」時會先確認，才扣錢。</p>`,
         [{ label:"明白", role:"p", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } }],
         { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
-    }, "act-wide456 act-lookup457"); /* v457 UI56：查閱列同付費操作分層 */
+    }, "act-wide456 act-lookup457 act-hosp460", "<div class=\"act-go460\">查閱服務 ›</div>"); /* v460 UI59：整卡動作列，「不耗日」只做標示；v457 UI56：查閱列同付費操作分層 */
   }catch(_e){}
 }
 
@@ -25716,11 +25726,11 @@ function confirmWeekAccel(thenGo){
      （舊版 700 嗰陣確認 modal max-height 644px，唔係一般 modal 嘅 546px；closeModal 先清，趕唔切）。 */
   try{ const _m218 = document.getElementById("mask"); if(_m218) _m218.classList.remove("day-res"); }catch(_e){}
   const lis = days.map(d=>`<li>週${d.name} · ${d.planName}</li>`).join("");
-  modal(`<h3>加速本週剩餘？</h3>
-    <p>會先執行今日安排，再連續結算下列日子（跳過地圖自由操作）。殺青／試鏡仍會停下。</p>
+  modal(`<h3>確認加速本週</h3>
+    <p>會先執行今日安排，再逐日執行並結算下列日子的已排行程（期間跳過地圖自由操作）。殺青／試鏡仍會停下。</p>
     <ul style="margin:6px 0 0;padding-left:1.2em">${lis}</ul>`,[
-    {label:"取消", role:"g"},
-    {label:"確認加速", role:"d", on:()=>{
+    {label:"返回日結", role:"g"},
+    {label:"開始加速", role:"d", on:()=>{
       beginWeekAccel(null);
       if(typeof thenGo==="function") thenGo();
     }}
@@ -25896,10 +25906,11 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
     const rem = countRemainingAutoDays();
     if(rem>0){
       btns.push({
-        label:`加速本週 · 先執行今日，再結算其後 ${rem} 日`,
+        label:`加速本週 ›`,
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
+      btns.push({label:`先執行今日行程，再逐日執行並結算其後 ${rem} 日的已排行程；期間跳過地圖自由操作，遇上殺青或試鏡會停下。`, role:"note"}); /* v460 UI59：寫明其後日子逐日執行已排行程，唔係略過 */
     }
   }catch(_e){}
   return btns;
@@ -34186,11 +34197,12 @@ function mockAskDefs(locId){
       }
     }
     if(locId==="agency_ho"){
-      /* v422：何生人情進度常駐事務所行動——玩家看得見信任與引薦回報的關係。 */
-      const rel422=Number(S&&S.npcs&&S.npcs.agent)||0;
-      const ref457 = (S.flags && S.flags.hoRef422Done) ? " <span class=\"keep458\">何生已親自引薦你一次</span>。" : (rel422>=60 ? " <span class=\"keep458\">何生可親自引薦你一次</span>。" : " 信任達 60 後，<span class=\"keep458\">何生會親自引薦你一次</span>。"); /* v458 UI57：引薦措辭自然化＋整句不拆行；v457 UI56：按實際狀態分流 */
+      /* v460 UI59：「聽風聲」只交代點按即時結果（今日消息＋信任 +3–5）；引薦規則移去頂部信任行，唔再令人誤會點按會用掉引薦。 */
+      const listened460 = !!(S.flags && S.flags.enc79AgencyWindDay === (S.dayIndex|0));
       out = out.map(d=> d.id==="act_ho_rumor"
-        ? Object.assign({}, d, { hint:String(d.hint||"")+ref457, choiceHint:String(d.choiceHint||d.hint||"")+ref457 })
+        ? Object.assign({}, d, {
+            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>",
+            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。" : "即時聽取今日消息；何生信任 +3–5。") })
         : d);
     }
     if(locId==="agency_ho" && typeof tape383State==="function"){
@@ -47047,7 +47059,7 @@ function enc79SheetPresence(locId){
     const esc105 = (s)=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const row105 = `<span class="pres105">${av105?`<img class="pres105-av" src="${esc105(av105)}" alt="" onerror="this.onerror=null;this.src='${ENC105_STAND_SILHOUETTE}'">`:""}<span class="pres105-main"><b>${esc105(name105)}</b> <span class="pres105-tag">遠觀</span><br><span class="pres105-line">${esc105(line)}</span></span></span>`;
     if(!cur || cur.indexOf("暫時未見熟人")===0) el.innerHTML = row105;
-    else el.innerHTML = esc105(cur) + "<br>" + row105;
+    else { const curHtml460=el.innerHTML||""; el.innerHTML = ((curHtml460.indexOf("enc446")>=0 || curHtml460.indexOf("enc460-enc")>=0) ? curHtml460 : esc105(cur)) + row105; } /* v460 UI59：保留巧遇／紀錄籤邊界，唔俾遠觀行壓平 */
   }catch(_e){}
 }
 /* ---------- 全屏分層對話殼 ---------- */
@@ -48156,8 +48168,8 @@ function enc79HoTrustLine(){
     const rel = (typeof S!=="undefined" && S && S.npcs && Number(S.npcs.agent)) || 0;
     let s = "何生信任：" + rel + "／100";
     const hint = (typeof npcNextTierHint==="function") ? npcNextTierHint("agent", rel) : null;
-    if(hint) s += "\n再加 " + hint.need + " 點到" + hint.label; /* v443 UI44：另起一行兼去引號，成行唔拆字 */
-    else s += "\n內幕情報已全開"; /* v457 UI56：解鎖結果獨立一行，唔再擠到次行尾 */
+    if(hint) s += "\n再差 " + hint.need + " 點到" + hint.label + "\n信任達 60 後，\n何生會親自引薦你一次"; /* v460 UI59：引薦屬信任門檻自動派發，唔同「聽風聲」點按混淆；門檻整組不拆 */
+    else s += "\n內幕情報已開放\n" + ((S.flags && S.flags.hoRef422Done) ? "已獲發一次引薦機會" : "引薦機會待何生派發"); /* v460 UI59：達標後交代派發結果 */
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
     /* v457 UI56：引薦文案只留「聽風聲」卡，頂部信任行唔再重複 */
@@ -49735,7 +49747,7 @@ function openLoc(id, opts){
     if(tipHere && tipHere.kind!=="story"){ who = "今日有情報，請點按下方行動"; } /* v429 UI31：劇情由要事卡交代，唔再加泛稱行 */
     else if(S.flags && S.flags.seenLocWhoHint26){ who = "暫時未見熟人"; }
     else {
-      who = "暫時未見熟人（熟人會隨日子／時段出入；地圖標亮＝在場）";
+      who = "暫時未見熟人\n熟人出現時間因日期及時段而異；地圖標亮者在場。"; /* v460 UI59：拆完整句，唔再括註孤行 */
       S.flags = S.flags || {}; S.flags.seenLocWhoHint26 = true;
     }
   }
@@ -49743,12 +49755,24 @@ function openLoc(id, opts){
   try{
     const whoEl446=document.getElementById("loc-who");
     const recAt446=who.indexOf("巧遇紀錄：");
+    const esc446=(s)=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     if(recAt446>=0){
-      const esc446=(s)=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
       const recEnd446=who.indexOf("\n", recAt446);
       const rec446=recEnd446>=0 ? who.slice(recAt446,recEnd446) : who.slice(recAt446);
       const rest446=recEnd446>=0 ? who.slice(recEnd446) : "";
       whoEl446.innerHTML=esc446(who.slice(0,recAt446))+'<span class="enc446">'+esc446(rec446)+'</span>'+esc446(rest446);
+    } else if(who.indexOf("巧遇：")>=0){
+      /* v460 UI59：巧遇行成深色籤，同下方淡紙遠觀籤各自有封閉邊界，唔使讀人名先分到 */
+      const encAt460=who.indexOf("巧遇：");
+      const nl460=who.indexOf("\n", encAt460);
+      let encEnd460=who.length;
+      if(nl460>=0){
+        const nl2_460=who.indexOf("\n", nl460+1);
+        const dot460=who.indexOf(" · ", nl460+1);
+        const cands460=[nl2_460,dot460].filter(x=>x>=0);
+        if(cands460.length) encEnd460=Math.min.apply(null,cands460);
+      }
+      whoEl446.innerHTML=esc446(who.slice(0,encAt460))+'<span class="enc460-enc">'+esc446(who.slice(encAt460,encEnd460))+'</span>'+esc446(who.slice(encEnd460));
     } else whoEl446.textContent = who;
   }catch(_e446){ document.getElementById("loc-who").textContent = who; }
   try{
@@ -50013,7 +50037,7 @@ function openLoc(id, opts){
     }catch(_c422){}
   }
   if(L.id==="agency_ho"){
-    document.getElementById("loc-who").textContent = "何生提醒：先練好基本功，未夠資格不可報名。" + ((typeof enc79HoTrustLine==="function" && enc79HoTrustLine()) ? "\n" + enc79HoTrustLine() : ""); /* v443 UI44：信任行另起一行，數字唔跨行；v457 UI56：提醒短句唔再孤字尾行 */
+    document.getElementById("loc-who").textContent = "通告試鏡：須達到列明要求。" + ((typeof enc79HoTrustLine==="function" && enc79HoTrustLine()) ? "\n" + enc79HoTrustLine() : ""); /* v460 UI59：寫明係通告報名資格，同試鏡帶購買資格分開 */
   }
   try{
     /* v20a164：鄧麗萍送禮入口——見面後（flag_tang_open）先出，行現成 openGiftPick；
@@ -50064,7 +50088,7 @@ function openLoc(id, opts){
         add(act.title, act.hint, "免費", ()=>{
           closeSheet();
           try{ if(!commit48Play(act.id)) toast("暫時未能前往"); }catch(_e){ toast("暫時未能前往"); }
-        }, "act-priority act-story");
+        }, "act-priority act-story act-commit460", "<div class=\"act-go460\">前往赴約 ›<span>確認後即赴約並播放劇情</span></div>"); /* v460 UI59：主卡寫明點按後果，唔靠金框推斷 */
       });
     }
   }catch(_e){}

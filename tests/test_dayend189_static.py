@@ -46,12 +46,12 @@ ok('ended branch unchanged (回家結算 on goRunSchedule)',
 # ---- 3：加速降級做細連結 ----
 ok('no big accel button any more', 'label:"加速本週剩餘"' not in fn)
 ok('accel is a link entry (role link, label names accel)',
-   'role:"link"' in fn and '加速本週 · 先執行今日，再結算其後' in fn)
+   'role:"link"' in fn and '加速本週 ›' in fn)
 ok('accel link still wires confirmWeekAccel + goRunSchedule',
    'confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })' in fn)
 ok('accel link pushed after main buttons (renders below the row)',
-   idx(fn, '加速本週 · 先執行今日，再結算其後') > 0
-   and idx(fn, '加速本週 · 先執行今日，再結算其後') > idx(fn, '休息並過日'))
+   idx(fn, '加速本週 ›') > 0
+   and idx(fn, '加速本週 ›') > idx(fn, '休息並過日'))
 
 # ---- 4：modal() 識得 render link ----
 modal_seg = seg('function modal(', 'function closeModal()')
@@ -96,8 +96,8 @@ ok('confirmWeekAccel clears day-res before opening the confirm modal',
    'classList.remove("day-res")' in seg('function confirmWeekAccel(', 'function ensureWeekHighlight('))
 
 # ---- 7：confirmWeekAccel 確認流程唔郁 ----
-ok('confirmWeekAccel still exists with 取消／確認加速',
-   'function confirmWeekAccel(' in html and 'label:"取消"' in html and 'label:"確認加速"' in html)
+ok('confirmWeekAccel still exists with 返回日結／開始加速',
+   'function confirmWeekAccel(' in html and 'label:"返回日結"' in html and 'label:"開始加速"' in html)
 
 # ---- 紅線 ----
 ok('redline SAVE key untouched', 'starVolunteer_map_v19w' in html)
