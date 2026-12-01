@@ -67,6 +67,7 @@ eval(extractFn('presentRestSleepDayEnd'));
 eval(extractFn('settledDateObj396'));
 eval(extractFn('fmtShortDate396'));
 eval(extractFn('dayResDateLine396'));
+eval(extractFn('dayResHead454')); /* v454 */
 
 function press(call, substr){
   const b = (call.btns || []).find(x => String(x.label || '').indexOf(substr) >= 0);

@@ -120,7 +120,7 @@ chk('C2 卡列留位唔郁（visibility:hidden＋glamour-hide display:none 仲�
 
 # --- C3：gallery 請柬席位去重 ---
 chk('C3 gallery 唔出 tierBit（留返 gate 行）', '(pack.tier === "gallery") ? ""' in inv_fn)
-chk('N3 nominee 保留 tierBit（席位：入圍／提名）', '席位：${pack.tierLabel}' in inv_fn)
+chk('N3 nominee 保留 tierBit（資格：入圍／提名，v454 改稱避誤讀座位）', '資格：${pack.tierLabel}' in inv_fn)
 chk('N3 gate 行「今晚席位：觀禮。」仲在', '今晚席位：觀禮。' in slice_fn('awards62GateLineHtml'))
 chk('N3 請柬其餘行唔郁（席位信／獎項行／代表作行）',
     '席位信' in src and '今晚獎項' in inv_fn and 'awards63InviteBitHtml(pack)' in inv_fn)

@@ -140,6 +140,7 @@ eval(extractFn('presentRestSleepDayEnd'));
 eval(extractFn('settledDateObj396'));
 eval(extractFn('fmtShortDate396'));
 eval(extractFn('dayResDateLine396'));
+eval(extractFn('dayResHead454')); /* v454 */
 var wf4PresentPendingReal = extractFnExpr('wf4PresentPending');
 var wf4PresentFenFarewellReal = extractFnExpr('wf4PresentFenFarewell');
 

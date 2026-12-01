@@ -103,7 +103,7 @@ chk('4：閘句冇 stamp 跌返「今晚席位：觀禮。」', '"今晚席位�
 # --- 6. v20a218 C-B1/B2：請柬講明預約＋撳出席有 toast＋三處顯示已預約／今晚 ---
 paint_fn = slice_fn('paintBar')
 sync_fn = slice_fn('syncDateChrome')
-chk('6：請柬寫明出席後典禮安排（典禮夜收工之後先播）', '出席後，典禮將於當晚收工後舉行' in invite_fn)
+chk('6：請柬寫明典禮安排（典禮夜收工之後先播，v454 去「出席後」時序混淆）', '典禮於當晚收工後舉行' in invite_fn)
 chk('6：撳出席有「已預約席位」toast（同推辭邊對稱）', '已預約席位' in present_fn)
 chk('6：共用提示 helper awards213MapCue213 在位（只限出席，推辭唔出）',
     'function awards213MapCue213()' in src and 'b.decision !== "attend"' in src)

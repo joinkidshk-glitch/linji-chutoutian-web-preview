@@ -97,6 +97,7 @@ eval(extractFn('presentRestSleepDayEnd'));
 eval(extractFn('settledDateObj396'));
 eval(extractFn('fmtShortDate396'));
 eval(extractFn('dayResDateLine396'));
+eval(extractFn('dayResHead454')); /* v454 */
 
 /* ---- (a) nextDayLabel202：種類＋實名 ---- */
 (function(){

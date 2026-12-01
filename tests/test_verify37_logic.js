@@ -435,7 +435,7 @@ function makeEl(){
     'defaultWeekPlan','lockShootsIntoDraft','placeShootOnPlan','previewShootPlacement','confirmPlaceShoot',
     'weekNumNow','stampWeekPlan37','writeTodayPlan','clearJobFromPlans',
     'shootBandFor','resolveRoleScale','shootWeekdayOk','shootWeekdaySet0','isFreePlanSlot','isMapDay','isRecordGig','shootWeekdayLabel','gigScheduleVerb','displayDateObj','isCriticalPlanDay','planDayWouldWrap','enrollCourse','fameFloor','canAudition','chance','rollAuditionPay','chanceVarianceNote','payContractNote','doAudition',
-    'aud91Ensure','aud91PendingOf','aud91WaitDays','aud91WaitPhrase','aud91CreatePending','aud91LogPush','aud91DueList','aud91PendingHint','aud91PresentDue','aud91PresentOne','settledDateObj396','fmtShortDate396','dayResDateLine396']; /* v396：resolvePlannedDay→afterDayRes 靠呢三個 helper 出日結日期行 */
+    'aud91Ensure','aud91PendingOf','aud91WaitDays','aud91WaitPhrase','aud91CreatePending','aud91LogPush','aud91DueList','aud91PendingHint','aud91PresentDue','aud91PresentOne','settledDateObj396','fmtShortDate396','dayResDateLine396','dayResHead454']; /* v396：resolvePlannedDay→afterDayRes 靠呢三個 helper 出日結日期行 */
   eval(extractConst('AUD91_CAP').replace('const AUD91_CAP =', 'var AUD91_CAP ='));
   eval("var _aud91Presenting = false;");
   /* v20a112 ICONS112：被抽函數調用 iconHtml112，沙盒要一併載入對照＋helper。 */

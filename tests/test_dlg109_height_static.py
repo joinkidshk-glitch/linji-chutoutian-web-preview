@@ -75,11 +75,11 @@ i = src.find(".story-play .dlg106-char{")
 seg = src[i:i + 320] if i >= 0 else ""
 ck("主線人物高仍係 60% 基礎（--dlg108-char-h，唔設值 60%）",
    "height:var(--dlg108-char-h,60%)" in seg)
-ck("主線人物腳底仍係 bottom:10%（腳伸到框後，矮咗只係頭頂低）", "bottom:10%" in seg)
-ck("全屏模式人物腳底同樣 bottom:10%",
-   "#mask.story-play-on .story-play .dlg106-char{bottom:10%}" in src)
-ck("巧遇人物仍係 60% 基礎＋bottom:200px（v452 像素對齊紙面，鞋部完整露出）",
-   "#enc79-overlay .e79-char{position:absolute;bottom:200px;height:var(--dlg108-char-h,60%)" in src)
+ck("主線人物腳底 bottom:-16%（v454 用戶拍板：紙面自然遮住鞋部，半身裁切）", "bottom:-16%" in seg)
+ck("全屏模式人物腳底同樣 bottom:-16%",
+   "#mask.story-play-on .story-play .dlg106-char{bottom:-16%}" in src)
+ck("巧遇人物仍係 60% 基礎＋bottom:-28%（v454 回退地面接合抬高，鞋部自然被紙面遮住）",
+   "#enc79-overlay .e79-char{position:absolute;bottom:-28%;height:var(--dlg108-char-h,60%)" in src)
 ck("主線對話框定高 118px 未郁",
    ".story-play .dlg106-plate{height:118px;min-height:118px;max-height:118px;flex:1}" in src)
 
