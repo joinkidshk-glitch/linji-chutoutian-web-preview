@@ -109,7 +109,7 @@ ok('awards62CeremonyActive 存在（查 .awd62-stage）',
 can = src[src.find('function story165CanPlay'):src.find('function story165ModalOpen')]
 ok('story165CanPlay 有典禮閘（awards62CeremonyActive）', 'awards62CeremonyActive()' in can)
 ok('N3 典禮閘排喺 story165NextOpen 之前（閘住先，唔係播完先驗）',
-   0 <= can.find('awards62CeremonyActive()') < can.find('return story165NextOpen()'))
+   0 <= can.find('awards62CeremonyActive()') < can.find('story165NextOpen()'))
 ok('N3 典禮舞台係全屏 overlay（真人玩家撳唔穿：position:fixed inset:0）',
    '.awd62-stage{position:fixed;inset:0' in src)
 

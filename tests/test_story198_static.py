@@ -82,8 +82,9 @@ ok('B1：守衛喺 roll 之前（唔係擲完先攔）',
 ok('B1：A1 守衛仲喺度（同一地點有主線待播照樣 defer）', 'enc79StoryPendingAt(locId)' in wf4)
 ok('B1：boss01 定義唔郁（once:true、茶餐廳、setFlag boss_met）',
    'id:"wf4_ev_boss01", grp:"茶餐廳", trig:"loc", loc:"cafe_cha", once:true, setFlag:"boss_met"' in src)
-ok('B1：story165CanPlay 本身唔郁（仲係經 story165NextOpen）',
-   'return story165NextOpen();' in func_body_braces(src, 'story165CanPlay'))
+ok('B1：story165CanPlay 仍經 story165NextOpen（v451 只加 N17 讓路，WF4 defer 語義不變）',
+   'story165NextOpen()' in func_body_braces(src, 'story165CanPlay')
+   and 'romance451N17ShouldYield()' in func_body_braces(src, 'story165CanPlay'))
 ok('B1：晨鏈 wf4PresentPending 次序唔郁（pending day 事件先行，唔關 boss01 事）',
    # v20a196 D2：晨鏈搬入共用 runner morningChain196，wf4PresentPending 改帶續鏈（step＋allowForced／afterCont），
    # 舊式無參呼叫已拎走；pending day 事件仍然喺鏈入面、仍然喺強制播之前，boss01（trig:"loc"）仍然唔關事。
