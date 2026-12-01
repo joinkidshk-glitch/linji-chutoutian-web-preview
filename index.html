@@ -8784,6 +8784,10 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-lookup457{ background:rgba(255,252,244,.6) !important; border-style:dashed !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-lookup457 .n{ color:#5a4328 !important; }
 .nowrap457{ white-space:nowrap; } .keep458{ white-space:nowrap; } .hosp458-line{ display:block; } /* v458 UI57：語意詞組不拆行；醫院效果分行 */
+/* v459 UI58：遠觀行成淡紙小籤（頭像＋姓名＋標籤＋描述同一籤），同上方巧遇行分開，身分歸屬一眼明（GPT 方案） */
+#app #loc-sheet.sheet.locpanel118 #loc-who .pres105{ margin-top:8px; background:#f4ead4; color:#514331; border:1px solid rgba(81,67,49,.35); border-radius:8px; padding:6px 8px; text-shadow:none; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .pres105 .pres105-line{ color:#514331 !important; text-shadow:none; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .pres105 b{ color:#3a2c1c; }
 #mask.day-res .act-fx102 video, #mask.day-res .dayres-still374 img{ filter:saturate(.58) sepia(.06) brightness(.98) !important; object-position:center 32% !important; } /* v458 UI57：訓練圖地墊再降存在感，人物輪廓保留 */
 #mask.day-res .dayres-newcourse457{ font-weight:800; color:#7a4a12; }
 #mask.day-res .dayres-cost457{ display:inline-block; margin-left:4px; padding:0 5px; border-radius:3px; background:#f3d9d2; color:#8a332d; font-size:.78em; font-weight:800; vertical-align:1px; }
@@ -17703,16 +17707,16 @@ function loc96AddSheetActs(add, L){
     const today = Number(S.dayIndex)||0;
     if(h && today < h.checkupUntil){
       const left = h.checkupUntil - today;
-      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點</span></span>`, "—", ()=>{ /* v458 UI57：期間與效果分行，唔留行末分隔點 */
+      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點</span></span><span class="hosp458-line">不耗日 · 到訪已計入出行額度</span>`, "生效中", ()=>{ /* v459 UI58：生效中紙章取代「—」＋不耗日／到訪額度交代；v458 UI57：期間與效果分行 */
         toast(`體檢效果尚餘 ${left} 日：這段期間計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點。`);
       }, "act-priority act-wide456 act-paid457");
     } else {
-      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v458 UI57：期間與效果分行；v457 UI56：付費卡分層＋「10 點」整組唔拆 */
+      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點</span></span><span class="hosp458-line">不耗日 · 到訪已計入出行額度</span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v459 UI58：不耗日＋到訪額度入描述行（成本章按 v105 只留金額；不寫免費，守 v389）；v458 UI57：期間與效果分行；v457 UI56：付費卡分層＋「10 點」整組唔拆 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         /* v20a105 UI105 S-25：付費服務撳落去先確認，唔再一撳即扣（同其他付費／耗日動作睇齊） */
         modal(`<h3>身體檢查</h3>
           <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。效果維持 ${LOC96_CFG.checkupDays} 日；這段期間計算病倒風險時，壓力先扣減 ${LOC96_CFG.checkupShield} 點。</p>
-          <p class="sub">現有存款 $${(Number(S.money)||0).toLocaleString()}。確認後才會扣錢。</p>`,
+          <p class="sub">現有存款 $${(Number(S.money)||0).toLocaleString()}。確認後才會扣錢，不耗日。</p>`,
           [ { label:`確認付款 $${LOC96_CFG.checkupFee}`, role:"p", on:()=>{ buyCheckup105(); } },
             { label:"不用了", role:"g", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } } ],
           { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
@@ -34196,10 +34200,20 @@ function mockAskDefs(locId){
         if(d.id!=="act_ho_tape383") return d;
         if(st383==="ok"){
           const p383 = tape383Price();
-          return Object.assign({}, d, { moneyCost:p383, cost:"$"+p383.toLocaleString()+" 試鏡帶費", tape383Off:false });
+          const money383 = Number(S&&S.money)||0;
+          /* v459 UI58：卡面直接交代本季機會與存款是否足夠（GPT 方案表）；判定與定價不變 */
+          if(money383>=p383){
+            return Object.assign({}, d, { moneyCost:p383, cost:"$"+p383.toLocaleString()+" 試鏡帶費", tape383Off:false,
+              choiceHint:"現可購買。",
+              hint:String(d.hint||"")+" 本季尚未使用，現有存款 $"+money383.toLocaleString()+"，足夠支付。" });
+          }
+          const short383 = p383-money383;
+          return Object.assign({}, d, { moneyCost:p383, cost:"$"+p383.toLocaleString()+" 試鏡帶費", tape383Off:false,
+            choiceHint:"本季尚有 1 次，<span class=\"keep458\">存款尚欠 $"+short383.toLocaleString()+"</span>。",
+            hint:String(d.hint||"")+" 本季尚未使用，現有存款 $"+money383.toLocaleString()+"，尚欠 $"+short383.toLocaleString()+"。" });
         }
         const offTxt = (st383==="early") ? "此行動將於 1991 年開放。" : "本季已使用。下季可再次使用。";
-        return Object.assign({}, d, { moneyCost:0, cost:(st383==="early" ? "1991 年開放" : "本季已用"), hint:String(d.hint||"")+" "+offTxt, choiceHint:String(d.choiceHint||d.hint||"")+" "+offTxt, tape383Off:true });
+        return Object.assign({}, d, { moneyCost:0, cost:(st383==="early" ? "1991 年開放" : "本季已用"), hint:String(d.hint||"")+" "+offTxt, choiceHint:(st383==="early" ? "1991 年起開放。" : "本季已使用，下季可再用。"), tape383Off:true }); /* v459 UI58：停用態卡面短句直接交代限制 */
       });
     }
     if(locId==="cafe_cha" && typeof enc79CafeHelpHeld284==="function"){
@@ -49774,7 +49788,7 @@ function openLoc(id, opts){
     try{
       const moneyM = cost105.match(/\$\s?[\d,]+/);
       const dayM = cost105.match(/(\+\s?1\s?日|耗時\s?1\s?日|用去\s?1\s?日|耗一日)/); /* v440 UI41：耗時字串同屬日數成本，唔再跌入 flavor 變「不耗日」自相矛盾 */
-      const known105 = ["免費","無","不耗日","已聽過","今日已滿","未開放","—","-","沽清","買下","禮物／現金","幫手","庫存空","今日已送"];
+      const known105 = ["免費","無","不耗日","已聽過","今日已滿","未開放","—","-","沽清","買下","禮物／現金","幫手","庫存空","今日已送","生效中","1991 年開放","本季已用"]; /* v459 UI58：醫院生效中紙章、試鏡帶停用狀態字原樣保留 */
       if(moneyM){
         cost105 = moneyM[0].replace(/\s/g,"");
         if(dayM && hint105.indexOf("+1日")<0) hint105 = (hint105?hint105+" · ":"") + "要用一日";
