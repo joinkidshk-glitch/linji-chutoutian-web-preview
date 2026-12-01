@@ -70,8 +70,8 @@ ok('N1：夠數嗰陣唔出 gap 句（角色閘句照出，計數唔郁）',
 /* nominee 分支唔郁 */
 const gateNom = awards62GateLineHtml({ medium: 'film',
   standing62: { tier: 'nominee', wraps: 3, wrapMin: 2, dualOk: true, gapWorks: 0, gapWin: 0, repTitle: '新春大吉' } });
-ok('N1：nominee 分支唔郁（嗰年 3 部＋憑《新春大吉》爭獎）',
-  gateNom.indexOf('入圍門檻已達標：該年 3 部電影作品，憑《新春大吉》爭獎。') >= 0);
+ok('N1：nominee 分支門檻段只講門檻（v453 唔重述代表作）',
+  gateNom.indexOf('入圍門檻已達標：該年 3 部電影作品。') >= 0 && gateNom.indexOf('新春大吉') < 0);
 
 /* ---- C1：季前提示（真執行 awards62SeasonHints，stub 季度／旗標／standing） ---- */
 var START = { y: 1991 };
@@ -98,10 +98,10 @@ var awards63FocusFellows = function(){ return []; };
 eval(extractFn('awards63InviteBitHtml'));
 const repGal = awards63InviteBitHtml({ tier: 'gallery', repWork62: '過江龍', repGigId63: '' });
 ok('N2：gallery rep 行改「入場觀禮」，唔再話爭獎',
-  repGal.indexOf('你今年憑《過江龍》入場觀禮。') >= 0 && repGal.indexOf('爭獎') < 0);
+  repGal.indexOf('你今年憑<span class="keep452f">《過江龍》</span>入場觀禮。') >= 0 && repGal.indexOf('爭獎') < 0);
 const repNom = awards63InviteBitHtml({ tier: 'nominee', repWork62: '新春大吉', repGigId63: '' });
 ok('N2：nominee rep 行照舊「爭獎」',
-  repNom.indexOf('你今年憑《新春大吉》爭獎。') >= 0);
+  repNom.indexOf('你今年憑<span class="keep452f">《新春大吉》</span>爭獎。') >= 0);
 ok('N2：冇代表作嗰陣唔出 rep 行',
   awards63InviteBitHtml({ tier: 'gallery', repWork62: '' }) === '');
 
@@ -123,7 +123,7 @@ const galInvite = renderAwardInviteHtml(invPack(
 ok('N2：成張 gallery 請柬零「爭獎」（rep 行＋閘句＋其他行都唔講爭獎）',
   galInvite.indexOf('爭獎') < 0);
 ok('N2：成張 gallery 請柬有「入場觀禮」',
-  galInvite.indexOf('你今年憑《過江龍》入場觀禮。') >= 0);
+  galInvite.indexOf('你今年憑<span class="keep452f">《過江龍》</span>入場觀禮。') >= 0);
 ok('N2：gallery 請柬 gap 句有「今年」',
   galInvite.indexOf('今年還差 1 部電影作品先夠入圍（現在 0/1）') >= 0);
 ok('N2：gallery 請柬席位去重（v211 C3：刪「席位：旁聽席」，只留閘句「今晚席位：觀禮。」）＋全 slate＋（觀禮）唔郁',
@@ -134,7 +134,7 @@ const nomInvite = renderAwardInviteHtml(invPack(
   [{ id: 'cat_film_support_m', label: '最佳男配角' }, { id: 'cat_film_lead_m', label: '最佳男主角' }],
   'nominee', 'award_harbour_film', '新春大吉'));
 ok('N2：nominee 請柬 rep 行照舊「爭獎」',
-  nomInvite.indexOf('你今年憑《新春大吉》爭獎。') >= 0);
+  nomInvite.indexOf('你今年憑<span class="keep452f">《新春大吉》</span>爭獎。') >= 0);
 /* v192 殘留：nominee 行改標籤唔改 slate */
 ok('殘留：nominee 請柬「今晚獎項」改做「你爭嘅獎項」，slate 照列你爭嗰 2 格',
   nomInvite.indexOf('你競逐的獎項：最佳男主角、最佳男配角</p>') >= 0 &&

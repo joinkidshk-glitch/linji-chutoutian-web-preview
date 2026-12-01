@@ -284,7 +284,7 @@ ok('pack：類別掛代表作', pack.categories.every(c=>c.repWorkTitle === '長
 ok('pack：有 standing62 快照', !!pack.standing62 && pack.standing62.tier === 'nominee');
 ok('pack：repWork62 齊', pack.repWork62 === '長篇劇');
 const gateHtml = awards62GateLineHtml(pack);
-ok('請柬門檻行：已達標＋代表作', /入圍門檻已達標/.test(gateHtml) && /《長篇劇》/.test(gateHtml));
+ok('請柬門檻行：已達標＋部數（v453 去重，代表作只喺代表作行）', /入圍門檻已達標：該年 \d+ 部/.test(gateHtml) && !/《長篇劇》/.test(gateHtml));
 S = baseSave(); S.fame = 0;
 S.wrapHistory = [];
 const packLow = buildAwardResultPack({ ceremonyId:'award_singho_tv', year:1989 });

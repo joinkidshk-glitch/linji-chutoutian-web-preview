@@ -84,8 +84,8 @@ chk('N2：rep 行「爭獎」喺函數內恰好 1 處（淨係非 gallery 分支
     strip_comments(rep_fn).count('爭獎') == 1)
 chk('N2：fallback 行同樣分流（唔會兜返舊寫法）',
     '入場觀禮' in invite_fn and '爭獎' in invite_fn)
-chk('N2：閘句「爭獎」淨係 nominee 分支有（gallery 閘句零爭獎；註解唔計）',
-    strip_comments(gate_fn).count('爭獎') == 1)
+chk('N2：閘句唔再重述代表作（v453 門檻段零「爭獎」；註解唔計）',
+    strip_comments(gate_fn).count('爭獎') == 0)
 chk('N2：海報＋同屆提名照留（改寫法唔係刪行）',
     'awd63-invite-poster' in rep_fn and '同屆提名' in rep_fn)
 

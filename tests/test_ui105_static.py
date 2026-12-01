@@ -16,9 +16,9 @@ def body_of(fname, span=3000):
     i = html.find(fname)
     return html[i:i + span] if i >= 0 else ''
 
-# S-48 設定頁：三行「未推出」死掣收起，只剩一行「即將推出」
+# S-48 設定頁：三行「未推出」死掣收起，只剩一行「尚未推出」
 ok('S-48 音效／音樂行存在', '音效／音樂' in html)
-ok('S-48 即將推出只出現一次', html.count('即將推出') == 1)
+ok('S-48 尚未推出只出現一次', html.count('<span class="hint">尚未推出</span>') == 1)
 ok('S-48 冇「未推出 未推出」雙重字樣', '未推出 未推出' not in html)
 
 # S-43 記數簿：屬性唔顯示 /999 上限，壓力保留 /100
