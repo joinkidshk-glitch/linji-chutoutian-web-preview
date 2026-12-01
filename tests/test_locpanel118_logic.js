@@ -114,7 +114,7 @@ const ICON_CASES = [
   ['休息室', 'act-priority', 'icon_sleep.png'],
   ['買禮物', 'act-priority', 'icon_gift.png'],
   ['身體檢查', '', 'icon_hospital.png'],
-  ['醫院有咩用？', '', 'icon_book.png'],
+  ['醫院有何用途？', '', 'icon_book.png'],
   ['聽風聲', 'act-priority', 'icon_radio.png'],
   ['鄧麗萍約談排片', 'act-priority act-story', 'icon_phone.png'],
 ];

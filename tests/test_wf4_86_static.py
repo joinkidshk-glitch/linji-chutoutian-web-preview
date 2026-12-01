@@ -56,7 +56,7 @@ ok('花邊池 ≥38 則', len(re.findall(r'\{ (?:id:")?', side_region)) >= 0 and
 ok('花邊含 Call 機／大哥大新則', '傳呼密碼簿熱賣' in side_region and '大哥大新款開售' in side_region)
 
 # 配角小弧
-ok('芬姐相識場節點', 'WF4_fen_intro' in src and '芬姐嗰杯茶' in src)
+ok('芬姐相識場節點', 'WF4_fen_intro' in src and '芬姐那杯茶' in src)
 ok('芬姐送別戲節點（啟德）', 'WF4_fen_farewell' in src and '啟德送芬姐' in src)
 ok('霞姐命名（boss 事件＋debtor）', '老闆娘叫霞姐' in src and '金龍茶餐廳老闆娘霞姐' in src)
 ok('霞姐弧三場齊', all(x in src for x in ['wf4_ev_boss01', 'wf4_ev_boss02', 'wf4_ev_boss03']))

@@ -46,7 +46,7 @@ ok('N12 高峰壓力 label', '"高峰壓力"' in html)
 ok('N9 落選 modal 冇成功率行', '成功率約 ${rec.chancePct}%' not in html)
 
 # N10：週結算文案矛盾句重寫
-ok('N10 新句在', '阿媽冇提過半句' in html)
+ok('N10 新句在', '媽媽沒有提過半句' in html)
 ok('N10 舊矛盾句唔見', '冇打電話嚟催' not in html)
 
 # S-44：人情卡狀態講一次（DEBT_FUZZY 頭三句改純指引）

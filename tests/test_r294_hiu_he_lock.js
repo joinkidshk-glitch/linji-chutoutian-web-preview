@@ -51,7 +51,7 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
 ok('靜態：三處 v294 標記在位（危機／CMT／rom159）', html.includes('v20a294 Q7') && html.includes('CMT_hiu_commit" && choice47StoryFlag("hiu_family_go")') && html.includes('enc87StoryFlag("hiu_family_go")'));
 ok('靜態：舊危機對白「返轉頭喇」已無（全文）', !html.includes('返轉頭喇'));
 ok('靜態：危機新版「買咗機票喇」＋「最後一個機會」在位', html.includes('買咗機票喇') && html.includes('最後一個機會'));
-ok('靜態：HE 變體 label＋BE 旗在位', html.includes('坦白心意：佢已經跟屋企走咗') && html.includes('呢一步就係嗰句話嘅代價'));
+ok('靜態：HE 變體 label＋BE 旗在位', html.includes('坦白心意：佢已經跟屋企走咗') && html.includes('這一步就是那句話的代價'));
 
 /* ---- sandbox：真 pack＋V158 層（跟 test_hiu266_logic.js 做法） ---- */
 const packHiu = JSON.parse(fs.readFileSync(path.join(rootDir, 'content', 'story_detail_romance_vera_hiu_choi.json'), 'utf8'));

@@ -112,7 +112,7 @@ ok('3 set54 係排話劇對白（唔再係練歌）',
    and '練緊新歌' not in chunks.get('wf4_ev_set54', ''))
 ok('4 set42 係排骨飯（唔再係麵）',
    '電視台飯堂那碟排骨飯' in chunks.get('wf4_ev_set42', '')
-   and '嗌碟排骨飯慢慢食' in chunks.get('wf4_ev_set42', '')
+   and '叫一碟排骨飯慢慢吃' in chunks.get('wf4_ev_set42', '')
    and '今日嗰碗麵特別香' not in chunks.get('wf4_ev_set42', ''))
 ok('5 set33 天台 out 已換（唔再係識嘆＋免費福利）',
    '話呢度啲風，係免費嘅福利嚟' not in chunks.get('wf4_ev_set33', '')

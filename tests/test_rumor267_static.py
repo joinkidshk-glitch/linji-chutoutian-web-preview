@@ -51,7 +51,7 @@ ok('paper whisper wiring', 'enc79PaperWhisper' in html and 'side_lu_concert' in 
 w3 = seg('W3_ho_liao: { loc:"agency_ho"', 'W3_ho_m27')
 ok('W3_ho_liao avail reads liu_bingxing star fav',
    'enc79StarState("liu_bingxing")' in w3 and 'enc79TierOf' in w3)
-ok('W3_ho_liao when rewritten', 'when:"識咗廖炳星之後"' in html)
+ok('W3_ho_liao when rewritten', 'when:"認識廖炳星之後"' in html)
 ok('W3_ho_liao no intel flag', 'hasIntelFlag' not in w3 and 'intel_liao_money' not in w3)
 ok('W3_ho_liao GRANT229 mapping kept',
    '"W3_ho_liao:W3_ho_liao_a"' in html and 'gig_1990_tv_209' in html)

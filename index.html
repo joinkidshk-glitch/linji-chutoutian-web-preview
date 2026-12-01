@@ -2610,12 +2610,13 @@ body.day-res-open #mask.day-res{
 /* v423 UI25 A2：抉擇屏瘦身語境行——只出節點標題＋場景（唔出 meta／進度，守 v128
    唔洩劇本結構原意），紙籤壓喺舞台頂，跳過對白嘅玩家都知身在何處、為何要揀。 */
 .story-play.sp-choices-layout .sp-choice-ctx423{
-  position:absolute;top:10px;left:12px;right:12px;z-index:4;
-  background:rgba(248,240,221,.94);border:1px solid #b99b62;border-radius:3px;
-  box-shadow:0 1px 0 rgba(107,78,46,.35);color:#3a2e22;
-  font-size:.72rem;font-weight:700;line-height:1.35;padding:6px 10px;
-  text-align:center;pointer-events:none;
-}
+  position:absolute;top:8px;left:12px;right:auto;z-index:4;
+  width:max-content;max-width:60%;
+  background:rgba(237,227,201,.92);border:1px solid rgba(185,155,98,.7);border-radius:3px;
+  box-shadow:0 1px 0 rgba(107,78,46,.2);color:#493B2B;
+  font-size:.8rem;font-weight:600;line-height:1.35;padding:5px 10px;
+  text-align:left;pointer-events:none;
+} /* v455 UI54（GPT 方案）：左上紙籤降權，寬度隨文最多 60%，唔再近全寬壓過場景；字色保對比 */
 .story-play.sp-choices-layout .sp-choice{
   min-height:64px;padding:8px 10px;font-size:.82rem; /* v20a218 D-v197C5：64px 寫入呢條 3-class rule——舊版 44px 蓋過咗上面 v197 C5 嗰條 64px（specificity 3 vs 2），抉擇卡 55 vs 70px 高矮不一；padding／字級維持 choices-layout 收緊版 */
 }
@@ -3911,7 +3912,7 @@ body.day-res-open .day-row{
 #loc-sheet.sheet .act > div.act-txt118,
 #app #loc-sheet.sheet .act > div.act-txt118{
   display:flex !important; flex:1 1 auto !important; flex-direction:column !important;
-  justify-content:center !important; min-width:0 !important; gap:2px !important;
+  justify-content:center !important; min-width:0 !important; gap:2px !important; word-break:keep-all; line-break:strict;
 }
 #loc-sheet.sheet .act.act-priority,
 #app #loc-sheet.sheet .act.act-priority{
@@ -4027,7 +4028,7 @@ body.day-res-open .day-row{
 #app #loc-sheet.sheet.locpanel118 .locpanel118-owner img{ max-width:150px; }
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-title,
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc,
-#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 164px); }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 206px); }
 /* 冇圖素底態：全屏幕都要實底，唔可以透明見到地圖 */
 #app #loc-sheet.sheet.locpanel118.locpanel118-nobg{
   background:#F2EBD8 !important;
@@ -4830,7 +4831,7 @@ body.day-res-open .day-row{
 
 /* --- (1) 情境：遮罩減暗透出背後場面；modal 牌面隱形，報紙本體做主角 --- */
 #mask.on.paper-on{
-  background:rgba(24,15,6,.48) !important;
+  background:rgba(24,15,6,.74) !important; /* v455 UI54：加強 dim，背景掣退後，唔再同收下掣讀成並排操作 */
 }
 #mask.paper-on:not(.tut-on) .modal{
   background:transparent !important;
@@ -8685,8 +8686,8 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #mask.day-res #modal-btns button.p{ flex:1 1 100% !important; }
 #mask.day-res .dayres-stamp397{ margin:10px 0 2px !important; }
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 170px) !important; }
-#app #loc-sheet.sheet.locpanel118 .enc446{ white-space:nowrap !important; font-size:11.5px !important; padding:5px 8px !important; }
-#app #loc-sheet.sheet.locpanel118 .story-pending384{ text-wrap:balance; }
+#app #loc-sheet.sheet.locpanel118 .enc446{ white-space:normal !important; word-break:keep-all; max-width:100%; font-size:11.5px !important; padding:5px 8px !important; } /* v455 UI54：紀錄籤容許折行，唔俾立繪遮尾 */
+#app #loc-sheet.sheet.locpanel118 .story-pending384{ text-wrap:balance; word-break:keep-all; line-break:strict; } /* v455 UI54：「巧遇」唔拆行 */
 /* v450 UI50：toast 淡出唔再跳底壓成本標籤；地點卡標題齊頂、成本齊底；頂欄文字底襯加深 */
 .toast{ visibility:hidden; transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s !important; }
 .toast.on{ visibility:visible; transition-delay:0s !important; }
@@ -8707,11 +8708,12 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 .settings-row .set-toggle453{ display:inline-flex; align-items:center; gap:6px; min-height:44px; cursor:pointer; }
 #mask #modal-btns button.p.settings-close454{ background:#fbf4dd !important; border:1px solid #a98d4f !important; color:#43301c !important; box-shadow:0 1px 0 rgba(107,78,46,.35) !important; font-weight:700 !important; min-height:48px !important; }
 .paper-sheet .np214-filler{ word-break:keep-all; line-break:strict; font-size:11px; line-height:1.6; color:#4a3f2c; letter-spacing:.02em; }
+.paper-sheet .np214-short p, .paper-sheet .np214-dek{ word-break:keep-all; line-break:strict; overflow-wrap:break-word; } /* v455 UI54：短訊／導語唔拆詞（如「鄰近」） */
 .paper-sheet .np214-filler b{ font-weight:700; color:#2a2118; }
 .paper-sheet .np214-filler .np214-idx454{ white-space:nowrap; }
-.paper-sheet .np214-switchrow{ margin-top:14px !important; padding-top:12px !important; }
+.paper-sheet .np214-switchrow{ margin-top:18px !important; padding-top:0 !important; border-top:0 !important; } /* v455 UI54：pagefoot 已有分隔線，switchrow 唔再疊線貼掣；間距拉開 */
 #mask.paper-on #modal-inner{ padding-bottom:8px !important; }
-#mask.paper-on #modal-btns{ margin-top:2px !important; padding-top:0; } /* v454 UI53：收下掣貼近紙面但不疊紙（v216 用戶拍板掣不疊紙底邊） */
+#mask.paper-on #modal-btns{ margin-top:2px !important; padding-top:0; justify-content:center !important; } /* v454 UI53：收下掣貼近紙面但不疊紙（v216 用戶拍板掣不疊紙底邊）；v455 UI54：置中，唔再同背景掣並排 */
 .psr-gate62{ border-top:1px dashed rgba(107,83,64,.4); padding-top:6px; margin-top:8px; }
 .psr-gate62.ok{ color:#4a3a22; font-weight:400; }
 #mask.day-res .dayres-head454{ display:flex; flex-direction:column; gap:1px; margin:0 0 2px !important; }
@@ -9254,15 +9256,15 @@ const LOCS = [
   { id:"gift_shop", name:"廟街禮品", area:"油麻地", type:"shop", region:"kln", x:24, y:16, emoji:"🎁",
     desc:"廟街夜市人流最旺的禮品檔：花、果籃、卡帶、蛋撻一應俱全，老闆娘記性極佳。" /* v431 UI33：地點介紹屬非對白，改香港書面語 */ },
   { id:"hospital", name:"仁康醫院", area:"薄扶林", type:"med", region:"island", x:86, y:78, emoji:"🏥",
-    desc:"白十字大樓，門口長泊著一部救護車。平時無人想來，病到燶透時，才知這裡有多重要。" },
+    desc:"白十字大樓，門口長期停泊著一部救護車。平時無人想來，病倒時，才知這裡有多重要。" },
   /* v20a265 COSTUME265：服裝店＋屋企上地圖（設計檔 ~/workspace/linji-costume-home/DESIGN.md §2／§3）。
      地圖 15→17。落位：成衣店 (24,30) 旺角花園街一帶，離 rec_hk (30,24) 8.5%、cafe_cha (15,16)
      16.7%，唔入 CLUSTER 7.5% fan-out 圈；屋企 (20,44) 深水埗一帶，離 tvb_kowloon (37,45) 17.0%。
      兩個新點同其餘 15 個一樣，係地圖可入地點。 */
   { id:"clothing_shop", name:"花園街成衣店", area:"旺角", type:"shop", region:"kln", x:78, y:7, emoji:"✨",
-    desc:"花園街成衣檔：掛滿衫嘅鐵架、帆布頂，價錢貼地，新人由平衫買起、慢慢買貴衫。" },
+    desc:"花園街成衣檔：鐵架掛滿衫，帆布頂遮蔭，價錢實惠；新人由平價衫買起，慢慢添置較貴的衫。" },
   { id:"home", name:"阿偉屋企", area:"深水埗", type:"home", region:"kln", x:13, y:8, emoji:"🏠",
-    desc:"深水埗唐樓，阿偉屋企。返嚟唔計出行額度；入面就係行程手帳，可以瞓覺、換衫。" },
+    desc:"深水埗唐樓，阿偉的家。回來不計出行額度；裡面是行程手帳，可以睡覺、換衫。" },
 ];
 /* v20a407：六個約會場景（用戶 2026-11-26 拍板收起約會層）——唔再係地圖地點，
    冇 pin／標籤／自由到達入口；只做約會選擇同場景背景（背景檔見 LOC_SHEET_BG
@@ -10161,7 +10163,7 @@ const ROMANCE_V158_OVERRIDES = {
    {
     "lines": [
      "阿偉謝過她報料，順口喚了一聲「靚女」，又問她平日是否也這樣四處打聽。",
-     "佢笑住話唔好亂叫，靚女呢個朵叫得多會折墮，不過佢都應承咗，話可以交換情報。"
+     "她笑著說不要亂叫，靚女這個稱呼叫多了會折福，不過她也答應了，說可以交換情報。"
     ],
     "speaker": "旁白"
    },
@@ -10174,7 +10176,7 @@ const ROMANCE_V158_OVERRIDES = {
    },
    {
     "lines": [
-     "阿偉點頭話會小心，仲讚佢肯分享，唔係個個都咁好心㗎，喺呢行有個伴點都好啲。",
+     "阿偉點頭說會小心，還稱讚她肯分享，不是每個人都這麼好心，在這一行有個伴總是好些。",
      "她答應往後一有消息，第一時間便通知阿偉，彼此互相幫忙。"
     ],
     "speaker": "旁白"
@@ -10201,7 +10203,7 @@ const ROMANCE_V158_OVERRIDES = {
    {
     "lines": [
      "她把兩封信攤在桌上，一封印着公司名稱，一封是家人的筆跡，哪一封都不輕。",
-     "阿偉望住佢。佢隻手一路㩒住兩封信，好似㩒住自己兩條路咁。"
+     "阿偉望著她。她的手一直按著兩封信，像按著自己的兩條路一樣。"
     ],
     "speaker": "旁白"
    },
@@ -10214,8 +10216,8 @@ const ROMANCE_V158_OVERRIDES = {
    },
    {
     "lines": [
-     "阿偉拎起公司嗰封，入面寫住：簽咗就係公司嘅玉女，乖乖女形象，唔准行差踏錯半步。",
-     "屋企嗰封得幾行字：阿女，呢邊留唔住人，你自己諗清楚，跟我哋走，定係留低。"
+     "阿偉拿起公司那封，裡面寫著：簽了便是公司的玉女，乖乖女形象，不准行差踏錯半步。",
+     "家裡那封只有幾行字：阿女，呢邊留唔住人，你自己諗清楚，跟我哋走，定係留低。"
     ],
     "speaker": "旁白"
    },
@@ -10229,7 +10231,7 @@ const ROMANCE_V158_OVERRIDES = {
    {
     "lines": [
      "她說到這裏停了停，望着阿偉，等他說一句話，哪一句都好，總不必由自己獨自抉擇。",
-     "枱面兩封信，一封係前途，一封係屋企，邊封重啲，佢自己都唔知。"
+     "桌面兩封信，一封是前途，一封是家人，哪一封較重，她自己也不知道。"
     ],
     "speaker": "旁白"
    },
@@ -10243,9 +10245,9 @@ const ROMANCE_V158_OVERRIDES = {
   ],
   "synopsis": "秋天，曉晴收到兩封信——一封是公司的玉女約，一封是家人問她跟不跟著走。她找阿偉商量，阿偉一句話，隨時改寫她的兩條路。",
   "choices": [
-   { "id": "C_hiu_push1_a", "label": "勸佢留低，慢慢捱", "effects": { "flags": ["hiu_deal_refused"], "stats": { "rel_hiu": 2 }, "notes": "" } },
-   { "id": "C_hiu_push1_b", "label": "勸佢簽玉女約", "effects": { "flags": ["hiu_deal_signed"], "stats": { "rel_hiu": 0, "standing": 1 }, "notes": "" } },
-   { "id": "C_hiu_push1_c", "label": "勸佢跟屋企走", "effects": { "flags": ["hiu_family_go"], "stats": { "rel_hiu": -1 }, "notes": "" } }
+   { "id": "C_hiu_push1_a", "label": "勸她留低，慢慢捱", "effects": { "flags": ["hiu_deal_refused"], "stats": { "rel_hiu": 2 }, "notes": "" } },
+   { "id": "C_hiu_push1_b", "label": "勸她簽玉女約", "effects": { "flags": ["hiu_deal_signed"], "stats": { "rel_hiu": 0, "standing": 1 }, "notes": "" } },
+   { "id": "C_hiu_push1_c", "label": "勸她跟家人走", "effects": { "flags": ["hiu_family_go"], "stats": { "rel_hiu": -1 }, "notes": "" } }
   ],
   "flags_written": ["hiu_deal_refused", "hiu_deal_signed", "hiu_family_go"],
   "phase": "P1",
@@ -10264,7 +10266,7 @@ const ROMANCE_V158_OVERRIDES = {
    {
     "lines": [
      "阿偉也肚子餓，笑着問她，平時不是急着回家嗎？",
-     "佢話自己唔趕時間，可以慢慢傾，順便交換下最近啲消息。"
+     "她說自己不趕時間，可以慢慢談，順便交換最近的消息。"
     ],
     "speaker": "旁白"
    },
@@ -10277,7 +10279,7 @@ const ROMANCE_V158_OVERRIDES = {
    },
    {
     "lines": [
-     "阿偉話佢都係咁諗，嗰個角色邊個攞到都好，最緊要係兩個人仲企得埋，唔好為咗一個角色散咗。",
+     "阿偉說他也是這樣想，那個角色誰拿到都好，最重要是兩個人還能站在一起，不要為了一個角色散了。",
      "他說這一行這麼大，機會不止一個，但願意與你一同熬夜班的人，沒有幾個。"
     ],
     "speaker": "旁白"
@@ -10313,7 +10315,7 @@ const ROMANCE_V158_OVERRIDES = {
    {
     "lines": [
      "阿偉表示明白對方的心情，這個角色如此難得，誰不想爭取，不過大家都是專業的，應該公平競爭。",
-     "佢話無論結果點，都唔想影響兩個人嘅關係，朋友唔係咁易識到㗎。"
+     "她說無論結果如何，都不想影響兩人的關係，朋友不是那麼容易認識的。"
     ],
     "speaker": "旁白"
    },
@@ -10326,7 +10328,7 @@ const ROMANCE_V158_OVERRIDES = {
    },
    {
     "lines": [
-     "阿偉話佢理解，自己都會盡力試，冇理由留手㗎，反而對佢唔住。",
+     "阿偉說他理解，自己也會盡力一試，沒有理由留手，否則反而對她不住。",
      "無論誰被選中，都應該替對方高興才對，阿偉提議不如專心準備，展現最好的一面。"
     ],
     "speaker": "旁白"
@@ -10360,8 +10362,8 @@ const ROMANCE_V158_OVERRIDES = {
    },
    {
     "lines": [
-     "天台風大，佢企喺欄杆邊，望住下面啲燈，成個人鬆晒。",
-     "阿偉望住佢，諗起兩封信攤喺枱面嗰晚，佢話邊句都好，等佢唔使自己一個揀。"
+     "天台風大，她站在欄杆邊，望著下面的燈，整個人放鬆下來。",
+     "阿偉望著她，想起兩封信攤在桌面的那晚，她說哪一句都好，讓她不用獨自選擇。"
     ],
     "speaker": "旁白"
    },
@@ -10381,7 +10383,7 @@ const ROMANCE_V158_OVERRIDES = {
    },
    {
     "lines": [
-     "佢望住阿偉，等佢開口。呢句說話佢等咗幾年，今晚唔想再等。",
+     "她望著阿偉，等他開口。這句話她等了幾年，今晚不想再等。",
      "阿偉知道，這個答覆回應的不只是今晚，還有往後那幾年。"
     ],
     "speaker": "旁白"
@@ -10448,7 +10450,7 @@ const WF5_VARIANT_OVERRIDES87 = {
   },
   R_choi_meet: {
     title: "週刊小訪",
-    setting: "電視台走廊一角，《星訊週刊》記者周采兒攞住錄音機。",
+    setting: "電視台走廊一角，《星訊週刊》記者周采兒拿著錄音機。",
     synopsis: "周采兒為週刊做一個關於臨記生活的小訪，阿偉要決定坦白，還是打官腔。",
     beats: [
       ["旁白", ["阿偉收工時被周采兒截住，她自稱是《星訊週刊》記者。", "她說想做一個關於臨記生活的小專訪，只佔幾分鐘。"]],
@@ -17664,7 +17666,7 @@ function hosp96VisitNote(dayNo){
     }
     if(best==="agent"){
       try{ bumpNpc("agent", 2); }catch(_e){}
-      return `<span class="good">何生上門探病，一手藥一手生果，入門就鬧：「谷到病，你好叻呀。」鬧完又壓低聲：「嗰邊我幫你順延咗，你唞好先。唔好死撐，死撐冇人工加。」</span>`;
+      return `<span class="good">何生上門探病，一手藥一手生果，入門便罵：「谷到病，你好叻呀。」罵完又壓低聲音：「嗰邊我幫你順延咗，你唞好先。唔好死撐，死撐冇人工加。」</span>`;
     }
     return `<span class="good">茶水檔珍姐唔知喺邊度收到風，托人送咗盅燉糖水上嚟，仲附張字條：「後生仔，唔好死撐。唞好，先有下次。」——行內嘅人情味，有時就係一盅糖水。</span>`;
   }catch(_e){ return null; }
@@ -17677,18 +17679,18 @@ function loc96AddSheetActs(add, L){
     const today = Number(S.dayIndex)||0;
     if(h && today < h.checkupUntil){
       const left = h.checkupUntil - today;
-      add("身體檢查（生效中）", `仲有 ${left} 日 · 高壓冇咁易谷病：警號／病倒門檻寬容 ${LOC96_CFG.checkupShield} 點`, "—", ()=>{
+      add("身體檢查（生效中）", `尚有 ${left} 日 · 高壓下較不易病倒：警號／病倒門檻寬容 ${LOC96_CFG.checkupShield} 點`, "—", ()=>{
         toast(`體檢報告仲有效 ${left} 日：呢排谷到高壓，都冇咁易病倒。`);
       }, "act-priority");
     } else {
-      add("身體檢查", `之後 ${LOC96_CFG.checkupDays} 日底子好啲：高壓冇咁易谷病（門檻寬容 ${LOC96_CFG.checkupShield} 點）`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v441 UI42：費用只留成本欄，說明唔重複 */
+      add("身體檢查", `之後 ${LOC96_CFG.checkupDays} 日體質較佳：高壓下較不易病倒（門檻寬容 ${LOC96_CFG.checkupShield} 點）`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v441 UI42：費用只留成本欄，說明唔重複 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         /* v20a105 UI105 S-25：付費服務撳落去先確認，唔再一撳即扣（同其他付費／耗日動作睇齊） */
         modal(`<h3>身體檢查</h3>
-          <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。做完之後 ${LOC96_CFG.checkupDays} 日，高壓嗰陣冇咁易谷病（病倒門檻寬容 ${LOC96_CFG.checkupShield} 點）。</p>
-          <p class="sub">而家存款 $${(Number(S.money)||0).toLocaleString()}。確認先會扣錢。</p>`,
+          <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。做完之後 ${LOC96_CFG.checkupDays} 日，高壓時較不易病倒（病倒門檻寬容 ${LOC96_CFG.checkupShield} 點）。</p>
+          <p class="sub">現有存款 $${(Number(S.money)||0).toLocaleString()}。確認後才會扣錢。</p>`,
           [ { label:`確認付款 $${LOC96_CFG.checkupFee}`, role:"p", on:()=>{ buyCheckup105(); } },
-            { label:"唔住", role:"g", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } } ],
+            { label:"不用了", role:"g", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } } ],
           { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
         return;
       }, "act-priority");
@@ -17708,11 +17710,11 @@ function loc96AddSheetActs(add, L){
     /* v20a105 UI105 S-25：健康嗰陣醫院板唔再近乎空板——補一張用途說明卡，
        講明三種服務各係咩條件先有（治療：病倒嗰朝先出；探病：你病嗰陣熟人嚟；
        體檢：隨時買、買之前有確認）。 */
-    add("醫院有咩用？", "治療／探病／體檢——邊樣幾時先有，點擊入嚟睇", "免費", ()=>{
+    add("醫院有何用途？", "治療／探病／體檢——各項何時提供，點擊查看", "免費", ()=>{
       modal(`<h3>仁康醫院</h3>
-        <p><b>治療</b>：壓力谷爆病倒嗰朝，遊戲會問你去唔去醫院——付 $${LOC96_CFG.treatFee} 吊針食藥，聽日就好返，慳返成個病程嘅日子。冇病嗰陣冇得買，唔使專程嚟。</p>
-        <p><b>探病</b>：你病倒嗰陣，同你最熟嗰位會嚟探你（冇人熟就珍姐送糖水）——唔使喺度等，病嗰陣自然會發生。</p>
-        <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，生效 ${LOC96_CFG.checkupDays} 日，期間高壓冇咁易谷病。點擊「身體檢查」嗰陣會先確認，先至扣錢。</p>`,
+        <p><b>治療</b>：壓力爆煲病倒那朝，遊戲會問你去不去醫院——付 $${LOC96_CFG.treatFee} 吊針吃藥，明日便好轉，省回整個病程的日子。沒有病的時候不能買，不用專程來。</p>
+        <p><b>探病</b>：你病倒時，與你最熟的那位會來探你（沒有熟人便由珍姐送糖水）——不用在這裡等，病倒時自然會發生。</p>
+        <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，生效 ${LOC96_CFG.checkupDays} 日，期間高壓下較不易病倒。點擊「身體檢查」時會先確認，才扣錢。</p>`,
         [{ label:"明白", role:"p", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } }],
         { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
     }, "");
@@ -20111,7 +20113,7 @@ function familySafeCafeAct(def){
     return Object.assign({}, def, {
       id:"act_cha_alley_tongshui",
       title:"後巷食糖水搭訕",
-      hint:"糖水舖聽到劇組換角嘅風聲⋯⋯",
+      hint:"糖水舖聽到劇組換角的風聲⋯⋯",
       cost:"一碗糖水",
       toast:"糖水換來內幕，副導口風鬆咗。",
       source:"金龍茶餐廳後巷",
@@ -21098,7 +21100,7 @@ function conseq61PresentForcedEnding(){
     const inserts = endingInserts410(rec, favor);
     const page1 = "<div class=\"ending410-scene\"><h3>" + (pend.kind==="review" ? (pend.year + " 年尾 · 事務所評核") : "寬限期滿 · 荷包見底") + "</h3><p class=\"sub\">第 1／2 頁</p>" + endingCareerScene410(rec) + "</div>";
     const page2 = "<div class=\"ending410-scene\"><h3>收場之後</h3><p class=\"sub\">第 2／2 頁</p>" + endingRomanceScene410(rec) + endingExodusScene410(rec, favor)
-      + (inserts.length ? ("<p class=\"sub\">——呢段日子——</p>" + inserts.map(t=>"<p>"+endingEsc410(t)+"</p>").join("")) : "") + "</div>";
+      + (inserts.length ? ("<p class=\"sub\">——這段日子——</p>" + inserts.map(t=>"<p>"+endingEsc410(t)+"</p>").join("")) : "") + "</div>";
     modal(page1, [{ label: "下一頁", role: "s", on: ()=>{
       modal(page2, [{ label: "睇手帳總結", role: "p", on: ()=>{ showEndingSummary410(); } }]);
     } }]);
@@ -21168,7 +21170,7 @@ function conseq61ResolveSickDay(id){
       if(Array.isArray(S.weekPlan) && S.weekPlan[wd] != null) S.weekPlan[wd] = "sick61";
     }catch(_e){}
     if(dayNo===1){
-      notes.push(`<span class="bad">朝早起身嗰陣成身骨痛、頭重到抬唔起，探熱針一睇——燒到三十九度。唔係攰，係真病。醫生紙寫明：要唞 ${c.sick.days} 日。</span>`);
+      notes.push(`<span class="bad">早上起身時全身骨痛、頭重得抬不起，探熱針一量——燒到三十九度。不是疲倦，是真病。醫生紙寫明：要休息 ${c.sick.days} 日。</span>`);
     }
     if(isShoot){
       const shid = sid.slice(6);
@@ -21200,9 +21202,9 @@ function conseq61ResolveSickDay(id){
         notes.push(`<span class="bad">試鏡告假：${b ? ("《"+b.title+"》") : "嗰個試鏡"}你去唔到。打電話去嗰陣，對方聽到你把聲就講：「唔使嚟喇，養好先。」——張通告返返去通告欄，第日再試過。</span>`);
       }catch(_e){}
     } else if(sid && sid!=="rest" && !(typeof isMapDay==="function" && isMapDay(sid))){
-      notes.push(`<span class="bad">今日排好嗰啲，全部作廢——你成日留喺屋企，食藥、瞓覺、再食藥。</span>`);
+      notes.push(`<span class="bad">今日排好的那些，全部作廢——你整日留在家裡，吃藥、睡覺、再吃藥。</span>`);
     } else {
-      notes.push(`<span class="bad">你成日留喺屋企，食藥、瞓覺、再食藥。窗外有組人開工嗰啲聲，傳到入嚟，好遠。</span>`);
+      notes.push(`<span class="bad">你整日留在家裡，吃藥、睡覺、再吃藥。窗外有劇組開工的聲音，傳進來，很遠。</span>`);
     }
     /* v20a96 LOC96：探病場景（病程第一個結算日，一次；有人嚟探阿偉） */
     try{ if(typeof hosp96VisitNote==="function"){ const vn96 = hosp96VisitNote(dayNo); if(vn96) notes.push(vn96); } }catch(_h96v){}
@@ -22863,7 +22865,7 @@ function openCastingNoticeDetail(g, L){
   try{
     const life = gigLifecycleStatus(g);
     if(life && life.key==="pending"){
-      const body = `<h3>${g.title||"通告"}</h3><p class="gold">等消息</p><p>你已經試咗鏡，劇組未有回音。何生一收到風就會打嚟通知你；等消息嗰幾日照常生活就得，唔使日日嚟望——可以照常試其他通告（最多同時等 ${AUD91_CAP} 張）或者做兼職，唔使空等。</p>`;
+      const body = `<h3>${g.title||"通告"}</h3><p class="gold">等消息</p><p>你已經試鏡，劇組未有回音。何生一收到風就會打來通知你；等消息那幾日照常生活便可，不用日日來望——可以照常試其他通告（最多同時等 ${AUD91_CAP} 張）或者做兼職，不用空等。</p>`;
       modal(body, [
         {label:"查看拍攝簿", role:"p", on:()=>{ try{ showJobs(); }catch(_e){} }},
         {label:"離開", role:"g", on:()=>{ if(L) doScout(L); }}
@@ -23018,7 +23020,7 @@ function allPlanDefs(){
 }
 function planMeta(id){
   if(!id) return { icon:"·", name:"未安排", hint:"" };
-  if(id==="sick61") return { icon:"🤒", name:"病假", hint:"嗰日病到起唔到身——行程作廢，喺屋企休養", locked:true };
+  if(id==="sick61") return { icon:"🤒", name:"病假", hint:"那日病得起不了身——行程作廢，在家休養", locked:true };
   if(id.startsWith("shoot:")){
     const sid=id.slice(6);
     const sh=(S.shoots||[]).find(x=>x.id===sid);
@@ -24475,7 +24477,7 @@ function confirmSpendDay(actionLabel, onYes, opts){
     nextLine = `之後會依手帳執行週${next.name}「<b>${next.planName}</b>」。`;
   }
   /* v425 UI27：opts 可覆寫標題／正文／掣名／dismiss（試鏡確認用）；預設行為不變。 */
-  modal(opts.bodyHtml || `<h3>${opts.title||"呢步要用一日"}</h3>
+  modal(opts.bodyHtml || `<h3>${opts.title||"這一步需要一日"}</h3>
     <p class="aud-cost441">花費 1 日</p><p>「<b>${actionLabel}</b>」會用掉今天（週${todayWd}）。</p>
     <p class="sub">${nextLine}</p>`,[
     {label:opts.cancelLabel||"取消", role:"g", on: opts.onCancel||null},
@@ -28551,7 +28553,7 @@ const FAVOR_DUE_GIGS = [
     director:"何生",
     roleHint:"何生個客嗰組臨時唔夠人，你去頂一更，聽場務安排做嘢就得。",
     blurb:"何生留畀你嘅幫忙通告：唔係派工，係還人情。佢個客嗰組今晚唔夠人手，你去頂一更，做完嗰筆人情就清咗。",
-    synopsis:"何生事務所轉介嘅電視台單元劇《晨光劇場》今晚開廠，臨時唔夠臨記企位。何生第一時間諗起你——唔使試鏡，去到報何生個名，聽場務指示頂一更，收工即結。",
+    synopsis:"何生事務所轉介的電視台單元劇《晨光劇場》今晚開廠，臨時不夠臨時演員站位。何生第一時間想起你——不用試鏡，到場報何生的名字，聽場務指示頂一更，收工即結。",
     discoverNote:"何生留畀你還人情嘅幫忙通告，做完即清嗰筆人情債。",
     boardPriority:"high",
     boardNote:"還人情",
@@ -28669,7 +28671,7 @@ function favorDueTick(){
         settled[d.id] = { result:"void_expired", day:today };
         /* v20a25：作廢唔計入帳本 settled——唔係「清」，係失約，唔好呃結局判定（決定見 NOTES v20a25） */
         try{ bumpNpc("agent", -3); }catch(_b){}
-        try{ toast("到期未還，嗰筆人情作廢。", { sub:"何生面色唔多好，同你嘅交情都淡咗啲。" }); }catch(_t){}
+        try{ toast("到期未還，嗰筆人情作廢。", { sub:"何生面色不太好，與你的交情也淡了一些。" }); }catch(_t){}
         try{ if(typeof syncNotebookMirror==="function") syncNotebookMirror(); }catch(_m){}
         try{ saveQ(); }catch(_s){}
       }
@@ -28692,7 +28694,7 @@ const DUTY392_GIGS = [
     workTitle:"廟街夜話", title:"幕後職務：場記——《廟街夜話》", roleLabel:"場記", director:"方子健",
     roleHint:"跟組兩日，負責打板、記場次，準時到場、聽副導指示做嘢就得。",
     blurb:"《廟街夜話》劇組要一個場記跟兩日：打板、記場次、幫手對通告。唔使露面，但成組人都靠你嗰塊板認場次。",
-    synopsis:"夜戲為主嘅街坊劇組《廟街夜話》開廠兩日，要場記一名：每場開拍前打板，收工前核對場次表，錯一格都可能令成晚白拍。",
+    synopsis:"以夜戲為主的街坊劇組《廟街夜話》開廠兩日，需要場記一名：每場開拍前打板，收工前核對場次表，錯一格都可能令整晚白拍。",
     discoverNote:"劇組請場記：跟組兩日，打板記場次。",
     boardPriority:"normal", boardNote:"幕後職務", seasonWeight:1, req:{}, pay:[120, 180], breachFee:0, fame:[0, 1], popularity:[0, 1],
     stressDeltaHint:"低", hard:0.2, tier:"臨記", stars:1, applyDeadlineDays:30, shootDaysHint:2, shootHint:"跟組兩日，準時到場、聽指示做嘢。",
@@ -28704,7 +28706,7 @@ const DUTY392_GIGS = [
     workTitle:"碼頭風雲", title:"幕後職務：副導演助理——《碼頭風雲》", roleLabel:"副導演助理", director:"梁志強",
     roleHint:"跟組兩日，幫副導排通告、現場協調，企得穩、記得清就得。",
     blurb:"《碼頭風雲》劇組要一個副導演助理跟兩日：幫手排通告、現場協調人手，副導話你係佢第二對眼。",
-    synopsis:"碼頭實景拍攝嘅《碼頭風雲》開廠兩日，要副導演助理一名：跟副導排定每日通告，現場協調臨記企位同道具交收，唔可以甩轆。",
+    synopsis:"碼頭實景拍攝的《碼頭風雲》開廠兩日，需要副導演助理一名：跟隨副導演排定每日通告，現場協調臨時演員站位與道具交收，不可以出差錯。",
     discoverNote:"劇組請副導演助理：排通告、現場協調。",
     boardPriority:"normal", boardNote:"幕後職務", seasonWeight:1, req:{}, pay:[120, 180], breachFee:0, fame:[0, 1], popularity:[0, 1],
     stressDeltaHint:"低", hard:0.2, tier:"臨記", stars:1, applyDeadlineDays:30, shootDaysHint:2, shootHint:"跟組兩日，準時到場、聽指示做嘢。",
@@ -28716,7 +28718,7 @@ const DUTY392_GIGS = [
     workTitle:"電視城長劇", title:"幕後職務：剪接助理——《電視城長劇》", roleLabel:"剪接助理", director:"吳國榮",
     roleHint:"跟組兩日，幫剪接師整理素材、對片，坐得定、手腳快就得。",
     blurb:"《電視城長劇》剪接房要一個助理跟兩日：整理素材、對片、幫剪接師執好每一格，成套劇嘅節奏由你手上開始。",
-    synopsis:"電視城長劇組開廠兩日，要剪接助理一名：將每日拍返嚟嘅素材分類整理、對齊場次表交畀剪接師，錯一格都可能剪錯段。",
+    synopsis:"電視城長劇組開廠兩日，需要剪接助理一名：將每日拍回來的素材分類整理、對齊場次表交給剪接師，錯一格都可能剪錯段。",
     discoverNote:"剪接房請助理：整理素材、對片交付。",
     boardPriority:"normal", boardNote:"幕後職務", seasonWeight:1, req:{}, pay:[120, 180], breachFee:0, fame:[0, 1], popularity:[0, 1],
     stressDeltaHint:"低", hard:0.2, tier:"臨記", stars:1, applyDeadlineDays:30, shootDaysHint:2, shootHint:"跟組兩日，準時到場、聽指示做嘢。",
@@ -28728,7 +28730,7 @@ const DUTY392_GIGS = [
     workTitle:"獅子山下情", title:"幕後職務：場記——《獅子山下情》", roleLabel:"場記", director:"何偉棠",
     roleHint:"跟組兩日，負責打板、記場次，準時到場、聽副導指示做嘢就得。",
     blurb:"《獅子山下情》劇組要一個場記跟兩日：打板、記場次、幫手對通告。唔使露面，但成組人都靠你嗰塊板認場次。",
-    synopsis:"山邊實景拍攝嘅《獅子山下情》開廠兩日，要場記一名：每場開拍前打板，收工前核對場次表，錯一格都可能令成晚白拍。",
+    synopsis:"山邊實景拍攝的《獅子山下情》開廠兩日，需要場記一名：每場開拍前打板，收工前核對場次表，錯一格都可能令整晚白拍。",
     discoverNote:"劇組請場記：跟組兩日，打板記場次。",
     boardPriority:"normal", boardNote:"幕後職務", seasonWeight:1, req:{}, pay:[120, 180], breachFee:0, fame:[0, 1], popularity:[0, 1],
     stressDeltaHint:"低", hard:0.2, tier:"臨記", stars:1, applyDeadlineDays:30, shootDaysHint:2, shootHint:"跟組兩日，準時到場、聽指示做嘢。",
@@ -28740,7 +28742,7 @@ const DUTY392_GIGS = [
     workTitle:"香江歲月", title:"幕後職務：副導演助理——《香江歲月》", roleLabel:"副導演助理", director:"沈家豪",
     roleHint:"跟組兩日，幫副導排通告、現場協調，企得穩、記得清就得。",
     blurb:"《香江歲月》劇組要一個副導演助理跟兩日：幫手排通告、現場協調人手，副導話你係佢第二對眼。",
-    synopsis:"電視城開廠嘅《香江歲月》要副導演助理一名，跟組兩日：跟副導排定每日通告，現場協調臨記企位同道具交收，唔可以甩轆。",
+    synopsis:"電視城開廠的《香江歲月》需要副導演助理一名，跟組兩日：跟隨副導演排定每日通告，現場協調臨時演員站位與道具交收，不可以出差錯。",
     discoverNote:"劇組請副導演助理：排通告、現場協調。",
     boardPriority:"normal", boardNote:"幕後職務", seasonWeight:1, req:{}, pay:[120, 180], breachFee:0, fame:[0, 1], popularity:[0, 1],
     stressDeltaHint:"低", hard:0.2, tier:"臨記", stars:1, applyDeadlineDays:30, shootDaysHint:2, shootHint:"跟組兩日，準時到場、聽指示做嘢。",
@@ -28752,7 +28754,7 @@ const DUTY392_GIGS = [
     workTitle:"海港之夜", title:"幕後職務：剪接助理——《海港之夜》", roleLabel:"剪接助理", director:"劉天成",
     roleHint:"跟組兩日，幫剪接師整理素材、對片，坐得定、手腳快就得。",
     blurb:"《海港之夜》剪接房要一個助理跟兩日：整理素材、對片、幫剪接師執好每一格，成套戲嘅節奏由你手上開始。",
-    synopsis:"海港夜景拍攝嘅《海港之夜》開廠兩日，要剪接助理一名：將每日拍返嚟嘅素材分類整理、對齊場次表交畀剪接師，錯一格都可能剪錯段。",
+    synopsis:"海港夜景拍攝的《海港之夜》開廠兩日，需要剪接助理一名：將每日拍回來的素材分類整理、對齊場次表交給剪接師，錯一格都可能剪錯段。",
     discoverNote:"剪接房請助理：整理素材、對片交付。",
     boardPriority:"normal", boardNote:"幕後職務", seasonWeight:1, req:{}, pay:[120, 180], breachFee:0, fame:[0, 1], popularity:[0, 1],
     stressDeltaHint:"低", hard:0.2, tier:"臨記", stars:1, applyDeadlineDays:30, shootDaysHint:2, shootHint:"跟組兩日，準時到場、聽指示做嘢。",
@@ -28843,7 +28845,7 @@ const RIPPLE_DUE_GIGS = [
     director:"何生",
     roleHint:"何生個客嗰組臨時唔夠人，你去頂一更，聽場務安排做嘢就得。",
     blurb:"何生留畀你嘅幫忙通告：唔係派工，係還人情。佢個客嗰組今晚唔夠人手，你去頂一更，做完嗰筆拒單人情就清咗。",
-    synopsis:"何生事務所轉介嘅電視台單元劇《午間劇場》今晚開廠，臨時唔夠臨記企位。何生第一時間諗起你——唔使試鏡，去到報何生個名，聽場務指示頂一更，收工即結。",
+    synopsis:"何生事務所轉介的電視台單元劇《午間劇場》今晚開廠，臨時不夠臨時演員站位。何生第一時間想起你——不用試鏡，到場報何生的名字，聽場務指示頂一更，收工即結。",
     discoverNote:"何生留畀你還人情嘅幫忙通告，做完即清嗰筆拒單人情債。",
     boardPriority:"high",
     boardNote:"還人情",
@@ -28899,7 +28901,7 @@ const Q12_FOLLOW_GIGS = [
     director:"處境劇副導",
     roleHint:"唔使搶鏡，坐定、食飯，兩句對白講得自然就得；副導話你嗰張枱坐得穩，先至諗起你。",
     blurb:"處境劇新一輯要個固定飯堂熟客：每集坐喺同一張枱，有兩句對白。副導話角落嗰張枱你坐過，坐得穩，呢個位留返畀你。",
-    synopsis:"星河電視台處境劇《茶餐廳風雲》新一輯開拍，飯堂場要個熟面孔坐定：每集同一張枱，兩句對白，唔搶鏡。副導第一個諗起你——嗰排角落枱你坐咗成季，班底認得你嗰張面，呢個位留返畀你。",
+    synopsis:"星河電視台處境劇《茶餐廳風雲》新一輯開拍，飯堂場需要一個熟面孔坐定：每集同一張桌，兩句對白，不搶鏡。副導演第一個想起你——那排角落桌你坐了整季，班底認得你那張臉，這個位置留給你。",
     discoverNote:"處境劇班底記得你嗰張枱坐得穩。",
     boardPriority:"high",
     boardNote:"班底記得你",
@@ -28942,7 +28944,7 @@ const Q12_FOLLOW_GIGS = [
     director:"副導",
     roleHint:"新組開劇要個識企位嘅熟手，大排檔場口兩句對白，講得自然就得；聽聞你肯捱唔詐型，先至叫你去試下。",
     blurb:"九龍電視台新處境劇組開拍，大排檔取景，要個熟手做大排檔熟客。你喺出面跑咗成季，名聲傳到嗰邊，副導指明要你。",
-    synopsis:"九龍電視台處境劇《夜市人生》喺大排檔取景，要個大排檔熟客：兩日工，兩句對白，唔搶鏡。你喺出面跑咗成季，肯捱唔詐型嗰個名聲傳到嗰邊，副導指明要你去試。",
+    synopsis:"九龍電視台處境劇《夜市人生》在大排檔取景，需要一名大排檔熟客：兩日工作，兩句對白，不搶鏡。你在外面跑了整季，肯捱、不擺架子的名聲傳到那邊，副導演指明要你去試。",
     discoverNote:"出面有組記得你肯捱。",
     boardPriority:"high",
     boardNote:"搏到機會",
@@ -28985,7 +28987,7 @@ const Q12_FOLLOW_GIGS = [
     director:"電影組副導",
     roleHint:"跟足成組人走位，端茶遞水唔好亂，兩句對白唔好搶；根叔話你跟得穩，先至寫你個名。",
     blurb:"獅子山新開茶樓喜劇，副導要個跟得足全組嘅跑堂。你上一期由開鏡跟到殺青，成組人認得你嗰張面，呢個位第一個諗起你。",
-    synopsis:"獅子山製片廠茶樓喜劇《茶樓風雲》開拍，茶樓場要個跑堂跟足全組：兩日工，兩句對白，唔好亂。上一期你由開鏡跟到殺青，成組人認得你，副導第一個寫你個名。",
+    synopsis:"獅子山製片廠茶樓喜劇《茶樓風雲》開拍，茶樓場需要一名跑堂跟足全組：兩日工作，兩句對白，不要亂。上一期你由開鏡跟到殺青，整組人都認得你，副導演第一個寫下你的名字。",
     discoverNote:"大製作班底記得你跟足一期。",
     boardPriority:"high",
     boardNote:"片場記得你",
@@ -29028,7 +29030,7 @@ const Q12_FOLLOW_GIGS = [
     director:"副導",
     roleHint:"動作組要個識執生嘅領頭，兩日夜班，唔使由頭教；聽聞你喺片場跟過大製作，叫你去頂兩日。",
     blurb:"維港電影夜班動作戲要個貨倉領頭，兩日工。你喺出面跑咗成季，片場之間傳開你肯跟肯捱，動作組指明要你。",
-    synopsis:"維港電影《夜班貨倉》夜班動作戲要個貨倉領頭：兩日工，兩句對白，帶住成組臨記走位。你喺出面跑咗成季，肯跟肯捱嗰個名聲傳到動作組，佢哋指明要你。",
+    synopsis:"維港電影《夜班貨倉》夜班動作戲需要一名貨倉領頭：兩日工作，兩句對白，帶領整組臨時演員走位。你在外面跑了整季，肯跟、肯捱的名聲傳到動作組，他們指明要你。",
     discoverNote:"出面有組記得你肯跟肯捱。",
     boardPriority:"high",
     boardNote:"搏到機會",
@@ -29176,7 +29178,7 @@ function rippleDueTick(){
         settled[d.id] = { result:"void_expired", day:today };
         /* 作廢唔計入帳本 settled——唔係「清」，係失約（跟 F1／v20a25） */
         try{ bumpNpc("agent", -3); }catch(_b){}
-        try{ toast("到期未還，嗰筆拒單人情作廢。", { sub:"何生面色唔多好，同你嘅交情都淡咗啲。" }); }catch(_t){}
+        try{ toast("到期未還，嗰筆拒單人情作廢。", { sub:"何生面色不太好，與你的交情也淡了一些。" }); }catch(_t){}
         try{ if(typeof syncNotebookMirror==="function") syncNotebookMirror(); }catch(_m){}
         try{ saveQ(); }catch(_s){}
       }
@@ -29285,11 +29287,11 @@ function favorLedgerCounts(){
 const FAMILY_HOME_DEBT_ID = "debt_family_home";
 const FAMILY_HOME_CYCLES = [
   { title:"本月家用", amount:60, season:"阿媽話：屋企水電租食乜都要使，你嗰份家用有心就得，唔使同人比，遲幾日都唔緊要。" },
-  { title:"今期幫補交租", amount:80, season:"包租婆又嚟拍門。阿媽話：租嗰份你幫補到幾多就幾多，唔好死頂——屋企點都要有個瓦遮頭。" },
-  { title:"阿媽覆診藥費", amount:45, season:"阿媽膝頭痛去覆診，藥費嗰筆佢話自己搞得掂。你知佢份人，講「搞得掂」嗰陣，即係想你幫輕下。" },
-  { title:"屋企換雪櫃嗰份", amount:70, season:"雪櫃壞到漏水，阿爸話齋用住先。阿媽偷偷留字條：有餘錢就夾份換咗佢，唔好俾阿爸知係你出嗰份。" },
+  { title:"今期幫補交租", amount:80, season:"包租婆又來拍門。媽媽說：租嗰份你幫補到幾多就幾多，唔好死頂——屋企點都要有個瓦遮頭。" },
+  { title:"阿媽覆診藥費", amount:45, season:"媽媽膝頭痛去覆診，藥費那筆她說自己搞得掂。你知道她的為人，說「搞得掂」的時候，就是想你幫輕下。" },
+  { title:"家裡換雪櫃那份", amount:70, season:"雪櫃壞得漏水，爸爸說先湊合用。媽媽偷偷留字條：有餘錢就夾份換咗佢，唔好俾阿爸知係你出嗰份。" },
 ];
-const FAMILY_HOME_SEED_FLAVOR = "屋企嗰邊：月頭到，阿媽冇提過半句，只係將新一期嗰筆記入手帳——屋企人唔會開口催數，記低就算。";
+const FAMILY_HOME_SEED_FLAVOR = "家裡那邊：月初到了，媽媽沒有提過半句，只是將新一期那筆記入手帳——家人不會開口催數，記下就算。";
 const FAMILY_HOME_PAID_FLAVOR = "屋企嗰邊：今個月嗰筆交咗。阿媽冇多講，只係嗰晚煲多咗個湯——屋企人嘅放心，從來唔係用口講嘅。";
 function ensureFamilyHomeState(){
   if(typeof S==="undefined" || !S) return { cycle:0, monthKey:"", seedDay:-1, paidDay:-1, seedFlavorDay:-1, paidFlavorDay:-1, paperTier:"", echoNote:"", echoDay:-1 };
@@ -29401,7 +29403,7 @@ function familyEchoNoteText(){
    播種跟年閘行 ensureMockJournal＋事件 tick 雙入口，固定 id＋旗冪等；存檔若已過 1989（更新前已跨年），
    事件 tick 會先補種再即時觸發（catch-up），唔會靜默錯過。 ===== */
 const EXODUS_FEN_DEBT = { id:"debt_fen_standin", creditor:"副導演芬姐", title:"芬姐頂更人情", weight:"頂更一晚", season:"芬姐話：嗰晚你病到面青，唔係我幫你頂咗嗰更，你嗰日份人工同印象都無晒。呢筆記住先，唔使急住還。", status:"未到期" };
-const EXODUS_FEN_CREDIT = { id:"credit_fen_rescue", debtor:"副導演芬姐", title:"芬姐欠你嗰次救場", line:"清水灣外景嗰日亂到七彩，你二話不說落手幫我頂到收工。呢個人情我記住，遲啲還返你。", status:"未收" };
+const EXODUS_FEN_CREDIT = { id:"credit_fen_rescue", debtor:"副導演芬姐", title:"芬姐欠你那次救場", line:"清水灣外景嗰日亂到七彩，你二話不說落手幫我頂到收工。呢個人情我記住，遲啲還返你。", status:"未收" };
 function seedExodusFenPair(){
   try{
     if(typeof S==="undefined" || !S) return false;
@@ -29460,10 +29462,10 @@ function story46SettleTick(){
         inv[STORY46_GIFT_ID] = held - 1;
         if(inv[STORY46_GIFT_ID] <= 0) delete inv[STORY46_GIFT_ID];
         StoryOC.setFlag("flag_miss_gift_prepared", true);
-        try{ toast("你將淡香水試用裝送咗畀葉敏芝。", { sub:"佢收下嗰陣笑咗笑：「唔怪得人哋話你識做。」呢份人情，佢記住。" }); }catch(_t){}
+        try{ toast("你將淡香水試用裝送咗畀葉敏芝。", { sub:"她收下時笑了笑：「唔怪得人哋話你識做。」這份人情，她記住了。" }); }catch(_t){}
       } else {
         StoryOC.setFlag("flag_miss_gift_missed", true);
-        try{ toast("後台嗰日你兩手空空。", { sub:"葉敏芝冇講咩——下次去呢啲場合，記得帶份見面禮。" }); }catch(_t){}
+        try{ toast("後台嗰日你兩手空空。", { sub:"葉敏芝沒有說什麼——下次去這類場合，記得帶一份見面禮。" }); }catch(_t){}
       }
       try{ saveQ(); }catch(_s){}
     }
@@ -29917,7 +29919,7 @@ const DAILY_EVENTS_WF4 = [
   title:"道具房那把傘", setting:"獅子山製片廠道具房，中午等候埋位的時候",
   cond:{ season:["夏","秋"] },
   beats:[ {sp:"旁白", tx:"中午下大雨，道具房門口放著一把大傘。阿偉拿傘的時候，道具大叔說這把傘跟了劇組很多年，為不少大明星遮過雨。"}, {sp:"道具大叔", tx:"呢把遮好有歷史㗎，邊個攞過都紅。你攞去用下，沾下喜氣，話唔定聽日就輪到你。"} ],
-  choices:[ { label:"攞遮去幫手擋雨", fx:{ popularity:1, stamina:-1 }, out:"他拿傘去幫器材擋雨，道具大叔說他懂事，說這把傘今天算是找對了人。"}, { label:"問大叔說說這把傘的故事", fx:{ iq:1, stress:-1 }, out:"大叔說起這把傘遮過哪些人，說得眉飛色舞，阿偉聽得入了神，連雨停了都不知道。"} ] },
+  choices:[ { label:"拿傘去幫忙擋雨", fx:{ popularity:1, stamina:-1 }, out:"他拿傘去幫器材擋雨，道具大叔說他懂事，說這把傘今天算是找對了人。"}, { label:"問大叔說說這把傘的故事", fx:{ iq:1, stress:-1 }, out:"大叔說起這把傘遮過哪些人，說得眉飛色舞，阿偉聽得入了神，連雨停了都不知道。"} ] },
 { id:"wf4_ev_set13", grp:"片場", trig:"loc", loc:"film_cotton",
   title:"化妝間那面鏡子", setting:"紅棉影業化妝間，開鏡前的時候",
   beats:[ {sp:"旁白", tx:"化妝間那面鏡子很大，照得出整個人。化妝師幫阿偉補妝的時候，說他的臉很上鏡，不用怎麼化都可以。"}, {sp:"化妝師", tx:"你塊面生得好，燈光一打落嚟就精神。記住，入鏡之前望下鏡，話畀自己聽，今日一定得。"} ],
@@ -30059,7 +30061,7 @@ const DAILY_EVENTS_WF4 = [
 { id:"wf4_ev_set42", grp:"片場", trig:"loc", loc:"tvb_longmen",
   title:"電視台飯堂那碟排骨飯", setting:"星河電視台飯堂，吃飯的時候",
   beats:[ {sp:"旁白", tx:"飯堂門口貼著一張手寫餐牌，今天特價是豉汁蒸排骨飯。阿偉走進飯堂的時候，前面那位阿姐說這味餸是飯堂的招牌，遲些來就賣完了。"}, {sp:"飯堂阿姐", tx:"呢碟排骨飯我蒸咗成朝，排骨腍到一夾就散。你食啦，食完返去開工，成個人都有力啲。"} ],
-  choices:[ { label:"嗌碟排骨飯慢慢食", fx:{ stamina:2, stress:-1 }, out:"排骨軟得一夾就散，阿偉吃完整碟，肚子暖烘烘的，阿姐收碟子的時候，說他吃得乾淨，明天留一碟給他。"}, { label:"把位置讓給後來的那個阿叔", fx:{ popularity:1 }, out:"他把位置讓給後來的那個阿叔坐，兩個人一起吃，阿叔說他這個年輕人有禮貌，吃飯的時候聊了很多片場的事。"} ] },
+  choices:[ { label:"叫一碟排骨飯慢慢吃", fx:{ stamina:2, stress:-1 }, out:"排骨軟得一夾就散，阿偉吃完整碟，肚子暖烘烘的，阿姐收碟子的時候，說他吃得乾淨，明天留一碟給他。"}, { label:"把位置讓給後來的那個阿叔", fx:{ popularity:1 }, out:"他把位置讓給後來的那個阿叔坐，兩個人一起吃，阿叔說他這個年輕人有禮貌，吃飯的時候聊了很多片場的事。"} ] },
 { id:"wf4_ev_set43", grp:"片場", trig:"loc", loc:"tvb_longmen",
   title:"佈景板後面那條路", setting:"星河電視台佈景廠，中午等候埋位的時候",
   beats:[ {sp:"旁白", tx:"佈景廠裡面有一塊大佈景板，後面有一條窄路，場務說走那邊會快一些，阿偉走過的時候，佈景師傅說他跟著走，不要撞到那些佈景。"}, {sp:"佈景師傅", tx:"呢條路係我哋啲人先知㗎，行呢邊去錄影廠，快成五分鐘。不過行嗰陣小心啲，撞爛咗聽日就唔使拍。"} ],
@@ -30640,10 +30642,10 @@ function wf4PresentPending(cont, opts){
    跟鏈 F 既定安排：芬姐係次要角色，兩場都係短戲，唔搶主線；送別戲用 StoryPlay 播（一次性節點，經
    applyChoice 標完成），內容跟 exodusFenTick 嘅帳本結果分變體（勾銷／絕響／中性）。 ---------- */
 const WF4_FEN_INTRO_NODE = {
-  id:"WF4_fen_intro", title:"芬姐嗰杯茶", when:"1991 年・芬姐仲喺廠嗰陣", locId:"tvb_harbour",
-  setting:"清水灣外景場邊；晏晝落雨，成組人避入茶水帳",
-  synopsis:"副導演芬姐塞咗杯熱茶畀阿偉，講起佢點睇呢行啲後生。",
-  playerOffer:"芬姐喺茶水帳嗰邊向你揚手。",
+  id:"WF4_fen_intro", title:"芬姐那杯茶", when:"1991 年・芬姐仍在廠的時候", locId:"tvb_harbour",
+  setting:"清水灣外景場邊；下午下雨，整組人避入茶水帳",
+  synopsis:"副導演芬姐遞了一杯熱茶給阿偉，談起她怎樣看這一行裡的年輕人。",
+  playerOffer:"芬姐在茶水帳那邊向你揚手。",
   beats:[
     { speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"阿偉，企埋嚟啦，出面落到狗屎咁。飲杯茶先，凍到手都震，點寫更紙呀我。" },
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"芬姐，你嗰本更紙先至係寶嚟，成個廠邊個開工邊個收工，都喺你嗰幾版紙入面。" },
@@ -30654,13 +30656,13 @@ const WF4_FEN_INTRO_NODE = {
   ],
   choices:[
     { id:"WF4_fen_intro_a", label:"「芬姐，你唔好走呀，廠冇咗你點得。」",
-      effects:{ flags:["flag_wf4_fen_tea"], notes:"你嗰句留人嘅說話，芬姐笑住收起咗——佢冇答你。" },
+      effects:{ flags:["flag_wf4_fen_tea"], notes:"你那句挽留的話，芬姐笑著收下了——她沒有回答你。" },
       resultBeats:[
         { speakerId:"player", speaker:"阿偉", kind:"player", text:"芬姐，講真，你唔好走呀。呢個廠冇咗你，啲更紙邊個排呀？" },
         { speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"傻仔，地球唔會因為冇咗邊個而停轉㗎。你記住我杯茶就得喇。" }
       ] },
-    { id:"WF4_fen_intro_b", label:"幫佢手抄埋嗰版更紙",
-      effects:{ flags:["flag_wf4_fen_help"], notes:"你幫芬姐抄更紙，佢啲字你認得晒——第日嗰版紙有咩變，你會第一個知。" },
+    { id:"WF4_fen_intro_b", label:"幫她抄完那版更紙",
+      effects:{ flags:["flag_wf4_fen_help"], notes:"你幫芬姐抄更紙，她的字你全都認得——日後那版紙有什麼變化，你會第一個知道。" },
       resultBeats:[
         { speakerId:"player", speaker:"阿偉", kind:"player", text:"芬姐，你隻手都痺埋喇，我幫你抄埋嗰版啦，你報我寫。" },
         { speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"好，好。你啲字幾端正呀。嗱，抄更紙最緊要一樣嘢——邊個嗰日嚟唔到，你要幫佢留返個位，唔好俾人話佢甩底。人情，就係咁儲返嚟㗎。" }
@@ -30679,7 +30681,7 @@ function wf4FenActionsAt(locId){
     if(typeof S==="undefined" || !S) return out;
     if(!S.exodusFenSeeded || S.exodusFenFired) return out;
     if(wf4FenIntroDone()) return out;
-    out.push({ id:"WF4_fen_intro", title:"芬姐喺茶水帳揚手叫你", hint:"落雨避入茶水帳嗰陣，芬姐有杯茶想請你飲。" });
+    out.push({ id:"WF4_fen_intro", title:"芬姐在茶水帳揚手叫你", hint:"下雨避入茶水帳時，芬姐有一杯茶想請你喝。" });
   }catch(_e){}
   return out;
 }
@@ -30703,7 +30705,7 @@ function wf4FenFarewellArm(wroteOff, exodused){
 function wf4FenFarewellNode(arm){
   const wo = !!(arm && arm.wroteOff), ex = !!(arm && arm.exodused);
   const beats = [
-    { speakerId:"", speaker:"旁白", kind:"system", text:"啟德機場離境大堂。芬姐嗰組人嚟送機，大包細包，仲有成班武師同場務企到成行。芬姐拖住個行李篋，見到阿偉，揚一揚手。" },
+    { speakerId:"", speaker:"旁白", kind:"system", text:"啟德機場離境大堂。芬姐那組人來送機，大包小包，還有一整班武師與場務站成一行。芬姐拖著行李箱，見到阿偉，揚了揚手。" },
     { speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"阿偉，你嚟咗就好。我仲驚你開緊工，嚟唔到添。" },
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"芬姐，你嗰班機……真係唔返嚟喇？" },
     { speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"我細佬一家喺嗰邊企穩咗好耐喇，成日催我過去。呢邊呢……我做咗十幾年副導演，排更紙排到眼都花，係時候去嗰邊，過下啲唔使排更嘅日子。" }
@@ -30721,22 +30723,22 @@ function wf4FenFarewellNode(arm){
   beats.push({ speakerId:"player", speaker:"阿偉", kind:"player", text:"記住喇，芬姐。去到嗰邊，記得寫信返嚟，唔好淨係寄明信片呀。" });
   beats.push({ speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"得啦。廣播嗌我入閘喇——阿偉，你要捱落去呀，捱到第三年嗰啲，先至係真命天子嚟㗎。" });
   return {
-    id:"WF4_fen_farewell", title:"啟德送芬姐", when:"芬姐離港嗰日", locId:"home_airport",
-    setting:"啟德機場離境大堂；下晝",
-    synopsis:"芬姐移民溫哥華，成組人嚟啟德送佢機。",
-    playerOffer:"芬姐今日飛，成組人去咗啟德送佢。",
+    id:"WF4_fen_farewell", title:"啟德送芬姐", when:"芬姐離港那日", locId:"home_airport",
+    setting:"啟德機場離境大堂；下午",
+    synopsis:"芬姐移民溫哥華，整組人來啟德送她。",
+    playerOffer:"芬姐今日起飛，整組人去了啟德送她。",
     beats:beats,
     choices:[
-      { id:"WF4_fen_farewell_a", label:"塞一封利是畀佢，話係茶錢",
-        effects:{ flags:["flag_wf4_fen_redpacket"], notes:"芬姐收下利是，話去到嗰邊第一餐茶，佢會記住係你請嘅。" },
+      { id:"WF4_fen_farewell_a", label:"塞一封利是給她，說是茶錢",
+        effects:{ flags:["flag_wf4_fen_redpacket"], notes:"芬姐收下利是，說到了那邊的第一餐茶，她會記住是你請的。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"芬姐，呢封利是唔多，你收咗佢，去到嗰邊當茶錢。嗰日嗰杯茶，我記到而家。" },
           { speakerId:"extra_ad_fen", speaker:"副導演芬姐", kind:"npc", text:"你呀……好，我收。到埗嗰日，我飲嗰餐茶，就當係你請嘅。保重呀，阿偉。" }
         ] },
-      { id:"WF4_fen_farewell_b", label:"咩都唔講，同佢企到入閘",
-        effects:{ flags:["flag_wf4_fen_quiet"], notes:"你冇講咩，同芬姐企到最後。有些說話，企埋一齊就已經講咗。" },
+      { id:"WF4_fen_farewell_b", label:"什麼也不說，陪她站到入閘",
+        effects:{ flags:["flag_wf4_fen_quiet"], notes:"你什麼也沒有說，陪芬姐站到最後。有些話，站在一起就已經說了。" },
         resultBeats:[
-          { speakerId:"", speaker:"旁白", kind:"system", text:"阿偉冇再講嘢，陪芬姐企到廣播嗌佢個航班。佢拖住篋行入閘之前，回頭揚咗揚手，好似平時喺廠嗌人埋位咁。" }
+          { speakerId:"", speaker:"旁白", kind:"system", text:"阿偉沒有再說話，陪芬姐站到廣播呼叫她的航班。她拖著行李箱走入閘口之前，回頭揚了揚手，像平時在廠裡叫人埋位一樣。" }
         ] }
     ],
     flags_written:["flag_wf4_fen_redpacket","flag_wf4_fen_quiet"]
@@ -31144,7 +31146,7 @@ resultBeats:[
 { speakerId:"", speaker:"", kind:"system", text:"她起身添多一碗湯，手有點震。那種放心，不知為什麼，有點酸。"}
 ]},
 { id:"G4_b", label:"「阿媽，我想繼續做落去。」",
-effects:{ flags:["flag_family_job_decline"], notes:"阿偉同屋企講清楚：繼續行這一行。阿媽沒有鬧，只是將碗湯推前少少：「咁你就要做得好睇啲，唔好俾人話你揀錯。」她轉身入廚房，多洗了一隻碗。"},
+effects:{ flags:["flag_family_job_decline"], notes:"阿偉向家人說清楚：繼續走這一行。媽媽沒有責罵，只是將那碗湯推前一點：「咁你就要做得好睇啲，唔好俾人話你揀錯。」她轉身走入廚房，多洗了一隻碗。"},
 resultBeats:[
 { speakerId:"", speaker:"阿媽", kind:"npc", text:"……"},
 { speakerId:"", speaker:"阿媽", kind:"npc", text:"咁你就要做得好睇啲，唔好俾人話你揀錯。"},
@@ -31222,10 +31224,10 @@ const COMMIT48_NODES = {
   CMT_hiu_commit: {
     id:"CMT_hiu_commit", title:"廠景天台", when:"1990秋起", locId:"tvb_longmen",
     setting:"星河電視台廠景天台；1990 年秋，殺青之後",
-    synopsis:"由廠景休息角嗰次初遇，到同場搶通告嗰場——曉晴同阿偉喺呢行入面兜咗兩年幾。嗰晚殺青，佢冇跟大隊走，喺天台等你。",
-    playerOffer:"曉晴喺天台等你，話有句說話想講清楚。",
+    synopsis:"由廠景休息角那次初遇，到同場爭取通告那一場——曉晴與阿偉在這一行裡兜轉了兩年多。那晚殺青，她沒有隨眾人離開，在天台等你。",
+    playerOffer:"曉晴在天台等你，說有句話想說清楚。",
     beats:[
-      { speakerId:"", speaker:"", kind:"system", text:"1990 年秋。嗰套劇殺青，成組人去食消夜——林曉晴冇跟，佢企喺廠景天台，望住下面仲未熄晒嘅廠景燈。" },
+      { speakerId:"", speaker:"", kind:"system", text:"1990 年秋。那套劇殺青，整組人去吃宵夜——林曉晴沒有一同前往，她站在廠景天台，望著下面尚未熄滅的廠景燈。" },
       { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"阿偉，你記唔記得我哋第一次講嘢？就喺下面嗰個休息角，你嗰陣仲係企到直一直嘅新臨記。" },
       { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"呢兩年幾，同場搶過通告、捱過夜班……我唔想再用『同事』兩個字，嚟講我哋嗰啲嘢喇。你明唔明我講咩？" },
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，呢行入面嗰種「見到又扮見唔到」就完；企喺度，嗰一步就可能永遠都行唔到。）" }
@@ -31235,13 +31237,13 @@ const COMMIT48_NODES = {
         effects:{ flags:["flag_hiu_commit"], notes:"你向曉晴表明了心意。天台的風很大，但那句話，兩個人都聽得清清楚楚。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"……好。咁以後殺青，你唔准自己一個走——等埋我。" },
-          { speakerId:"", speaker:"", kind:"system", text:"落天台嗰陣，佢行喺你側邊，冇再避開人哋嘅眼光。" }
+          { speakerId:"", speaker:"", kind:"system", text:"走下天台時，她走在你身旁，沒有再避開別人的目光。" }
         ] },
       { id:"CMT_hiu_b", label:"暫不回答，先想清楚再作決定",
         effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
         resultBeats:[
           { speakerId:"lin_hiu", speaker:"林曉晴", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
-          { speakerId:"", speaker:"", kind:"system", text:"佢自己一個落咗天台。你嗰句『諗清楚』，仲有冇機會講第二次，冇人知。" }
+          { speakerId:"", speaker:"", kind:"system", text:"她獨自走下天台。你那句『諗清楚』，還有沒有機會說第二次，沒有人知道。" }
         ] }
     ],
     flags_written:["flag_hiu_commit"]
@@ -31249,26 +31251,26 @@ const COMMIT48_NODES = {
   CMT_choi_commit: {
     id:"CMT_choi_commit", title:"茶餐廳老位", when:"1990秋起", locId:"cafe_cha",
     setting:"金龍茶餐廳；1990 年秋，收工時分",
-    synopsis:"由 1988 年嗰次小訪開始，周采兒由「訪問佢嗰個臨記」，做到全行都知佢支筆。嗰晚佢坐喺茶餐廳老位，面前放住兩杯奶茶——一杯，係等你嘅。",
-    playerOffer:"采兒喺茶餐廳老位等你，檯面放住兩杯奶茶。",
+    synopsis:"由 1988 年那次小訪開始，周采兒由「訪問他的那個臨時演員」，做到全行都知道她的筆。那晚她坐在茶餐廳老位，面前放著兩杯奶茶——一杯，是等你的。",
+    playerOffer:"采兒在茶餐廳老位等你，桌上放著兩杯奶茶。",
     beats:[
-      { speakerId:"", speaker:"", kind:"system", text:"1990 年秋，金龍茶餐廳。收工時分，周采兒坐喺靠牆嗰個老位，記者簿收埋咗，面前有兩杯奶茶——佢嗰杯飲咗一半，你嗰杯，仲熱。" },
+      { speakerId:"", speaker:"", kind:"system", text:"1990 年秋，金龍茶餐廳。收工時分，周采兒坐在靠牆的老位，記者簿已收起，面前有兩杯奶茶——她那杯喝了一半，你那杯，還熱。" },
       { speakerId:"chow_choiyi", speaker:"周采兒", kind:"npc", text:"坐啦。我今日唔係嚟做訪問嘅——支筆我收埋咗，你睇下，袋都冇帶。" },
       { speakerId:"chow_choiyi", speaker:"周采兒", kind:"npc", text:"由嗰次小訪到而家，我寫過你好多次。寫到後嚟我先發覺，有啲嘢我唔想再用記者嗰把口講……我想用我自己嗰把。你肯唔肯聽？" },
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"（成個故事，好似由呢間茶餐廳開始。而家嗰杯奶茶就喺我面前——飲唔飲，係我嘅事。）" }
     ],
     choices:[
       { id:"CMT_choi_a", label:"拿起那杯奶茶，向她表明心意",
-        effects:{ flags:["flag_choi_commit"], notes:"你拎起嗰杯奶茶。采兒笑到眼濕濕——佢支筆寫過咁多人，嗰晚，佢咩都冇寫低。" },
+        effects:{ flags:["flag_choi_commit"], notes:"你拿起那杯奶茶。采兒笑得眼眶泛淚——她的筆寫過那麼多人，那晚，她什麼也沒有寫下。" },
         resultBeats:[
           { speakerId:"chow_choiyi", speaker:"周采兒", kind:"npc", text:"好。咁以後你啲新聞，我唔獨家喇——我淨係獨家你個人。" },
-          { speakerId:"", speaker:"", kind:"system", text:"茶餐廳打烊嗰陣，伙記冇催佢哋。嗰兩隻杯，最後一齊洗。" }
+          { speakerId:"", speaker:"", kind:"system", text:"茶餐廳打烊時，伙計沒有催促他們。那兩隻杯，最後一起洗。" }
         ] },
       { id:"CMT_choi_b", label:"暫不回答，這杯茶留待下次再喝",
-        effects:{ notes:"你冇拎起嗰杯茶。采兒點下頭，將嗰杯奶茶推返去水吧嗰邊——記住數都冇，笑笑口，好似咩都冇發生過。" },
+        effects:{ notes:"你沒有拿起那杯茶。采兒點了點頭，將那杯奶茶推回水吧那邊——連數也沒有記，笑著，好像什麼也沒有發生過。" },
         resultBeats:[
           { speakerId:"chow_choiyi", speaker:"周采兒", kind:"npc", text:"得，唔急。記者最叻等消息——等你嗰個答案，我等得起。" },
-          { speakerId:"", speaker:"", kind:"system", text:"佢出門嗰陣回頭望咗你一眼。嗰個位，以後仲有冇人等你，冇人知。" }
+          { speakerId:"", speaker:"", kind:"system", text:"她出門時回頭望了你一眼。那個位置，以後還有沒有人等你，沒有人知道。" }
         ] }
     ],
     flags_written:["flag_choi_commit"]
@@ -31515,152 +31517,152 @@ const ROM159_WOMEN = {
 const ROM159_DATES = {
   hiu_roof:     { who:"hiu", locId:"tvb_longmen", label:"廠景天台", cost:4, bg:"assets/story/locs/bg_154_rooftop.jpg", /* v20a408 UI408-7：天台場景用天台全景圖，唔再借電視台室內圖 */
     intro:"收工之後，天台得返風聲同廠景燈。曉晴話，呢度係佢最靜得落嚟嘅地方。",
-    good:{ label:"講返廠景嗰啲辛苦事，一齊笑", line:"佢笑住話：「原來你都記得嗰晚通宵嗰單嘢。」兩個人企喺天台，似係成個廠景都係佢哋嘅。" },
-    bad:{ label:"淨係講自己幾辛苦", line:"佢聽住聽住，望咗望下面：「係呀，呢行邊個唔辛苦。」話題就咁凍咗。" } },
+    good:{ label:"談起廠景那些辛苦事，一起笑", line:"她笑著說：「原來你都記得嗰晚通宵嗰單嘢。」兩個人站在天台，像是整個廠景都是他們的。" },
+    bad:{ label:"只說自己多辛苦", line:"她聽著聽著，望了望下面：「係呀，呢行邊個唔辛苦。」話題就這樣冷了下來。" } },
   hiu_location: { who:"hiu", locId:"film_lion", label:"獅子山外景", cost:4,
     intro:"獅子山腳，外景收工，兩個人行去搭車嗰陣，順便行多一陣。",
-    good:{ label:"陪佢行埋成段路，唔催", line:"佢話好少有人陪佢行路返屋企——「平時個個都趕住走。」" },
-    bad:{ label:"催佢快啲，話自己趕住返屋企", line:"佢哦一聲，加快腳步。嗰段路，忽然變得好長。" } },
+    good:{ label:"陪她走完整段路，不催促", line:"她說很少有人陪她走路回家——「平時個個都趕住走。」" },
+    bad:{ label:"催她快點，說自己趕著回家", line:"她應了一聲，加快腳步。那段路，忽然變得很長。" } },
   hiu_market:   { who:"hiu", locId:"gift_shop", label:"廟街夜市", cost:20,
     intro:"廟街夜市，人聲同鑊氣夾埋一齊。曉晴話，行夜市先係放工。",
-    good:{ label:"買串魚蛋，兩個人分住食", line:"佢咬住魚蛋笑：「臨記約會就係咁，唔使扮嘢。」" },
-    bad:{ label:"嫌夜市污糟，叫佢去第二度", line:"佢望住你：「呢度就係我放工嘅地方喎。」" } },
+    good:{ label:"買一串魚蛋，兩個人分著吃", line:"她咬著魚蛋笑：「臨記約會就係咁，唔使扮嘢。」" },
+    bad:{ label:"嫌夜市骯髒，叫她去別處", line:"她望著你：「呢度就係我放工嘅地方喎。」" } },
   hiu_cafe:     { who:"hiu", locId:"cafe_cha", label:"金龍茶餐廳", cost:20,
     intro:"金龍茶餐廳老位，兩杯奶茶，一碟菠蘿油。收工食飯，就係咁簡單。",
-    good:{ label:"記得佢飲奶茶唔加糖", line:"佢有啲意外：「你記得我飲奶茶唔加糖？」" },
-    bad:{ label:"淨係講通告，唔問佢近況", line:"佢攪住杯奶茶，冇再出聲。" } },
+    good:{ label:"記得她喝奶茶不加糖", line:"她有些意外：「你記得我飲奶茶唔加糖？」" },
+    bad:{ label:"只談通告，不問她近況", line:"她攪著那杯奶茶，沒有再出聲。" } },
   hiu_harbour:  { who:"hiu", locId:"date_harbour", label:"尖沙咀海傍", cost:6,
     intro:"尖沙咀海傍，收工之後行過嚟，海風吹住，維港對面啲燈逐盞著起。曉晴話，行海傍係佢收工之後最平嘅享受。",
-    good:{ label:"行到盡頭，先講留低嗰件事", line:"佢望住對岸，細聲講：「其實我屋企問過我，要唔要跟佢哋走。我話，我想留低試多一陣。」你話：「留低啦，呢度先係我哋嘅地方。」" },
-    bad:{ label:"叫佢跟屋企走，唔好捱", line:"佢停低腳步：「你都覺得我應該走？」海風吹過，兩個人忽然冇嘢好講。" } },
+    good:{ label:"走到盡頭，才談留低那件事", line:"她望著對岸，低聲說：「其實我屋企問過我，要唔要跟佢哋走。我話，我想留低試多一陣。」你說：「留低啦，呢度先係我哋嘅地方。」" },
+    bad:{ label:"叫她跟家人走，不要捱", line:"她停下腳步：「你都覺得我應該走？」海風吹過，兩個人忽然無話可說。" } },
   hiu_beach:    { who:"hiu", locId:"date_beach", label:"淺水灣沙灘", cost:6,
     intro:"淺水灣沙灘，收工之後兩個人搭車過嚟，坐喺沙上面，乜都唔做。曉晴話，呢度係佢唞氣嘅地方。",
-    good:{ label:"陪佢坐到天黑，唔催住走", line:"佢話好少有人肯陪佢坐成個下晝——「個個都話沙灘曬，趕住走。」你話：「曬先至似放假。」" },
-    bad:{ label:"嫌沙灘曬，催佢返屋企", line:"佢拍走沙：「係呀，我都知曬。」嗰日剩低嘅時間，佢冇再講過嘢。" } },
+    good:{ label:"陪她坐到天黑，不催她走", line:"她說很少有人肯陪她坐整個下午——「個個都話沙灘曬，趕住走。」你說：「曬先至似放假。」" },
+    bad:{ label:"嫌沙灘曬，催她回家", line:"她拍走沙：「係呀，我都知曬。」那日剩下的時間，她沒有再說過話。" } },
   hiu_airport:  { who:"hiu", locId:"date_airport", label:"啟德機場", cost:6,
     intro:"啟德機場，兩個人企喺觀景台睇飛機升降。曉晴話，佢細個嗰陣成日諗，飛機上面嗰啲人去邊。",
-    good:{ label:"話俾佢聽，留低都係一種揀", line:"佢望住架飛機升上天：「有啲人走，有啲人留低。留低嗰啲，唔係冇得揀，係揀咗呢度。」你點頭：「我都係咁揀。」" },
-    bad:{ label:"話走先係出路，留低係蝕底", line:"佢望住跑道，冇出聲。過咗好耐，佢先話：「或者你啱。但係我唔想聽呢句。」" } },
+    good:{ label:"告訴她，留低也是一種選擇", line:"她望著飛機升上天：「有啲人走，有啲人留低。留低嗰啲，唔係冇得揀，係揀咗呢度。」你點頭：「我都係咁揀。」" },
+    bad:{ label:"說走才是出路，留低是吃虧", line:"她望著跑道，沒有出聲。過了很久，她才說：「或者你啱。但係我唔想聽呢句。」" } },
   choi_premiere:{ who:"choi", locId:"film_cotton", label:"紅棉首映", cost:30,
     intro:"首映散場，人群慢慢散。采兒冇即刻走，話想聽你點睇呢套戲。",
-    good:{ label:"講真話，唔係講好聽", line:"佢點頭：「你講嘢唔兜圈，我先至鍾意同你講戲。」" },
-    bad:{ label:"淨係讚，句句都係場面話", line:"佢笑咗笑：「你呢啲說話，我訪問嗰陣聽過一百次。」" } },
+    good:{ label:"說真話，不說好聽話", line:"她點頭：「你講嘢唔兜圈，我先至鍾意同你講戲。」" },
+    bad:{ label:"只說讚美，句句都是場面話", line:"她笑了笑：「你呢啲說話，我訪問嗰陣聽過一百次。」" } },
   choi_radio:   { who:"choi", locId:"tvb_harbour", label:"海港廣播", cost:4,
     intro:"電台訪問做完，咪熄咗，兩個人喺走廊慢慢行。",
-    good:{ label:"問佢寫稿嗰陣最難係咩", line:"佢話好少有人問佢寫嘢嗰陣諗咩——「個個都係問我有咩料。」" },
-    bad:{ label:"問佢有冇獨家料", line:"佢望住你：「你約我出嚟，都係為咗料？」" } },
+    good:{ label:"問她寫稿時最難的是什麼", line:"她說很少有人問她寫稿時想什麼——「個個都係問我有咩料。」" },
+    bad:{ label:"問她有沒有獨家消息", line:"她望著你：「你約我出嚟，都係為咗料？」" } },
   choi_cafe:    { who:"choi", locId:"cafe_cha", label:"金龍茶餐廳", cost:20,
     intro:"茶餐廳，采兒叫咗兩杯奶茶，記者簿收埋咗——今晚唔係訪問。",
-    good:{ label:"講返自己嘅嘢，唔係講人哋嘅嘢", line:"佢話：「你肯講自己嘅嘢，我先信你唔係嚟攞料。」" },
-    bad:{ label:"成晚都係打聽邊個邊個", line:"佢收埋笑容：「今晚我唔係記者，你唔使當我係。」" } },
+    good:{ label:"談自己的事，不談別人的事", line:"她說：「你肯講自己嘅嘢，我先信你唔係嚟攞料。」" },
+    bad:{ label:"整晚都在打聽誰是誰", line:"她收起笑容：「今晚我唔係記者，你唔使當我係。」" } },
   choi_lounge:  { who:"choi", locId:"date_lounge", label:"酒廊唱歌", cost:25,
     intro:"酒廊，燈光暗暗哋，台上有人唱緊歌。采兒話，收工之後嚟呢度，唔使講嘢，聽歌就得。",
-    good:{ label:"點首佢鍾意嘅歌，認真唱", line:"你唱完，佢拍手：「你唱歌唔算好聽，但係你肯唱真嘅，唔係扮嘢。」佢話，記者最識分真假。" },
-    bad:{ label:"成晚都係問佢邊單新聞有料", line:"佢放低杯嘢：「嚟酒廊你都問料？今晚我唔係記者。」" } },
+    good:{ label:"點一首她喜歡的歌，認真唱", line:"你唱完，她拍手：「你唱歌唔算好聽，但係你肯唱真嘅，唔係扮嘢。」她說，記者最懂分辨真假。" },
+    bad:{ label:"整晚都在問她哪宗新聞有料", line:"她放下那杯飲品：「嚟酒廊你都問料？今晚我唔係記者。」" } },
   choi_cinema:  { who:"choi", locId:"date_cinema", label:"旺角戲院", cost:30,
     intro:"旺角戲院，散場嗰陣人潮湧出嚟。采兒話，佢睇戲唔係為咗消閒，係為咗學人哋點講故事。",
-    good:{ label:"散場認真同佢講呢套戲好定唔好", line:"佢點頭：「你講嘢唔兜圈，好就話好，唔好就話唔好——我做記者，最憎聽場面話。」" },
-    bad:{ label:"睇戲途中不停問佢邊個明星有緋聞", line:"佢望住銀幕，冇理你。散場嗰陣，佢話：「你約我睇戲，定係約我返工？」" } },
+    good:{ label:"散場後認真和她談這套戲好不好", line:"她點頭：「你講嘢唔兜圈，好就話好，唔好就話唔好——我做記者，最憎聽場面話。」" },
+    bad:{ label:"看戲途中不停問她哪個明星有緋聞", line:"她望著銀幕，沒有理你。散場時，她說：「你約我睇戲，定係約我返工？」" } },
   lan_studio:   { who:"lan", locId:"tvb_longmen", label:"星河廠景", cost:4,
     intro:"星河電視台廠景，收工之後，廠入面得返啲燈同埋未收走嘅佈景。若曦話，呢度就係佢每日企嘅地方。",
-    good:{ label:"記得佢成日幫人遞嘢，話佢辛苦", line:"佢怔一怔：「你留意到我成日遞嘢？個個都淨係記得佢哋自己要啲乜。」佢笑住話，今日終於有人記得佢。" },
-    bad:{ label:"當佢係跑腿，叫佢幫你拎嘢", line:"佢哦一聲，幫你拎咗。行開嗰陣，佢細聲講：「收工喇，我都係人嚟㗎。」" } },
+    good:{ label:"記得她常幫人遞東西，說她辛苦", line:"她怔了怔：「你留意到我成日遞嘢？個個都淨係記得佢哋自己要啲乜。」她笑著說，今日終於有人記得她。" },
+    bad:{ label:"把她當跑腿，叫她幫你拿東西", line:"她應了一聲，幫你拿了。走開時，她低聲說：「收工喇，我都係人嚟㗎。」" } },
   lan_ktv:      { who:"lan", locId:"tvb_kowloon", label:"九龍電視台", cost:4,
     intro:"九龍電視台，輪班交更嗰陣，佢啱啱由錄影廠行出嚟，膊頭仲孭住個大袋。若曦話，PA 輪班就係咁，邊度缺人就去邊度。",
-    good:{ label:"問佢輪班攰唔攰，唔講工作", line:"佢話好少有人問佢攰唔攰——「個個都係問我，邊個明星今日嚟。」你話：「咁你呢？你今日點？」" },
-    bad:{ label:"叫佢幫你打聽邊個監製請人", line:"佢望住你：「你約我出嚟，係為咗打聽嘢？」佢冇嬲，但係笑容收返。" } },
+    good:{ label:"問她輪班累不累，不談工作", line:"她說很少有人問她累不累——「個個都係問我，邊個明星今日嚟。」你說：「咁你呢？你今日點？」" },
+    bad:{ label:"叫她幫你打聽哪位監製請人", line:"她望著你：「你約我出嚟，係為咗打聽嘢？」她沒有生氣，但笑容收了起來。" } },
   lan_rec:      { who:"lan", locId:"rec_hk", label:"香江唱片錄音室", cost:4,
     intro:"香江唱片錄音室，門外嗰盞紅燈熄咗。若曦話，佢有次喺呢度唱咗半首歌，唱到一半就俾人叫咗出去遞嘢。",
-    good:{ label:"叫佢唱埋嗰半首，話你信佢識唱", line:"佢望住支咪，細聲話：「嗰半首，我成日都想唱埋佢。」你話：「咁唱啦，呢度冇人會叫你去遞嘢。」" },
-    bad:{ label:"話佢唱歌唔啱，叫佢專心做返 PA", line:"佢點頭，冇出聲。行出錄音室嗰陣，佢話：「係呀，我都知。」嗰句嘢，輕到差啲聽唔到。" } },
+    good:{ label:"叫她唱完那半首，說你相信她會唱", line:"她望著那支咪，低聲說：「嗰半首，我成日都想唱埋佢。」你說：「咁唱啦，呢度冇人會叫你去遞嘢。」" },
+    bad:{ label:"說她不適合唱歌，叫她專心做回 PA", line:"她點頭，沒有出聲。走出錄音室時，她說：「係呀，我都知。」那句話，輕得幾乎聽不到。" } },
   lan_lounge:   { who:"lan", locId:"date_lounge", label:"酒廊唱歌", cost:25,
     intro:"酒廊，台上有人唱緊舊歌。若曦話，佢收工之後成日想嚟呢度——唔係為咗飲嘢，係為咗唱歌。",
-    good:{ label:"叫佢唱首自己鍾意嘅歌，唔係應酬歌", line:"佢唱完，成個酒廊靜咗一靜，之後有人拍手。佢返埋嚟，細聲話：「我第一次唔係為咗人哋唱歌。」" },
-    bad:{ label:"叫佢唱啲應酬歌，氹下啲客", line:"佢望住你：「你都覺得我唱歌，係為咗氹人？」佢冇唱，成晚都冇再開聲。" } },
+    good:{ label:"叫她唱一首自己喜歡的歌，不是應酬歌", line:"她唱完，整個酒廊靜了一靜，之後有人拍手。她走回來，低聲說：「我第一次唔係為咗人哋唱歌。」" },
+    bad:{ label:"叫她唱些應酬歌，哄哄客人", line:"她望著你：「你都覺得我唱歌，係為咗氹人？」她沒有唱，整晚也沒有再開口。" } },
   lan_beach:    { who:"lan", locId:"date_beach", label:"淺水灣沙灘", cost:6,
     intro:"淺水灣沙灘，佢收工之後搭車過嚟，坐喺沙上面，鞋都唔著。若曦話，呢度係佢唞氣嘅地方，冇人會叫佢遞嘢。",
-    good:{ label:"陪佢靜靜坐，唔催佢講嘢", line:"佢話：「呢度好靜，靜到我聽到自己諗乜。」你冇催佢，等佢慢慢講，講佢想唱歌嗰件事。" },
-    bad:{ label:"催佢快啲返去，話聽日仲要開工", line:"佢拍走啲沙，企起身：「係呀，聽日仲要開工。」佢行返去巴士站嗰陣，背脊挺得好直。" } },
+    good:{ label:"陪她靜靜坐，不催她說話", line:"她說：「呢度好靜，靜到我聽到自己諗乜。」你沒有催她，等她慢慢說，說她想唱歌那件事。" },
+    bad:{ label:"催她快點回去，說明日還要開工", line:"她拍走沙，站起身：「係呀，聽日仲要開工。」她走回巴士站時，背脊挺得很直。" } },
   lan_cafe:     { who:"lan", locId:"cafe_cha", label:"金龍茶餐廳", cost:20,
     intro:"金龍茶餐廳，收工之後，兩杯奶茶，一碟菠蘿油。若曦話，佢最鍾意呢度——唔使扮，唔使趕。",
-    good:{ label:"記得佢收工鍾意食菠蘿油加奶茶", line:"佢有啲意外：「你記得我收工鍾意食乜？」你話：「你每次收工都係咁叫，我記得。」" },
-    bad:{ label:"淨係講自己今日幾辛苦", line:"佢攪住杯奶茶，冇出聲。過咗一陣，佢話：「你辛苦，我都辛苦——咁邊個聽邊個講？」" } },
+    good:{ label:"記得她收工喜歡吃菠蘿油加奶茶", line:"她有些意外：「你記得我收工鍾意食乜？」你說：「你每次收工都係咁叫，我記得。」" },
+    bad:{ label:"只說自己今日多辛苦", line:"她攪著那杯奶茶，沒有出聲。過了一會，她說：「你辛苦，我都辛苦——咁邊個聽邊個講？」" } },
   xu_central:   { who:"xu", locId:"ad_central", label:"中環廣告", cost:4,
     intro:"中環廣告公司樓下，寶珊啱啱開完會行出嚟，成身都係嗰種唔可以遲到嘅氣勢。佢話，呢度就係佢嘅世界。",
-    good:{ label:"唔講錢，淨係問佢今日點", line:"佢怔一怔：「你約我出嚟，唔係問我攞生意？」你話：「我就係想問你，今日點。」佢笑咗，笑得有啲唔慣。" },
-    bad:{ label:"問佢攞生意，叫佢介紹客", line:"佢點頭，客氣得好似對客：「好，我叫秘書覆你。」講完，佢就行返入大廈。" } },
+    good:{ label:"不談錢，只問她今日如何", line:"她怔了怔：「你約我出嚟，唔係問我攞生意？」你說：「我就係想問你，今日點。」她笑了，笑得有些不習慣。" },
+    bad:{ label:"向她要生意，叫她介紹客戶", line:"她點頭，客氣得像對待客戶：「好，我叫秘書覆你。」說完，她便走回大廈。" } },
   xu_adm:       { who:"xu", locId:"ad_adm", label:"金鐘創意", cost:4,
     intro:"金鐘創意公司門口，寶珊同個客講完電話行出嚟，仲拎住疊文件。佢話，佢每日就係咁，喺呢啲地方行嚟行去。",
-    good:{ label:"欣賞佢諗嘢快，唔係欣賞佢有錢", line:"佢望住你：「你唔係第一個讚我嘅人，但係你係第一個讚我諗嘢快、唔係讚我識搵錢嘅人。」" },
-    bad:{ label:"叫佢幫你諗掂份合約，免費", line:"佢笑住搖頭：「我諗嘢係要收錢㗎。」佢講笑咁講，但係你聽得出，佢唔鍾意俾人當免費。" } },
+    good:{ label:"欣賞她思路快，不是欣賞她有錢", line:"她望著你：「你唔係第一個讚我嘅人，但係你係第一個讚我諗嘢快、唔係讚我識搵錢嘅人。」" },
+    bad:{ label:"叫她幫你想好那份合約，免費", line:"她笑著搖頭：「我諗嘢係要收錢㗎。」她像開玩笑般說，但你聽得出，她不喜歡被人當作免費。" } },
   xu_premiere:  { who:"xu", locId:"film_cotton", label:"紅棉首映", cost:30,
     intro:"紅棉影業首映，紅地氈兩邊都係人。寶珊著住套晚裝行入場，佢話，首映呢啲場合，佢每年都要去幾次。",
-    good:{ label:"陪佢睇戲，成晚唔講生意", line:"散場嗰陣，佢話：「今晚你一句生意都冇講過。你知唔知，成晚都冇人咁對我？」" },
-    bad:{ label:"成晚都係講廣告，問佢邊個客啱", line:"佢望住銀幕，冇理你。散場嗰陣，佢話：「你約我睇首映，定係約我開會？」" } },
+    good:{ label:"陪她看戲，整晚不談生意", line:"散場時，她說：「今晚你一句生意都冇講過。你知唔知，成晚都冇人咁對我？」" },
+    bad:{ label:"整晚都在談廣告，問她哪個客戶合適", line:"她望著銀幕，沒有理你。散場時，她說：「你約我睇首映，定係約我開會？」" } },
   xu_star:      { who:"xu", locId:"rec_star", label:"天星商場活動", cost:6,
     intro:"天星音樂商場活動，台下圍滿人，寶珊企喺台邊睇住成個活動行。佢話，呢啲商場騷，佢成日都要睇住。",
-    good:{ label:"企佢身邊，唔搶風頭，唔借佢上位", line:"佢話：「你企喺我身邊，乜都唔攞，乜都唔問——你係第一個。」你話：「我嚟，係因為你喺度。」" },
-    bad:{ label:"叫佢介紹啲商場老闆畀你識", line:"佢望住台上，冇出聲。活動完咗，佢話：「下次你想識人，唔使經我。」" } },
+    good:{ label:"站在她身邊，不搶風頭，不借她上位", line:"她說：「你企喺我身邊，乜都唔攞，乜都唔問——你係第一個。」你說：「我嚟，係因為你喺度。」" },
+    bad:{ label:"叫她介紹些商場老闆給你認識", line:"她望著台上，沒有出聲。活動結束後，她說：「下次你想識人，唔使經我。」" } },
   xu_peak:      { who:"xu", locId:"date_peak", label:"山頂", cost:6,
     intro:"山頂，夜晚成個維港喺腳下。寶珊話，佢好少上嚟——上嚟呢度，乜嘢生意都唔使諗。",
-    good:{ label:"陪佢睇夜景，唔講工作", line:"佢望住對岸啲燈：「喺呢度睇落去，成個香港都好細，細到我啲煩惱都變得好細。」你話：「咁咪幾好。」" },
-    bad:{ label:"上到山頂都係講生意經", line:"佢望住夜景，冇出聲。過咗好耐，佢話：「上到嚟呢度，你都係講生意——咁你同我啲客有咩分別？」" } },
+    good:{ label:"陪她看夜景，不談工作", line:"她望著對岸的燈：「喺呢度睇落去，成個香港都好細，細到我啲煩惱都變得好細。」你說：「咁咪幾好。」" },
+    bad:{ label:"到了山頂還在談生意經", line:"她望著夜景，沒有出聲。過了很久，她說：「上到嚟呢度，你都係講生意——咁你同我啲客有咩分別？」" } },
   xu_cinema:    { who:"xu", locId:"date_cinema", label:"旺角戲院", cost:30,
     intro:"旺角戲院，寶珊話，佢好耐冇試過咁——買張飛，排隊入場，乜都唔使諗，淨係睇戲。",
-    good:{ label:"睇戲嗰陣唔講錢，淨係講套戲", line:"散場嗰陣，佢話：「今晚我唔係徐寶珊，唔係廣告界嗰個徐寶珊，我淨係一個睇戲嘅人。」" },
-    bad:{ label:"計較戲飛貴，話唔值", line:"佢望住你：「你計較嗰幾十蚊？」佢冇嬲，但係嗰晚剩低嘅時間，佢冇再講過嘢。" } },
+    good:{ label:"看戲時不談錢，只談那套戲", line:"散場時，她說：「今晚我唔係徐寶珊，唔係廣告界嗰個徐寶珊，我淨係一個睇戲嘅人。」" },
+    bad:{ label:"計較戲票貴，說不值得", line:"她望著你：「你計較嗰幾十蚊？」她沒有生氣，但那晚剩下的時間，她沒有再說過話。" } },
   xu_cafe:      { who:"xu", locId:"cafe_cha", label:"金龍茶餐廳", cost:20,
     intro:"金龍茶餐廳，寶珊坐低嗰陣，成間舖頭啲人都望住佢。佢話，佢好少嚟呢啲地方——唔係睇唔起，係冇人陪佢嚟。",
-    good:{ label:"同佢食茶記，唔扮嘢，唔當佢係貴客", line:"佢咬住菠蘿油，笑咗：「你冇因為我係邊個，就叫多幾碟貴嘢。你當我係普通人——呢樣嘢，冇人做過。」" },
-    bad:{ label:"嫌茶記唔襯佢，話下次去高級餐廳", line:"佢放低筷子：「你覺得呢度唔襯我？」佢冇嬲，但係你聽得出，佢唔鍾意俾人話佢唔襯呢度。" } },
+    good:{ label:"和她吃茶餐廳，不做作，不把她當貴客", line:"她咬著菠蘿油，笑了：「你冇因為我係邊個，就叫多幾碟貴嘢。你當我係普通人——呢樣嘢，冇人做過。」" },
+    bad:{ label:"嫌茶餐廳不襯她，說下次去高級餐廳", line:"她放下筷子：「你覺得呢度唔襯我？」她沒有生氣，但你聽得出，她不喜歡被人說她不襯這裡。" } },
   yip_rec:      { who:"yip", locId:"rec_hk", label:"香江唱片", cost:4,
     intro:"香江唱片，訓練班落堂，敏芝仲喺課室對住塊鏡練緊對白。佢話，佢每日就係咁練，練到有人信佢識做戲為止。",
-    good:{ label:"講佢練戲辛苦，唔係淨係讚佢靚", line:"佢停低，望住你：「你睇到我練緊戲？個個都淨係睇到我塊面，你係第一個話我練得辛苦嘅人。」" },
-    bad:{ label:"淨係讚佢靚，話佢天生就係做明星", line:"佢笑咗笑，嗰種應酬式嘅笑：「係呀，個個都係咁講。」佢返轉頭，繼續對住塊鏡練。" } },
+    good:{ label:"談她練戲辛苦，不只讚她漂亮", line:"她停下，望著你：「你睇到我練緊戲？個個都淨係睇到我塊面，你係第一個話我練得辛苦嘅人。」" },
+    bad:{ label:"只讚她漂亮，說她天生就是做明星", line:"她笑了笑，那種應酬式的笑：「係呀，個個都係咁講。」她轉過頭，繼續對著鏡子練習。" } },
   yip_ktv:      { who:"yip", locId:"tvb_kowloon", label:"九龍電視台", cost:4,
     intro:"九龍電視台，選美後台，啲佳麗行嚟行去，化妝師忙到飛起。敏芝話，呢度就係佢出身嘅地方——人哋記得佢個樣先，唔記得佢識做戲。",
-    good:{ label:"記得佢識做戲，唔係淨係記得佢個樣", line:"佢話：「喺呢度，個個都話我靚。你係第一個同我講，話我上次嗰場戲做得好。」" },
-    bad:{ label:"當佢係花瓶，叫佢笑多啲俾人睇", line:"佢笑咗，嗰種練過嘅笑：「係呀，我識笑。」笑完，佢就冇再講嘢。" } },
+    good:{ label:"記得她懂演戲，不只記得她的樣子", line:"她說：「喺呢度，個個都話我靚。你係第一個同我講，話我上次嗰場戲做得好。」" },
+    bad:{ label:"把她當花瓶，叫她多笑給人看", line:"她笑了，那種練過的笑：「係呀，我識笑。」笑完，她便沒有再說話。" } },
   yip_peak:     { who:"yip", locId:"date_peak", label:"山頂", cost:6,
     intro:"山頂，夜晚成個香港喺腳下。敏芝話，佢想企高啲睇返自己——喺下面，個個都淨係睇到佢個樣。",
-    good:{ label:"陪佢企高啲，話佢唔止塊面", line:"佢望住對岸：「喺呢度睇落去，我先至覺得自己大個咗——唔係個樣大個咗，係個人大個咗。」你話：「你本來就唔止塊面。」" },
-    bad:{ label:"叫佢認命做花瓶，話咁先搵到食", line:"佢望住夜景，冇出聲。過咗好耐，佢先話：「或者你啱。但係我唔想認命。」" } },
+    good:{ label:"陪她站高些，說她不止一張臉", line:"她望著對岸：「喺呢度睇落去，我先至覺得自己大個咗——唔係個樣大個咗，係個人大個咗。」你說：「你本來就唔止塊面。」" },
+    bad:{ label:"叫她認命做花瓶，說這樣才能謀生", line:"她望著夜景，沒有出聲。過了很久，她才說：「或者你啱。但係我唔想認命。」" } },
   yip_cinema:   { who:"yip", locId:"date_cinema", label:"旺角戲院", cost:30,
     intro:"旺角戲院，敏芝話，佢睇戲唔係為咗拍拖，係為咗學戲——睇人哋點樣用一個眼神，講成句對白。",
-    good:{ label:"睇完認真同佢講邊場戲做得好", line:"佢點頭：「你識睇戲，唔係淨係睇明星。你講嗰場，我都覺得係成套戲最好嘅一場。」" },
-    bad:{ label:"睇戲淨係睇明星，話邊個邊個靚", line:"佢望住銀幕，冇理你。散場嗰陣，佢話：「你睇戲，淨係睇塊面？」" } },
+    good:{ label:"看完後認真和她談哪場戲演得好", line:"她點頭：「你識睇戲，唔係淨係睇明星。你講嗰場，我都覺得係成套戲最好嘅一場。」" },
+    bad:{ label:"看戲只看明星，說誰誰漂亮", line:"她望著銀幕，沒有理你。散場時，她說：「你睇戲，淨係睇塊面？」" } },
   yip_lounge:   { who:"yip", locId:"date_lounge", label:"酒廊唱歌", cost:25,
     intro:"酒廊，台上有人唱緊歌。敏芝話，佢收工之後成日想嚟呢度練歌——喺呢度唱，冇人會話佢係選美出身，唔識唱歌。",
-    good:{ label:"叫佢唱首自己鍾意嘅歌，唔使理人點睇", line:"佢唱完，返埋嚟，細聲話：「我第一次唔係為咗比賽唱歌，係為咗自己唱。」" },
-    bad:{ label:"叫佢唱啲應酬歌，氹下啲客", line:"佢望住你：「你都覺得我唱歌，係為咗氹人？」佢冇唱，成晚都冇再開聲。" } },
+    good:{ label:"叫她唱一首自己喜歡的歌，不用理別人怎樣看", line:"她唱完，走回來，低聲說：「我第一次唔係為咗比賽唱歌，係為咗自己唱。」" },
+    bad:{ label:"叫她唱些應酬歌，哄哄客人", line:"她望著你：「你都覺得我唱歌，係為咗氹人？」她沒有唱，整晚也沒有再開口。" } },
   yip_cafe:     { who:"yip", locId:"cafe_cha", label:"金龍茶餐廳", cost:20,
     intro:"金龍茶餐廳，練歌練到半夜，兩個人過嚟食個宵夜。敏芝話，練完歌食碗雲吞麵，係佢最鍾意嘅收尾。",
-    good:{ label:"記得佢練歌練到半夜，問佢攰唔攰", line:"佢話：「你記得我練歌練到半夜？個個都淨係記得我幾時上台，冇人記得我練到幾夜。」" },
-    bad:{ label:"問佢選美嗰啲八卦，唔問佢練歌", line:"佢攪住碗麵，冇出聲。過咗一陣，佢話：「你對我啲八卦，仲有興趣過對我練歌？」" } },
+    good:{ label:"記得她練歌練到半夜，問她累不累", line:"她說：「你記得我練歌練到半夜？個個都淨係記得我幾時上台，冇人記得我練到幾夜。」" },
+    bad:{ label:"問她選美那些八卦，不問她練歌", line:"她攪著那碗麵，沒有出聲。過了一會，她說：「你對我啲八卦，仲有興趣過對我練歌？」" } },
   so_rec:       { who:"so", locId:"rec_wanchai", label:"灣仔唱片", cost:4,
     intro:"灣仔唱片大堂，芷茵啱啱由錄音室行出嚟，身邊仲有兩個助手跟住。佢話，呢度就係佢每日企嘅地方——大堂、錄音室、影樓，行嚟行去。",
-    good:{ label:"當佢係演員，問佢嗰場戲點諗", line:"佢怔一怔：「你問我嗰場戲點諗？個個都淨係問我，嗰個廣告幾時出街。」你話：「我想聽你講戲，唔係聽你講廣告。」" },
-    bad:{ label:"當佢係公仔，叫佢笑一個俾你睇", line:"佢笑咗，嗰種練過嘅笑，靚到無懈可擊。笑完，佢話：「係呀，我識笑。」" } },
+    good:{ label:"把她當演員，問她那場戲怎樣想", line:"她怔了怔：「你問我嗰場戲點諗？個個都淨係問我，嗰個廣告幾時出街。」你說：「我想聽你講戲，唔係聽你講廣告。」" },
+    bad:{ label:"把她當公仔，叫她笑一個給你看", line:"她笑了，那種練過的笑，漂亮得無懈可擊。笑完，她說：「係呀，我識笑。」" } },
   so_central:   { who:"so", locId:"ad_central", label:"中環廣告", cost:4,
     intro:"中環廣告公司，芷茵啱啱影完一輯廣告相行出嚟，化妝仲未落。佢話，廣告場合就係咁，影完一個，仲有下一個。",
-    good:{ label:"唔講廣告，淨係問佢今日攰唔攰", line:"佢望住你：「你唔問我，嗰個廣告幾時出街？」你話：「我想問你，今日攰唔攰。」佢細聲話：「攰。但係冇人問過我。」" },
-    bad:{ label:"叫佢介紹廣告商畀你識", line:"佢點頭，客氣得好似對客：「好，我叫經理人覆你。」講完，佢就行返入影樓。" } },
+    good:{ label:"不談廣告，只問她今日累不累", line:"她望著你：「你唔問我，嗰個廣告幾時出街？」你說：「我想問你，今日攰唔攰。」她低聲說：「攰。但係冇人問過我。」" },
+    bad:{ label:"叫她介紹廣告商給你認識", line:"她點頭，客氣得像對待客戶：「好，我叫經理人覆你。」說完，她便走回影樓。" } },
   so_harbour:   { who:"so", locId:"date_harbour", label:"尖沙咀海傍", cost:6,
     intro:"尖沙咀海傍，夜晚冇記者，冇閃光燈，得返海風同維港啲燈。芷茵話，佢好少嚟呢啲地方——嚟得，係因為呢度冇人會認得佢。",
-    good:{ label:"陪佢唔做樣，靜靜行", line:"佢話：「喺呢度，我唔使笑，唔使企定定俾人影。我第一次覺得，自己唔係一件擺設。」你話：「你本來就唔係。」" },
-    bad:{ label:"叫佢笑返個玉女樣，話咁先靚", line:"佢笑咗，嗰種練過嘅笑。笑完，佢望住海：「係呀，我識笑——但係喺呢度，我唔想笑。」" } },
+    good:{ label:"陪她不做作，靜靜走", line:"她說：「喺呢度，我唔使笑，唔使企定定俾人影。我第一次覺得，自己唔係一件擺設。」你說：「你本來就唔係。」" },
+    bad:{ label:"叫她笑回玉女的樣子，說這樣才漂亮", line:"她笑了，那種練過的笑。笑完，她望著海：「係呀，我識笑——但係喺呢度，我唔想笑。」" } },
   so_airport:   { who:"so", locId:"date_airport", label:"啟德機場", cost:6,
     intro:"啟德機場，觀景台冇乜人，飛機一架接一架升降。芷茵話，佢鍾意嚟呢度——飛機上面嗰啲人，冇人識佢係邊個。",
-    good:{ label:"陪佢睇飛機，聽佢講真話", line:"佢望住架飛機升上天：「有時我諗，如果我唔係蘇芷茵，我會係邊個。」你話：「你係邊個，都係你自己話事。」" },
-    bad:{ label:"講佢啲緋聞，問佢係咪真", line:"佢望住跑道，冇出聲。過咗好耐，佢先話：「你約我出嚟，都係為咗問呢啲？」" } },
+    good:{ label:"陪她看飛機，聽她說真話", line:"她望著飛機升上天：「有時我諗，如果我唔係蘇芷茵，我會係邊個。」你說：「你係邊個，都係你自己話事。」" },
+    bad:{ label:"談她的緋聞，問她是否真", line:"她望著跑道，沒有出聲。過了很久，她才說：「你約我出嚟，都係為咗問呢啲？」" } },
   so_beach:     { who:"so", locId:"date_beach", label:"淺水灣沙灘", cost:6,
     intro:"淺水灣沙灘，佢著住件普通恤衫，冇化妝，冇助手跟住。芷茵話，呢度係佢少數可以唔做樣嘅地方——沙灘上面，冇記者會跟到嚟。",
-    good:{ label:"陪佢靜靜坐，唔叫佢扮嘢", line:"佢話：「喺呢度，我唔使諗住自己係邊個，唔使諗住笑得啱唔啱。」你話：「咁咪幾好，今日你淨係蘇芷茵。」" },
-    bad:{ label:"叫佢著靚啲，話萬一俾人影到都好睇", line:"佢拍走啲沙，企起身：「你都係咁諗——我去邊度，都要預咗俾人影。」" } },
+    good:{ label:"陪她靜靜坐，不叫她做作", line:"她說：「喺呢度，我唔使諗住自己係邊個，唔使諗住笑得啱唔啱。」你說：「咁咪幾好，今日你淨係蘇芷茵。」" },
+    bad:{ label:"叫她穿漂亮些，說萬一被人拍到也好看", line:"她拍走沙，站起身：「你都係咁諗——我去邊度，都要預咗俾人影。」" } },
   so_cafe:      { who:"so", locId:"cafe_cha", label:"金龍茶餐廳", cost:20,
     intro:"金龍茶餐廳，芷茵坐低嗰陣，仲望咗望門口——冇記者跟到嚟，佢先至鬆一口氣。佢話，呢度係佢少數唔使扮嘅地方。",
-    good:{ label:"同佢食茶記，佢唔使扮玉女", line:"佢咬住菠蘿油，笑得好放鬆：「喺呢度，我唔使諗住自己係玉女，我淨係一個食緊嘢嘅人。」" },
-    bad:{ label:"問佢玉女殼入面係點，係咪好辛苦做戲", line:"佢放低筷子：「你都係想聽我講殼入面啲嘢？」佢冇嬲，但係嗰晚剩低嘅時間，佢冇再講過真話。" } }
+    good:{ label:"和她吃茶餐廳，她不用扮玉女", line:"她咬著菠蘿油，笑得很放鬆：「喺呢度，我唔使諗住自己係玉女，我淨係一個食緊嘢嘅人。」" },
+    bad:{ label:"問她玉女殼裡面是怎樣，是否很辛苦演戲", line:"她放下筷子：「你都係想聽我講殼入面啲嘢？」她沒有生氣，但那晚剩下的時間，她沒有再說過真話。" } }
 };
 /* 徐寶珊價錢表（Phase 2 先開約會，呢期只定價，唔接線）：中環／金鐘場合貴啲，茶餐廳平啲——
    價錢本身就講到兩個人嘅世界唔同（草稿 §3.3）。 */
@@ -32018,7 +32020,7 @@ function rom159DateGate(who, spot){
       if((typeof S!=="undefined" && S && (S.money||0)) < cost) return { ok:false, reason:"銀包唔夠——呢度約會要 $" + cost + "，先去趕返兩個通告。" };
     }
     return { ok:true, reason:"" };
-  }catch(_e){ return { ok:false, reason:"暫時約唔到。" }; }
+  }catch(_e){ return { ok:false, reason:"暫時約不到。" }; }
 }
 function rom159DateButtonInfo(rk){
   try{
@@ -32042,7 +32044,7 @@ function rom159OpenDatePicker(who, L){
     const w = ROM159_WOMEN[who];
     if(!w) return false;
     const gate = rom159DateGate(who, null);
-    if(!gate.ok){ toast(gate.reason||"暫時約唔到"); return false; }
+    if(!gate.ok){ toast(gate.reason||"暫時約不到"); return false; }
     const rows = w.spots.map(id=>{
       const sp = ROM159_DATES[id];
       if(!sp) return "";
@@ -32097,14 +32099,14 @@ function rom159TodayConflict(){
 function rom159ConfirmDate(who, spot, L){
   try{
     const gate = rom159DateGate(who, spot);
-    if(!gate.ok){ toast(gate.reason||"暫時約唔到"); return false; }
+    if(!gate.ok){ toast(gate.reason||"暫時約不到"); return false; }
     const conf = rom159TodayConflict();
     if(conf){
-      modal(`<h3>撞期</h3><p>今日原本要${conf.kind==="shoot"?"拍攝":"試鏡"}：<b>${conf.title}</b>。去約會，即係嗰日開唔到工，檔期會拖後，限期嗰邊有壓力。</p><p class="sub">揀陪佢，事業嗰邊有代價；揀事業，佢嗰邊會冷淡啲。</p>`,[
-        {label:"陪佢去約會", role:"p", on:()=>rom159RunDate(who, spot, L)},
-        {label:"開工行先（好感 -1）", role:"g", on:()=>{
+      modal(`<h3>撞期</h3><p>今日原本要${conf.kind==="shoot"?"拍攝":"試鏡"}：<b>${conf.title}</b>。去約會，即是那日不能開工，檔期會延後，限期那邊有壓力。</p><p class="sub">選擇陪她，事業那邊有代價；選擇事業，她那邊會冷淡些。</p>`,[
+        {label:"陪她去約會", role:"p", on:()=>rom159RunDate(who, spot, L)},
+        {label:"先開工（好感 -1）", role:"g", on:()=>{
           try{ if(typeof StoryOC!=="undefined" && StoryOC.bumpRel) StoryOC.bumpRel(ROM159_WOMEN[who].relKey, -1); }catch(_e){}
-          toast("你推咗今次約會。");
+          toast("你推掉了今次約會。");
         }}
       ]);
       return true;
@@ -32255,9 +32257,9 @@ function rom159PrepareNode(node){
        將來補 meet offer 接線嗰陣，offer 之前要先查 rom159SoMeetGate()，唔好齋靠呢度。 */
     if(node.id==="R_so_meet" && typeof rom159SoMeetGate==="function" && !rom159SoMeetGate()){
       return {
-        id:"R_so_meet_gate", title:"大堂嗰支咪", when:node.when||"", phase:node.phase||"P2",
-        setting:"灣仔唱片大堂；蘇芷茵錄完音出嚟，記者喺大堂等",
-        synopsis:"蘇芷茵錄完音出嚟，記者喺大堂等住。阿偉企喺嗰頭，佢望咗佢一眼，笑得好專業——嗰下笑，唔係邀請，係距離。",
+        id:"R_so_meet_gate", title:"大堂那支咪", when:node.when||"", phase:node.phase||"P2",
+        setting:"灣仔唱片大堂；蘇芷茵錄完音出來，記者在大堂等",
+        synopsis:"蘇芷茵錄完音出來，記者在大堂等著。阿偉站在那頭，她望了他一眼，笑得很專業——那一下笑，不是邀請，是距離。",
         beats:[
           { speaker:"旁白", lines:["灣仔唱片大堂，蘇芷茵錄完音出嚟，記者已經喺大堂等咗成粒鐘。阿偉手上拿著要搬去錄音室的道具箱，就站在大堂那頭。"] },
           { speaker:"蘇芷茵", lines:["你而家仲係臨記，我唔會同你講呢啲。等你企穩啲先啦——唔係我睇唔起臨記，係我身邊太多人想借我上位。"] }
@@ -32278,7 +32280,7 @@ function rom159PrepareNode(node){
         if(!c || c.id!=="C_yip_crisis_clear") return c;
         return Object.assign({}, c, {
           label:"死口唔認：我冇講過，你唔好亂諗",
-          effects:Object.assign({}, c.effects||{}, { flags:[], stats:{rel_yip:-1}, notes:"死口唔認：嗰晚講過嘅嘢，阿偉自己知。葉敏芝望住佢，冇再問落去——佢唔會再信佢守得住口。" })
+          effects:Object.assign({}, c.effects||{}, { flags:[], stats:{rel_yip:-1}, notes:"死口不認：那晚說過的話，阿偉自己知道。葉敏芝望著他，沒有再問下去——她不會再相信他守得住口。" })
         });
       });
       return copy356;
@@ -32302,7 +32304,7 @@ function rom159PrepareNode(node){
         if(!c || c.id!==heId) return c;
         return Object.assign({}, c, {
           label:"坦白心意：佢已經跟屋企走咗",
-          effects:Object.assign({}, c.effects||{}, { flags:[myBe], stats:{}, notes:"差一步：佢已經拖住行李行入閘口。嗰句說話，阿偉到最後都冇講出口——唔係唔想講，係講咗，佢都唔會留低。嗰晚阿偉勸佢跟屋企走，呢一步就係嗰句話嘅代價。" })
+          effects:Object.assign({}, c.effects||{}, { flags:[myBe], stats:{}, notes:"差一步：她已經拖著行李走入閘口。那句話，阿偉到最後也沒有說出口——不是不想說，是說了，她也不會留低。那晚阿偉勸她跟家人走，這一步就是那句話的代價。" })
         });
       });
       return copy;
@@ -32315,7 +32317,7 @@ function rom159PrepareNode(node){
         if(!c || c.id!==heId) return c;
         return Object.assign({}, c, {
           label:"坦白心意：嗰晚我認咗，佢唔會再信我",
-          effects:Object.assign({}, c.effects||{}, { flags:[myBe], stats:{}, notes:"差一步：嗰晚阿偉認咗自己嘴快。葉敏芝唔會再信佢守得住口——呢句說話講出口，都唔會有人接。呢一步，係嗰句認錯嘅代價。" })
+          effects:Object.assign({}, c.effects||{}, { flags:[myBe], stats:{}, notes:"差一步：那晚阿偉承認了自己嘴快。葉敏芝不會再相信他守得住口——這句話說出口，也不會有人接。這一步，是那句認錯的代價。" })
         });
       });
       return copy;
@@ -32336,7 +32338,7 @@ function rom159PrepareNode(node){
         if(!c || c.id!==heId) return c;
         return Object.assign({}, c, {
           label:"坦白心意：嗰陣我叫佢安全啲，佢唔會再講",
-          effects:Object.assign({}, c.effects||{}, { flags:[myBe], stats:{}, notes:"差一步：嗰陣阿偉叫佢安全啲。蘇芷茵聽咗，返去繼續做玉女——嗰句心底話，唔會再講。呢一步，係嗰句「安全啲」嘅代價。" })
+          effects:Object.assign({}, c.effects||{}, { flags:[myBe], stats:{}, notes:"差一步：那時阿偉叫她安全些。蘇芷茵聽了，回去繼續做玉女——那句心底話，不會再說。這一步，是那句「安全啲」的代價。" })
         });
       });
       return copy;
@@ -32365,13 +32367,13 @@ function rom159PrepareNode(node){
         if(!c || c.id!==heId){ out.push(c); return; }
         out.push(Object.assign({}, c, {
           id:"C_choi_ending_he_public",
-          label:"公開：唔否認，亦唔炒作",
-          effects:Object.assign({}, c.effects||{}, { flags:["flag_choi_he","flag_choi_commit","flag_choi_public"], stats:{rel_choi:3, fame:1}, notes:"公開真情：兩個人正式拍拖，頭條會寫，但唔再呃自己。" })
+          label:"公開：不否認，也不炒作",
+          effects:Object.assign({}, c.effects||{}, { flags:["flag_choi_he","flag_choi_commit","flag_choi_public"], stats:{rel_choi:3, fame:1}, notes:"公開真情：兩個人正式交往，頭條會寫，但不再欺騙自己。" })
         }));
         out.push(Object.assign({}, c, {
           id:"C_choi_ending_he_quiet",
-          label:"低調：關係係真，唔使周圍講",
-          effects:Object.assign({}, c.effects||{}, { flags:["flag_choi_he","flag_choi_commit"], stats:{rel_choi:3}, notes:"低調真情：兩個人正式拍拖，唔公開炒作，亦唔否認關係——要長期忍住唔講。" })
+          label:"低調：關係是真，不用四處說",
+          effects:Object.assign({}, c.effects||{}, { flags:["flag_choi_he","flag_choi_commit"], stats:{rel_choi:3}, notes:"低調真情：兩個人正式交往，不公開炒作，也不否認關係——要長期忍住不說。" })
         }));
       });
       copy.choices = out;
@@ -32388,26 +32390,26 @@ function rom159PrepareNode(node){
 COMMIT48_NODES.CMT_lan_commit = {
   id:"CMT_lan_commit", title:"錄音室門口", when:"1992秋起", locId:"rec_hk",
   setting:"香江唱片錄音室；1992 年秋，錄完半首歌之後",
-  synopsis:"由通告牌下初遇到錄音室企出嚟唱歌——藍若曦由場記行到台前。嗰晚錄完，佢冇跟大隊走，喺錄音室門口等你。",
-  playerOffer:"若曦喺錄音室門口等你，話有句說話想講清楚。",
+  synopsis:"由通告牌下初遇，到在錄音室站出來唱歌——藍若曦由場記走到台前。那晚錄完，她沒有隨眾人離開，在錄音室門口等你。",
+  playerOffer:"若曦在錄音室門口等你，說有句話想說清楚。",
   beats:[
-    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。香江唱片錄音室，半首歌錄完，燈光未熄——藍若曦企喺門口，望住塊通告牌，冇跟大隊走。" },
+    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。香江唱片錄音室，半首歌錄完，燈光未熄——藍若曦站在門口，望著那塊通告牌，沒有隨眾人離開。" },
     { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"阿偉，你記唔記得第一次見？我抱住成疊通告牌俾人撞散晒，你幫我一張一張執返，仲用背脊幫我擋住人流。" },
     { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"呢幾年，我由嗌人埋位，嗌到自己企出嚟唱歌——邊個位要點排、邊句歌要點唱，我全部記得。得一件事，我從來冇同人講過：我想有人企喺我隔籬，唔係等我嗌埋位，係等我收工。" },
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「場記阿藍」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
     { id:"CMT_lan_a", label:"向她表明，希望兩人的關係不只於拍檔",
-      effects:{ flags:["flag_lan_commit"], notes:"你同若曦講明咗。佢第一次唔係叫你埋位，而係同你講：「你今日唔使等我嗌，企喺我隔籬就得。」" },
+      effects:{ flags:["flag_lan_commit"], notes:"你向若曦表明了心意。她第一次不是叫你埋位，而是對你說：「你今日唔使等我嗌，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她走在你身旁，沒有再避開別人的目光。" }
       ] },
     { id:"CMT_lan_b", label:"暫不回答，先想清楚再作決定",
-      effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
+      effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
       resultBeats:[
         { speakerId:"lan_ruoxi", speaker:"藍若曦", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢自己一個行咗出去。你嗰句「諗清楚」，仲有冇機會講第二次，冇人知。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她獨自走了出去。你那句「諗清楚」，還有沒有機會說第二次，沒有人知道。" }
       ] }
   ],
   flags_written:["flag_lan_commit"]
@@ -32415,26 +32417,26 @@ COMMIT48_NODES.CMT_lan_commit = {
 COMMIT48_NODES.CMT_xu_commit = {
   id:"CMT_xu_commit", title:"中環廣告大堂", when:"1992秋起", locId:"ad_central",
   setting:"中環廣告；1992 年秋，收工時分",
-  synopsis:"由廣告公司樓下初遇到肯將合作以外嘅嘢講出口——徐寶珊呢行咁耐，第一次有人唔係嚟傾生意。嗰晚收工，佢喺大堂等你。",
-  playerOffer:"寶珊喺中環廣告大堂等你，話有句說話想講清楚。",
+  synopsis:"由廣告公司樓下初遇，到願意將合作以外的事說出口——徐寶珊在這一行這麼久，第一次有人不是來談生意。那晚收工，她在大堂等你。",
+  playerOffer:"寶珊在中環廣告大堂等你，說有句話想說清楚。",
   beats:[
-    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。中環廣告，收工時分——徐寶珊企喺大堂，冇即刻走，望住門口，似係等人。" },
+    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。中環廣告，收工時分——徐寶珊站在大堂，沒有立即離開，望著門口，像是在等人。" },
     { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"阿偉，你記唔記得第一次見？你行路唔望路，撞到我，仲問我喺度做咩——我嗰陣以為你係邊個客戶派嚟嘅細路。" },
     { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"呢幾年，我見客見到麻木——邊個客戶要咩、邊單生意點傾，我全部記得。得一件事，我從來冇同人講過：我想有人唔係嚟同我傾生意，係嚟等我收工。" },
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「廣告公司嗰個徐小姐」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
     { id:"CMT_xu_a", label:"向她表明，希望兩人的關係不只於合作",
-      effects:{ flags:["flag_xu_commit"], notes:"你同寶珊講明咗。佢第一次唔係同你講數，而係同你講：「你今日唔使扮客，企喺我隔籬就得。」" },
+      effects:{ flags:["flag_xu_commit"], notes:"你向寶珊表明了心意。她第一次不是與你談數字，而是對你說：「你今日唔使扮客，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她走在你身旁，沒有再避開別人的目光。" }
       ] },
     { id:"CMT_xu_b", label:"暫不回答，先想清楚再作決定",
-      effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
+      effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
       resultBeats:[
         { speakerId:"tsui_poushan", speaker:"徐寶珊", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等客、等開會、等人諗清楚。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢自己一個行咗出去。你嗰句「諗清楚」，仲有冇機會講第二次，冇人知。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她獨自走了出去。你那句「諗清楚」，還有沒有機會說第二次，沒有人知道。" }
       ] }
   ],
   flags_written:["flag_xu_commit"]
@@ -32442,53 +32444,53 @@ COMMIT48_NODES.CMT_xu_commit = {
 COMMIT48_NODES.CMT_yip_commit = {
   id:"CMT_yip_commit", title:"選美後台", when:"1992秋起", locId:"tvb_kowloon",
   setting:"九龍電視台選美後台；1992 年秋，決賽之後",
-  synopsis:"由後台門口嗰次擋記者，到相片風波嗰晚——葉敏芝呢兩年，學識咗唔再扮。嗰晚決賽之後，佢喺後台等你。",
-  playerOffer:"敏芝喺選美後台等你，話有句說話想講清楚。",
+  synopsis:"由後台門口那次擋記者，到相片風波那晚——葉敏芝這兩年，學會了不再掩飾。那晚決賽之後，她在後台等你。",
+  playerOffer:"敏芝在選美後台等你，說有句話想說清楚。",
   beats:[
-    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。九龍電視台選美後台，決賽之後，燈光未熄——葉敏芝企喺化妝間門口，望住條走廊，冇跟大隊走。" },
+    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。九龍電視台選美後台，決賽之後，燈光未熄——葉敏芝站在化妝間門口，望著走廊，沒有隨眾人離開。" },
     { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"阿偉，你記唔記得第一次見？記者圍住我，你企出嚟話訓練班唔接受訪問——嗰陣我連你叫咩名都唔知。" },
     { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"呢兩年，我扮過好多嘢——扮唔在乎、扮冇人企我嗰邊、扮咩都冇發生過。扮到而家，我唔想再扮喇。我想有人企喺我隔籬，唔係一次，係以後都係。" },
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「選美嗰個葉敏芝」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
     { id:"CMT_yip_a", label:"向她表明，以後都會站在她那邊",
-      effects:{ flags:["flag_yip_commit"], notes:"你同敏芝講明咗。佢第一次唔係扮唔在乎，而係同你講：「你今日唔使擋記者，企喺我隔籬就得。」" },
+      effects:{ flags:["flag_yip_commit"], notes:"你向敏芝表明了心意。她第一次不是裝作不在乎，而是對你說：「你今日唔使擋記者，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她走在你身旁，沒有再避開別人的目光。" }
       ] },
     { id:"CMT_yip_b", label:"暫不回答，先想清楚再作決定",
-      effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
+      effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
       resultBeats:[
         { speakerId:"yip_manji", speaker:"葉敏芝", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等埋位、等人諗清楚。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢自己一個行咗出去。你嗰句「諗清楚」，仲有冇機會講第二次，冇人知。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她獨自走了出去。你那句「諗清楚」，還有沒有機會說第二次，沒有人知道。" }
       ] }
   ],
   flags_written:["flag_yip_commit"]
 };
 COMMIT48_NODES.CMT_so_commit = {
   id:"CMT_so_commit", title:"灣仔唱片大堂", when:"1992秋起", locId:"rec_wanchai",
-  setting:"灣仔唱片；1992 年秋，錄完轉型嗰首歌之後",
-  synopsis:"由大堂嗰支咪，到佢錄完轉型嗰首歌——蘇芷茵呢兩年，學識咗揀自己條路。嗰晚錄完，佢喺大堂等你。",
-  playerOffer:"芷茵喺灣仔唱片大堂等你，話有句說話想講清楚。",
+  setting:"灣仔唱片；1992 年秋，錄完轉型那首歌之後",
+  synopsis:"由大堂那支咪，到她錄完轉型那首歌——蘇芷茵這兩年，學會了選擇自己的路。那晚錄完，她在大堂等你。",
+  playerOffer:"芷茵在灣仔唱片大堂等你，說有句話想說清楚。",
   beats:[
-    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。灣仔唱片，轉型嗰首歌錄完，燈光未熄——蘇芷茵企喺大堂，望住門口，冇跟大隊走。" },
+    { speakerId:"", speaker:"", kind:"system", text:"1992 年秋。灣仔唱片，轉型那首歌錄完，燈光未熄——蘇芷茵站在大堂，望著門口，沒有隨眾人離開。" },
     { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"阿偉，你記唔記得第一次見？記者支咪伸到我面前，你企出嚟擋住佢——嗰陣我以為你又係嚟搏見報嗰啲人。" },
     { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"呢兩年，我做玉女做到麻木——邊首歌要點唱、邊句說話要點講，公司全部幫我諗好。得一件事，公司幫我諗唔到：我想有人當我係演員，當我係歌手，唔係當我係一張海報。" },
     { speakerId:"player", speaker:"阿偉", kind:"player", text:"（佢講到咁白。行前一步，佢就唔再只係「玉女蘇芷茵」；企喺度，呢句說話可能永遠都冇人再同佢講。）" }
   ],
   choices:[
     { id:"CMT_so_a", label:"向她表明，希望兩人的關係不只於相識",
-      effects:{ flags:["flag_so_commit"], notes:"你同芷茵講明咗。佢第一次唔係笑住做玉女，而係同你講：「你今日唔使擋鏡頭，企喺我隔籬就得。」" },
+      effects:{ flags:["flag_so_commit"], notes:"你向芷茵表明了心意。她第一次不是笑著做玉女，而是對你說：「你今日唔使擋鏡頭，企喺我隔籬就得。」" },
       resultBeats:[
         { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"……好。咁以後收工，你唔准自己一個走——等埋我。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢行喺你側邊，冇再避開人哋嘅眼光。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她走在你身旁，沒有再避開別人的目光。" }
       ] },
     { id:"CMT_so_b", label:"暫不回答，先想清楚再作決定",
-      effects:{ notes:"你冇畀到答案佢。佢笑咗笑，嗰種笑，你喺片場見過好多次——演員嗰種，收得好快嘅笑。" },
+      effects:{ notes:"你沒有給她答案。她笑了笑，那種笑，你在片場見過很多次——演員的那種，收得很快的笑。" },
       resultBeats:[
         { speakerId:"so_jiyan", speaker:"蘇芷茵", kind:"npc", text:"唔緊要。呢行，最唔缺嘅就係等——等通告、等出碟、等人諗清楚。" },
-        { speakerId:"", speaker:"", kind:"system", text:"佢自己一個行咗出去。你嗰句「諗清楚」，仲有冇機會講第二次，冇人知。" }
+        { speakerId:"", speaker:"", kind:"system", text:"她獨自走了出去。你那句「諗清楚」，還有沒有機會說第二次，沒有人知道。" }
       ] }
   ],
   flags_written:["flag_so_commit"]
@@ -33445,7 +33447,7 @@ function grant229DeliverOne(rec, step){
         if(typeof toast==="function") toast("何生來電：即派通告"+(gig.title||"")+ (defer392 ? "，拍攝日留待下週再排。" : "，拍攝日已排進行程。"));
       }catch(_t){}
       if(typeof modal==="function"){
-        modal(`<h3>何生來電</h3><p>何生打嚟：「${String(rec.reason||"有張通告派畀你。")}」</p><p><b>${gig.title||""}</b> · ${gig.type||""} · ${gig.roleLabel||""}</p>${moneyLine}<p class="gold">${defer392 ? "已獲聘——拍攝日留待下週再排，返手帳睇行程。" : "已獲聘——拍攝日已排進行程，返手帳睇行程，再開工。"}</p>${chkHtml}<p style="font-size:.75rem;color:var(--muted)">${(typeof fmtDate==="function")?fmtDate():""}</p>`,[
+        modal(`<h3>何生來電</h3><p>何生打來：「${String(rec.reason||"有張通告派畀你。")}」</p><p><b>${gig.title||""}</b> · ${gig.type||""} · ${gig.roleLabel||""}</p>${moneyLine}<p class="gold">${defer392 ? "已獲聘——拍攝日留待下週再排，回手帳看行程。" : "已獲聘——拍攝日已排進行程，回手帳看行程，再開工。"}</p>${chkHtml}<p style="font-size:.75rem;color:var(--muted)">${(typeof fmtDate==="function")?fmtDate():""}</p>`,[
           {label:"好", role:"p", on:cont}
         ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話獲聘卡實物紙卡＋場景 dim */
       } else { cont(); }
@@ -33539,10 +33541,10 @@ function contract229CardLine(sh){
 /* ---------- WF3-3 地點一次性對白（CHOICE47 模式：openLoc 行動項＋StoryPlay force 播） ---------- */
 const WF3_TALK_NODES = {
   W3_ho_liao: {
-    id:"W3_ho_liao", title:"何生提點：嗰組有水喉", when:"識咗廖炳星之後", locId:"agency_ho",
+    id:"W3_ho_liao", title:"何生提點：那組人背後有資金", when:"認識廖炳星之後", locId:"agency_ho",
     setting:"何生事務所；收工時分",
-    synopsis:"何生見阿偉識咗廖炳星嗰組啲人，壓低聲提點佢嗰個靚位嘅來歷。",
-    playerOffer:"何生叫你坐低，有句說話同你講。",
+    synopsis:"何生見阿偉認識了廖炳星那組人，壓低聲音提點他那個好位置的來歷。",
+    playerOffer:"何生叫你坐下，有句話要對你說。",
     beats:[
       { speakerId:"agent", speaker:"何生", kind:"npc", text:"阿偉，你返嚟嗰陣面口唔同晒喎。係咪喺紅棉嗰邊，聽到啲咩呀？" },
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"冇乜……淨係知廖炳星嗰組，今次好似唔同平時咁開戲。" },
@@ -33553,14 +33555,14 @@ const WF3_TALK_NODES = {
     ],
     choices:[
       { id:"W3_ho_liao_a", label:"「記住喇，何生，我識做人。」",
-        effects:{ flags:["flag_wf3_ho_steady"], notes:"你應承何生：企返自己個位，唔好亂嚟。" },
+        effects:{ flags:["flag_wf3_ho_steady"], notes:"你答應何生：回到自己的位置，不要亂來。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"記住喇，何生。我識做人，企返我個位，做我嗰份，唔會亂嚟。" },
           { speakerId:"agent", speaker:"何生", kind:"npc", text:"嗯，咁就啱喇。你咁答，我先夠膽下次再推你過去嗰邊。" },
           { speakerId:"agent", speaker:"何生", kind:"npc", text:"新人最緊要唔係搶到幾多鏡，係人哋記得你穩陣。穩陣嗰兩個字，先至值錢。" }
         ] },
       { id:"W3_ho_liao_b", label:"追問：「嗰個金主，究竟係邊個？」",
-        effects:{ flags:["flag_wf3_ho_asked"], notes:"你追問金主係邊個——何生冇答，只係提你呢行唔好問太多。" },
+        effects:{ flags:["flag_wf3_ho_asked"], notes:"你追問金主是誰——何生沒有回答，只提點你在這一行不要問太多。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"何生……咁嗰個金主，究竟係邊個嚟㗎？" },
           { speakerId:"agent", speaker:"何生", kind:"npc", text:"阿偉，我頭先嗰句，你聽漏咗呀？呢行唔好問太多。邊個出錢、點解讓位，唔到你知，你知嚟都冇用，淨係會惹禍。" },
@@ -33571,9 +33573,9 @@ const WF3_TALK_NODES = {
   },
   W3_ho_m27: {
     id:"W3_ho_m27", title:"上街之後", when:"1992 年 1 月・影人上街之後", locId:"agency_ho",
-    setting:"何生事務所；上街件事之後嗰排",
-    synopsis:"影人上街之後，何生提阿偉嗰排開工要低調。",
-    playerOffer:"何生有句說話，想提你嗰排開工小心啲。",
+    setting:"何生事務所；上街事件之後那段日子",
+    synopsis:"影人上街之後，何生提點阿偉那段日子開工要低調。",
+    playerOffer:"何生有句話，想提點你那段日子開工小心一些。",
     beats:[
       { speakerId:"agent", speaker:"何生", kind:"npc", text:"呢排你出去開工，自己醒定啲。成個行頭都靜晒，冇人敢大聲講嘢。" },
       { speakerId:"agent", speaker:"何生", kind:"npc", text:"我去過兩個組探班，收工嗰陣靜到呢……以前成棚人嘻嘻哈哈，而家個個收拾完就走，連茶都唔飲。" },
@@ -33586,10 +33588,10 @@ const WF3_TALK_NODES = {
     flags_written:[]
   },
   W3_liao_m27: {
-    id:"W3_liao_m27", title:"嗰組人點睇", when:"1992 年 1 月・影人上街之後", locId:"film_cotton",
-    setting:"紅棉影業片場；上街件事之後，組入面有人問起聯署",
-    synopsis:"廖炳星嗰組人講起上街，有人想聯署表態，有人想自保——廖炳星問阿偉點睇。",
-    playerOffer:"片場嗰邊，廖炳星嗰組人講起上街件事，想聽下你點睇。",
+    id:"W3_liao_m27", title:"那組人怎樣看", when:"1992 年 1 月・影人上街之後", locId:"film_cotton",
+    setting:"紅棉影業片場；上街事件之後，組裡有人問起聯署",
+    synopsis:"廖炳星那組人談起上街，有人想聯署表態，有人想自保——廖炳星問阿偉怎樣看。",
+    playerOffer:"片場那邊，廖炳星那組人談起上街事件，想聽聽你怎樣看。",
     beats:[
       { speakerId:"", speaker:"場務", kind:"npc", text:"星哥，上街嗰件事之後，組入面有人問……使唔使我哋都出個名，聯署表個態呀？" },
       { speakerId:"liu_bingxing", speaker:"廖炳星", kind:"npc", text:"你問我？我都未諗掂。我做戲就識，要我企出嚟講嘢，我邊識講呀。" },
@@ -33601,14 +33603,14 @@ const WF3_TALK_NODES = {
     ],
     choices:[
       { id:"W3_liao_m27_a", label:"「成組人出聲，我唔想做縮喺後面嗰個。」",
-        effects:{ flags:["flag_wf3_m27_stand"], notes:"你揀咗跟隊表態。廖炳星記住你呢句，亦提你諗清楚先好簽名。" },
+        effects:{ flags:["flag_wf3_m27_stand"], notes:"你選擇跟隨眾人表態。廖炳星記住你這句話，也提點你想清楚才好簽名。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"星哥，我諗……如果成組人都出聲，我唔想做嗰個縮喺後面嘅人。一齊開工，就一齊企啦。" },
           { speakerId:"liu_bingxing", speaker:"廖炳星", kind:"npc", text:"好，你有呢句，我記住喇。之不過我提你——企出嚟容易，企完之後嗰啲日子，先至係真嘅。你諗清楚先好簽個名，唔好為咗一時意氣。" },
           { speakerId:"", speaker:"場務", kind:"npc", text:"咁……我再問下其他人先。唉，邊有咁易決定呀。" }
         ] },
       { id:"W3_liao_m27_b", label:"「我老實講，我驚……我淨係想照常開工。」",
-        effects:{ flags:["flag_wf3_m27_quiet"], notes:"你揀咗照常開工唔出聲。廖炳星冇怪你——嗰個年代，大把人同你一樣。" },
+        effects:{ flags:["flag_wf3_m27_quiet"], notes:"你選擇照常開工、不出聲。廖炳星沒有怪你——那個年代，很多人與你一樣。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"星哥，我老實講，我驚。我屋企仲靠我呢份工，我唔敢出聲……我淨係想照常開工。" },
           { speakerId:"liu_bingxing", speaker:"廖炳星", kind:"npc", text:"唔使講到咁，驚唔係罪嚟㗎。呢度大把人同你一樣，唔出聲，唔代表冇諗過。" },
@@ -33618,10 +33620,10 @@ const WF3_TALK_NODES = {
     flags_written:["flag_wf3_m27_stand","flag_wf3_m27_quiet"]
   },
   W3_lu_pa: {
-    id:"W3_lu_pa", title:"嗰晚係你頂嗰？", when:"替工殺青之後", locId:"tvb_longmen",
-    setting:"星河電視台；替工嗰晚之後再嚟開工",
-    synopsis:"嗰晚嘅場務姐姐認出阿偉，多謝佢嗰晚頂位。",
-    playerOffer:"有個場務姐姐認出你，想同你講返嗰晚。",
+    id:"W3_lu_pa", title:"場務姐姐的道謝", when:"替工殺青之後", locId:"tvb_longmen",
+    setting:"星河電視台；替工那晚之後再來開工",
+    synopsis:"那晚的場務姐姐認出阿偉，感謝他那晚頂替。",
+    playerOffer:"有一位場務姐姐認出你，想和你談談那晚。",
     beats:[
       { speakerId:"", speaker:"場務姐姐", kind:"npc", text:"咦——你咪係……嗰晚嗰個？嗰晚係你頂嗰？" },
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"姐姐，你認得我呀？嗰晚黑媽媽，我以為冇人留意到添。" },
@@ -33634,10 +33636,10 @@ const WF3_TALK_NODES = {
     flags_written:[]
   },
   W3_fong_jump: {
-    id:"W3_fong_jump", title:"方小龍：嗰躍之後", when:"N12 之後", locId:"film_harbour",
+    id:"W3_fong_jump", title:"方小龍：那一躍之後", when:"N12 之後", locId:"film_harbour",
     setting:"維港電影片場；高危場面殺青之後",
-    synopsis:"阿偉跳咗嗰個高危鏡頭，方小龍嚟同佢講返嗰下。",
-    playerOffer:"方小龍喺片場邊等你，有說話同你講。",
+    synopsis:"阿偉跳了那個高危鏡頭，方小龍來和他談談那一下。",
+    playerOffer:"方小龍在片場邊等你，有話要對你說。",
     beats:[
       { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"阿偉，頭先嗰下，我企喺下面睇到，隻手都出汗呀。" },
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"龍哥，我落地嗰下，自己都驚㗎，膝頭仲震緊。" },
@@ -33650,15 +33652,15 @@ const WF3_TALK_NODES = {
       { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"我唔係嚇你。我係想你記住——你今日跳到，係你好彩加有準備；下次跳之前，你要問自己，墊咗未、試咗位未、下面有冇人接。齊晒，先好跳。" }
     ],
     choices:[
-      { id:"W3_fong_jump_a", label:"請教佢點睇墊位",
-        effects:{ flags:["flag_wf3_fong_craft"], notes:"方小龍教你點睇墊位——呢啲係人哋用成副身家換返嚟嘅心得。" },
+      { id:"W3_fong_jump_a", label:"請教他怎樣看墊位",
+        effects:{ flags:["flag_wf3_fong_craft"], notes:"方小龍教你怎樣看墊位——這些是別人用畢生積蓄換回來的心得。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"龍哥，咁墊位嗰啲嘢，你可唔可以教下我？我唔想下次靠估。" },
           { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"好，肯問就啱。記住三樣：跳之前自己行過去踩下啲墊，實唔實、夠唔夠厚，你隻腳會話你知；第二，睇風向同地下有冇雜物；第三——最緊要嗰樣——下面嗌『得』嗰個人，你要信得過佢，唔係求其邊個嗌你都跳。" },
           { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"呢啲唔係書本嘢，係人哋用成副身家換返嚟嘅嘢。你記實佢，好過你跳多十次。" }
         ] },
       { id:"W3_fong_jump_b", label:"「你放心，下次我仲跳。」",
-        effects:{ flags:["flag_wf3_fong_bold"], notes:"你講下次仲跳——方小龍鬧你：逞強唔係勇，識收先至係勇。" },
+        effects:{ flags:["flag_wf3_fong_bold"], notes:"你說下次還跳——方小龍責備你：逞強不是勇敢，懂得收斂才是勇敢。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"多謝你，龍哥。你放心，下次有呢啲鏡頭，我仲跳嘅，我唔驚。" },
           { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"喂！我頭先嗰番話白講㗎？你『唔驚』嗰兩個字，係我哋呢行最危險嗰兩個字嚟㗎！" },
@@ -33668,10 +33670,10 @@ const WF3_TALK_NODES = {
     flags_written:["flag_wf3_fong_craft","flag_wf3_fong_bold"]
   },
   W3_fong_hold: {
-    id:"W3_fong_hold", title:"方小龍：企穩嗰下", when:"N12 之後", locId:"film_harbour",
+    id:"W3_fong_hold", title:"方小龍：站穩那一刻", when:"N12 之後", locId:"film_harbour",
     setting:"維港電影片場；高危場面之後",
-    synopsis:"阿偉嗰下冇跳，方小龍嚟同佢講——惜身先行得遠。",
-    playerOffer:"方小龍喺片場邊等你，有說話同你講。",
+    synopsis:"阿偉那一下沒有跳，方小龍來對他說——愛惜身體才能走得遠。",
+    playerOffer:"方小龍在片場邊等你，有話要對你說。",
     beats:[
       { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"阿偉，頭先嗰場，你企咗好耐，最後冇跳。" },
       { speakerId:"player", speaker:"阿偉", kind:"player", text:"龍哥……你係咪覺得我冇膽呀？成組人睇住，我嗰下真係……" },
@@ -33684,15 +33686,15 @@ const WF3_TALK_NODES = {
       { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"笑你嗰啲，行唔長嘅。你記住我呢句就得喇。" }
     ],
     choices:[
-      { id:"W3_fong_hold_a", label:"請教佢武行點樣行得長久",
-        effects:{ flags:["flag_wf3_fong_craft"], notes:"方小龍教你行得長久嘅三樣嘢：熱身、唔識就問、望過試過先點頭。" },
+      { id:"W3_fong_hold_a", label:"請教他武行怎樣走得長久",
+        effects:{ flags:["flag_wf3_fong_craft"], notes:"方小龍教你走得長久的三件事：熱身、不懂便問、看過試過才點頭。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"龍哥，咁武行呢條路，要點行先至行得長久呀？你教下我啦。" },
           { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"三樣嘢。第一，熱身唔好偷懶，幾趕都好，筋拉開先開工；第二，唔識嘅動作唔好扮識，開口問，冇人會笑你問嘢；第三，邊個叫你跳都好，你自己望過、試過位，先至好點頭。" },
           { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"行得長久嗰啲，唔係跳得最高嗰啲，係每晚收工都返到屋企嗰啲。你記實呢句，夠你用一世。" }
         ] },
-      { id:"W3_fong_hold_b", label:"問佢麥震東嗰傷會點",
-        effects:{ flags:["flag_wf3_fong_trust"], notes:"你問起麥震東嗰傷——方小龍叫你收喺心入面，守得住口，先有人信你。" },
+      { id:"W3_fong_hold_b", label:"問他麥震東那處傷會怎樣",
+        effects:{ flags:["flag_wf3_fong_trust"], notes:"你問起麥震東那處傷——方小龍叫你收在心裡，守得住口，才有人相信你。" },
         resultBeats:[
           { speakerId:"player", speaker:"阿偉", kind:"player", text:"龍哥，我想問下……麥震東嗰傷，其實會點㗎？佢仲頂得住冇？" },
           { speakerId:"fong_siulung", speaker:"方小龍", kind:"npc", text:"阿偉，呢句你問我就算喇，唔好再問第二個，更加唔好周圍講。" },
@@ -33703,25 +33705,25 @@ const WF3_TALK_NODES = {
   }
 };
 const WF3_TALK_DEFS = {
-  W3_ho_liao: { loc:"agency_ho", actTitle:"何生壓低聲，有句說話同你講",
-    actHint:"關於廖炳星嗰組——何生有句說話想提點你。",
+  W3_ho_liao: { loc:"agency_ho", actTitle:"何生壓低聲音，有句話要對你說",
+    actHint:"關於廖炳星那組人——何生有句話想提點你。",
     /* v20a267：傳聞拼合已刪；改閘做廖炳星 enc79 tier ≥1（fav ≥10，見過廖就開）。
        注意：星好感活喺 S.stars.liu_bingxing.fav（S.npcs 從未寫入星 id，唔讀嗰邊）。 */
     avail(){ try{ let f = 0; if(typeof enc79StarState==="function"){ const st = enc79StarState("liu_bingxing"); f = (st && Number(st.fav)) || 0; } else if(S && S.stars && S.stars.liu_bingxing){ f = Number(S.stars.liu_bingxing.fav)||0; } return (typeof enc79TierOf==="function" ? enc79TierOf(f) : (f>=10?1:0)) >= 1; }catch(_e){ return false; } } },
-  W3_ho_m27: { loc:"agency_ho", actTitle:"何生提你嗰排開工低調啲",
-    actHint:"上街件事之後，行頭氣氛唔同晒。",
+  W3_ho_m27: { loc:"agency_ho", actTitle:"何生提點你那段日子開工低調一些",
+    actHint:"上街事件之後，行內氣氛完全不同了。",
     avail(){ return wf3M27WindowOpen(); } },
-  W3_liao_m27: { loc:"film_cotton", actTitle:"組入面講起上街件事",
-    actHint:"有人想聯署表態，有人想自保——廖炳星問你點睇。",
+  W3_liao_m27: { loc:"film_cotton", actTitle:"組裡談起上街事件",
+    actHint:"有人想聯署表態，有人想自保——廖炳星問你怎樣看。",
     avail(){ return wf3M27WindowOpen(); } },
   W3_lu_pa: { loc:"tvb_longmen", actTitle:"場務姐姐認出你",
-    actHint:"嗰晚頂位嗰件事，佢想當面同你講返。",
+    actHint:"那晚頂替那件事，她想當面和你談談。",
     avail(){ try{ return !!(S && S.wf3 && S.wf3.luSettled); }catch(_e){ return false; } } },
-  W3_fong_jump: { loc:"film_harbour", actTitle:"方小龍喺片場邊等你",
-    actHint:"嗰躍之後，佢有番說話要同你講。",
+  W3_fong_jump: { loc:"film_harbour", actTitle:"方小龍在片場邊等你",
+    actHint:"那一躍之後，他有些話要對你說。",
     avail(){ return wf3FongTalkAvail(true); } },
-  W3_fong_hold: { loc:"film_harbour", actTitle:"方小龍喺片場邊等你",
-    actHint:"嗰下你冇跳，佢有番說話要同你講。",
+  W3_fong_hold: { loc:"film_harbour", actTitle:"方小龍在片場邊等你",
+    actHint:"那一下你沒有跳，他有些話要對你說。",
     avail(){ return wf3FongTalkAvail(false); } }
 };
 function wf3M27WindowOpen(){
@@ -33828,11 +33830,11 @@ function enc158PrepareNode(node){
     /* R_hiu_ending：事業收尾 beats[0..2] 按 deal 旗、收口 beat[3] 按 promise 旗、導入 beat[4] 不變（走收尾成組換 5 beats） */
     if(has("hiu_family_go")){
       copy.beats = [
-        { speaker:"旁白", lines:[ "啟德機場，廣播嗌住最後召集，曉晴拖住行李，擰轉頭望住阿偉。", "佢話屋企人喺入面等緊，架機唔等人。今次一走，唔知幾時先再見。" ] },
+        { speaker:"旁白", lines:[ "啟德機場，廣播傳來最後召集，曉晴拖著行李，回頭望著阿偉。", "她說家人正在裡面等候，飛機不等人。這次一走，不知道何時才能再見。" ] },
         { speaker:"林曉晴", lines:[ "嗰陣你叫我跟屋企走，我聽你話。不過上機之前，我想返嚟見你一面，講句唔該你先走。", "呢幾年，你係我喺呢行識到最好嘅人。我走喇，你要捱落去，捱到出頭嗰日，寫封信話我知。" ] },
         { speaker:"林曉晴", lines:[ "你唔使送我入去喇，喺呢度講句再見就得。", "如果將來我返嚟，見到你企喺台上面，我會話畀人知，嗰個係我識嘅阿偉。" ] },
-        { speaker:"旁白", lines:[ "對方說完便拖着行李走進閘口，沒有再回頭。阿偉站在原地，望着那道背影愈走愈遠。", "機場嘅風好大，廣播又嗌多次。阿偉知道，呢次一走，唔係話返嚟就返得嚟。" ] },
-        { speaker:"旁白", lines:[ "阿偉返到屋企，枱面仲放住佢臨走留低嗰張相，背面寫住：捱落去。", "佢望住張相，諗起佢嗰句——如果將來返嚟，見到你企喺台上面。呢句說話，佢應唔應承？" ] }
+        { speaker:"旁白", lines:[ "對方說完便拖着行李走進閘口，沒有再回頭。阿偉站在原地，望着那道背影愈走愈遠。", "機場的風很大，廣播又響了一次。阿偉知道，這次一走，不是可以說回來便回來。" ] },
+        { speaker:"旁白", lines:[ "阿偉回到家，桌面還放著她臨走留下的那張相，背面寫著：捱落去。", "他望著那張相，想起她那句話——如果將來回來，見到你站在台上。這句話，他應不應該答應？" ] }
       ];
       copy.synopsis = "啟德機場，曉晴拖著行李要跟家人走。走之前，她想再見阿偉一面，說聲多謝。";
       return copy;
@@ -33840,7 +33842,7 @@ function enc158PrepareNode(node){
     let changed158 = false;
     if(has("hiu_deal_signed")){
       copy.beats[0] = { speaker:"林曉晴", lines:[ "嗰陣你叫我簽，我簽咗。公司俾我嘅玉女形象幾風光，出街有人認得，影相有人叫我笑。", "但每次我想接啲有血有肉嘅角色，公司就話唔啱形象，叫我乖乖哋，唔好行差踏錯。" ] };
-      copy.beats[1] = { speaker:"旁白", lines:[ "天台風大，佢企喺欄杆邊，望住下面啲燈，笑得有啲攰。", "阿偉望住佢，諗起兩封信攤喺枱面嗰晚，佢話邊句都好，等佢唔使自己一個揀。" ] };
+      copy.beats[1] = { speaker:"旁白", lines:[ "天台風大，她站在欄杆邊，望著下面的燈，笑得有些疲倦。", "阿偉望著她，想起兩封信攤在桌面的那晚，她說哪一句都好，讓她不用獨自選擇。" ] };
       copy.beats[2] = { speaker:"林曉晴", lines:[ "呢條路係我自己揀嘅，我唔怪你。不過有陣時我會諗，如果嗰陣冇簽，今日會唔會唔同。", "你唔使答我。我淨係想你知，我而家企喺呢度，唔係玉女，淨係林曉晴。" ] };
       changed158 = true;
     }
@@ -33925,7 +33927,7 @@ function wf3PrepareNode82(node){
     const copy = Object.assign({}, node);
     copy.choices = node.choices.concat([{
       id:"N8_d",
-      label:"靜靜提點葉敏芝——你知道所謂「整容疑雲」根本係誤會縫出嚟，唔係真嘅",
+      label:"靜靜提點葉敏芝——你知道所謂「整容疑雲」根本是誤會拼湊而成，不是真的",
       effects:{
         flags:["flag_yip_warned82"],
         stats:{ industryCredit:1 },
@@ -33989,7 +33991,7 @@ function wf3SettleTick(){
         if(!S.mockDebts.some(d=>d && d.id==="debt_wf3_liao_grudge")){
           let _season = "";
           try{ _season = (typeof calendarSeason==="function") ? calendarSeason() : ""; }catch(_sc){}
-          S.mockDebts.push({ id:"debt_wf3_liao_grudge", creditor:"廖炳星一方", title:"面子債・廖炳星嗰組記住咗", weight:"記仇型", season:_season, status:"未到期", dueDay: day+14 });
+          S.mockDebts.push({ id:"debt_wf3_liao_grudge", creditor:"廖炳星一方", title:"面子債・廖炳星那組人記住了", weight:"記仇型", season:_season, status:"未到期", dueDay: day+14 });
         }
         st.grudgeDue = day + 14;
         try{
@@ -33998,7 +34000,7 @@ function wf3SettleTick(){
             dek:"賀歲喜劇《笑住過肥年》拍攝期間傳出不快：有指一名新人臨場加戲搶鏡，令同場演員不滿，劇組事後要開會協調。涉事新人未有回應。",
             clipLabel:"" }, { persist:false });
         }catch(_e){}
-        try{ toast("嗰場戲你加咗幾句，劇組多補咗 $800。", { sub:"不過，廖炳星嗰組記住咗呢筆面子債，十四日後到期，到時要還。" }); }catch(_t){}
+        try{ toast("嗰場戲你加咗幾句，劇組多補咗 $800。", { sub:"不過，廖炳星那組人記住了這筆面子債，十四日後到期，到時要還。" }); }catch(_t){}
       }
       try{ saveQ(); }catch(_s){}
     }
@@ -34011,7 +34013,7 @@ function wf3SettleTick(){
         st.grudgeClosed = 1;
       } else if(day >= (st.grudgeDue|0)){
         st.liaoHarvest = { gigDay: day, window: 7 };
-        try{ toast("廖炳星嗰組開新戲，漏咗句風聲：之前嗰筆，畀次機會你還。", { sub:"紅棉影業通告欄多咗一份夜景補拍——辛苦工，還人情；得 7 日，過咗就冇。" }); }catch(_t){}
+        try{ toast("廖炳星嗰組開新戲，漏咗句風聲：之前嗰筆，畀次機會你還。", { sub:"紅棉影業通告欄多了一份夜景補拍——辛苦工作，還人情；只有 7 日，過了就沒有。" }); }catch(_t){}
         try{ saveQ(); }catch(_s){}
       }
     }
@@ -34036,7 +34038,7 @@ function wf3SettleTick(){
         /* v20a259 R3：收割過期唔做，唔係「還清」，唔入帳本 settled（債銷咗，數唔計；信用照扣 −2）。 */
         S.industryCreditDelta = (Number(S.industryCreditDelta)||0) - 2; /* v20a338：同上，寫 delta 唔寫鏡像 */
         try{ if(typeof syncDualTracks==="function") syncDualTracks(S); }catch(_e){}
-        try{ toast("還人情嗰份工，你冇去。", { sub:"廖炳星嗰邊冇再開聲——呢啲機會，過咗就冇。行內信用 −2。" }); }catch(_t){}
+        try{ toast("還人情嗰份工，你冇去。", { sub:"廖炳星那邊沒有再開口——這些機會，過了就沒有。行內信用 −2。" }); }catch(_t){}
         try{ saveQ(); }catch(_s){}
       }
     }
@@ -34044,9 +34046,9 @@ function wf3SettleTick(){
     /* --- 鏈 D：N8 提點 → 葉敏芝經理人債權（同 enc79 守口債權 credit_enc79_* 分開，係兩件事） --- */
     if(!st.yipCreditDone && StoryOC.getFlag("flag_yip_warned82")){
       st.yipCreditDone = 1;
-      if(wf3GrantCredit({ id:"credit_wf3_yip_manager", debtor:"葉敏芝經理人", title:"人情債權・後台提點嗰一份", stamp:"提點",
-        line:"葉敏芝經理人輾轉傳返句話嚟：多得你嗰日喺後台提點咗疑雲嘅真相，佢哋先至趕得切拆彈；呢份人情佢記住咗——日後行內有咩好位、好機會，佢會第一時間漏啲風聲畀你知。", status:"未收" }, "wf3_yip_warn")){
-        try{ toast("葉敏芝經理人輾轉傳返句話：嗰份人情，佢記住咗。", { sub:"人情債權已記入手帳。" }); }catch(_t){}
+      if(wf3GrantCredit({ id:"credit_wf3_yip_manager", debtor:"葉敏芝經理人", title:"人情債權・後台提點那一份", stamp:"提點",
+        line:"葉敏芝經理人輾轉傳回一句話：多得你那日在後台提點了疑雲的真相，他們才趕得及拆彈；這份人情她記住了——日後行內有好位置、好機會，她會第一時間漏些風聲給你知道。", status:"未收" }, "wf3_yip_warn")){
+        try{ toast("葉敏芝經理人輾轉傳回一句話：那份人情，她記住了。", { sub:"人情債權已記入手帳。" }); }catch(_t){}
       }
       try{ saveQ(); }catch(_s){}
     }
@@ -34112,7 +34114,7 @@ const MOCK_DEBT_TUTORIAL = { id:"debt_ho_tutorial", creditor:"何生", title:"�
 const MOCK_ASK = {
   cafe_cha:[
     { id:"act_cha_hall_tea", title:"大堂飲茶聽八卦", hint:"付茶錢後可聽鄰桌消息。", choiceHint:"付茶錢後可聽鄰桌消息。", cost:"$15 茶錢", toast:"聽到啲碎料，似乎有搞作。", resultHint:"隔離枱講緊某當紅小生嘅軼事⋯⋯", source:"金龍茶餐廳", moneyCost:15 },
-    { id:"act_cha_help_clear", title:"幫手執漏", hint:"老闆娘唔夠人手嗰陣，幫佢頂一陣，佢會記你一份人情。", cost:"幫手", toast:"執完枱，老闆娘記低你一份人情。", source:"金龍茶餐廳" },
+    { id:"act_cha_help_clear", title:"幫手執漏", hint:"老闆娘人手不足時，幫她頂替一會，她會記你一份人情。", cost:"幫手", toast:"執完枱，老闆娘記低你一份人情。", source:"金龍茶餐廳" },
     { id:"act_cha_tvb_rules", title:"打聽電視城規矩", hint:"向茶餐廳伙記打聽入廠禁忌", cost:"請伙記飲凍檸茶", toast:"伙記低聲透露廠景潛規則。", source:"金龍茶餐廳", intelText:"入廠拍劇最忌遲到及亂闖直播區，務必跟隨場記用餐。" },
     { id:"act_cha_gao_spotlight", title:"打聽高俊傑搶鏡事", hint:"向茶客打聽高俊傑片場八卦", cost:"請茶客食西多士", toast:"鄰桌燈光師爆料高俊傑所為。", source:"金龍茶餐廳", intelText:"高俊傑昨日拍戲時擅自加戲搶鏡，遭導演當場斥責。" },
     { id:"act_cha_hiu_news", title:"打聽曉晴近況", hint:"向化妝師打聽曉晴動向", cost:"請化妝師飲咖啡", toast:"化妝師指曉晴轉拍時裝喜劇。", source:"金龍茶餐廳", intelText:"曉晴剛拍畢古裝劇，近期轉接時裝喜劇，急需反應敏捷的臨記。" },
@@ -34140,7 +34142,7 @@ function mockAskDefs(locId){
       out = out.filter(d=> d.id!=="act_cha_help_clear" || canHelp);
       if(canHelp){
         out = out.map(d=> d.id==="act_cha_help_clear"
-          ? Object.assign({}, d, { hint:"老闆娘今日唔夠人手，幫佢執枱沖茶頂一陣，佢會記你一份人情。", choiceHint:"老闆娘今日唔夠人手，幫佢執枱沖茶頂一陣，佢會記你一份人情。" })
+          ? Object.assign({}, d, { hint:"老闆娘今日人手不足，幫她收拾桌子、沖茶頂替一會，她會記你一份人情。", choiceHint:"老闆娘今日人手不足，幫她收拾桌子、沖茶頂替一會，她會記你一份人情。" })
           : d);
       }
     }
@@ -34545,7 +34547,7 @@ function openDebtRepaySheet(debtId, L, opts){
     }});
   }
   if(gate.softFree && !gate.giftId && !gate.cashOk){
-    btns.push({ label:"只睇說明（唔還款）："+d.title, role:"g", on:()=>{
+    btns.push({ label:"只看說明（不還款）："+d.title, role:"g", on:()=>{
       const r=applyMockAsk("agency_ho","act_ho_repay",{ debtId:d.id, mode:"soft" });
       toast((r&&r.toast)||"冇還到，筆債仲欠住。");
       after();
@@ -46574,8 +46576,8 @@ function enc79RunChoiceFx(fx){
     if(fx==="ngai_meal"){
       if((Number(S.money)||0) >= 150){
         S.money = (Number(S.money)||0) - 150;
-        enc79GrantCredit({ id:"credit_enc83_ngai_meal", debtor:"魏詠男", title:"一餐飯嘅人情", line:"嗰晚佢冇飯開又俾人追數，你請佢去大排檔食咗餐好嘅。魏詠男講：呢餐飯，我記一世。", status:"未收" });
-        try{ toast("請咗魏詠男食餐大排檔（$150）。", { sub:"佢講：呢餐飯，我記一世。" }); }catch(_t){}
+        enc79GrantCredit({ id:"credit_enc83_ngai_meal", debtor:"魏詠男", title:"一餐飯的人情", line:"那晚他沒有飯吃又被人追數，你請他去大排檔吃了一餐好的。魏詠男說：呢餐飯，我記一世。", status:"未收" });
+        try{ toast("請了魏詠男吃一餐大排檔（$150）。", { sub:"他說：呢餐飯，我記一世。" }); }catch(_t){}
       }
     } else if(fx==="gu_loan_full"){
       enc83GuLoanStart(1);
@@ -47386,12 +47388,12 @@ const ROM176_GREET = {
   so:"蘇芷茵：「阿偉？錄音室嗰邊啱啱收工，你喺度等邊個？」",
 }; /* v20a159 ROM159：Vera／海媚出局，刪 vera／mei 問候句（讀者由 ROM176_WOMEN 派生，刪後無讀取位） */
 const ROM176_TEA_LINES = {
-  hiu:"化妝師話，林曉晴呢排多數喺星河電視台廠景出沒，收工會喺附近行下。",
-  choi:"有個娛樂版同事漏口風：周采兒呢幾日成日喺天星音樂嗰頭蒲，話跟緊一單料。",
-  lan:"場務話，藍若曦呢排成日喺星河電視台通告牌前面企，話幫手執位。",
-  xu:"廣告公司樓下個看更話，徐寶珊呢幾日多數喺中環廣告嗰邊出入，行得好急。",
-  yip:"化妝師話，葉敏芝呢排多數喺星河電視台後台出沒，收工會喺附近行下。",
-  so:"唱片公司樓下個看更話，蘇芷茵呢幾日多數喺灣仔唱片大堂出入，行得好急。",
+  hiu:"化妝師說，林曉晴這陣子多數在星河電視台廠景出沒，收工會在附近走走。",
+  choi:"有位娛樂版同事漏了口風：周采兒這幾日整天在天星音樂那邊出沒，說在跟一宗消息。",
+  lan:"場務說，藍若曦這陣子整天站在星河電視台通告牌前面，說在幫忙整理位置。",
+  xu:"廣告公司樓下的看更說，徐寶珊這幾日多數在中環廣告那邊出入，走得很急。",
+  yip:"化妝師說，葉敏芝這陣子多數在星河電視台後台出沒，收工會在附近走走。",
+  so:"唱片公司樓下的看更說，蘇芷茵這幾日多數在灣仔唱片大堂出入，走得很急。",
 }; /* v20a159 ROM159：Vera／海媚出局，刪 vera／mei 風聲句（讀者由 ROM176_WOMEN 派生，刪後無讀取位） */
 /* 巧遇返程守衛：由女角／紅星巧遇入面行出嚟嘅傾談／送禮，返地點嗰陣唔可以再擲一次巧遇
    （同一入場只觸發一個）。rom176BackOpts() 喺 doTalk／doGiveGift／openGiftPick 嘅返程共用：
@@ -48125,12 +48127,12 @@ function enc79HoTrustLine(){
 }
 /* ---------- 處置表：茶餐廳／事務所打聽改版（applyMockAsk 掛點） ---------- */
 const ENC79_TEA_POOL = [
-  { id:"tea79_backalley", source:"金龍茶餐廳後巷", title:"後巷場務閒聊", text:"後巷食糖水嗰陣，場務講起隔籬組臨時換咗個角，副導口風鬆咗，漏咗兩句邊個導演就嚟開新戲。" },
-  { id:"tea79_nightshift", source:"金龍茶餐廳", title:"大夜班傳聞", text:"隔籬枱兩個燈光師講，呢排夜班開到天光，邊組趕起賀歲檔，邊組就嚟散班，講到眼都紅。" },
-  { id:"tea79_canteen_queue", source:"金龍茶餐廳", title:"排隊買奶茶聽到嘅", text:"排隊嗰陣聽到：有間唱片公司就嚟簽新人，試音嗰日，門口排到出街。" },
-  { id:"tea79_pager", source:"金龍茶餐廳", title:"Call 機響唔停", text:"鄰枱個副導 Call 機響唔停，佢一路覆機一路講：『個景就嚟拆，邊個未埋位就冇下次。』" },
-  { id:"tea79_karaoke", source:"金龍茶餐廳", title:"卡拉 OK 新場", text:"茶客講起新開嘅卡拉 OK 場，夜夜有行內人去鬆一鬆，邊個唱得好，邊個飲大咗，第二日成個茶餐廳都知。" },
-  { id:"tea79_mahjong", source:"金龍茶餐廳", title:"麻雀枱邊風聲", text:"雀枱邊有人講，某位監製最近手風唔順，開戲預算縮咗水，通告費可能要壓價。" },
+  { id:"tea79_backalley", source:"金龍茶餐廳後巷", title:"後巷場務閒聊", text:"後巷吃糖水時，場務談起鄰組臨時換了一個角色，副導演口風鬆了，漏了兩句哪位導演快要開新戲。" },
+  { id:"tea79_nightshift", source:"金龍茶餐廳", title:"大夜班傳聞", text:"鄰桌兩個燈光師說，這陣子夜班開到天亮，哪組趕賀歲檔，哪組快要散班，說到眼都紅了。" },
+  { id:"tea79_canteen_queue", source:"金龍茶餐廳", title:"排隊買奶茶聽到的", text:"排隊時聽到：有一間唱片公司快要簽新人，試音那日，門口排到出街。" },
+  { id:"tea79_pager", source:"金龍茶餐廳", title:"Call 機響不停", text:"鄰桌的副導演 Call 機響不停，他一路回覆傳呼一路說：『個景就嚟拆，邊個未埋位就冇下次。』" },
+  { id:"tea79_karaoke", source:"金龍茶餐廳", title:"卡拉 OK 新場", text:"茶客談起新開的卡拉 OK 場，夜夜有行內人去放鬆，誰唱得好，誰喝大了，第二日整個茶餐廳都知道。" },
+  { id:"tea79_mahjong", source:"金龍茶餐廳", title:"麻雀枱邊風聲", text:"麻雀桌邊有人說，某位監製最近手風不順，開戲預算縮水，通告費可能要壓價。" },
 ];
 function enc79HelpAvailable(){
   try{
@@ -48729,8 +48731,8 @@ function enc83GuLoanStart(lvl){
     S.flags.enc83_gu_loan_lvl = lvl;
     S.flags.enc83_gu_loan_day = (S.dayIndex|0);
     S.flags.enc83_gu_loan_due = (S.dayIndex|0) + 28;
-    enc79GrantCredit({ id:"credit_enc83_gu_loan", debtor:"顧明輝", title:"借畀顧明輝嘅錢（$"+amt+"）", line:"顧明輝開口借錢周轉，你借咗 $"+amt+" 畀佢。佢講一個月內還——呢啲錢，行內人心照，借出去多數冇回頭。", status:"未收" });
-    try{ toast("你借咗 $"+amt+" 畀顧明輝。", { sub:"佢講一個月內還。到期會點，冇人知。" }); }catch(_t){}
+    enc79GrantCredit({ id:"credit_enc83_gu_loan", debtor:"顧明輝", title:"借給顧明輝的錢（$"+amt+"）", line:"顧明輝開口借錢周轉，你借了 $"+amt+" 給他。他說一個月內還——這些錢，行內人心照，借出去多數沒有回頭。", status:"未收" });
+    try{ toast("你借了 $"+amt+" 給顧明輝。", { sub:"他說一個月內還。到期會怎樣，沒有人知道。" }); }catch(_t){}
     try{ saveQ(); }catch(_s){}
   }catch(_e){}
 }
@@ -49530,7 +49532,7 @@ function rom159OpenDateWhoPicker(keys, L){
       box.querySelectorAll("[data-date-who]").forEach(btn=>{
         btn.addEventListener("click", ()=>{
           const rk = btn.getAttribute("data-date-who");
-          try{ if(typeof rom159OpenDatePicker==="function") rom159OpenDatePicker(rk, L); }catch(_e){ toast("暫時約唔到"); }
+          try{ if(typeof rom159OpenDatePicker==="function") rom159OpenDatePicker(rk, L); }catch(_e){ toast("暫時約不到"); }
         });
       });
     }
@@ -49557,7 +49559,7 @@ function addRom159DateActs(add, L){
     });
     if(!met.length) return;
     add("約人出街", "可約 " + met.length + " 位", "耗時 1 日", ()=>{
-      try{ if(typeof rom159OpenDateWhoPicker==="function") rom159OpenDateWhoPicker(met, L); }catch(_e){ toast("暫時約唔到"); }
+      try{ if(typeof rom159OpenDateWhoPicker==="function") rom159OpenDateWhoPicker(met, L); }catch(_e){ toast("暫時約不到"); }
     }, anyOk ? "act-priority" : "");
   }catch(_e){}
 }
@@ -50352,7 +50354,7 @@ function locpanel118ActIcon(title, cls){
     else if(t==="休息室" || t==="休息室休息") em="😴";
     else if(t==="買禮物") em="🎁";
     else if(/身體檢查/.test(t)) em="🏥";
-    else if(t==="醫院有咩用？") em="📖";
+    else if(t==="醫院有何用途？") em="📖";
     else if(t==="聽風聲") em="📻";
     if(!em) return "";
     const ic=(typeof iconHtml112==="function") ? iconHtml112(em) : "";
@@ -50527,21 +50529,21 @@ function mergeMidGigs35(){
    since≥3 保底觸發）。後果要細：屬性 ±1–3／人氣 +1／壓力 ±3／情報碎片一張（只送一次）。
    兩個訓練入口共用：applyTrainLesson（即場報名堂）＋resolvePlannedDay（手帳排程堂）。 */
 const TRAIN_EVENTS_35 = [
-  { id:"train35_gossip_gao", line:"落堂嗰陣，同班嘅臨記阿昌挨埋嚟講：『你知唔知高俊傑嗰單嘢……』——原來片場休息區早排先有人爆過料。",
-    fragId:"gao_steal_spotlight", fragFallback:{ popularity:1 }, fragFallbackLine:"嗰單料你一早聽過，不過阿昌講得眉飛色舞，你都俾面聽晒，人緣好咗啲。" },
-  { id:"train35_demo", line:"導師忽然點你名，叫你出去示範一次走位。你硬住頭皮做晒成段——收尾嗰下，佢難得點咗下頭。",
+  { id:"train35_gossip_gao", line:"下課時，同班的臨時演員阿昌靠過來，低聲說：『你知唔知高俊傑嗰單嘢……』——原來片場休息區早前已有人提起這件事。",
+    fragId:"gao_steal_spotlight", fragFallback:{ popularity:1 }, fragFallbackLine:"這則消息你早已聽過，不過阿昌說得眉飛色舞，你也給他面子聽完，人緣因此好了一些。" },
+  { id:"train35_demo", line:"導師忽然點你的名，請你出去示範一次走位。你硬著頭皮做完整段——收尾時，他難得點了點頭。",
     delta:{ acting:1 } },
-  { id:"train35_partner", line:"今日同你對戲嗰個拍檔好入戲，你俾佢帶住，成場順咗好多，落堂嗰陣仲交換咗 Call 機號碼。",
+  { id:"train35_partner", line:"今天與你對戲的拍檔十分投入，你被他帶著，整場順暢了許多；下課時，你們還交換了傳呼機號碼。",
     delta:{ stage:1, stress:-2 } },
-  { id:"train35_grind", line:"你唔忿氣，加練到肩膊都痠埋。不過嗰段身段，總算練到唔使諗都做得出。",
+  { id:"train35_grind", line:"你不服氣，加練到肩膀也痠了。不過那段身段，總算練到不用思考也能做出來。",
     delta:{ acting:1, stress:3 } },
-  { id:"train35_snack", line:"班裡有人請食菠蘿包，休息嗰陣成班臨記交換邊度有工開、邊個副導好相與，呢啲消息有時仲值錢過堂上學嘅嘢。",
+  { id:"train35_snack", line:"班裡有人請吃菠蘿包，休息時整班臨時演員互相交換消息：哪裡有工作、哪位副導演好相處。這些消息有時比課堂上學到的還要值錢。",
     delta:{ popularity:1 } },
-  { id:"train35_notes", line:"你偷偷抄低導師點評隔籬位嗰幾句，返到屋企睇返，句句都啱自己用。",
+  { id:"train35_notes", line:"你悄悄抄下導師點評鄰座的幾句話，回到家再看，句句都適合自己。",
     delta:{ iq:1 } },
-  { id:"train35_rain", line:"落堂嗰陣落起大雨，成班人逼喺廠門口等雨停，傾多咗成粒鐘偈——原來大家都係咁樣一邊捱一邊等機會。",
+  { id:"train35_rain", line:"下課時下起大雨，整班人擠在廠門口等雨停，多聊了整整一小時——原來大家都是這樣一邊堅持，一邊等待機會。",
     delta:{ stress:-3 } },
-  { id:"train35_pager", line:"休息嗰陣 Call 機響——何生留言：『有工會搵你，唔好走遠。』冇下文，不過你成個人即刻醒神晒。",
+  { id:"train35_pager", line:"休息時傳呼機響起——何生留言：『有工會搵你，唔好走遠。』沒有下文，不過你整個人立刻精神起來。",
     delta:{ popularity:1, stress:-2 } }
 ];
 function maybeTrainEvent35(notes, courseId){
@@ -50583,35 +50585,35 @@ function maybeTrainEvent35(notes, courseId){
    唔阻主流程；揀完即時落帳＋存檔，同日唔會重出（flags 記 offered／done）。
    週加速（_weekAccel）靜默合併日子唔出，避免抉擇混入合併摘要。 */
 const SET_CHOICES_35 = [
-  { id:"set35_supper", scene:"收工嗰陣，天都黑齊，場務阿標問你去唔去大排檔食宵夜，話嗰度啲人成日有料爆。",
+  { id:"set35_supper", scene:"收工時天已全黑，場務阿標問你要不要到大排檔吃宵夜，說那裡的人常有消息分享。",
     options:[
-      { label:"去食宵夜", result:"你跟住去坐咗陣，聽咗一晚片場經，返到屋企個人鬆晒。", delta:{ money:-60, stress:-6 }, npc:{ id:"colleague", d:2 } },
-      { label:"早啲返去瞓", result:"你婉拒咗，早啲返屋企沖涼瞓覺，聽朝開工精神啲。", delta:{ stress:-3, stamina:4 } }
+      { label:"去食宵夜", result:"你跟著去坐了一會，聽了一晚片場經驗，回到家整個人都放鬆了。", delta:{ money:-60, stress:-6 }, npc:{ id:"colleague", d:2 } },
+      { label:"早點回去休息", result:"你婉拒了，早點回家洗澡休息，明早開工會精神一些。", delta:{ stress:-3, stamina:4 } }
     ] },
-  { id:"set35_carry", scene:"轉景嗰陣器材唔夠人搬，副導周圍望，睇下有冇人肯搭把手。",
+  { id:"set35_carry", scene:"轉景時器材不夠人搬，副導演四處張望，看看有沒有人願意幫忙。",
     options:[
-      { label:"上前幫手搬", result:"你幫手搬咗兩轉，副導收工嗰陣特登行過嚟拍你膊頭：『呢個後生仔得。』", delta:{ stress:4 }, npc:{ id:"director", d:2 } },
-      { label:"企返自己個位", result:"你企返埋自己個位等埋位，冇出事，亦冇人特別記得你。", delta:{ stress:-2 } }
+      { label:"上前幫手搬", result:"你幫忙搬了兩趟，副導演收工時特意走過來拍拍你的肩膀：『呢個後生仔得。』", delta:{ stress:4 }, npc:{ id:"director", d:2 } },
+      { label:"回到自己的位置", result:"你回到自己的位置等待埋位，沒有出事，也沒有人特別記得你。", delta:{ stress:-2 } }
     ] },
-  { id:"set35_lunch", scene:"放飯嗰陣，老臨記根叔招手叫你過去一齊食，話有啲廠內規矩後生仔要知。",
+  { id:"set35_lunch", scene:"放飯時，老臨時演員根叔招手叫你過去一起吃，說有些廠內規矩，年輕人應該知道。",
     options:[
-      { label:"埋去同根叔食", result:"根叔邊食邊講，邊啲位唔好亂企、邊個場記唔好得罪，你一一記低。", delta:{ iq:1, stress:-3 } },
-      { label:"自己食，快啲抖下", result:"你自己坐埋一邊食完，趁空檔瞇咗陣，下午開工冇咁攰。", delta:{ stamina:3, stress:-2 } }
+      { label:"過去與根叔一起吃", result:"根叔邊吃邊講：哪些位置不要亂站、哪位場記不要得罪，你一一記下。", delta:{ iq:1, stress:-3 } },
+      { label:"自己吃，盡快休息", result:"你獨自坐在一旁吃完，趁空檔小睡片刻，下午開工沒有那麼疲倦。", delta:{ stamina:3, stress:-2 } }
     ] },
-  { id:"set35_pa", scene:"後生 PA 阿 May 埋嚟細細聲問你借 $30 食飯，話出糧即還，樣子幾狼狽。",
+  { id:"set35_pa", scene:"年輕的製作助理阿 May 走過來，低聲向你借 $30 吃飯，說出糧後立刻歸還，樣子頗為狼狽。",
     options:[
-      { label:"借俾佢，請埋汽水", result:"你借咗 $30 俾阿 May，佢千多謝萬多謝，成組人都睇到你好人。", delta:{ money:-30, popularity:1 } },
-      { label:"婉拒，話自己都緊", result:"你婉拒咗，阿 May笑笑口話唔緊要，轉頭去問第二個。冇傷和氣。", delta:{} }
+      { label:"借給她，再請她喝汽水", result:"你借了 $30 給阿 May，她連聲道謝，整組人都看見你的好意。", delta:{ money:-30, popularity:1 } },
+      { label:"婉拒，說自己手頭也緊", result:"你婉拒了，阿 May 笑著說不要緊，轉頭去問別人。沒有傷和氣。", delta:{} }
     ] },
-  { id:"set35_shout", scene:"導演鬧緊一個新嚟嘅臨記，鬧到成個場靜晒，新人眼濕濕就快喊出嚟。",
+  { id:"set35_shout", scene:"導演正在責罵一名新來的臨時演員，罵得整個片場都安靜下來，新人眼眶泛淚，快要哭出來。",
     options:[
-      { label:"行埋去緩頰", result:"你行埋去幫手執返好啲道具，順勢打咗個圓場。導演望你一眼，冇再鬧落去。", delta:{ stress:5 }, npc:{ id:"director", d:3 } },
-      { label:"唔好出聲，企埋邊", result:"你企埋一邊唔出聲，等導演鬧完。心入面記低：呢啲位，唔好亂企。", delta:{ acting:1, stress:1 } }
+      { label:"走過去緩和氣氛", result:"你走過去幫忙收拾道具，順勢打了圓場。導演看了你一眼，沒有再罵下去。", delta:{ stress:5 }, npc:{ id:"director", d:3 } },
+      { label:"不要出聲，站在一旁", result:"你站在一旁不出聲，等導演罵完。心裡記下：這種位置，不要亂站。", delta:{ acting:1, stress:1 } }
     ] },
-  { id:"set35_night", scene:"夜班拍到凌晨，成組人都冇晒電，你都眼瞓到就嚟企住瞓著。",
+  { id:"set35_night", scene:"夜班拍到凌晨，整組人都疲憊不堪，你也睏得幾乎站著睡著。",
     options:[
-      { label:"買罐咖啡頂住", result:"你去自動販賣機買咗罐咖啡，一啖灌落去，成個人醒返，嗰場夜戲順利過關。", delta:{ money:-3, stamina:5 } },
-      { label:"趁空檔瞇一陣", result:"你趁轉景嗰陣喺道具箱邊瞇咗十分鐘，醒返嗰陣精神返唔少。", delta:{ stress:-4 } }
+      { label:"買一罐咖啡提神", result:"你到自動販賣機買了一罐咖啡，一口喝下，整個人清醒過來，那場夜戲順利完成。", delta:{ money:-3, stamina:5 } },
+      { label:"趁空檔小睡片刻", result:"你趁轉景時在道具箱旁小睡十分鐘，醒來後精神恢復了不少。", delta:{ stress:-4 } }
     ] }
 ];
 function setChoiceOffer35(sh){
@@ -52456,10 +52458,10 @@ function aud91WaitDays(gig, days){
 /* 玩家面講法：畀大約日子，唔出系統味確實日期 */
 function aud91WaitPhrase(wait){
   const w=Number(wait)||2;
-  if(w<=1) return "聽日應該就有回音";
+  if(w<=1) return "明日應該就有回音";
   if(w===2) return "過兩日左右有回音";
-  if(w===3) return "要等三日左右先有回音";
-  return "要等四日左右先有回音";
+  if(w===3) return "要等三日左右才有回音";
+  return "要等四日左右才有回音";
 }
 function aud91CreatePending(gig, L, pre){
   aud91Ensure();
@@ -52544,7 +52546,7 @@ function aud91PresentDue(continueFn){
       step();
     }
   };
-  try{ toast("何生打嚟——有通告消息。"); }catch(_e){}
+  try{ toast("何生打來——有通告消息。"); }catch(_e){}
   step();
   return true;
 }
@@ -52669,7 +52671,7 @@ function aud91PresentOne(rec, next){
     if(signPay>0) notes.push(...apply({money: signPay}));
     notes.push(`<span class="good">簽約金 $${signPay.toLocaleString()} 已入帳（合約 $${pay.toLocaleString()} 的三成）；餘額 $${(pay-signPay).toLocaleString()} 殺青當日才入帳。</span>`);
     /* 聲望／人氣跟返 v37 規則：唔係簽約嗰刻入帳，存入 shoot record，殺青日先落帳 */
-    notes.push(`殺青嗰日先結算：${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.fame)||"幕前聲望"} +${rec.fame} · ${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.popularity)||"人氣"} +${rec.pop}`);
+    notes.push(`殺青那日才結算：${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.fame)||"幕前聲望"} +${rec.fame} · ${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.popularity)||"人氣"} +${rec.pop}`);
     if(rec.payNote) notes.push(`<span class="var-note">${rec.payNote}</span>`);
     aud91LogPush({ day:S.dayIndex|0, title:rec.title, ok:true, signPay:signPay, balance:pay-signPay });
     /* v20a101 CHK101：支票 HTML 先喺 try 內砌好，砌唔到就空字串，唔好炸斷公佈鏈 */
@@ -52695,7 +52697,7 @@ function aud91PresentOne(rec, next){
         ? "劇組通知：獲聘，簽約金已入帳。入手帳看行程開工，餘額殺青入帳。"
         : phase3CastCopy().successToast);
       modal(`<h3>獲聘！ ${rec.title}</h3>
-        <p>${(rec.via==="favor158" && rec.favorLabel) ? ("何生打嚟：「"+rec.favorLabel+"嗰邊應承咗，直接用你，唔使試鏡。簽約金已經過數，" + (defer392 ? "拍攝日留待下週再排。" : "拍攝日而家排。") + "」") : "何生打嚟：「嗰邊開完會——用你。簽約金已經過數，" + (defer392 ? "拍攝日留待下週再排。" : "拍攝日而家排。") + "」"}</p>
+        <p>${(rec.via==="favor158" && rec.favorLabel) ? ("何生打來：「"+rec.favorLabel+"嗰邊應承咗，直接用你，唔使試鏡。簽約金已經過數，" + (defer392 ? "拍攝日留待下週再排。" : "拍攝日而家排。") + "」") : "何生打來：「嗰邊開完會——用你。簽約金已經過數，" + (defer392 ? "拍攝日留待下週再排。" : "拍攝日而家排。") + "」"}</p>
         ${formatResultNotes(notes)}
         ${chk101SignHtml}
         <p class="gold">${defer392 ? "已簽約——拍攝日留待下週再排，可在手帳查看行程。" : "已簽約——拍攝日已排入行程，可在手帳查看。"}</p>
@@ -52728,7 +52730,7 @@ function aud91PresentOne(rec, next){
     saveQ();
     return;
   }
-  modal(`<h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打嚟：「嗰邊有回音喇——今次冇你份，唔使等喇。」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
+  modal(`<h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打來：「嗰邊有回音喇——今次冇你份，唔使等喇。」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label:"繼續", role:"p", on:cont}
   ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話落選卡實物紙卡＋場景 dim */
   saveQ();
@@ -53025,7 +53027,7 @@ function doAudition(gig, L){
     <p>你按要求演了一輪，評判點頭記下你的名字，最後說了一句「返去等消息啦」——這一行不興即場拍板，劇組要開完會才定人選。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
-    <p class="gold">何生話：${aud91WaitPhrase(rec.wait)}，佢一收到風就會打嚟通知你；真係獲聘嗰陣，先簽約收簽約金，之後先排拍攝日開工。</p>
+    <p class="gold">何生說：${aud91WaitPhrase(rec.wait)}，他一收到風就會打來通知你；真正獲聘時，才簽約收簽約金，之後才排拍攝日開工。</p>
     <p class="var-note">成功率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響）。等消息期間照常生活；手帳「事業」頁睇得到而家等緊邊幾張。等消息嘅日子可以照常試其他通告（最多同時等 ${AUD91_CAP} 張）或者做兼職，唔使空等。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
@@ -53337,7 +53339,7 @@ function rivalryStatusLine(){
       return `<div class="people-next">對抗：${last}——下一場約咗 ${when} 之後。</div>`;
     }
     const sc = (typeof rivalryScore==="function") ? rivalryScore() : 0;
-    if(sc>0) return `<div class="people-next">對抗：未分勝負——風聲同報紙愈嚟愈多，決戰就快開。</div>`;
+    if(sc>0) return `<div class="people-next">對抗：未分勝負——風聲與報紙愈來愈多，決戰快要開始。</div>`;
     return `<div class="people-next">對抗：未分勝負——你哋仲未正面交過手。</div>`;
   }catch(_e){ return ""; }
 }
@@ -53370,12 +53372,12 @@ function people72Html(){
     let haunt176 = "";
     if(rk176){
       const met176 = (typeof rom176WomanMet==="function") ? rom176WomanMet(rk176) : false;
-      haunt176 = `<div class="people-next">${met176 ? "常喺" : "多數喺"}${homeName||"佢常去嘅地方"}出沒</div>`;
+      haunt176 = `<div class="people-next">${met176 ? "常在" : "多數在"}${homeName||"她常去的地方"}出沒</div>`;
     }
     const rivalryLine = (n.id==="rival" && typeof rivalryStatusLine==="function") ? rivalryStatusLine() : "";
     return `<div class="people-row" style="margin:8px 0;display:flex;gap:8px;align-items:flex-start"><img src="${PORTRAITS[n.face]}" alt="" style="width:40px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"/><span style="flex:1"><b>${n.name}</b> · ${n.role}<br><span class="gold">${v}／100</span>${nextLine}${rivalryLine}${haunt176}${rel183}${goBit}</span></div>`;
   }).join("");
-  return `<h3 class="jobs72-h">人脈</h3><p class="people-next">好感夠就傾多啲：閒談 10 · 忠告 25 · 情報 40；去佢常出沒嘅地方撞佢；撞到先可以傾談／送禮。</p>${html}` + ((typeof br89ArcStatusHtml==="function") ? br89ArcStatusHtml() : "") + ((typeof enc79PeopleHtml==="function") ? enc79PeopleHtml() : "") + ((typeof rom159PeopleHtml==="function") ? rom159PeopleHtml() : "");
+  return `<h3 class="jobs72-h">人脈</h3><p class="people-next">好感足夠便多談些：閒談 10 · 忠告 25 · 情報 40；去她常出沒的地方碰她；碰到才可以傾談／送禮。</p>${html}` + ((typeof br89ArcStatusHtml==="function") ? br89ArcStatusHtml() : "") + ((typeof enc79PeopleHtml==="function") ? enc79PeopleHtml() : "") + ((typeof rom159PeopleHtml==="function") ? rom159PeopleHtml() : "");
 }
 /* v20a89 BR89：對手／導師八線手帳狀態句（真分支審計 #6）——八線人物大半唔喺
    NPCS／紅星名冊，手帳以前完全唔提佢哋行到邊；而家共用一格：未開始唔出、

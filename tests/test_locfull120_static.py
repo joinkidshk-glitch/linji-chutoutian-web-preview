@@ -108,7 +108,7 @@ ck("掣列米紙底（同選項卡同一塊）", "background:#f8f1de" in css120)
 ck("負責人闊 150px（貼近樣本）", ".locpanel118-owner{ width:150px; }" in css120)
 ck("負責人圖 max-width 150px", "max-width:150px" in css120)
 ck("有負責人嗰陣標題／描述收窄 164px",
-   "calc(100% - 164px)" in css120)
+   "calc(100% - 206px)" in css120)
 ck("標題 1.15rem（11 字地名＋164px 收窄都唔換行）",
    "font-size:1.15rem" in css120)
 anchor_src = extract_fn("locpanel118AnchorOwner")

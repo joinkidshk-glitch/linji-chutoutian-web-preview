@@ -235,7 +235,7 @@ S = baseSave(); S.money = 1000; toastCalls = []; modalCalls = [];
 let adds = sheetRun("hospital");
 const ck105 = adds.find(a => a.title === "身體檢查");
 /* v20a105 S-25：體檢改「先確認後扣錢」＋醫院板加「醫院有咩用？」說明卡（空板補用途） */
-ok(!!ck105 && adds.some(a => a.title.indexOf("醫院有咩用") >= 0), "健康時：出身體檢查掣＋醫院有咩用說明卡");
+ok(!!ck105 && adds.some(a => a.title.indexOf("醫院有何用途") >= 0), "健康時：出身體檢查掣＋醫院有咩用說明卡");
 ck105.on();
 ok(S.money === 1000 && modalCalls.length >= 1, "S-25：撳體檢唔即扣、先出確認框");
 const ckBtn105 = (modalCalls[modalCalls.length - 1].btns || []).find(b => String(b.label).indexOf("確認付款") >= 0);

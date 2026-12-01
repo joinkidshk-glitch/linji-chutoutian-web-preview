@@ -147,7 +147,7 @@ ok('N7 700 media query 兩欄（#gift-pick-list grid 2 欄）',
 # ---- C8：掣名「去找」改「行下」 ----
 ok('N9 掣名改「去 X 行下」', '去 ${homeName||"地圖"} 行下' in html)
 ok('N9 「去找 · 」掣名零殘留', '去找 · ' not in html)
-ok('N9 人脈 sub 句同新掣名一致（撞佢）', '去佢常出沒嘅地方撞佢；撞到先可以傾談／送禮。' in html)
+ok('N9 人脈 sub 句同新掣名一致（撞佢）', '去她常出沒的地方碰她；碰到才可以傾談／送禮。' in html)
 
 # ---- C9：開局 intro 入場唔計額度；travel114 上限唔郁 ----
 ok('N10 intro 入場帶 travelFree:true', 'openLoc(locId, {travelFree:true});' in html)
