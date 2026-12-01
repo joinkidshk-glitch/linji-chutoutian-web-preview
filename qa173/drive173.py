@@ -460,7 +460,7 @@ def run_c1(pw, height):
         out["checks"]["after_is_sticky_30px"] = top and top["afterPos"] == "sticky" and top["afterH"] == "30px"
         out["checks"]["after_is_gradient"] = top and "linear-gradient" in (top["afterBg"] or "")
         out["checks"]["after_click_through"] = top and top["afterPE"] == "none"
-        out["checks"]["last_btn_is_talk_ho"] = top and "同何生傾談" in (top["lastTitle"] or "")
+        out["checks"]["last_btn_is_talk_ho"] = top and ("與何生交談" in (top["lastTitle"] or "") or "同何生傾談" in (top["lastTitle"] or ""))
         out["checks"]["last_btn_below_fold_at_top"] = top and top["lastBottom"] > top["actsBottom"]
         out["checks"]["nine_buttons"] = top and top["nBtns"] == 8  # #loc-acts 內 8 粒＋footer「返回地圖」＝review 講嘅 9 個掣
         out["checks"]["scrollH_814"] = top and top["scrollH"] == 814  # 更正數字：唔係 v171 NOTES 嘅 821

@@ -151,7 +151,7 @@ ok('分類：報名掣 → 訓練', ux68ClassifyAct(fakeBtn('act act-priority', 
 ok('分類：進行…訓練 → 訓練', ux68ClassifyAct(fakeBtn('act act-priority', '進行歌藝訓練', '+1日')).group === 'train');
 ok('分類：播劇情 → 社交・劇情', ux68ClassifyAct(fakeBtn('act act-priority act-story', '播劇情：暴雨救場', '免費')).group === 'story');
 ok('分類：打聽（act-ask） → 社交・劇情', ux68ClassifyAct(fakeBtn('act act-ask', '去茶水間打聽', '免費')).group === 'story');
-ok('分類：傾談 → 社交・劇情', ux68ClassifyAct(fakeBtn('act act-priority', '同何生傾談', '免費')).group === 'story');
+ok('分類：交談 → 社交・劇情', ux68ClassifyAct(fakeBtn('act act-priority', '與何生交談', '免費')).group === 'story');
 ok('分類：送禮未開放 → 社交・劇情＋locked', (()=>{ const r = ux68ClassifyAct(fakeBtn('act', '送禮：何生', '未開放')); return r.group === 'story' && r.locked; })());
 ok('分類：通告欄（N） → 接工', ux68ClassifyAct(fakeBtn('act act-priority', '通告欄（3）', '不耗日')).group === 'work');
 ok('分類：試鏡入口 → 接工', ux68ClassifyAct(fakeBtn('act act-priority act-bridge', '試鏡入口：某片', '不耗日')).group === 'work');

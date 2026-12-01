@@ -2,7 +2,7 @@
 """v20a127 T1b：傾談 modal 實機示範（drive127c）。
 目的：證明傾談句喺真 UI 出現嗰陣，畫面係 PORTRAITS 靜態 bust（唔係 dlg106 表情）。
 做法：新遊戲 → S.npcs.colleague=100（開 daily＋insider 池）→ S.locNpc 派曉晴去
-紅棉影業 → 入場 → 撳「同林曉晴傾談」→ 記錄 modal 對白＋頭像 src＋截圖；
+紅棉影業 → 入場 → 撳「與林曉晴交談」→ 記錄 modal 對白＋頭像 src＋截圖；
 每傾完 reset S.flags.softTalkUsed=0 再傾，最多 12 次；撞到 5 句目標句任何一句
 即停並另存截圖。首談有 hiu 專屬開場分支（撳掣行到結果 modal 先記錄）。
 若派位被 refreshNpc 蓋過（sheet 唔係曉晴），碌日（S.dayIndex+1）再試，最多 4 日；
@@ -198,7 +198,7 @@ try:
                         "S.locNpc = S.locNpc || {}; S.locNpc['film_cotton'] = 'colleague'; return true; }", day)
             click_first(pg, ["返回地圖", "返地圖", "關閉"], 900)
             pg.wait_for_timeout(600)
-            got = enter_loc_and_talk(pg, "紅棉影業", "同林曉晴傾談")
+            got = enter_loc_and_talk(pg, "紅棉影業", "與林曉晴交談")
             if got:
                 npc = "colleague"
                 print(f"  [T1b] day {day}：sheet 見到曉晴，已撳傾談", flush=True)
@@ -211,7 +211,7 @@ try:
             pg.evaluate("() => { S.dayIndex = 0; S.npcs = S.npcs || {}; S.npcs.agent = 100; return true; }")
             click_first(pg, ["返回地圖", "返地圖", "關閉"], 900)
             pg.wait_for_timeout(600)
-            got = enter_loc_and_talk(pg, "何生事務所", "同何生傾談")
+            got = enter_loc_and_talk(pg, "何生事務所", "與何生交談")
             npc = "agent" if got else None
             print(f"  [T1b] fallback 何生傾談掣：{got}", flush=True)
         if not npc:
@@ -254,7 +254,7 @@ try:
                 pg.evaluate("() => { S.flags = S.flags || {}; S.flags.softTalkUsed = 0; return true; }")
                 got = enter_loc_and_talk(pg,
                     "紅棉影業" if npc == "colleague" else "何生事務所",
-                    "同林曉晴傾談" if npc == "colleague" else "同何生傾談")
+                    "與林曉晴交談" if npc == "colleague" else "與何生交談")
                 if not got:
                     print(f"  [T1b] talk {n+2}：返 sheet 後傾談掣唔見咗，停", flush=True)
                     break
