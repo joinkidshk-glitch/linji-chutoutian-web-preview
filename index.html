@@ -4301,7 +4301,7 @@ body.day-res-open .day-row{
 #home-pane-ledger .ledger-enroll{ font-size:var(--tx-secondary); margin:0; } /* v424 UI26：次文 14px；顏色由紙面規則承載 */
 .ending410-title-card{ background:#fff8e8; border:1px solid #c4a574; border-radius:10px; padding:10px 12px; margin:8px 0; }
 /* v20a380（第五輪評估 P2-6，GPT 方案）：結局頭兩頁場景框實色米紙底——觸發時 mask 帶 story-play-on，紙底規則被排除，啡字壓近黑遮罩對比極低；內容框自己帶紙底，唔改轉頁流程（原生版對應 Color Assets EndingPaper/EndingInk/EndingGold） */
-.ending410-scene{ background:#f2ebd8; color:#33241C; border:1px solid #a88443; border-radius:10px; padding:12px 14px; }
+.ending410-scene{ background:transparent; color:#33241C; border:0; border-radius:0; padding:2px 2px 24px; }
 .ending410-scene h3{ color:#33241C; margin-top:0; }
 .ending410-scene p{ color:#33241C; font-size:.95rem; line-height:1.6; }
 .ending410-scene .sub{ color:#5C4738; }
@@ -8684,6 +8684,53 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 170px) !important; }
 #app #loc-sheet.sheet.locpanel118 .enc446{ white-space:nowrap !important; font-size:11.5px !important; padding:5px 8px !important; }
 #app #loc-sheet.sheet.locpanel118 .story-pending384{ text-wrap:balance; }
+/* v450 UI50：toast 淡出唔再跳底壓成本標籤；地點卡標題齊頂、成本齊底；頂欄文字底襯加深 */
+.toast{ visibility:hidden; transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s !important; }
+.toast.on{ visibility:visible; transition-delay:0s !important; }
+#app:has(#v-map.view.on) .toast{ top:98px !important; bottom:auto !important; }
+#app #loc-sheet.sheet.locpanel118::before{ height:300px; background:linear-gradient(rgba(20,14,8,.82),rgba(20,14,8,.55) 58%,transparent); }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act > div.act-txt118{ justify-content:flex-start !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ margin-top:auto !important; color:#5a3d1e !important; border-color:rgba(90,61,30,.65) !important; background:rgba(255,248,232,.85); }
+/* v450 UI50：結局主掣去雙描邊；標題紙籤加紙紋膠紙、讀檔邊框降金 */
+#mask:has(.ending375-sheet) #modal-btns button.p{ border:1px solid #7c241a !important; box-shadow:0 2px 0 rgba(60,20,10,.35) !important; outline:none !important; }
+.ending375-sheet .keep450{ white-space:nowrap; }
+#app #v-start .start52 .start-intro{ position:relative; background:repeating-linear-gradient(0deg, rgba(120,90,40,.05) 0 2px, transparent 2px 5px), linear-gradient(180deg,#f6ecd2,#ead9b8) !important; border-color:#a88443 !important; box-shadow:1px 2px 0 rgba(46,33,20,.35), 0 8px 18px rgba(0,0,0,.24) !important; transform:rotate(-.5deg); }
+#app #v-start .start52 .start-intro::before{ content:""; position:absolute; top:-7px; left:16px; width:46px; height:12px; background:rgba(232,201,106,.5); transform:rotate(-4deg); pointer-events:none; }
+#app #v-start .start52 .start-menu button{ border-color:#241809 !important; }
+#app #v-start .start52 .start-subrow button{ border-color:#5a4630 !important; }
+#app #v-start .start52.has-save441 #btn-cont{ border-color:#8a6d3f !important; }
+/* v450 UI50 用戶揀 C：對話／旁白／選項／長文分頁同一全寬貼底紙面，唔再浮紙框、唔露白色襯板 */
+#mask.story-play-on:has(.sp-mode-dialogue) .story-play .sp-stage-inner,
+#mask.story-play-on:has(.sp-mode-narration) .story-play .sp-stage-inner{ padding:0 !important; }
+#mask.story-play-on:has(.sp-mode-dialogue) .story-play .sp-plate,
+#mask.story-play-on:has(.sp-mode-narration) .story-play .sp-plate{
+  width:100% !important; min-width:0 !important; max-width:none !important; margin:0 !important;
+  height:auto !important; min-height:118px; max-height:48% !important;
+  padding:24px 22px calc(66px + env(safe-area-inset-bottom,0px)) 22px !important;
+  background:repeating-linear-gradient(0deg, rgba(120,90,40,.045) 0 2px, transparent 2px 5px), linear-gradient(180deg,#f8efdb 0%,#f5e9cb 55%,#eedcae 100%) !important;
+  border:0 !important; border-radius:0 !important;
+  clip-path:polygon(0 7px,3% 3px,7% 6px,12% 2px,18% 5px,24% 3px,31% 6px,38% 2px,45% 5px,52% 3px,59% 6px,66% 2px,73% 5px,80% 3px,87% 6px,93% 2px,97% 5px,100% 3px,100% 100%,0 100%);
+  box-shadow:none !important; filter:drop-shadow(0 -4px 10px rgba(30,20,8,.35)); transform:none !important;
+}
+#mask.story-play-on:has(.sp-mode-dialogue) .story-play .dlg106-plate::before,
+#mask.story-play-on:has(.sp-mode-narration) .story-play .dlg106-plate::before{ display:none !important; }
+#app #mask.story-play-on:has(.sp-mode-dialogue) #modal-btns,
+#app #mask.story-play-on:has(.sp-mode-narration) #modal-btns{ background:repeating-linear-gradient(0deg, rgba(120,90,40,.045) 0 2px, transparent 2px 5px), linear-gradient(180deg,#eedcae 0%,#e9d5a4 100%) !important; border-top:0 !important; padding:6px 14px calc(8px + env(safe-area-inset-bottom,0px)) !important; }
+#mask.story-play-on .sp-plate[data-page441]::after{ bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important; right:16px !important; }
+#mask.story-play-on:has(.sp-mode-dialogue) .story-play .sp-stage-inner:has(.sp-bust:not(.sp-bust-stand)),
+#mask.story-play-on:has(.sp-mode-narration) .story-play .sp-stage-inner:has(.sp-bust:not(.sp-bust-stand)){ flex-direction:column; justify-content:flex-end; align-items:stretch; }
+#mask.story-play-on .story-play .sp-stage-inner .sp-bust:not(.sp-bust-stand){ align-self:flex-start; margin:0 0 -6px 14px; }
+#mask.story-play-on .story-play.sp-choices-layout .sp-choices{
+  width:100%; margin-top:auto !important; margin-left:0 !important; margin-right:0 !important; margin-bottom:0 !important; padding:26px 14px calc(12px + env(safe-area-inset-bottom,0px)) !important;
+  background:repeating-linear-gradient(0deg, rgba(120,90,40,.045) 0 2px, transparent 2px 5px), linear-gradient(180deg,#f8efdb 0%,#f5e9cb 55%,#eedcae 100%) !important;
+  border:0 !important; border-radius:0 !important;
+  clip-path:polygon(0 7px,3% 3px,7% 6px,12% 2px,18% 5px,24% 3px,31% 6px,38% 2px,45% 5px,52% 3px,59% 6px,66% 2px,73% 5px,80% 3px,87% 6px,93% 2px,97% 5px,100% 3px,100% 100%,0 100%);
+  box-shadow:none !important; filter:drop-shadow(0 -4px 10px rgba(30,20,8,.35));
+}
+#mask.story-play-on .story-play.sp-choices-layout .sp-choice{
+  background:rgba(255,252,244,.55) !important; border:1px solid rgba(150,118,62,.45) !important; border-radius:3px !important;
+  clip-path:none !important; filter:none !important; box-shadow:0 1px 3px rgba(60,40,20,.18) !important; min-height:52px !important;
+}
 </style>
 </head>
 <body>
@@ -14473,11 +14520,12 @@ const StoryPlay = (()=>{
          幕標題＋場景描述只喺幕開始第一句閃現一次（sp-head-opening），之後頂欄收起，
          只剩底部「下一句／跳至選項」控制。 */
       const isOpening105 = (step===1 && (cur.lineIdx|0)===0);
+      const setting450 = (()=>{ try{ const s450 = n.setting ? String((typeof storySettingStripRoute198==="function") ? storySettingStripRoute198(n.setting) : n.setting).trim() : ""; const t450 = String(n.title||n.id||"").trim(); return (s450 && t450 && t450.indexOf(s450)>=0) ? "" : s450; }catch(_e450){ return n.setting||""; } })(); /* v450 UI50：標題已含場景名（如「廠景休息角初遇」含「廠景休息角」）唔再出副標重複地點 */
       const head = isOpening105 ? `<div class="sp-head sp-head-opening">
           <p class="sp-meta">${esc(playerMeta)}</p>
           ${actLabel191?`<p class="sp-act191">${esc(actLabel191)}：${esc(actTitle191)}</p>`:""}
           ${(actTitle191 && actTitle191 === (n.title||n.id)) ? "" : `<h3>${esc(n.title||n.id)}</h3>`}<!-- v20a413 P5：幕號標題同節點標題相同唔重複 -->
-          ${n.setting?`<div class="sp-setting">${esc((typeof storySettingStripRoute198==="function") ? storySettingStripRoute198(n.setting) : n.setting)}</div>`:""}
+          ${setting450?`<div class="sp-setting">${esc(setting450)}</div>`:""}
         </div>` : "";
       let stageBody = "";
       if(cur.system){
@@ -14550,7 +14598,7 @@ const StoryPlay = (()=>{
           let tot362 = 0, cur362 = 0;
           bs362.forEach((b,i)=>{ const c = countLines362(b); tot362 += c; if(i < cur.beatIdx) cur362 += c; });
           cur362 += (cur.lineIdx|0) + 1;
-          return tot362>1 ? `<div class="sp-prog362" aria-label="對白進度">${cur362}／${tot362}</div>` : "";
+          return tot362>1 ? `<div class="sp-prog362" aria-label="對白進度">第 ${cur362}／${tot362} 句</div>` : ""; /* v450 UI50：進度籤標明數緊對白句數，唔再同「本句 n/m」混淆 */
         }catch(_e){ return ""; }
       })();
       inner = `<div class="story-play sp-cinematic" id="story-play-root">
@@ -14604,7 +14652,7 @@ const StoryPlay = (()=>{
       const ctx423 = (()=>{ try{
         const t423 = String(n.title||"").trim();
         const s423 = n.setting ? String((typeof storySettingStripRoute198==="function") ? storySettingStripRoute198(n.setting) : n.setting).trim() : "";
-        const parts423 = (t423 && s423 && s423.indexOf(t423) >= 0) ? [s423] : [t423, s423].filter((x,i,a)=>x && a.indexOf(x)===i); /* v444 UI45：場景已含標題（如「星河電視台廠景天台」）唔再重複地點 */
+        const parts423 = (t423 && s423 && s423.indexOf(t423) >= 0) ? [s423] : ((t423 && s423 && t423.indexOf(s423) >= 0) ? [t423] : [t423, s423].filter((x,i,a)=>x && a.indexOf(x)===i)); /* v444 UI45＋v450 UI50：場景同標題互含都唔再重複地點 */
         return parts423.length ? `<div class="sp-choice-ctx423">${esc(parts423.join(" · "))}</div>` : "";
       }catch(_e423){ return ""; } })();
       inner = `<div class="story-play sp-cinematic sp-choices-layout" id="story-play-root">
@@ -16840,7 +16888,7 @@ function endingSummaryHtml410(){
   })();
   const goneLine = (rec.exodusNames && rec.exodusNames.length)
     ? ("<p><b>哪些人離開了：</b>" + rec.exodusNames.map(endingEsc410).join("、") + "——人已不在香港，人情成絕響。</p>")
-    : "<p><b>同行的人：</b>你那班人，暫時還齊齊整整留在香港。</p>"; /* v449 UI49：冇人離開時標題改同行的人，唔再問邊啲人走咗 */
+    : "<p><b>同行的人：</b>同伴暫時全都留在<span class=\"keep450\">香港</span>。</p>"; /* v449 UI49＋v450 UI50：冇人離開時標題改同行的人；句子收短＋「香港」唔拆行 */
   /* v20a371 FIX371-4：總結感情行要跟判定欄位 romanceLine 對人——舊寫法只分 hiu／其他，
      lan／xu／yip／so 四條線全部誤寫周采兒（第二輪評估 W5 兩輪重現）。六條線全映射。 */
   const romName371 = { hiu:"林曉晴", choi:"周采兒", lan:"藍若曦", xu:"徐寶珊", yip:"葉敏芝", so:"蘇芷茵" }[rec.romanceLine] || "";
@@ -16993,8 +17041,8 @@ function ending410ResolvePresent410(node, choice, result, key, opts){
     if(e7Floor345) S.ending410.earlyEnd = { kind: "review", year: 1992, dual: res.snapshot.dual, floor: e7Floor345, week: (typeof weekNumNow==="function" ? weekNumNow() : 0) };
     try{ saveQ(); }catch(_s){}
     const inserts = endingInserts410(res, favor);
-    const page1 = "<div class=\"ending410-scene\"><h3>三年埋單</h3>" + endingCareerScene410(res) + "</div>";
-    const page2 = "<div class=\"ending410-scene\"><h3>埋單之後</h3>" + endingRomanceScene410(res) + endingExodusScene410(res, favor)
+    const page1 = "<div class=\"ending410-scene\"><h3>三年埋單</h3><p class=\"sub\">第 1／2 頁</p>" + endingCareerScene410(res) + "</div>";
+    const page2 = "<div class=\"ending410-scene\"><h3>埋單之後</h3><p class=\"sub\">第 2／2 頁</p>" + endingRomanceScene410(res) + endingExodusScene410(res, favor)
       + (inserts.length ? ("<p class=\"sub\">——呢三年——</p>" + inserts.map(t=>"<p>"+endingEsc410(t)+"</p>").join("")) : "") + "</div>";
     modal(page1, [{ label: "下一頁", role: "s", on: ()=>{
       modal(page2, [{ label: "睇手帳總結", role: "p", on: ()=>{ showEndingSummary410(); } }]);
@@ -20299,6 +20347,7 @@ function toast(m, opts){
   }
   t.classList.toggle("has-stamp", stampWanted);
   t.classList.toggle("has-sub", !!sub);
+  t.style.display="";
   t.classList.add("on");
   t.setAttribute("aria-hidden","false");
   if(app){
@@ -20308,15 +20357,14 @@ function toast(m, opts){
   clearTimeout(toast._t);
   toast._t=setTimeout(()=>{
     t.classList.remove("on","has-stamp","has-sub");
-    t.replaceChildren();
     t.setAttribute("aria-hidden","true");
-    if(app) app.classList.remove("toast-up","keep-sheet");
+    setTimeout(()=>{ if(!t.classList.contains("on")){ t.replaceChildren(); if(app) app.classList.remove("toast-up","keep-sheet"); } },220); /* v450 UI50：等淡出完先清文字同 toast-up，空白票面唔再跳到底壓成本標籤 */
   },1800);
 }
 function hideToast211(){ /* v20a211 A1：結果卡開出嗰刻收起 toast——toast 本身係「結果已出」通知，開卡後已無用；清計時＋class，唔等 1.8s 自然熄（v207 實駕見 toast 喺 700 提名版遮住眉題）；toast() 本身一字唔改，其他 toast 用途唔受影響。 */
   try{ clearTimeout(toast._t); }catch(_e){}
   const t = document.getElementById("toast");
-  if(t){ t.classList.remove("on","has-stamp","has-sub"); t.replaceChildren(); t.setAttribute("aria-hidden","true"); }
+  if(t){ t.classList.remove("on","has-stamp","has-sub"); t.replaceChildren(); t.style.display="none"; t.setAttribute("aria-hidden","true"); } /* v450 UI50：即時收起唔留淡出殘影 */
   const app = document.getElementById("app");
   if(app) app.classList.remove("toast-up","keep-sheet");
 }
@@ -20989,8 +21037,8 @@ function conseq61PresentForcedEnding(){
     try{ saveQ(); }catch(_s){}
     const rec = { career: "E7", careerVariant: variant, romance: res.romance, exodus: res.exodus, earlyEnd: earlyEnd };
     const inserts = endingInserts410(rec, favor);
-    const page1 = "<div class=\"ending410-scene\"><h3>" + (pend.kind==="review" ? (pend.year + " 年尾 · 事務所評核") : "寬限期滿 · 荷包見底") + "</h3>" + endingCareerScene410(rec) + "</div>";
-    const page2 = "<div class=\"ending410-scene\"><h3>收場之後</h3>" + endingRomanceScene410(rec) + endingExodusScene410(rec, favor)
+    const page1 = "<div class=\"ending410-scene\"><h3>" + (pend.kind==="review" ? (pend.year + " 年尾 · 事務所評核") : "寬限期滿 · 荷包見底") + "</h3><p class=\"sub\">第 1／2 頁</p>" + endingCareerScene410(rec) + "</div>";
+    const page2 = "<div class=\"ending410-scene\"><h3>收場之後</h3><p class=\"sub\">第 2／2 頁</p>" + endingRomanceScene410(rec) + endingExodusScene410(rec, favor)
       + (inserts.length ? ("<p class=\"sub\">——呢段日子——</p>" + inserts.map(t=>"<p>"+endingEsc410(t)+"</p>").join("")) : "") + "</div>";
     modal(page1, [{ label: "下一頁", role: "s", on: ()=>{
       modal(page2, [{ label: "睇手帳總結", role: "p", on: ()=>{ showEndingSummary410(); } }]);
@@ -25698,9 +25746,9 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日" + (td447 ? " · " + td447 : "") + "　下一步：回家結算")}</p>`;
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日" + (td447 ? " · " + td447 : "") + "：本週行程已完成")}</p>`; /* v450 UI50：週結下一步只留掣講，呢行唔再重複「回家結算」 */
   const d = nextDayLabel202();
-  const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（自動行程）"); /* v418：日結時 dayIndex 已係今日，唔再寫「聽日」同頂欄打架 */
+  const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
 }
 /* v20a202 B1（劇情結算）：showResult 嗰陣 dayIndex 已經係入緊嗰日（唔係聽日），
@@ -25712,7 +25760,7 @@ function storyResultDestLine202(){
   if(slot==="schedule"){
     const d = nextDayLabel202();
     const txt = d.kind==="map" ? "關閉之後：返地圖（今日：到處逛逛）"
-      : ("關閉之後：繼續跑今日行程「" + d.label + "」（自動行程）");
+      : ("關閉之後：繼續執行今日行程「" + d.label + "」"); /* v450 UI50：去「自動行程」速記，執行語意同主掣一致 */
     return `<p class="dayend-next202">${esc202(txt)}</p>`;
   }
   if(slot==="map") return `<p class="dayend-next202">關閉之後：返地圖（今日：到處逛逛）</p>`;
@@ -25748,7 +25796,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
        v20a189 嗰粒 soft「返回地圖」真返地圖嘅修法保留喺 map 分支（行 goRunSchedule 經獎勵流程），
        呢度唔再出。 */
     /* v362 UI362：soft 排程日嘅執行掣係唯一主行動，升做主掣色（唔再係次要灰掣）。 */
-    btns.push({label:(String(nextId||"")==="rest" ? "休息並過日" : "開始今日行程"), role:"p", on:goRunSchedule}); /* v447 UI48：「開始」區分結算結果同下一步行動，唔再誤讀做重演畫面中嘅活動 */
+    btns.push({label:(String(nextId||"")==="rest" ? "休息並過日" : "執行今日行程"), role:"p", on:goRunSchedule}); /* v447 UI48＋v450 UI50：「執行」講明撳掣先行已排定行程，同加速「自動結算」分開 */
   }
   /* v20a189：加速降級——唔再係同行大掣，改做掣列下方細連結（role "link"，modal() 另行渲染）；
      點落去照行 confirmWeekAccel 確認 modal，流程唔郁。放最後，等主掣先渲染。 */
@@ -51290,7 +51338,7 @@ function presentRestSleepDayEnd(opts){
       }
       if(lab.indexOf("返回地圖")>=0) return Object.assign({}, b, { on: goMap });
       if(lab.indexOf("回家結算")>=0) return Object.assign({}, b, { on: goSchedule });
-      if(lab.indexOf("開始今日行程")>=0 || lab.indexOf("休息並過日")>=0 || lab.indexOf("開始拍攝")>=0 || lab.indexOf("開始工作")>=0) return Object.assign({}, b, { on: goSchedule }); /* v447 UI48：掣名配對跟新名 */
+      if(lab.indexOf("開始今日行程")>=0 || lab.indexOf("執行今日行程")>=0 || lab.indexOf("休息並過日")>=0 || lab.indexOf("開始拍攝")>=0 || lab.indexOf("開始工作")>=0) return Object.assign({}, b, { on: goSchedule }); /* v447 UI48＋v450 UI50：掣名配對跟新名 */
       const orig = b.on;
       /* v20a196 D1／D7：未識別掣唔可以預設 goMap——有 orig 就行 orig；冇 orig 先跟下一日行程。 */
       return Object.assign({}, b, { on: ()=> finish((typeof orig==="function") ? orig : (()=>{ try{ if(nextDayIsMap()) proceedMap(); else proceedSchedule(); }catch(_e){ proceedMap(); } })) });

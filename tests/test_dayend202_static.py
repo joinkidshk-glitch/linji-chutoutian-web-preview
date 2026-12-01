@@ -55,14 +55,14 @@ ok('B1 map day hardcodes 到處逛逛 (唔用 scout_nt raw id)',
 ok('B1 rest special-cased to 休息 (唔係 PLAN_ITEMS 嘅「休息睡覺」)',
    'if(String(id)==="rest") return { kind:"schedule", label:"休息" };' in fn_helpers)
 ok('B1 schedule line says （自動行程）, map line says （返回地圖自由行動）',
-   '（自動行程）' in fn_helpers and '（返回地圖自由行動）' in fn_helpers)
+   '（已排定）' in fn_helpers and '（返回地圖自由行動）' in fn_helpers)
 ok('B1 ended returns home-settlement next line (v447)',
-   '下一步：回家結算' in fn_helpers)
+   '本週行程已完成' in fn_helpers)
 ok('B1 result dest line only peeks slot (唔消費 _story165AfterCont)',
    'FREEPLAY_FW._story165AfterCont || null' in fn_helpers
    and 'story165AfterContTake' not in fn_helpers)
 ok('B1 result dest line uses 今日 framing for schedule slot',
-   '關閉之後：繼續跑今日行程' in fn_helpers)
+   '關閉之後：繼續執行今日行程' in fn_helpers)
 
 # ---- B1/B2：三塊日結板都掛咗去向行＋dismiss note ----
 ok('B1 afterDayModal: next line at card bottom (v447)',
