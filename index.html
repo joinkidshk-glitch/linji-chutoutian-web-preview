@@ -8670,6 +8670,20 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 /* 典禮：名單帶頁尾化、快轉單色 */
 .awd62-caption.awd447-list{ background:transparent !important; border:0 !important; border-top:1px solid #65563d !important; box-shadow:none !important; border-radius:0 !important; text-align:left !important; padding:10px 4px 2px !important; min-height:0 !important; }
 .awd447-ff{ color:#aa997b; font-size:12px; font-weight:700; }
+/* v449 UI49：標題簡介改紙籤材質、次掣字重統一；日結層級與主掣對齊；巧遇紀錄籤容許折行 */
+#app #v-start .start52 .start-intro{ background:linear-gradient(180deg,#f6ecd2,#ead9b8) !important; color:#2a1c0c !important; border:1px solid #8a6d3f; border-radius:3px; box-shadow:0 2px 0 rgba(46,33,20,.55),0 8px 18px rgba(0,0,0,.28); text-shadow:none !important; }
+#app #v-start .start52 .start-intro strong{ color:#8a2f1d !important; text-shadow:none !important; }
+#app #v-start .start52 .start-menu button, #app #v-start .start52 #btn-new .sn-main, #app #v-start .start52 #btn-load{ font-family:"Noto Serif CJK TC","Songti TC",serif !important; }
+#app #v-start .start52.has-save441 #btn-new .sn-main, #app #v-start .start52.has-save441 #btn-load{ font-size:17px !important; font-weight:700 !important; letter-spacing:.08em; }
+#app #v-start .start52:not(.has-save441) #btn-load{ font-weight:700 !important; letter-spacing:.08em; }
+#mask.day-res .dayres-date374{ font-size:.8rem !important; letter-spacing:.14em; color:#8a5a20 !important; font-weight:800; }
+#mask.day-res .modal h3{ margin-bottom:4px !important; }
+#mask.day-res #modal-btns{ justify-content:stretch !important; }
+#mask.day-res #modal-btns button.p{ flex:1 1 100% !important; }
+#mask.day-res .dayres-stamp397{ margin:10px 0 2px !important; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 170px) !important; }
+#app #loc-sheet.sheet.locpanel118 .enc446{ white-space:nowrap !important; font-size:11.5px !important; padding:5px 8px !important; }
+#app #loc-sheet.sheet.locpanel118 .story-pending384{ text-wrap:balance; }
 </style>
 </head>
 <body>
@@ -14157,7 +14171,7 @@ const StoryPlay = (()=>{
       }
       /* 逐字顯示期間框尺寸固定：以當前頁完整高度做 min-height 預留。 */
       const plate = lineEl.closest ? lineEl.closest(".sp-plate") : null;
-      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important"); if(plate){ if(pages.length>1) plate.dataset.page441=(idx<pages.length-1?"下頁 ":"末頁 ")+(idx+1)+"/"+pages.length+(idx<pages.length-1?" ▸":""); /* v444 UI45：末頁唔再出翻頁箭嘴，免同「下一句」爭操作 */ else delete plate.dataset.page441; } /* v441 UI42：分頁續讀提示 */
+      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important"); if(plate){ if(pages.length>1) plate.dataset.page441="本句 "+(idx+1)+"/"+pages.length+(idx<pages.length-1?" ▸":""); /* v449 UI49：分頁係本句內續頁，唔再寫「末頁」同「下一句」打架；最後一頁唔出箭嘴 */ else delete plate.dataset.page441; } /* v441 UI42：分頁續讀提示 */
     }catch(_e){ try{ _spPage440.pages = null; }catch(_e2){} }
   }
   function spNextPageOrAdvance440(){
@@ -16826,7 +16840,7 @@ function endingSummaryHtml410(){
   })();
   const goneLine = (rec.exodusNames && rec.exodusNames.length)
     ? ("<p><b>哪些人離開了：</b>" + rec.exodusNames.map(endingEsc410).join("、") + "——人已不在香港，人情成絕響。</p>")
-    : "<p><b>哪些人離開了：</b>你那班人，暫時還齊齊整整留在香港。</p>";
+    : "<p><b>同行的人：</b>你那班人，暫時還齊齊整整留在香港。</p>"; /* v449 UI49：冇人離開時標題改同行的人，唔再問邊啲人走咗 */
   /* v20a371 FIX371-4：總結感情行要跟判定欄位 romanceLine 對人——舊寫法只分 hiu／其他，
      lan／xu／yip／so 四條線全部誤寫周采兒（第二輪評估 W5 兩輪重現）。六條線全映射。 */
   const romName371 = { hiu:"林曉晴", choi:"周采兒", lan:"藍若曦", xu:"徐寶珊", yip:"葉敏芝", so:"蘇芷茵" }[rec.romanceLine] || "";
@@ -47731,7 +47745,7 @@ function rom183WhoLine183(L, npcId){ /* B3：地點板在場行——今日喺�
         const d = (typeof rom176WomanDef==="function") ? rom176WomanDef(k) : null;
         if(!d) continue;
         const npc = (typeof NPCS!=="undefined") ? NPCS[d.npcId] : null;
-        return "巧遇："+d.name+(npc && npc.role ? "\n"+npc.role : "")+"\n巧遇紀錄：今日已遇見，明日再來"; /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者；v443：職銜另起一行，已遇見標明係紀錄 */
+        return "巧遇："+d.name+(npc && npc.role ? "\n"+npc.role : "")+"\n巧遇紀錄：今日已遇見"+d.name+"，明日再來"; /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者；v443：職銜另起一行，已遇見標明係紀錄；v449 UI49：紀錄寫明遇見邊位 */
       }
     }
   }catch(_e){}
@@ -49730,7 +49744,7 @@ function openLoc(id, opts){
       if(isRomLoc384 && present384){
         const note384 = document.createElement("div");
         note384.className = "story-pending384";
-        note384.textContent = `有待播劇情，建議先播放；播放後才會出現巧遇。今日已遇見的角色，明日才可再遇見。`; /* v447 UI48：一句講清兩種巧遇狀態，唔再同紀錄打架 */ /* v446 UI47：補推薦理由——待播劇情擋巧遇，播完先觸發；其他行動仍可操作 */ /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
+        note384.textContent = `有待播劇情，建議先播放；播放後才會出現巧遇。今日已遇見的角色，明日再來才可再遇見。`; /* v447 UI48：一句講清兩種巧遇狀態，唔再同紀錄打架；v449 UI49：寫明明日再來先觸發 */ /* v446 UI47：補推薦理由——待播劇情擋巧遇，播完先觸發；其他行動仍可操作 */ /* v429 UI31：唔寫死「一段」，同下方劇情卡數目一致 */
         if(acts.firstChild) acts.insertBefore(note384, acts.firstChild); else acts.appendChild(note384);
       }
     }
