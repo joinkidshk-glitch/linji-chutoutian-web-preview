@@ -141,15 +141,15 @@ eval(extractFn('dayResDateLine396'));
   S.dayIndex = 1;
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   ok('b schedule next line names the plan + 自動行程',
-    dayEndNextLine202(false) === '<p class="dayend-next202">今日安排：街頭表演（自動行程）</p>');
+    dayEndNextLine202(false) === '<p class="dayend-next202 dayend-next447">今日安排：街頭表演（自動行程）</p>');
   ok('b dayEndDismissNote202 deleted (v392: 撳外面唔再推進，細字刪走）',
     html.indexOf('function dayEndDismissNote202(') < 0
     && html.indexOf('點擊外面＝繼續跑明日行程') < 0 && html.indexOf('點擊外面＝返回地圖') < 0
     && html.indexOf('點擊外面＝回家結算') < 0 && html.indexOf('點擊外面＝開始今日行程') < 0);
   S.weekPlan[1] = 'scout_all';
   ok('b map next line says 到處逛逛＋返地圖自由行',
-    dayEndNextLine202(false) === '<p class="dayend-next202">今日安排：到處逛逛（返回地圖自由行動）</p>');
-  ok('b ended: no next line', dayEndNextLine202(true) === '');
+    dayEndNextLine202(false) === '<p class="dayend-next202 dayend-next447">今日安排：到處逛逛（返回地圖自由行動）</p>');
+  ok('b ended: next line names home settlement (v447)', dayEndNextLine202(true) === '<p class="dayend-next202 dayend-next447">今日　下一步：回家結算</p>');
 })();
 
 /* ---- (c) storyResultDestLine202：slot peek（唔消費）＋今日 framing ---- */
@@ -180,8 +180,8 @@ eval(extractFn('dayResDateLine396'));
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   afterDayModal('<p>RESULT-BODY</p>', '訓練', null, false, null, {});
   const m = lastModal();
-  ok('d next line sits right after <h3> (before result body)',
-    m.html.indexOf('dayend-next202') > 0 && m.html.indexOf('dayend-next202') < m.html.indexOf('RESULT-BODY'));
+  ok('d next line sits at card bottom (after result body, v447)',
+    m.html.indexOf('dayend-next447') > m.html.indexOf('RESULT-BODY'));
   ok('d next line text is the scheduled plan',
     m.html.indexOf('今日安排：街頭表演（自動行程）') >= 0);
   ok('d no dismiss note button (v392)', !m.btns.some(b => b && b.role === 'note'));
@@ -205,7 +205,7 @@ eval(extractFn('dayResDateLine396'));
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   afterDayModal('<p>RESULT-BODY</p>', '訓練', null, true, null, {});
   const m = lastModal();
-  ok('d ended: no next line, no dismiss note', m.html.indexOf('dayend-next202') < 0 && !m.btns.some(b => b && b.role === 'note'));
+  ok('d ended: next line names home settlement, no dismiss note (v447)', m.html.indexOf('下一步：回家結算') >= 0 && !m.btns.some(b => b && b.role === 'note'));
   m.opts.onDismiss();
   ok('d ended: dismiss still goes home (週結唔推進日期）', homeCalls === 1 && schedCalls === 0 && mapCalls === 0);
 })();
@@ -217,11 +217,11 @@ eval(extractFn('dayResDateLine396'));
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   presentRestSleepDayEnd({ title: '休息', notes: [], ended: false, summary: null });
   const card = lastModal();
-  ok('e rest card has next line first (before body)',
-    card.html.indexOf('dayend-next202') > 0 && card.html.indexOf('今日安排：街頭表演（自動行程）') >= 0);
+  ok('e rest card has next line at bottom (v447)',
+    card.html.indexOf('dayend-next447') > card.html.indexOf('dayres-date374') && card.html.indexOf('今日安排：街頭表演（自動行程）') >= 0);
   ok('e rest card dismiss is null (撳外面唔推進日期)', card.opts.onDismiss == null);
-  ok('e execute button names consequence （執行今日行程）', !!findBtn(card.btns, '執行今日行程'));
-  press(card, '執行今日行程');
+  ok('e execute button names consequence （開始今日行程）', !!findBtn(card.btns, '開始今日行程'));
+  press(card, '開始今日行程');
   ok('e press executes schedule directly (no confirm modal)', modalCalls.length === 1 && schedCalls === 1 && mapCalls === 0);
 })();
 (function(){
@@ -241,7 +241,7 @@ eval(extractFn('dayResDateLine396'));
   presentRestSleepDayEnd({ title: '休息', notes: [], ended: false, summary: null });
   const card = lastModal();
   ok('e map day rest card has 返回地圖 and no execute button',
-    !!findBtn(card.btns, '返回地圖') && !findBtn(card.btns, '執行今日行程'));
+    !!findBtn(card.btns, '返回地圖') && !findBtn(card.btns, '開始今日行程'));
 })();
 
 console.log(fails.length ? ('\nFAILURES: ' + fails.length + ' -> ' + fails.join(' | ')) : '\nALL PASS');

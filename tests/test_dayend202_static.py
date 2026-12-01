@@ -56,8 +56,8 @@ ok('B1 rest special-cased to 休息 (唔係 PLAN_ITEMS 嘅「休息睡覺」)',
    'if(String(id)==="rest") return { kind:"schedule", label:"休息" };' in fn_helpers)
 ok('B1 schedule line says （自動行程）, map line says （返回地圖自由行動）',
    '（自動行程）' in fn_helpers and '（返回地圖自由行動）' in fn_helpers)
-ok('B1 ended returns no next line',
-   'if(ended) return "";' in fn_helpers)
+ok('B1 ended returns home-settlement next line (v447)',
+   '下一步：回家結算' in fn_helpers)
 ok('B1 result dest line only peeks slot (唔消費 _story165AfterCont)',
    'FREEPLAY_FW._story165AfterCont || null' in fn_helpers
    and 'story165AfterContTake' not in fn_helpers)
@@ -65,16 +65,16 @@ ok('B1 result dest line uses 今日 framing for schedule slot',
    '關閉之後：繼續跑今日行程' in fn_helpers)
 
 # ---- B1/B2：三塊日結板都掛咗去向行＋dismiss note ----
-ok('B1 afterDayModal: next line right after <h3>',
-   '`<h3>${title}</h3>${dayEndNextLine202(ended)}' in fn_after)
+ok('B1 afterDayModal: next line at card bottom (v447)',
+   '${dayEndNextLine202(ended)}`, btns' in fn_after)
 ok('B2 afterDayModal: dismiss note 已刪（v392：撳外面唔再推進日期，唔再推 note）',
    'dayEndDismissNote202' not in fn_after)
-ok('B1 resolvePlannedDay: both modal branches have next line after <h3>',
-   fn_resolve.count('`<h3>${title}</h3>${dayEndNextLine202(ended)}') == 2)
+ok('B1 resolvePlannedDay: both modal branches have next line at card bottom (v447)',
+   fn_resolve.count('${dayEndNextLine202(ended)}`, btns') == 2)
 ok('B2 resolvePlannedDay: dismiss note 已刪（v392，兩分支共用 btns 亦唔再推）',
    fn_resolve.count('dayEndDismissNote202') == 0)
-ok('B1 rest card: next line right after <h3>',
-   '`<h3>${title}</h3>${dayEndNextLine202(ended)}' in fn_rest)
+ok('B1 rest card: next line at card bottom (v447)',
+   '${gold}${dayEndNextLine202(ended)}`, btns' in fn_rest)
 ok('B2 rest card: dismiss note 已刪（v392）',
    'dayEndDismissNote202' not in fn_rest)
 ok('B1 showResult: dest line right after <h3>劇情結算</h3>',
@@ -96,9 +96,9 @@ ok('N1 confirm gate function removed (presentStartScheduleConfirm45 唔再存在
 ok('N1 no confirmStartSchedule flag anywhere (閘旗標隨閘刪走)',
    'confirmStartSchedule' not in html)
 ok('N1 rest card executes directly (執行掣行 goSchedule，冇中間 modal)',
-   'lab.indexOf("執行今日行程")>=0' in fn_rest and 'goScheduleAsk' not in fn_rest)
-ok('N1 consequence wording on buttons (休息並過日／執行今日行程／開始拍攝／開始工作)',
-   all(s in html for s in ['"休息並過日"', '"執行今日行程"', '"開始拍攝"', '"開始工作"']))
+   'lab.indexOf("開始今日行程")>=0' in fn_rest and 'goScheduleAsk' not in fn_rest)
+ok('N1 consequence wording on buttons (休息並過日／開始今日行程／開始拍攝／開始工作)',
+   all(s in html for s in ['"休息並過日"', '"開始今日行程"', '"開始拍攝"', '"開始工作"']))
 ok('N1 old confirm title gone (開始今日行程？唔再出現喺玩家面)',
    '<h3>開始今日行程？</h3>' not in html)
 

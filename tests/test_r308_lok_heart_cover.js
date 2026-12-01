@@ -112,7 +112,7 @@ ok('A cover 版：懷疑版只出現一次', cl.filter(t => t === NEW_KEY).lengt
 ok('A cover 版：其餘 11 句逐字唔變',
   cl.filter((t, i) => i !== 10).every((t, j) => t === ENC79_DIALOG.lok_gasing.heart.lines[j < 10 ? j : j + 1][1]));
 ok('A cover 版：抉擇照在位（靜靜聽／讚好聽）',
-  (() => { const o = heartChoices(cover); return o && o.length === 2 && o[0].label === '靜靜聽他彈完寫好嗰半首' && o[1].label === '讚他那首歌好聽'; })());
+  (() => { const o = heartChoices(cover); return o && o.length === 2 && o[0].label === '靜靜聽他彈完寫好的那半首' && o[1].label === '讚他那首歌好聽'; })());
 ok('A cover 版：玩家回應句（我明……唔肯改嗰幾粒音）照在位', cl[11] === '我明。唔怪得你嗌交嗌到咁大聲，都唔肯改嗰幾粒音。');
 
 /* ---------- (B) 非 cover 版＋疊加 ---------- */

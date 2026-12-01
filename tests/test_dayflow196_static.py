@@ -88,12 +88,12 @@ ok('dayEndContinueButtons uses shared helper for nextIsMap',
    'const nextIsMap = nextDayIsMap();' in fn_dayend)
 ok('soft branch no longer emits 返回地圖 (only one such label left: the map branch)',
    fn_dayend.count('label:"返回地圖"') == 1
-   and '執行今日行程' in fn_dayend and '休息並過日' in fn_dayend)
+   and '開始今日行程' in fn_dayend and '休息並過日' in fn_dayend)
 ok('forced/map/ended branches unchanged',
    '開始拍攝' in fn_dayend and '開始工作' in fn_dayend
-   and 'btns.push({label:"回家結算", role:"p", on:goRunSchedule});' in fn_dayend
+   and 'btns.push({label:"前往回家結算", role:"p", on:goRunSchedule});' in fn_dayend
    and 'label:"返回地圖", role:"p", on: (typeof goRunSchedule==="function") ? goRunSchedule' in fn_dayend)
-ok('accel link unchanged', 'role:"link"' in fn_dayend and '想跳過本週剩餘日子？加速' in fn_dayend)
+ok('accel link unchanged', 'role:"link"' in fn_dayend and '加速本週 · 自動結算剩餘日子' in fn_dayend)
 ok('afterDayModal dismiss follows v392 (撳外面唔推進日期：週結去結算，非週結只收起卡）',
    'const dismissFn = ended ? go : null;' in fn_after
    and 'if(nextDayIsMap()) goToMapForBrowse(); else go();' not in fn_after)
@@ -157,7 +157,7 @@ ok('rest card dismiss follows v392 (撳外面唔推進日期：週結去排程�
 ok('rest card fallback never defaults to goMap any more',
    'finish(orig || goMap)' not in html and 'orig : goMap' not in fn_rest)
 ok('rest card execute path direct (v404: 執行掣行 goSchedule，冇確認失敗路）',
-   'lab.indexOf("執行今日行程")>=0' in fn_rest and 'goScheduleAsk' not in fn_rest)
+   'lab.indexOf("開始今日行程")>=0' in fn_rest and 'goScheduleAsk' not in fn_rest)
 
 # ---- 8：唔郁清單（紅線）----
 ok('redline SAVE key untouched', 'starVolunteer_map_v19w' in html)

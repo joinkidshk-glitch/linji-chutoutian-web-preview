@@ -158,7 +158,7 @@ ok('四星總句數 >= 480', total83>=480);
 
 /* ---- (3) 抉擇 fx 接線 ---- */
 ok('初遇 fx：魏汽水 +5／紙巾 +1／行開 -2', enc79ChoiceFx('first:ngai_wingnaam','拎支汽水俾佢，陪佢坐一陣').fav===5 && enc79ChoiceFx('first:ngai_wingnaam','放低包紙巾就走，唔打擾').fav===1 && enc79ChoiceFx('first:ngai_wingnaam','當冇睇到，行開算').fav===-2);
-ok('初遇 fx：顧聽歌 +2（v271 WORKORDER 建議值）／齊答得出 +3／駱好話 +3', enc79ChoiceFx('first:gu_mingfai','靜靜站在那裡，聽他哼完那段舊歌').fav===2 && enc79ChoiceFx('first:chai_zanhoi','一口答得出：左三步，望返城門').fav===3 && enc79ChoiceFx('first:lok_gasing','出聲為他說句好話：這些歌是好聽的').fav===3);
+ok('初遇 fx：顧聽歌 +2（v271 WORKORDER 建議值）／齊答得出 +3／駱好話 +3', enc79ChoiceFx('first:gu_mingfai','靜靜站在那裏，聽他哼完那段舊歌').fav===2 && enc79ChoiceFx('first:chai_zanhoi','一口答得出：左三步，望回城門').fav===3 && enc79ChoiceFx('first:lok_gasing','出聲為他說句好話：這些歌是好聽的').fav===3);
 ok('心聲 fx：顧陪到天亮 +3', enc79ChoiceFx('heart:gu_mingfai','陪他坐到天亮，不出聲').fav===3);
 ok('借錢 fx：一口應承 → gu_loan_full／借一半 → gu_loan_half', (()=>{ const a=enc79ChoiceFx('beat:gu_loan','借，一口應承'); const b=enc79ChoiceFx('beat:gu_loan','借一半，留返啲畀自己'); const c=enc79ChoiceFx('beat:gu_loan','唔借，呢筆錢我真係幫唔到'); return a.fx==='gu_loan_full' && a.fav===4 && b.fx==='gu_loan_half' && b.fav===2 && !c.fx && c.fav===-2; })());
 
@@ -252,7 +252,7 @@ for(const sid of P1.concat(P2)){
   ok('提攜 T4 開＋排鏈節拍之後：'+sid, !!picked && picked.id===PATRON_BEAT[sid]);
   if(picked && picked.grants) picked.grants();
   /* v20a278：魏提攜債權改行抉擇 fx——grants() 已拆，揀「照實講」先授（ngai_vouch） */
-  if(sid==='ngai_wingnaam' && picked && picked.id==='ngai_patron') enc79RunChoiceFx(enc79ChoiceFx('beat:ngai_patron','照實講：佢得，佢企得穩').fx);
+  if(sid==='ngai_wingnaam' && picked && picked.id==='ngai_patron') enc79RunChoiceFx(enc79ChoiceFx('beat:ngai_patron','照實說：他可以，他站得穩').fx);
   ok('提攜入帳：引薦債權＋帳本計數：'+sid, S.mockCredits.some(c=>c.id===PATRON_CREDIT[sid]) && ensureFavorLedger().credits>=1);
   const D = ENC79_DIALOG[sid];
   ok('提攜對白在位：'+sid, !!D && !!D.beats && Object.keys(D.beats).some(k=>k.endsWith('_patron') && (D.beats[k].lines||[]).length>=5));

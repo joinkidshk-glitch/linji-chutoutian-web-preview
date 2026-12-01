@@ -169,7 +169,7 @@ ok('(3) H_shows_both_titles', ngaiLine.indexOf('可以換：') >= 0 && ngaiLine.
 
 // ---------- (4) GRANT229 魏行唔郁 ----------
 resetS337();
-ok('(4) grant229_lie_still_film114', grant229RecordFromEnc79('beat:ngai_patron', '講大話') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_film_114', 'patron「講大話」照派 film_114《刀光劍影錄》動作替身（唔郁）');
+ok('(4) grant229_lie_still_film114', grant229RecordFromEnc79('beat:ngai_patron', '說大話') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_film_114', 'patron「說大話」照派 film_114《刀光劍影錄》動作替身（唔郁）');
 resetS337();
 ok('(4) grant229_no_207_row', GRANT229_ENC79.every(r=>r.gigId !== 'gig_1992_film_207'), 'film_207 唔係即派 gig，淨係 credit trigger 路徑');
 

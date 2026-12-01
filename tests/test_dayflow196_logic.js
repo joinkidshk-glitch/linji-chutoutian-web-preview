@@ -179,7 +179,7 @@ function lastModal(){ return modalCalls[modalCalls.length - 1]; }
   S.dayIndex = 1;
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   const btns = dayEndContinueButtons(false, runScheduleFromTodayStub);
-  ok('b soft scheduled day: only 執行今日行程 (v404)', JSON.stringify(labels(btns)) === JSON.stringify(['執行今日行程']));
+  ok('b soft scheduled day: only 開始今日行程 (v404)', JSON.stringify(labels(btns)) === JSON.stringify(['開始今日行程']));
   ok('b soft scheduled day: no 返回地圖 anywhere', !labels(btns).some(l => l.indexOf('返回地圖') >= 0));
   btns[0].on();
   ok('b soft schedule button runs schedule', schedCalls === 1 && mapCalls === 0);
@@ -202,7 +202,7 @@ function lastModal(){ return modalCalls[modalCalls.length - 1]; }
 (function(){
   reset();
   const btns = dayEndContinueButtons(true, runScheduleFromTodayStub);
-  ok('b ended: only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['回家結算']));
+  ok('b ended: only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['前往回家結算']));
 })();
 
 /* ---- (c) morningChain196：次序＋兩種 finalFn＋mapMode kick ---- */
@@ -326,7 +326,7 @@ function lastModal(){ return modalCalls[modalCalls.length - 1]; }
   S.dayIndex = 1;
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   presentRestSleepDayEnd({ title: '休息', notes: [], ended: false, summary: null, });
-  press(lastModal(), '執行今日行程');
+  press(lastModal(), '開始今日行程');
   driveChain();
   ok('g scheduled next day: press executes directly (v404 冇確認閘)', modalCalls.length === 1 && JSON.stringify(resolveCalls) === JSON.stringify(['street']) && mapCalls === 0);
 })();

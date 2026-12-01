@@ -53,9 +53,9 @@ ok('靜態：pang_finale_cold 無 grant229Record（冷版唔派）', (() => {
   const j = html.indexOf('{ id:"pang_finale"', i + 10);
   return i >= 0 && j > i && !html.slice(i, j).includes('grant229Record');
 })());
-ok('靜態：n17 GRANT229 兩行唔郁（雲吞麵→ad_107／返屋企瞓→tv_301）',
+ok('靜態：n17 GRANT229 兩行唔郁（雲吞麵→ad_107／回家睡覺→tv_301；v447 key 跟新標籤）',
   html.includes('{ seg:"beat:pang_n17", key:"雲吞麵", gigId:"gig_1991_ad_107"') &&
-  html.includes('{ seg:"beat:pang_n17", key:"返屋企瞓", gigId:"gig_1992_tv_301"'));
+  html.includes('{ seg:"beat:pang_n17", key:"回家睡覺", gigId:"gig_1992_tv_301"'));
 ok('靜態：無 GRANT229_ENC79 死 code 行（seg beat:pang_finale）', !html.includes('seg:"beat:pang_finale"'));
 const v203 = gigById('gig_1991_variety_203');
 ok('靜態：variety_203 trigger／storyKeys 唔郁', !!v203 && v203.trigger && v203.trigger.kind === 'credit' && v203.trigger.creditId === 'credit_enc84_pang_patron' && v203.trigger.creditOwner === '彭少祺' && Array.isArray(v203.storyKeys) && v203.storyKeys[0] === 'pang_siuki');
@@ -183,7 +183,7 @@ ok('行為：共存——n17 揀 A 照派 ad_107（另一條 queue、更早 dueD
 })());
 ok('行為：共存——n17 揀 B 派 tv_301，冷版 finale 乜都唔派', (() => {
   resetS(100);
-  const r1 = grant229RecordFromEnc79('beat:pang_n17', '返屋企瞓');
+  const r1 = grant229RecordFromEnc79('beat:pang_n17', '回家睡覺');
   return !!r1 && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1992_tv_301' &&
     typeof finCold.grants !== 'function';
 })());

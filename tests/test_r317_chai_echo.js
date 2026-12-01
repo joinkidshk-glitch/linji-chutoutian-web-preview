@@ -158,7 +158,7 @@ ok('(3) H_shows_both_titles', chaiLine.indexOf('可以換：') >= 0 && chaiLine.
 resetS317();
 ok('(4) grant229_stop_no_credit', grant229RecordFromEnc79('beat:chai_choice', '停一停') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_tv_114', 'GRANT229 唔讀 trigger，唔持債照派 tv_114');
 resetS317();
-ok('(4) grant229_silent_other_gig', grant229RecordFromEnc79('beat:chai_choice', '婉拒畀意見') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_tv_207', '「婉拒畀意見」嗰邊照派 tv_207');
+ok('(4) grant229_silent_other_gig', grant229RecordFromEnc79('beat:chai_choice', '婉拒給意見') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_tv_207', '「婉拒給意見」嗰邊照派 tv_207（v447 標籤書面語化，key 同步）');
 
 // ---------- (5) 舊檔唔 crash ----------
 resetS317();

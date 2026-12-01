@@ -258,11 +258,11 @@ ok('S finale 閘唔郁（T4＋1992 冬＋patron 已播＋同一組排除條件�
   !!FINALE && FINALE.when.toString().indexOf('1992') >= 0 &&
   FINALE.when.toString().indexOf('chai_patron') >= 0 &&
   FINALE.when.toString().indexOf('chai_silent') >= 0);
-ok('S GRANT229 即派唔郁（fear 守口→tv_111、choice 勸停→tv_114、choice 婉拒畀意見→tv_207、repay 唔同→tv_111、repay 穩陣→tv_112）',
+ok('S GRANT229 即派唔郁（fear 守口→tv_111、choice 勸停→tv_114、choice 婉拒給意見→tv_207、repay 不同→tv_111（v447 key 同步）、repay 穩陣→tv_112）',
   html.indexOf('seg:"beat:chai_fear", key:"守口", gigId:"gig_1991_tv_111"') >= 0 &&
   html.indexOf('seg:"beat:chai_choice", key:"停一停", gigId:"gig_1991_tv_114"') >= 0 &&
-  html.indexOf('seg:"beat:chai_choice", key:"婉拒畀意見", gigId:"gig_1991_tv_207"') >= 0 &&
-  html.indexOf('seg:"beat:chai_repay", key:"唔同", gigId:"gig_1992_tv_111"') >= 0 &&
+  html.indexOf('seg:"beat:chai_choice", key:"婉拒給意見", gigId:"gig_1991_tv_207"') >= 0 &&
+  html.indexOf('seg:"beat:chai_repay", key:"不同", gigId:"gig_1992_tv_111"') >= 0 &&
   html.indexOf('seg:"beat:chai_repay", key:"穩陣", gigId:"gig_1992_tv_112"') >= 0);
 ok('S wrap_safe／cap_try／finale 尾句變體唔郁',
   html.indexOf('cap_try: ["S", "阿偉，你肯試新嘢，呢份膽色我認。') >= 0 &&

@@ -108,7 +108,7 @@ ok('收割通告 cast 係《笑住過肥年》班底（廖主演）', !!harvestG
 /* ---------- 2. Beat 3 對白＋註冊表 ---------- */
 const stealBeat = ENC79_DLG_liu_bingxing.beats.liu_steal;
 ok('DLG liu_steal 在位：兩選項（照劇本演／搏一搏搶鏡）', !!stealBeat && (stealBeat.choices || []).length === 2
-  && stealBeat.choices[0].label === '照劇本演，企返自己個位' && stealBeat.choices[1].label === '搏一搏，自己加戲搶鏡');
+  && stealBeat.choices[0].label === '照劇本演，站回自己的位置' && stealBeat.choices[1].label === '放手一試，自己加戲搶鏡');
 ok('DLG liu_steal 選項帶旗 enc79_liu_steady／enc79_liu_steal', !!stealBeat
   && JSON.stringify(stealBeat.choices[0].flags) === '["enc79_liu_steady"]'
   && JSON.stringify(stealBeat.choices[1].flags) === '["enc79_liu_steal"]');
@@ -117,8 +117,8 @@ ok('註冊表次序：liu_steal 喺 liu_tease 之後、liu_repay 之前', (()=>{
 ok('對白無黑名單詞（站隊／排工／派工／忠誠帳／人情帳／識分寸／收科／係帳）', (()=>{ const txt = JSON.stringify(stealBeat); return !['站隊', '排工', '派工', '忠誠帳', '人情帳', '識分寸', '收科', '係帳', '認橋'].some(w => txt.indexOf(w) >= 0); })());
 
 /* ---------- 3. ChoiceFx＋RunChoiceFx ---------- */
-ok('fx 搶鏡：fav 1／fx liu_steal', (()=>{ const r = enc79ChoiceFx('beat:liu_steal', '搏一搏，自己加戲搶鏡'); return r.fav === 1 && r.fx === 'liu_steal'; })());
-ok('fx 照劇本演：fav 2／fx liu_steady', (()=>{ const r = enc79ChoiceFx('beat:liu_steal', '照劇本演，企返自己個位'); return r.fav === 2 && r.fx === 'liu_steady'; })());
+ok('fx 搶鏡：fav 1／fx liu_steal', (()=>{ const r = enc79ChoiceFx('beat:liu_steal', '放手一試，自己加戲搶鏡'); return r.fav === 1 && r.fx === 'liu_steal'; })());
+ok('fx 照劇本演：fav 2／fx liu_steady', (()=>{ const r = enc79ChoiceFx('beat:liu_steal', '照劇本演，站回自己的位置'); return r.fav === 2 && r.fx === 'liu_steady'; })());
 ok('fx 落旗：liu_steal → liaoChoice=steal', (()=>{ resetS(600); enc79RunChoiceFx('liu_steal'); return S.wf3 && S.wf3.liaoChoice === 'steal'; })());
 ok('fx 落旗：liu_steady → liaoChoice=steady', (()=>{ resetS(600); enc79RunChoiceFx('liu_steady'); return S.wf3 && S.wf3.liaoChoice === 'steady'; })());
 

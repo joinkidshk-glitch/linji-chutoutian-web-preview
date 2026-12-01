@@ -1,4 +1,4 @@
-# v404 意圖更新：用戶 2026-11-25 拍板刪「開始今日行程？」確認閘——presentStartScheduleConfirm45＋goScheduleAsk＋confirmStartSchedule 旗標全刪，掣名改講明後果（休息並過日／執行今日行程／開始拍攝／開始工作）；斷言同步改做「已刪＋新掣名在位」。
+# v404 意圖更新：用戶 2026-11-25 拍板刪「開始今日行程？」確認閘——presentStartScheduleConfirm45＋goScheduleAsk＋confirmStartSchedule 旗標全刪，掣名改講明後果（休息並過日／開始今日行程／開始拍攝／開始工作）；斷言同步改做「已刪＋新掣名在位」。
 # v20a45 流程確認（A 方案）靜態測試：接線標記／入口區分／紅線／結算公式冇郁。
 # 用法：python3 tests/test_flow45_static.py [path-to-index.html]
 import os, re, sys
@@ -22,7 +22,7 @@ def seg(start, end=None):
 # ---- 確認閘已刪（v404 用戶拍板：已安排行程撳掣即執行，掣名講明後果） ----
 ok('confirm fn deleted (v404)', 'function presentStartScheduleConfirm45(' not in html)
 ok('confirm copy gone (v404)', 'label:"開始並結算當日"' not in html and 'label:"返回休息卡"' not in html and '<h3>開始今日行程？</h3>' not in html)
-ok('consequence labels present (v404)', '休息並過日' in html and '執行今日行程' in html and '開始拍攝' in html and '開始工作' in html)
+ok('consequence labels present (v404)', '休息並過日' in html and '開始今日行程' in html and '開始拍攝' in html and '開始工作' in html)
 
 # ---- 閘門接線已拆（v404）：執行掣直行 goSchedule ----
 ps = seg('function presentRestSleepDayEnd(', 'function playRestSleepFx(')

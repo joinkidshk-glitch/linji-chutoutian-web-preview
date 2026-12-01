@@ -132,17 +132,17 @@ function hasText(built, sub){ return stepsText(built).some(t=>t.indexOf(sub)>=0)
 ok('(1) lok_foreshadow：守口 +3／講兩句 -2', enc79ChoiceFx('beat:lok_foreshadow','守口如瓶，只說沒事').fav===3 && enc79ChoiceFx('beat:lok_foreshadow','與人聊上兩句，說他為了原創歌曲與高層爭吵').fav===-2);
 ok('(1) lok_cover：企硬 +5／唱住先 +3', enc79ChoiceFx('beat:lok_cover','勸他堅持立場，不要唱翻唱歌曲').fav===5 && enc79ChoiceFx('beat:lok_cover','勸他先唱再說，登台之後再慢慢推動原創').fav===3);
 ok('(1) ngai_rain：衝入雨幕 +5／企埋一邊 0', enc79ChoiceFx('beat:ngai_rain','衝入雨幕，用她教的站位頂住燈架').fav===5 && enc79ChoiceFx('beat:ngai_rain','站到一旁，等候武指到來').fav===0);
-ok('(1) chai_fear：守口 +3／講兩句 -2', enc79ChoiceFx('beat:chai_fear','守口，話佢好穩陣，唔好亂講').fav===3 && enc79ChoiceFx('beat:chai_fear','講兩句，話一哥都驚後生追上嚟').fav===-2);
+ok('(1) chai_fear：守口 +3／講兩句 -2', enc79ChoiceFx('beat:chai_fear','守口，說他很穩陣，不要亂說').fav===3 && enc79ChoiceFx('beat:chai_fear','閒談兩句，說一哥也怕後生追上來').fav===-2);
 ok('(1) pang_intel：一早去 +3／遲咗 0', enc79ChoiceFx('beat:pang_intel','一早去後台留名，準時到').fav===3 && enc79ChoiceFx('beat:pang_intel','遲咗去／唔去，覺得唔差在').fav===0);
-ok('(1) chung_intel：跟指點 +3／跑熟路 +1', enc79ChoiceFx('beat:chung_intel','跟佢指點去試：帶住個腦去，唔背定一套演法').fav===3 && enc79ChoiceFx('beat:chung_intel','繼續跑熟路通告：邊度有工就去邊度').fav===1);
-ok('(1) chung_f_clue：守口 +3／講兩句 -2', enc79ChoiceFx('beat:chung_f_clue','守口如瓶，只說沒事').fav===3 && enc79ChoiceFx('beat:chung_f_clue','同人講兩句：佢加拿大手續辦緊').fav===-2);
-ok('(1) ching_rival：留低 +3／走先 +1', enc79ChoiceFx('beat:ching_rival','留下陪他練習：替他聽着，一走音便立即叫停').fav===3 && enc79ChoiceFx('beat:ching_rival','走先返去瞓：聽朝仲有通告要開工').fav===1);
-ok('(1) ching_e4：撐練 +5／紅先算 +1', enc79ChoiceFx('beat:ching_e4','撐佢練真功夫：個名上咗報紙，功夫就要追得上個名').fav===5 && enc79ChoiceFx('beat:ching_e4','叫佢紅咗先算：執聲有咩所謂，紅咗先算').fav===1);
-ok('(1) ngai_patron：照實講 +3＋fx ngai_vouch／唔講大話 +1 無 fx', (()=>{ const a=enc79ChoiceFx('beat:ngai_patron','照實講：佢得，佢企得穩'); const b=enc79ChoiceFx('beat:ngai_patron','唔好為我講大話，照實講就得，唔得我自己再練'); return a.fav===3 && a.fx==='ngai_vouch' && b.fav===1 && !b.fx; })());
-ok('(1) ngai_patron key 互斥：兩選項都含「照實講」，A 靠「企得穩」分流', enc79ChoiceFx('beat:ngai_patron','照實講：佢得，佢企得穩').fx==='ngai_vouch' && !enc79ChoiceFx('beat:ngai_patron','唔好為我講大話，照實講就得，唔得我自己再練').fx);
-ok('(1) chai_repay：唔同 +3／穩陣 +1', enc79ChoiceFx('beat:chai_repay','試個同以前唔同嘅角色').fav===3 && enc79ChoiceFx('beat:chai_repay','要個穩陣嘅，慢慢嚟').fav===1);
-ok('(1) pang_n17：雲吞麵 +3／返屋企瞓 +1', enc79ChoiceFx('beat:pang_n17','去廟街吃一碗雲吞麵，陪他坐下').fav===3 && enc79ChoiceFx('beat:pang_n17','趕住返屋企瞓，聽日仲有工開').fav===1);
-ok('(1) 舊分支唔郁：lok_help 試 +5／ngai_help 大排檔 +5 fx ngai_meal／pang_help 頂一晚 +5 fx pang_helped', enc79ChoiceFx('beat:lok_help','試試，一Take過給你看').fav===5 && enc79ChoiceFx('beat:ngai_help','請他去大排檔，吃頓好的').fav===5 && enc79ChoiceFx('beat:ngai_help','請他去大排檔，吃頓好的').fx==='ngai_meal' && enc79ChoiceFx('beat:pang_help','頂一晚：整晚跟足全程，幫他看流程').fav===5 && enc79ChoiceFx('beat:pang_help','頂一晚：整晚跟足全程，幫他看流程').fx==='pang_helped');
+ok('(1) chung_intel：跟指點 +3／跑熟路 +1', enc79ChoiceFx('beat:chung_intel','跟佢指點去試：帶住個腦去，唔背定一套演法').fav===3 && enc79ChoiceFx('beat:chung_intel','繼續跑熟路通告：哪裏有工作就去哪裏').fav===1);
+ok('(1) chung_f_clue：守口 +3／講兩句 -2', enc79ChoiceFx('beat:chung_f_clue','守口如瓶，只說沒事').fav===3 && enc79ChoiceFx('beat:chung_f_clue','與人閒談：他加拿大手續正在辦').fav===-2);
+ok('(1) ching_rival：留低 +3／走先 +1', enc79ChoiceFx('beat:ching_rival','留下陪他練習：替他聽着，一走音便立即叫停').fav===3 && enc79ChoiceFx('beat:ching_rival','先回去睡：明早還有通告要開工').fav===1);
+ok('(1) ching_e4：撐練 +5／紅先算 +1', enc79ChoiceFx('beat:ching_e4','支持他練真功夫：名字上了報紙，功夫就要追得上名字').fav===5 && enc79ChoiceFx('beat:ching_e4','叫他紅了再說：修聲有甚麼所謂，紅了再說').fav===1);
+ok('(1) ngai_patron：照實講 +3＋fx ngai_vouch／唔講大話 +1 無 fx', (()=>{ const a=enc79ChoiceFx('beat:ngai_patron','照實說：他可以，他站得穩'); const b=enc79ChoiceFx('beat:ngai_patron','不要為我說大話，照實說便可，不行我自己再練'); return a.fav===3 && a.fx==='ngai_vouch' && b.fav===1 && !b.fx; })());
+ok('(1) ngai_patron key 互斥：兩選項都含「照實講」，A 靠「企得穩」分流', enc79ChoiceFx('beat:ngai_patron','照實說：他可以，他站得穩').fx==='ngai_vouch' && !enc79ChoiceFx('beat:ngai_patron','不要為我說大話，照實說便可，不行我自己再練').fx);
+ok('(1) chai_repay：唔同 +3／穩陣 +1', enc79ChoiceFx('beat:chai_repay','試一個與以前不同的角色').fav===3 && enc79ChoiceFx('beat:chai_repay','要一個穩陣的，慢慢來').fav===1);
+ok('(1) pang_n17：雲吞麵 +3／返屋企瞓 +1', enc79ChoiceFx('beat:pang_n17','去廟街吃一碗雲吞麵，陪他坐下').fav===3 && enc79ChoiceFx('beat:pang_n17','趕着回家睡覺，明天還有工作').fav===1);
+ok('(1) 舊分支唔郁：lok_help 試 +5／ngai_help 大排檔 +5 fx ngai_meal／pang_help 頂一晚 +5 fx pang_helped', enc79ChoiceFx('beat:lok_help','試試，一次過給你看').fav===5 && enc79ChoiceFx('beat:ngai_help','請他去大排檔，吃頓好的').fav===5 && enc79ChoiceFx('beat:ngai_help','請他去大排檔，吃頓好的').fx==='ngai_meal' && enc79ChoiceFx('beat:pang_help','頂一晚：整晚跟足全程，幫他看流程').fav===5 && enc79ChoiceFx('beat:pang_help','頂一晚：整晚跟足全程，幫他看流程').fx==='pang_helped');
 
 /* ---- (2) RunChoiceFx ngai_vouch＋ngai_patron grants() 已拆 ---- */
 ok('(2) ngai_vouch 授 credit_enc83_ngai_patron（打女引薦）', (()=>{ resetS(700); enc79RunChoiceFx('ngai_vouch'); return enc83HasCredit('credit_enc83_ngai_patron')===true; })());
@@ -181,8 +181,8 @@ ok('(3) 無即派選項唔派：lok_foreshadow B／chai_fear B／ngai_patron A�
   resetS(810);
   const noRows = [
     ['beat:lok_foreshadow','與人聊上兩句，說他為了原創歌曲與高層爭吵'],
-    ['beat:chai_fear','講兩句，話一哥都驚後生追上嚟'],
-    ['beat:ngai_patron','照實講：佢得，佢企得穩'],
+    ['beat:chai_fear','閒談兩句，說一哥也怕後生追上來'],
+    ['beat:ngai_patron','照實說：他可以，他站得穩'],
     ['beat:lok_e4grudge','勸他：榜是人排的，歌是自己的'],
   ];
   return noRows.every(([seg, lab])=> grant229RecordFromEnc79(seg, lab)===false && S.grant229Queue.length===0);

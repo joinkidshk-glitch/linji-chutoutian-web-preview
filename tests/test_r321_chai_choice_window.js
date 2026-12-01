@@ -203,9 +203,9 @@ ok('C 舊檔：1991 年已做 choice 嘅玩家唔重播（beatsDone 擋住）', 
 })());
 
 /* ---------- (D) 共存：GRANT229 choice 兩行唔郁 ---------- */
-ok('D GRANT229 停一停→tv_114、婉拒畀意見→tv_207 唔郁',
+ok('D GRANT229 停一停→tv_114、婉拒給意見→tv_207 唔郁（v447 key 同步）',
   html.indexOf('seg:"beat:chai_choice", key:"停一停", gigId:"gig_1991_tv_114"') >= 0 &&
-  html.indexOf('seg:"beat:chai_choice", key:"婉拒畀意見", gigId:"gig_1991_tv_207"') >= 0);
+  html.indexOf('seg:"beat:chai_choice", key:"婉拒給意見", gigId:"gig_1991_tv_207"') >= 0);
 
 console.log(fails.length === 0 ? '\nALL PASS' : '\nFAILURES: ' + fails.join(' | '));
 process.exit(fails.length === 0 ? 0 : 1);

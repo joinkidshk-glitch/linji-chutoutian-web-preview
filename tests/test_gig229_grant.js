@@ -254,10 +254,10 @@ function enc79Live(seg, label, wantGig){
   return r===true && S.grant229Queue.length===1 && S.grant229Queue[0].gigId===wantGig && S.grant229Queue[0].dueDay===11;
 }
 const ENC79_CASES = [
-  ['first:liu_bingxing','忍唔住笑出聲','gig_1990_tv_217'],
-  ['first:liu_bingxing','大膽講邊句橋好笑啲','gig_1990_tv_218'],
-  ['first:liu_bingxing','想攞簽名影相留念','gig_1990_tv_219'],
-  ['first:gu_mingfai','靜靜站在那裡，聽他哼完那段舊歌','gig_1990_rec_209'],
+  ['first:liu_bingxing','忍不住笑出聲','gig_1990_tv_217'],
+  ['first:liu_bingxing','大膽指出哪句台詞好笑','gig_1990_tv_218'],
+  ['first:liu_bingxing','想拿簽名合照留念','gig_1990_tv_219'],
+  ['first:gu_mingfai','靜靜站在那裏，聽他哼完那段舊歌','gig_1990_rec_209'],
   ['first:gu_mingfai','點頭打個招呼，不打擾','gig_1990_rec_201'],
   ['first:gu_mingfai','先走，不要讓人見到我和他站在一起','gig_1990_rec_210'],
   ['first:mak_zhendong','把水放在他身邊便離開','gig_1990_film_211'],
@@ -274,7 +274,7 @@ freshS(10);
 ok('T2 廖 Beat2 b→tv_209（v20a301 Q14-B 對調：追問金主攞秋檔低薪）', grant229RecordFromChoice({id:'W3_ho_liao'},{id:'W3_ho_liao_b'}) && S.grant229Queue[0].gigId==='gig_1990_tv_209');
 ok('T2 draft 兩張 1991 和音喺 GRANT229_DRAFT', GRANT229_DRAFT.gu_promise_clean.gigId==='gig_1991_rec_201' && GRANT229_DRAFT.gu_ask_back.gigId==='gig_1991_rec_207');
 freshS(10);
-grant229RecordFromEnc79('first:gu_mingfai','靜靜站在那裡，聽他哼完那段舊歌');
+grant229RecordFromEnc79('first:gu_mingfai','靜靜站在那裏，聽他哼完那段舊歌');
 ok('T2 draft 唔經初遇 hook 觸發（初遇只派 rec_209，1991 draft id 唔會出現）', S.grant229Queue.length===1 && S.grant229Queue[0].gigId==='gig_1990_rec_209' && !S.grant229Queue.some(q=>q.gigId==='gig_1991_rec_201' || q.gigId==='gig_1991_rec_207'));
 ok('T2 v273：grant229RecordDraft 得定義＋註解＋enc79RunChoiceFx 呼叫點（顧 Beat 2 即派，gu_promise_clean／gu_ask_back）', (html.split('grant229RecordDraft(').length-1)===3 && html.includes('grant229RecordDraft(fx)'));
 freshS(10);

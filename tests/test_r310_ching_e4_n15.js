@@ -138,8 +138,8 @@ ok('A ching_e4 存在（開場 8 句＋2 choices）',
 ok('A 開場 8 句逐字唔郁（城中四子報紙 setup）',
   JSON.stringify(D.beats.ching_e4.lines.map(l => l[1])) === JSON.stringify(OPENING_LINES));
 ok('A 兩個選擇 label 逐字唔郁',
-  D.beats.ching_e4.choices[0].label === '撐佢練真功夫：個名上咗報紙，功夫就要追得上個名' &&
-  D.beats.ching_e4.choices[1].label === '叫佢紅咗先算：執聲有咩所謂，紅咗先算');
+  D.beats.ching_e4.choices[0].label === '支持他練真功夫：名字上了報紙，功夫就要追得上名字' &&
+  D.beats.ching_e4.choices[1].label === '叫他紅了再說：修聲有甚麼所謂，紅了再說');
 ok('A 兩個選擇授旗唔郁（ching_back_train／ching_back_polish）',
   JSON.stringify(D.beats.ching_e4.choices[0].flags) === JSON.stringify(['ching_back_train']) &&
   JSON.stringify(D.beats.ching_e4.choices[1].flags) === JSON.stringify(['ching_back_polish']));
@@ -195,16 +195,16 @@ ok('E 變體嗰陣授旗照舊（撐練 ching_back_train／紅咗先算 ching_ba
   JSON.stringify(trainChoice.options[1].flags) === JSON.stringify(['ching_back_polish']) &&
   !!polishChoice && JSON.stringify(polishChoice.options[0].flags) === JSON.stringify(['ching_back_train']));
 ok('E 撐練選擇 fav＋5（enc79ChoiceFx，同原版一樣）',
-  enc79ChoiceFx('beat:ching_e4', '撐佢練真功夫：個名上咗報紙，功夫就要追得上個名').fav === 5);
+  enc79ChoiceFx('beat:ching_e4', '支持他練真功夫：名字上了報紙，功夫就要追得上名字').fav === 5);
 ok('E 紅咗先算選擇 fav＋1（enc79ChoiceFx，同原版一樣）',
-  enc79ChoiceFx('beat:ching_e4', '叫佢紅咗先算：執聲有咩所謂，紅咗先算').fav === 1);
+  enc79ChoiceFx('beat:ching_e4', '叫他紅了再說：修聲有甚麼所謂，紅了再說').fav === 1);
 resetS(950);
 ok('E 撐練 label → GRANT229 照派 gig_1992_rec_107《霓虹舞影》MV 男主角',
-  grant229RecordFromEnc79('beat:ching_e4', '撐佢練真功夫：個名上咗報紙，功夫就要追得上個名') === true && S.grant229Queue.some(q => q.gigId === 'gig_1992_rec_107'),
+  grant229RecordFromEnc79('beat:ching_e4', '支持他練真功夫：名字上了報紙，功夫就要追得上名字') === true && S.grant229Queue.some(q => q.gigId === 'gig_1992_rec_107'),
   'queue=' + JSON.stringify(S.grant229Queue.map(q => q.gigId)));
 resetS(950);
 ok('E 紅咗先算 label → GRANT229 照派 gig_1992_ad_105',
-  grant229RecordFromEnc79('beat:ching_e4', '叫佢紅咗先算：執聲有咩所謂，紅咗先算') === true && S.grant229Queue.some(q => q.gigId === 'gig_1992_ad_105'),
+  grant229RecordFromEnc79('beat:ching_e4', '叫他紅了再說：修聲有甚麼所謂，紅了再說') === true && S.grant229Queue.some(q => q.gigId === 'gig_1992_ad_105'),
   'queue=' + JSON.stringify(S.grant229Queue.map(q => q.gigId)));
 ok('E 播完 e4 segFx → beatsDone.ching_e4 照標',
   (() => { const b = build({ flag_vocal_train: 1 }); playSeg(b, 'beat:ching_e4'); return !!(S.stars.ching_tinlok.beatsDone || {}).ching_e4; })());

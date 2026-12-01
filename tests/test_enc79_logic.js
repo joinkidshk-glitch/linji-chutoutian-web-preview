@@ -218,7 +218,7 @@ resetS(300);
   S.stars.luk_baakyin.met = true;
   const built2 = enc79BuildScript('luk_baakyin', false);
   ok('恆常劇本：opener＋節拍/日常段在位', !!built2 && built2.first===false && built2.steps.some(s=>s.seg==='opener:luk_baakyin') && built2.steps.length > 3);
-  const fx = enc79ChoiceFx('first:luk_baakyin', '雙手遞返，唔多口');
+  const fx = enc79ChoiceFx('first:luk_baakyin', '雙手遞上，不多說話');
   ok('初遇抉擇效果：雙手遞返 +3', !!fx && fx.fav===3);
 }
 

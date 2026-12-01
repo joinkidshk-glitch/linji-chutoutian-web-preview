@@ -91,10 +91,10 @@ try{
   const api = new Function('S','enc79GrantCredit',
     src + '\nreturn { enc79ChoiceFx, enc79RunChoiceFx };')(sandbox.S, sandbox.enc79GrantCredit);
   // 路由：標籤 → fx
-  ok('B1 liu 應承 → liu_accept', api.enc79ChoiceFx('beat:liu_repay', '多謝受落').fx==='liu_accept');
-  ok('B2 liu 推辭 → liu_decline', api.enc79ChoiceFx('beat:liu_repay', '推辭講自己排緊期').fx==='liu_decline');
-  ok('B3 mak 應承 → mak_accept＋fav 4', (()=>{ const v=api.enc79ChoiceFx('beat:mak_respect','應承隨時候命'); return v.fx==='mak_accept' && v.fav===4; })());
-  ok('B4 mak 講會驚 → mak_honest＋fav 2', (()=>{ const v=api.enc79ChoiceFx('beat:mak_respect','老實講自己會驚'); return v.fx==='mak_honest' && v.fav===2; })());
+  ok('B1 liu 應承 → liu_accept', api.enc79ChoiceFx('beat:liu_repay', '道謝接受').fx==='liu_accept');
+  ok('B2 liu 推辭 → liu_decline', api.enc79ChoiceFx('beat:liu_repay', '推辭，說自己檔期已滿').fx==='liu_decline');
+  ok('B3 mak 應承 → mak_accept＋fav 4', (()=>{ const v=api.enc79ChoiceFx('beat:mak_respect','答應隨時候命'); return v.fx==='mak_accept' && v.fav===4; })());
+  ok('B4 mak 講會驚 → mak_honest＋fav 2', (()=>{ const v=api.enc79ChoiceFx('beat:mak_respect','老實說自己會害怕'); return v.fx==='mak_honest' && v.fav===2; })());
   // 派發結果
   api.enc79RunChoiceFx('liu_accept');
   ok('B5 liu_accept 派返原債權', grants.length===1 && grants[0].id==='credit_enc79_liu_priority' && grants[0].debtor==='廖炳星');

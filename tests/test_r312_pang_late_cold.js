@@ -142,7 +142,7 @@ ok('A pang_intel 兩選擇唔郁（準時授 pang_showed_up／遲到授 pang_lat
   !!D && !!D.beats && !!D.beats.pang_intel &&
   D.beats.pang_intel.choices[0].label === '一早去後台留名，準時到' &&
   JSON.stringify(D.beats.pang_intel.choices[0].flags) === JSON.stringify(['pang_showed_up']) &&
-  D.beats.pang_intel.choices[1].label === '遲咗去，覺得唔差在' &&
+  D.beats.pang_intel.choices[1].label === '遲到了，覺得不要緊' &&
   JSON.stringify(D.beats.pang_intel.choices[1].flags) === JSON.stringify(['pang_late']));
 ok('A pang_help 對白唔郁（首句逐字）',
   !!D && !!D.beats && !!D.beats.pang_help &&
@@ -208,12 +208,12 @@ ok('D pang_intel 準時 label → GRANT229 照派 gig_1991_variety_201',
   'queue=' + JSON.stringify(S.grant229Queue.map(q => q.gigId)));
 resetS(950);
 ok('D pang_intel 遲到 label → GRANT229 照派 gig_1991_variety_104',
-  grant229RecordFromEnc79('beat:pang_intel', '遲咗去，覺得唔差在') === true && S.grant229Queue.some(q => q.gigId === 'gig_1991_variety_104'),
+  grant229RecordFromEnc79('beat:pang_intel', '遲到了，覺得不要緊') === true && S.grant229Queue.some(q => q.gigId === 'gig_1991_variety_104'),
   'queue=' + JSON.stringify(S.grant229Queue.map(q => q.gigId)));
 ok('D pang_intel 準時選擇 fav＋3（enc79ChoiceFx 同舊一樣）',
   enc79ChoiceFx('beat:pang_intel', '一早去後台留名，準時到').fav === 3);
 ok('D pang_intel 遲到選擇 fav＋0（enc79ChoiceFx 同舊一樣：遲到無好感）',
-  enc79ChoiceFx('beat:pang_intel', '遲咗去，覺得唔差在').fav === 0);
+  enc79ChoiceFx('beat:pang_intel', '遲到了，覺得不要緊').fav === 0);
 
 /* ---------- (E) 舊檔 ---------- */
 ok('E 舊檔（fav／met＋頭兩幕已做＋pang_late）唔 crash：頂一晚唔開、暖版交心唔播',

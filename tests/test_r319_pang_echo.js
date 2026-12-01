@@ -167,7 +167,7 @@ ok('(3) H_shows_both_titles', pangLine.indexOf('可以換：') >= 0 && pangLine.
 
 // ---------- (4) GRANT229 彭行唔郁 ----------
 resetS319();
-ok('(4) grant229_late_still_104', grant229RecordFromEnc79('beat:pang_intel', '遲咗') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_variety_104', '「遲咗」照派 variety_104（唔使持債，唔郁）');
+ok('(4) grant229_late_still_104', grant229RecordFromEnc79('beat:pang_intel', '遲到了') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1991_variety_104', '「遲到了」照派 variety_104（唔使持債，唔郁；v447 key 同步）');
 resetS319();
 ok('(4) grant229_memory_still_103', grant229RecordFromEnc79('first:pang_siuki', '記性') === true && S.grant229Queue.length === 1 && S.grant229Queue[0].gigId === 'gig_1992_variety_103', '「記性」照派 variety_103');
 resetS319();

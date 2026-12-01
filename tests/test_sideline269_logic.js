@@ -48,7 +48,7 @@ ok('靜態：flags 欄位——顧 loan／n10after', html.includes('flags: ["enc
 ok('靜態：flags 欄位——麥 respect／heart', html.includes('flags: ["enc79_mak_accepted"]') && html.includes('flags: ["enc79_mak_honest"]') && html.includes('flags: ["mak_kept_secret"]') && html.includes('flags: ["mak_told_doctor"]'));
 ok('靜態：flags 欄位消費點——pushSeg 傳遞＋揀嗰陣寫入', html.includes('flags:c.flags||null') && html.includes('if(opt.flags) (opt.flags||[]).forEach'));
 ok('靜態：冷版 beats 在位', html.includes('liu_patron_cold') && html.includes('gu_patron_cold') && html.includes('mak_patron_cold'));
-ok('靜態：廖 clash 新抉擇 2 選項', html.includes('企廖炳星嗰邊，話飛紙仔改得啱') && html.includes('企導演嗰邊，話照劇本拍先啱'));
+ok('靜態：廖 clash 新抉擇 2 選項', html.includes('站在廖炳星那邊，說改劇本改得對') && html.includes('站在導演那邊，說照劇本拍才對'));
 ok('靜態：registry 閘——廖 N9／N16、麥 N12', html.includes('enc83NodeDone("N9")') && html.includes('enc83NodeDone("N16")') && html.includes('enc83NodeDone("N12")'));
 ok('靜態：暖版只加排除式條件（無肯定式要求）', html.includes('!((S.flags||{}).enc79_liu_declined || (S.flags||{}).enc79_liu_clash_script || (S.wf3 && S.wf3.liaoChoice)==="steal")') && html.includes('!(S.flags||{}).enc83_gu_loan_refused && !(S.flags||{}).gu_n10_warned') && html.includes('!(S.flags||{}).enc79_mak_honest')); /* v20a287：暖版排除表加 liaoChoice==="steal"，斷言字串同步更新，意圖不變（純排除式） */
 ok('靜態：傳聞引用零殘留（v267 已刪）', !html.includes('enc79GrantFrag') && !html.includes('enc79GrantRumorCard') && !html.includes('enc79HasMerged'));
@@ -110,9 +110,9 @@ eval(consts269 + '\n' + t4Region + '\n' + fns269.map(extractFn).join('\n'));
 
 /* ---- (2) 抉擇 fx ---- */
 resetS(100);
-ok('fx：clash 企廖炳星 → +2／企導演 → -1', enc79ChoiceFx('beat:liu_clash','企廖炳星嗰邊，話飛紙仔改得啱').fav===2 && enc79ChoiceFx('beat:liu_clash','企導演嗰邊，話照劇本拍先啱').fav===-1);
-ok('fx 釘位：liu_repay 應承／推辭 fx 不變', enc79ChoiceFx('beat:liu_repay','多謝受落').fx==='liu_accept' && enc79ChoiceFx('beat:liu_repay','推辭講自己排緊期').fx==='liu_decline');
-ok('fx 釘位：mak_respect 應承／講驚 fx＋fav 不變', (()=>{ const a=enc79ChoiceFx('beat:mak_respect','應承隨時候命'); const b=enc79ChoiceFx('beat:mak_respect','老實講自己會驚'); return a.fx==='mak_accept' && a.fav===4 && b.fx==='mak_honest' && b.fav===2; })());
+ok('fx：clash 企廖炳星 → +2／企導演 → -1', enc79ChoiceFx('beat:liu_clash','站在廖炳星那邊，說改劇本改得對').fav===2 && enc79ChoiceFx('beat:liu_clash','站在導演那邊，說照劇本拍才對').fav===-1);
+ok('fx 釘位：liu_repay 應承／推辭 fx 不變', enc79ChoiceFx('beat:liu_repay','道謝接受').fx==='liu_accept' && enc79ChoiceFx('beat:liu_repay','推辭，說自己檔期已滿').fx==='liu_decline');
+ok('fx 釘位：mak_respect 應承／講驚 fx＋fav 不變', (()=>{ const a=enc79ChoiceFx('beat:mak_respect','答應隨時候命'); const b=enc79ChoiceFx('beat:mak_respect','老實說自己會害怕'); return a.fx==='mak_accept' && a.fav===4 && b.fx==='mak_honest' && b.fav===2; })());
 ok('fx 釘位：gu_loan 唔借 → 無 fx、fav -2（旗行 DLG 欄位）', (()=>{ const c=enc79ChoiceFx('beat:gu_loan','不借，這筆錢我真的幫不了'); return !c.fx && c.fav===-2; })());
 ok('fx 釘位：liu_repay 債權經 fx 派（accept 入帳）', (()=>{ resetS(101); _ledger = null; enc79RunChoiceFx('liu_accept'); return S.mockCredits.some(c=>c.id==='credit_enc79_liu_priority'); })());
 ok('fx 釘位：mak_respect 債權經 fx 派（accept 入帳）', (()=>{ resetS(102); _ledger = null; enc79RunChoiceFx('mak_accept'); return S.mockCredits.some(c=>c.id==='credit_enc79_mak_wuzhi'); })());

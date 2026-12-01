@@ -88,7 +88,7 @@ ok("v397 日結漸變放淺（.10／.42）",
 ok("v397 40 號掣層級：確認閘已刪，執行掣名講明後果（v404）",
    'label:"返回休息卡"' not in src
    and 'label:"開始並結算當日"' not in src
-   and '"休息並過日"' in src and '"執行今日行程"' in src
+   and '"休息並過日"' in src and '"開始今日行程"' in src
    and "dayEndContinueButtons(ended, go).forEach(b=>btns.push(b))" in src)
 ok("v397 86c 週結提示改紅印章（正文唔再重複回家結算）",
    "dayres-stamp397" in src and "一週完結 → 回家結算" not in src

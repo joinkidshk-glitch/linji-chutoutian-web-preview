@@ -86,14 +86,14 @@ function lastModal(){ return modalCalls[modalCalls.length - 1]; }
   ok('A press runs schedule immediately, no confirm modal', schedCalls === 1 && modalCalls.length === 1 && mapCalls === 0);
 })();
 
-/* ---- B（v404）：自動行程 —— 撳「執行今日行程」即執行 ---- */
+/* ---- B（v404）：自動行程 —— 撳「開始今日行程」即執行 ---- */
 (function(){
   reset(); PLAN_NOW = 'street';
   presentRestSleepDayEnd({ title:'休息', notes:[], ended:false, summary:null,
     onSchedule: ()=>{ onSchedCalls++; },
     onMap: ()=>{ mapCalls++; } });
-  ok('B auto-plan button names consequence', lastModal().btns.some(x => String(x.label || '') === '執行今日行程'));
-  press(lastModal(), '執行今日行程');
+  ok('B auto-plan button names consequence', lastModal().btns.some(x => String(x.label || '') === '開始今日行程'));
+  press(lastModal(), '開始今日行程');
   ok('B press runs onSchedule continuation directly', onSchedCalls === 1 && schedCalls === 0 && modalCalls.length === 1);
 })();
 

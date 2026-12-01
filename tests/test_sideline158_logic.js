@@ -295,9 +295,9 @@ const NEW8 = [
   ['beat:gu_loan', '借，一口應承', 'gig_1991_rec_107'],
   ['beat:gu_loan', '借一半，留一些給自己', 'gig_1991_rec_104'],
   ['beat:gu_loan', '不借，這筆錢我真的幫不了', 'gig_1991_rec_106'],
-  ['beat:mak_respect', '應承隨時候命', 'gig_1991_film_108'],
-  ['beat:mak_respect', '老實講自己會驚', 'gig_1992_film_107'],
-  ['beat:liu_repay', '推辭講自己排緊期', 'gig_1991_film_109']
+  ['beat:mak_respect', '答應隨時候命', 'gig_1991_film_108'],
+  ['beat:mak_respect', '老實說自己會害怕', 'gig_1992_film_107'],
+  ['beat:liu_repay', '推辭，說自己檔期已滿', 'gig_1991_film_109']
 ];
 NEW8.forEach(c=>{
   freshS(10);
@@ -319,8 +319,8 @@ ok('T7 第 6／8 行 gig 本身已有 trigger（即派唔理，唔郁）',
   gigById('gig_1991_film_108').trigger && gigById('gig_1991_film_108').trigger.creditId==='credit_c9_crew' &&
   gigById('gig_1991_film_109').trigger && gigById('gig_1991_film_109').trigger.creditId==='credit_enc83_liu_patron');
 freshS(10);
-ok('T7 liu_repay「多謝受落」→唔派（只此一行，唔設兜底）',
-  grant229RecordFromEnc79('beat:liu_repay', '多謝受落')===false && S.grant229Queue.length===0);
+ok('T7 liu_repay「道謝接受」→唔派（只此一行，唔設兜底）',
+  grant229RecordFromEnc79('beat:liu_repay', '道謝接受')===false && S.grant229Queue.length===0);
 freshS(10);
 ok('T7 gu_n10after 兜底？無空 key 行→唔派',
   grant229RecordFromEnc79('beat:gu_n10after', '唔知講咩')===false && S.grant229Queue.length===0);

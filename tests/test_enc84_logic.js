@@ -166,7 +166,7 @@ console.log('Phase 3 四星對白句數（lines 元素計）：' + total84);
 ok('四星總句數 >= 480', total84>=480);
 
 /* ---- (3) 抉擇 fx 接線＋實效 ---- */
-ok('初遇 fx：彭記性 +3／指教 +1／客套 -2', enc79ChoiceFx('first:pang_siuki','佩服佢記性：彭生，你記性真係冇得頂').fav===3 && enc79ChoiceFx('first:pang_siuki','客氣回應：係呀，我係阿偉，多多指教').fav===1 && enc79ChoiceFx('first:pang_siuki','覺得太假：唔使咁客套啦').fav===-2);
+ok('初遇 fx：彭記性 +3／指教 +1／客套 -2', enc79ChoiceFx('first:pang_siuki','佩服佢記性：彭生，你記性真係冇得頂').fav===3 && enc79ChoiceFx('first:pang_siuki','客氣回應：是的，我是阿偉，多多指教').fav===1 && enc79ChoiceFx('first:pang_siuki','覺得太假：唔使咁客套啦').fav===-2);
 ok('初遇 fx：蘇護著 +3／讓開 +1／介紹 -2', enc79ChoiceFx('first:so_jiyan','護著她進升降機，一句也不多說').fav===3 && enc79ChoiceFx('first:so_jiyan','讓開站到一邊，不阻礙別人工作').fav===1 && enc79ChoiceFx('first:so_jiyan','趁機介紹自己，想攞個機會').fav===-2);
 ok('初遇 fx：鍾受教 +3／點頭 +1／頂返 -2', enc79ChoiceFx('first:chung_choning','企正啲，虛心受教：多謝鍾小姐指點').fav===3 && enc79ChoiceFx('first:chung_choning','點頭多謝，唔出聲').fav===1 && enc79ChoiceFx('first:chung_choning','唔忿氣，頂返佢一句').fav===-2);
 ok('初遇 fx：程練到天亮 +3／遞一瓶水 +1／笑佢 -2', enc79ChoiceFx('first:ching_tinlok','說自己當年怎樣熬：被人笑的時候，我也是練到天亮').fav===3 && enc79ChoiceFx('first:ching_tinlok','靜靜遞一瓶水給他，不出聲').fav===1 && enc79ChoiceFx('first:ching_tinlok','笑他的唱功：你唱那兩句真的不行').fav===-2);
@@ -304,7 +304,7 @@ for(const sid of ALL){
   ok('提攜 T4 開＋排鏈節拍之後：'+sid, !!picked && picked.id===PATRON_BEAT[sid]);
   if(picked && picked.grants) picked.grants();
   /* v20a278：魏提攜債權改行抉擇 fx——grants() 已拆，揀「照實講」先授（ngai_vouch） */
-  if(sid==='ngai_wingnaam' && picked && picked.id==='ngai_patron') enc79RunChoiceFx(enc79ChoiceFx('beat:ngai_patron','照實講：佢得，佢企得穩').fx);
+  if(sid==='ngai_wingnaam' && picked && picked.id==='ngai_patron') enc79RunChoiceFx(enc79ChoiceFx('beat:ngai_patron','照實說：他可以，他站得穩').fx);
   ok('提攜入帳：引薦債權＋帳本計數：'+sid, S.mockCredits.some(c=>c.id===PATRON_CREDIT[sid]) && ensureFavorLedger().credits>=1);
   const D = ENC79_DIALOG[sid];
   ok('提攜對白在位：'+sid, !!D && !!D.beats && Object.keys(D.beats).some(k=>k.endsWith('_patron') && (D.beats[k].lines||[]).length>=5));

@@ -154,9 +154,9 @@ ok('S1 chung_f_clue 對白唔郁（門半掩／加拿大手續／第二天整層
   html.indexOf('第二天，整層樓都知道。《維港日報》花邊多了一句碎片，沒有點名')>=0);
 ok('S1 授旗唔郁（chung_loose_talk／chung_kept_quiet）',
   html.indexOf('flags: ["chung_loose_talk"]')>=0 && html.indexOf('flags: ["chung_kept_quiet"]')>=0);
-ok('S1 fav 判定唔郁（講兩句 −2／守口 ＋3）', html.indexOf('if(has("講兩句")) return { fav:-2 }')>=0);
+ok('S1 fav 判定唔郁（講兩句 −2／守口 ＋3）', html.indexOf('if(has("閒談")) return { fav:-2 }')>=0);
 ok('S1 即派唔郁（講兩句→gig_1990_tv_207）',
-  html.indexOf('key:"講兩句", gigId:"gig_1990_tv_207"')>=0);
+  html.indexOf('key:"閒談", gigId:"gig_1990_tv_207"')>=0);
 ok('S1 heartCold 分流唔郁', html.indexOf('(S.flags||{}).chung_loose_talk && D.heartCold')>=0);
 ok('S1 patron 兩閘唔郁（冷版有 loose_talk／暖版排除）',
   html.indexOf('id:"chung_patron_cold"')>=0 && html.indexOf('id:"chung_patron"')>=0 &&
