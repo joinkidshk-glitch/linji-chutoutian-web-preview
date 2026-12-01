@@ -228,7 +228,7 @@ def boot(pg):
     assert vis_btn(pg, "過一日"), "boot 後見唔到地圖（過一日掣）"
 
 def open_loc(pg, locId):
-    """開地點，行到地點 sheet 見到傾談／送禮／約佢出街為止（中途有劇情 modal 就行過去）。"""
+    """開地點，行到地點 sheet 見到傾談／送禮／邀約外出為止（中途有劇情 modal 就行過去）。"""
     reset_travel(pg)
     pg.evaluate("(id) => { try{ window.__phase2.openLoc(id); }catch(e){} }", locId)
     for _ in range(30):
@@ -284,13 +284,13 @@ def wait_notice_modal(pg, locId, phrases, tries=40):
 
 def advance_talk(pg, tries=12):
     """傾談對話可能有多步（開場二揀一 → NPC 講嘢 → 玩家揀回應 → 結果 modal）。行到結果 modal
-       （有「交換電話號碼」／「約佢出街」掣）或者冇掣可撳為止。回結果 modal 文字。
+       （有「交換電話號碼」／「邀約外出」掣）或者冇掣可撳為止。回結果 modal 文字。
        （v20a159 實駕 run 3 捉到：開場係「揀一句開場」二揀一，舊版只識撳 謝謝／再傾兩句，
        行唔到結果 modal，T4 全組 fail。）"""
     for _ in range(tries):
         pg.wait_for_timeout(600)
         mt = modal_text(pg)
-        if "交換電話號碼" in mt or "約佢出街" in mt:
+        if "交換電話號碼" in mt or "邀約外出" in mt:
             return mt
         if click_btn(pg, "問近期有咩通告") or click_btn(pg, "隨便寒暄兩句"):
             continue
@@ -534,7 +534,7 @@ def main():
 
             # ---- T6：撞期 modal（拍攝日）----
             # 拍攝日係強制日，openLoc 會先跑拍攝——地點面板入唔到撞期 modal；
-            # 行手帳 Call 機路徑（屋企人脈頁 → Call 機約佢出街），唔經 openLoc。
+            # 行手帳傳呼路徑（屋企人脈頁 → 透過傳呼邀約外出），唔經 openLoc。
             pg.goto(URL); pg.wait_for_timeout(1200); boot(pg)
             seed(pg, rel={"rel_hiu": 2}, done=dict(MEET), flags=dict(MET_FLAGS), locNpc=dict(LOCNPC), inv={},
                  weekPlan=["scout_all", "scout_all", "shoot:x1", "scout_all", "scout_all", "scout_all", "scout_all"],
@@ -544,8 +544,8 @@ def main():
             pg.wait_for_timeout(800)
             pg.evaluate("() => { try{ window.__phase2.setTab('people'); }catch(e){} }")
             pg.wait_for_timeout(800)
-            check("T6 手帳有 Call 機約佢掣", vis_btn(pg, "Call 機約佢出街"))
-            click_btn(pg, "Call 機約佢出街")
+            check("T6 手帳有 傳呼邀約掣", vis_btn(pg, "透過傳呼邀約外出"))
+            click_btn(pg, "透過傳呼邀約外出")
             pg.wait_for_timeout(800)
             mt = modal_text(pg)
             check("T6 Call 機開選擇器", "約林曉晴出街" in mt, mt[:120])

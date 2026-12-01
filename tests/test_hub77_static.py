@@ -95,8 +95,8 @@ ok('播完畫面：冇「劇情列表」掣', 'label:"劇情列表"' not in src)
 ok('播完畫面：兩粒「進度」掣改指進度頁', src.count('label:"進度", role:"g"') == 2
    and src.count('enterHome(null, false, "progress")') >= 5)
 n = seg('function maybeNudgeStoryEntry(reason){', '', 3000)
-ok('劇情提示 modal：掣改「睇進度」＋落點進度頁＋文案唔再提選單劇情',
-   'label:"睇進度"' in n and 'enterHome(null, false, "progress")' in n and '打開劇情' not in n and '選單「劇情」' not in n)
+ok('劇情提示 modal：掣改「查看進度」＋落點進度頁＋文案唔再提選單劇情',
+   'label:"查看進度"' in n and 'enterHome(null, false, "progress")' in n and '打開劇情' not in n and '選單「劇情」' not in n)
 wh = seg('function wireHomeStoryHint(){', '', 2500)
 ok('手帳提示 fallback：改去進度頁', 'enterHome(null, false, "progress")' in wh and 'StoryPlay.playOpenPicker()' not in wh)
 calls = [m.start() for m in re.finditer(r'StoryPlay\.playOpenPicker\(\)', src)]

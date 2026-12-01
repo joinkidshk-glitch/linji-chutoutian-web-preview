@@ -191,7 +191,7 @@ def dismiss_modal(pg, max_n=6):
         if not s['maskOn']:
             return s
         say(f'    dismiss[{i}] modal={s["modal"][:70]!r} btns={s["modalBtns"]}')
-        r = click_text(pg, ['好', '我知道了', '知道了', '繼續', '下一頁', '睇手帳總結',
+        r = click_text(pg, ['好', '我知道了', '知道了', '繼續', '下一頁', '查看手帳總結',
                             '收下這份剪報', '確定', '編排新一週行程'], scope='#modal-btns', timeout=2500)
         if not r:
             say('    dismiss: 無已知掣 → 停，唔亂撳')

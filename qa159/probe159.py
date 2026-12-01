@@ -79,7 +79,7 @@ def main():
                 pg.wait_for_timeout(700)
                 info = dump(pg, f"C talk step {i}")
                 mt = info["modal"]
-                if "交換電話號碼" in mt or "約佢出街" in mt:
+                if "交換電話號碼" in mt or "邀約外出" in mt:
                     print("C: reached result modal at step", i, flush=True)
                     break
                 # click first available talk-advance button, preferring 謝謝/再傾兩句/下一句/繼續

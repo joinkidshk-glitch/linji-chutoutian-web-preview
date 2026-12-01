@@ -90,7 +90,7 @@ ok('約人掣經現成 rom159DateGate／rom159OpenDatePicker',
    'rom159DateGate(rk, null)' in src and 'rom159OpenDatePicker(rk, L)' in src)
 ok('約人掣加喺 hub＋非 hub 兩個分支', src.count('addRom159DateActs(add, L);') == 2)
 ok('傾談後約入口在位', 'rom159OpenDatePicker(rk, L)' in src and 'function rom159TalkButtons' in src)
-ok('手帳 Call 機約入口在位', 'Call 機約佢出街' in src and 'rom159OpenDatePicker(who, null)' in src)
+ok('手帳傳呼邀約入口在位', '透過傳呼邀約外出' in src and 'rom159OpenDatePicker(who, null)' in src)
 ok('揀場認場景名＋圖標（DATE_SCENES407）',
    'dateScene407ById(sp.locId)' in src and 'iconHtml112(_sc407.emoji' in src)
 mw = re.search(r'const ROM159_WOMEN = \{(.*?)\n\};', src, re.S)

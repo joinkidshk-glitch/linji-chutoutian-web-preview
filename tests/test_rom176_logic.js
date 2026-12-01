@@ -308,7 +308,7 @@ function findDay(pred, max){
   rom176PlayEncounter('lan', 'tvb_longmen');
   let labels = __modals[0].btns.map(b=>b.label);
   ok('D1 唔可以送禮嗰陣只出傾談＋行開', JSON.stringify(labels) === JSON.stringify(['傾談','行開']), labels.join('/'));
-  ok('D2 冇約會掣（v159 未落地，defensive）', labels.indexOf('約佢出街') < 0);
+  ok('D2 冇約會掣（v159 未落地，defensive）', labels.indexOf('邀約外出') < 0);
   ok('D3 greet 用注入 NPC_LINES（唔係 "……"）', __modals[0].body.indexOf('通告牌嗰邊啱啱先改完') >= 0);
   ok('D4 肖像係注入 fullbody 圖', __modals[0].body.indexOf('lan_ruoxi_base.webp') >= 0);
   __modals[0].btns[0].on();

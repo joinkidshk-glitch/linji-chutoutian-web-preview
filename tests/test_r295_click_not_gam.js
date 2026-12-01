@@ -32,7 +32,7 @@ chk('聲量 still -> 聲望', TF.textfix55Str('佢聲量好高', 'lines', null, 
 chk('周刊 still -> 週刊', TF.textfix55Str('《星訊周刊》今期出街', 'title', null, TF.TEXTFIX55_OPTS_STORY) === '《星訊週刊》今期出街');
 
 // 3. source: the 13 hardcoded UI strings now say 點擊
-chk('hospital FAQ', s.indexOf('撳入嚟睇') < 0 && s.indexOf('治療／探病／體檢——各項何時提供，點擊查看') >= 0);
+chk('hospital FAQ', s.indexOf('撳入嚟睇') < 0 && s.indexOf('查看何時可接受治療、探病或進行身體檢查。') >= 0);
 chk('planner confirm', s.indexOf('按「確定本週行程」生效') >= 0);
 chk('planner readonly', s.indexOf('可點擊「壓力估」看已定行程') >= 0);
 chk('day toast gone (v398: 今日資訊改由日卡常駐顯示)', s.indexOf('toast(`今日：${meta.name}`') < 0 && s.indexOf('今日：<b>${planName135}</b>') >= 0);

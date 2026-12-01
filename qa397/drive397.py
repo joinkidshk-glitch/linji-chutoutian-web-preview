@@ -416,7 +416,7 @@ def probe_counts33b(pg):
     res['after_paper'] = ev(pg, """() => JSON.stringify({mask:document.getElementById('mask').className,
       h3:(document.querySelector('#modal h3')||{}).textContent||null,
       btns:[...document.querySelectorAll('button')].filter(x=>x.offsetParent!==null).map(x=>(x.textContent||'').trim().slice(0,16))})""")
-    r33 = click_any(pg, ['睇手帳總結'])
+    r33 = click_any(pg, ['查看手帳總結'])
     print('REVIEW_BTN', r33, flush=True)
     pg.wait_for_timeout(1200)
     r33b = click_any(pg, ['回顧手帳'])

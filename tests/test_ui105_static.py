@@ -99,7 +99,7 @@ ok('S-21 pres105-tag 標籤', 'pres105-tag' in html)
 # S-25 醫院：體檢確認先扣錢＋用途說明卡
 ok('S-25 buyCheckup105 在', 'function buyCheckup105' in html)
 ok('S-25 確認掣「確認付款 $…」', '確認付款 $' in html)
-ok('S-25 「醫院有咩用？」說明卡', '醫院有何用途' in html)
+ok('S-25 「醫院服務一覽」說明卡', '醫院服務一覽' in html)
 
 # S-35 獲聘 modal：殺青結算標籤對位（舊「先入帳」標籤已改）
 ok('S-35 「殺青嗰日先結算」標籤', '殺青那日才結算' in html)
