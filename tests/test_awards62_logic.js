@@ -203,7 +203,7 @@ ok('代表作揀最高質嗰部', awards62RepWork(FILM_CER, 1989) === '大製作
 S.wrapHistory = [];
 ok('冇作品 → 代表作空字串（唔作故仔）', awards62RepWork(FILM_CER, 1989) === '');
 const hint = awards62WeakHint({ topQ: 0.2, normPrimary: 0.9, worksCount: 5, primaryTrack: 'stageVolume' }, CAT_SV);
-ok('弱瓣：代表作最弱 → 指路接主角級', /擔正/.test(hint) && /差啲咩/.test(hint));
+ok('弱瓣：代表作最弱 → 指路接主角級', /擔正/.test(hint) && /尚欠什麼/.test(hint));
 const hint2 = awards62WeakHint({ topQ: 0.9, normPrimary: 0.2, worksCount: 5, primaryTrack: 'industryCredit' }, CAT_SV);
 ok('弱瓣：主軌最弱 → 指路谷信用', /業內信用/.test(hint2));
 

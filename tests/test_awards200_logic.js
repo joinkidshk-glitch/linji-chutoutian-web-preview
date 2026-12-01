@@ -37,7 +37,7 @@ function extractConst(name){
 }
 
 /* 反證守衛：v200 嘢唔存在嗰陣乾淨 FAIL（逐項列出），唔好等 extraction 喺頂層 throw 崩潰。 */
-const NEED200 = ['今年還差 ', '入場觀禮', '你爭嘅獎項'];
+const NEED200 = ['今年還差 ', '入場觀禮', '你競逐的獎項'];
 let missing200 = NEED200.filter(s => html.indexOf(s) < 0);
 if(missing200.length){
   missing200.forEach(m=>{ fails.push('反證：' + m + ' 唔存在'); console.log('FAIL 反證：' + m + ' 唔存在（pristine main 預期，v200 未入）'); });
@@ -71,7 +71,7 @@ ok('N1：夠數嗰陣唔出 gap 句（角色閘句照出，計數唔郁）',
 const gateNom = awards62GateLineHtml({ medium: 'film',
   standing62: { tier: 'nominee', wraps: 3, wrapMin: 2, dualOk: true, gapWorks: 0, gapWin: 0, repTitle: '新春大吉' } });
 ok('N1：nominee 分支唔郁（嗰年 3 部＋憑《新春大吉》爭獎）',
-  gateNom.indexOf('入圍門檻已達標：嗰年 3 部電影作品，憑《新春大吉》爭獎。') >= 0);
+  gateNom.indexOf('入圍門檻已達標：該年 3 部電影作品，憑《新春大吉》爭獎。') >= 0);
 
 /* ---- C1：季前提示（真執行 awards62SeasonHints，stub 季度／旗標／standing） ---- */
 var START = { y: 1991 };
@@ -137,7 +137,7 @@ ok('N2：nominee 請柬 rep 行照舊「爭獎」',
   nomInvite.indexOf('你今年憑《新春大吉》爭獎。') >= 0);
 /* v192 殘留：nominee 行改標籤唔改 slate */
 ok('殘留：nominee 請柬「今晚獎項」改做「你爭嘅獎項」，slate 照列你爭嗰 2 格',
-  nomInvite.indexOf('你爭嘅獎項：最佳男主角、最佳男配角</p>') >= 0 &&
+  nomInvite.indexOf('你競逐的獎項：最佳男主角、最佳男配角</p>') >= 0 &&
   nomInvite.indexOf('今晚獎項') < 0 && nomInvite.indexOf('（觀禮）') < 0);
 ok('殘留：gallery 請柬仲係「今晚獎項」＋（觀禮）（v192 C4 唔郁）',
   galInvite.indexOf('今晚獎項：最佳男主角、最佳女主角、最佳男配角、最佳女配角（觀禮）') >= 0);

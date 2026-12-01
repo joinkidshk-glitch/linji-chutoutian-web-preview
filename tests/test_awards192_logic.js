@@ -194,9 +194,9 @@ const nomFilm = renderAwardInviteHtml(invPack(
 /* v20a200（v192 殘留已修）：nominee 行標籤由「今晚獎項」改做「你爭嘅獎項」，
    slate 照舊淨列你爭嗰 2 格，唔加女獎／觀禮標記。 */
 ok('N4：nominee 請柬唔郁（淨列你爭嗰 2 格，唔加女獎／觀禮標記）',
-  /你爭嘅獎項：最佳男主角、最佳男配角<\/p>/.test(nomFilm) && nomFilm.indexOf('（觀禮）') < 0);
+  /你競逐的獎項：最佳男主角、最佳男配角<\/p>/.test(nomFilm) && nomFilm.indexOf('（觀禮）') < 0);
 ok('N4：gallery 請柬女獎只係列名（唔寫阿偉會爭女獎）',
-  galFilm.indexOf('女主角') >= 0 && galFilm.indexOf('你爭') < 0);
+  galFilm.indexOf('女主角') >= 0 && galFilm.indexOf('你競逐') < 0);
 
 console.log(fails.length ? ('\nFAILED: ' + fails.length + ' -> ' + fails.join(' | ')) : '\nALL PASS');
 process.exit(fails.length ? 1 : 0);

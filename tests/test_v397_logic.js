@@ -46,10 +46,10 @@ function statRow(nm, val, cls){
 {
   const html = `<div class="result-notes">${statRow('演技','+6')}${statRow('台風','+1')}${statRow('現金','−$20','bad')}${statRow('壓力','+12')}${statRow('演技','+1')}${statRow('壓力','−2','bad')}<div class="result-line res-note374">電視台排練結束，阿偉記住鏡頭位置。</div></div>`;
   const out = dayResLedger397(html);
-  ok('ledger 同名合併：演技 +6＋+1 → +7；壓力 +12／−2 → +10',
-     out.indexOf('dl447-n">演技</span> <span class="dl447-v">+7</span>') >= 0 && out.indexOf('dl447-n">壓力</span> <span class="dl447-v">+10</span>') >= 0);
+  ok('ledger 同名合併：演技 +6＋+1 → +7；壓力 +12／−2 → +10（v452 色義 class＋壓力標代價）',
+     out.indexOf('dl447-n">演技</span> <span class="dl447-v dl452-gain">+7</span>') >= 0 && out.indexOf('dl447-n">壓力 · 代價</span> <span class="dl447-v dl452-cost">+10</span>') >= 0);
   ok('ledger 一行齊：現金 −$20、台風 +1',
-     out.indexOf('dl447-n">現金</span> <span class="dl447-v">−$20</span>') >= 0 && out.indexOf('dl447-n">台風</span> <span class="dl447-v">+1</span>') >= 0);
+     out.indexOf('dl447-n">現金</span> <span class="dl447-v dl452-cost">−$20</span>') >= 0 && out.indexOf('dl447-n">台風</span> <span class="dl447-v dl452-gain">+1</span>') >= 0);
   ok('ledger 用 dayres-ledger397 class（手帳記錄，每行最多三項）',
      out.indexOf('dayres-ledger447') >= 0 && out.indexOf('class="dl447"') >= 0);
   ok('ledger 刪走個別 stat 框（res-stat374 歸零）',
@@ -62,7 +62,7 @@ function statRow(nm, val, cls){
   const weird = `<div class="result-notes">${statRow('演技','+6')}<div class="result-line res-stat374"><span class="res-stat-n374">聲望</span><span class="res-stat-v374 good">大升</span></div></div>`;
   const outW = dayResLedger397(weird);
   ok('ledger 唔識 parse 嘅行原樣留返（唔靜默刪走）',
-     outW.indexOf('大升') >= 0 && outW.indexOf('dl447-n">演技</span> <span class="dl447-v">+6</span>') >= 0);
+     outW.indexOf('大升') >= 0 && outW.indexOf('dl447-n">演技</span> <span class="dl447-v dl452-gain">+6</span>') >= 0);
 }
 
 // ---- (1) venue99 碰撞夾實：clampMapLabels397（fake document） ----

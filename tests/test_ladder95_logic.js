@@ -424,7 +424,7 @@ const SPINE95_DONE = { N1:true, N2:true, N3:true, N4:true, N5:true, N6:true, N7:
   S.ending410 = { career: 'SS', title: r.title, romanceAxis: 'none', exodusAxis: 'stay',
     snapshot: r.snapshot, gaps95: r.gaps95, careerVariant: null };
   const sum = endingSummaryHtml410(S);
-  ok('總結頁：SS 稱號卡＋差邊瓣句在場', sum.includes('一線巨星') && sum.includes('回望那一格'));
+  ok('總結頁：SS 稱號卡＋差邊瓣句在場', sum.includes('一線巨星') && sum.includes('回望三年'));
   const keys = endingEveOptions410(S, resolveEnding410(S)).map(c => c.key);
   ok('前夕：SS 冇相鄰分流選項（只有 natural／quit／leave 系）', !keys.includes('to_backstage') && !keys.includes('to_support') && keys.includes('natural'));
 }

@@ -78,8 +78,8 @@ ck("主線人物高仍係 60% 基礎（--dlg108-char-h，唔設值 60%）",
 ck("主線人物腳底仍係 bottom:10%（腳伸到框後，矮咗只係頭頂低）", "bottom:10%" in seg)
 ck("全屏模式人物腳底同樣 bottom:10%",
    "#mask.story-play-on .story-play .dlg106-char{bottom:10%}" in src)
-ck("巧遇人物仍係 60% 基礎＋bottom:10%",
-   "#enc79-overlay .e79-char{position:absolute;bottom:10%;height:var(--dlg108-char-h,60%)" in src)
+ck("巧遇人物仍係 60% 基礎＋bottom:200px（v452 像素對齊紙面，鞋部完整露出）",
+   "#enc79-overlay .e79-char{position:absolute;bottom:200px;height:var(--dlg108-char-h,60%)" in src)
 ck("主線對話框定高 118px 未郁",
    ".story-play .dlg106-plate{height:118px;min-height:118px;max-height:118px;flex:1}" in src)
 

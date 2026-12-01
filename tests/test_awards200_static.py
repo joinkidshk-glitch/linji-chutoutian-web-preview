@@ -40,7 +40,7 @@ def slice_fn(name):
 
 
 # --- 反證守衛：v200 標記唔在就乾淨 FAIL，唔好逐項誤判 ---
-NEED200 = ['今年還差 ', '入場觀禮', '你爭嘅獎項']
+NEED200 = ['今年還差 ', '入場觀禮', '你競逐的獎項']
 missing200 = [s for s in NEED200 if s not in src]
 if missing200:
     for m in missing200:
@@ -68,7 +68,7 @@ chk('N1：計數繼續按 wrappedDay 曆法年計入嗰屆（跨年唔計，口�
 chk('N1：gapWorks 定義唔郁（wrapMin－wraps）',
     'gapWorks: Math.max(0, wrapMin - wraps)' in src)
 chk('N1：nominee 分支「嗰年 N 部…爭獎」唔郁',
-    '入圍門檻已達標：嗰年 " + st.wraps' in gate_fn)
+    '入圍門檻已達標：該年 " + st.wraps' in gate_fn)
 chk('N1：角色閘句「嗰年未做過主角／配角級作品」唔郁',
     '嗰年未做過主角／配角級作品，入圍唔到演員獎' in gate_fn)
 
@@ -90,7 +90,7 @@ chk('N2：海報＋同屆提名照留（改寫法唔係刪行）',
     'awd63-invite-poster' in rep_fn and '同屆提名' in rep_fn)
 
 # --- v192 殘留：nominee 行改標籤唔改 slate；gallery 唔郁 ---
-chk('殘留：nominee 行標籤改做「你爭嘅獎項」', '你爭嘅獎項：' in invite_fn)
+chk('殘留：nominee 行標籤改做「你爭嘅獎項」', '你競逐的獎項：' in invite_fn)
 chk('殘留：gallery 行仲係「今晚獎項」＋（觀禮）全 slate', '今晚獎項：' in invite_fn and '（觀禮）' in invite_fn)
 chk('殘留：非 gallery 分支唔再用「今晚獎項」做標籤',
     invite_fn.count('今晚獎項：') == 1)

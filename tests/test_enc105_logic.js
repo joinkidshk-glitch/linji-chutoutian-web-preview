@@ -64,7 +64,7 @@ const fileOf = (url)=> path.join(root, String(url).split('?')[0]);
 /* ---- (1) D-2：17 星候補（原 12 星＋v290 新 5 星） ---- */
 for(const s of STARS){
   const cands = api.enc79StandCandidates(s.id);
-  const expectStand = 'assets/story/era_stars/' + s.id + '_stand_default.png?v=20a105';
+  const expectStand = (s.id === 'lan_ruoxi') ? 'assets/story/fullbody/lan_ruoxi_base.webp?v=20a176' : 'assets/story/era_stars/' + s.id + '_stand_default.png?v=20a105'; /* v452 UI51：藍若曦第一候補直達既有 fullbody webp，唔請求不存在企立路徑 */
   ok(s.id + '（' + s.name + '）第一候補＝企立檔（逐字）', cands[0] === expectStand);
   if(STARS12.indexOf(s.id) >= 0) ok(s.id + ' 企立實檔存在', fs.existsSync(fileOf(cands[0])));
   else ok(s.id + '（v290 新星，無企立檔）第一候補係企立路徑，候補鏈照行到剪影兜底', cands[0] === expectStand && cands[cands.length - 2] === api.ENC105_STAND_SILHOUETTE);

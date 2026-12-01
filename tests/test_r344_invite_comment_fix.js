@@ -56,7 +56,7 @@ const nominee = {
 const outNominee = renderAwardInviteHtml(nominee);
 ok('Bug1: nominee 請柬唔含 /* 註解字面', !outNominee.includes('/*'));
 ok('Bug1: nominee 請柬唔含 v20a218 註解文字', !outNominee.includes('v20a218'));
-ok('Bug1: 「出席即預約」行照常出（k213 分支唔受影響）', outNominee.includes('出席即預約：典禮夜收工之後先播出。'));
+ok('Bug1: 「出席即預約」行照常出（k213 分支唔受影響）', outNominee.includes('出席即預約：典禮在當晚收工後舉行。'));
 ok('Bug1: 典禮夜行照常出', outNominee.includes('典禮夜：9月1日（星期日）'));
 
 const gallery = Object.assign({}, nominee, { tier:'gallery', tierLabel:'旁聽席' });

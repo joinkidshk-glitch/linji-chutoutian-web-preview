@@ -67,7 +67,7 @@ ok('E1 GapBand 近', awards379GapBand(0.84) === '今次只差一線。', awards3
 ok('E2 GapBand 中', awards379GapBand(0.75) === '今次差一截。', awards379GapBand(0.75));
 ok('E3 GapBand 遠', awards379GapBand(0.60) === '今次距離得獎還有一段路。', awards379GapBand(0.60));
 const hintE = awards62WeakHint({ primaryTrack: 'fame', normPrimary: 0.9, worksScore: 0.5, worksCount: 3, repIsLead65: true }, {});
-ok('E4 WeakHint 非空', typeof hintE === 'string' && hintE.indexOf('差啲咩') === 0, hintE);
+ok('E4 WeakHint 非空', typeof hintE === 'string' && hintE.indexOf('尚欠什麼') === 0, hintE);
 ok('E5 nominated 接線', html.includes('weakHint62: (scored.outcome==="nominated" && scored.parts) ? (awards62WeakHint(scored.parts, cat) + awards379GapBand(scored.score)) : ""'));
 
 console.log(fails === 0 ? 'ALL PASS' : ('FAILS: ' + fails));

@@ -66,12 +66,12 @@ ck("主線牌疊喺人物之上（.sp-stage-inner z-index:3 ＞ .dlg106-chars z-
 # ---------- 巧遇：盒疊舞台＋60%＋遮腿 ----------
 def enc_css(s):
     return all(x in s for x in [
-        "#enc79-overlay .e79-char{position:absolute;bottom:10%;height:var(--dlg108-char-h,60%)",
+        "#enc79-overlay .e79-char{position:absolute;bottom:200px;height:var(--dlg108-char-h,60%)",
         "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:5;",
         "#enc79-overlay .e79-line{margin:0 0 10px;line-height:1.55;font-size:1rem;height:4.65em;min-height:4.65em;overflow-y:auto;",
         "#enc79-overlay .e79-name{font-weight:800;color:#6d5715;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
     ])
-ck("巧遇 CSS 齊全（人物 60%＋bottom:10%＋盒 absolute 疊底 z-index:5＋對白行定 3 行＋名牌行定高）",
+ck("巧遇 CSS 齊全（人物 60%＋bottom:200px 像素對齊紙面（v452）＋盒 absolute 疊底 z-index:5＋對白行定 3 行＋名牌行定高）",
    enc_css(src))
 ck("反證：盒 z-index 改 1 後 enc_css 必須轉 False",
    not enc_css(src.replace(
