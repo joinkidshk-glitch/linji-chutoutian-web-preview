@@ -175,9 +175,9 @@ function R(save){ S = save; return resolveEnding410(S); }
   /* 注意：ID 排喺 CR 之前，窗係 credit ≤ max(60, fame×0.9)——CR 邊界 fixture 要用高過 ID 窗嘅信用先至測到 CR 本身 */
   ok('CR：fame 59／credit 70（dual 129<150）→ E2（v432）', mk(59, 70).career === 'E2');
   ok('CR：fame 60／credit 70（dual 130<150）→ E2（v432）', mk(60, 70).career === 'E2');
-  ok('CR：原 CR 路線 fame 95／credit 95 → CR（95 > 85.5，唔入 ID）', mk(95, 95).career === 'CR');
-  ok('CR：fame 110／credit 105 → CR（105 > 99，唔入 ID）', mk(110, 105).career === 'CR');
-  ok('CR：fame 111／credit 105 → CR（v432 刪 fame 上限）', mk(111, 105).career === 'CR');
+  ok('E2：原 CR 路線 fame 95／credit 95 → E2（v448 領先 0 未達 +30）', mk(95, 95).career === 'E2');
+  ok('E2：fame 110／credit 105 → E2（v448）', mk(110, 105).career === 'E2');
+  ok('E2：fame 111／credit 105 → E2（v448）', mk(111, 105).career === 'E2');
 }
 
 /* ============ (4) E4——v421 曝光型（fame≥50＋曝光≥6 宗橫跨≥3 月＋影視擔正皆 0；net 已刪） ============ */
@@ -191,7 +191,7 @@ function R(save){ S = save; return resolveEnding410(S); }
   /* v421：net 已刪——信用幾高都唔再擋 E4，曝光＋冇影視擔正就係泡沫偶像身份證據 */
   ok('E4：fame 100／credit 94＋曝光 6 宗 → E4', mk(100, 94).career === 'E4');
   ok('E4 邊界：fame 100／credit 95＋曝光 6 宗 → E4（舊 net 邊界已刪）', mk(100, 95).career === 'E4');
-  ok('E4 守門：曝光得 5 宗 → 唔入 E4（落 CR）', mk(100, 94, expo6.slice(0, 5)).career === 'CR');
+  ok('E4 守門：曝光得 5 宗 → 唔入 E4（落 E2）', mk(100, 94, expo6.slice(0, 5)).career === 'E2');
   /* 高信用偶像對照：fame 100／credit 120＋曝光 6 宗＋冇擔正 → E4（ID 窗 120 > max(60,90) 唔入 ID） */
   ok('E4 對照：高信用偶像（fame 100／credit 120）＋曝光 → E4', mk(100, 120).career === 'E4');
   /* v421：曝光態同時合 ID 聲望帶（fame 200／credit 150，對照信用 150 ≤ 180）→ 派 E4 唔派 ID
@@ -200,7 +200,7 @@ function R(save){ S = save; return resolveEnding410(S); }
   /* v421 守門：有電影擔正 → 唔入 E4（曝光型身份唔成立） */
   const rLead = R(arc(100, 120, { wrapHistory: expo6.slice(),
     careerStats95: stats95({ total: 20, byMedium: { film: 6, tv: 4, music: 2, variety: 4, ad: 4 }, leadByMedium: { film: 1 } }) }));
-  ok('E4 守門：有電影擔正＋曝光 → 唔入 E4（落 CR）', rLead.career === 'CR');
+  ok('E4 守門：有電影擔正＋曝光 → 唔入 E4（落 E2）', rLead.career === 'E2');
 }
 
 /* ============ (4b) v421 SS 兜底——具體身份先判、唔使負標籤 ============ */
@@ -213,7 +213,7 @@ function R(save){ S = save; return resolveEnding410(S); }
   /* SS 仍可達：信用主導高雙軌、冇具體身份證據 → SS */
   const rSS = R(arc(150, 220, {
     careerStats95: stats95({ total: 60, byMedium: { film: 20, tv: 18, music: 10, variety: 6, ad: 6 }, leadByMedium: { film: 1, tv: 1 }, genreIdentified: 20, genreComedy: 4, genreAction: 4 }) }));
-  ok('v421：信用主導 dual 370 冇身份證據 → SS 兜底', rSS.career === 'SS');
+  ok('v448：信用領先 +70 dual 370 → CR（具體身份先過 SS）', rSS.career === 'CR');
 }
 
 /* ============ (4c) v421 E0 浮沉收尾——安全線標記免被 ID／CR／E2 截走 ============ */
@@ -224,7 +224,7 @@ function R(save){ S = save; return resolveEnding410(S); }
   /* 有標記＋sum<140 → E0（主線強制 fame 推入 ID 窗都唔截走真浮沉） */
   ok('v421：浮沉標記＋sum 129 → E0（免 ID／CR／E2 截走）', R(arc(68, 61, drift)).career === 'E0');
   /* 有標記但 sum≥140 → 唔再係浮沉，照正常判定 */
-  ok('v421：浮沉標記＋sum 150 → CR（雙軌回升照派更好格，v432）', R(arc(80, 70, drift)).career === 'CR');
+  ok('v448：浮沉標記＋sum 150 → E2（雙軌回升照派更好格）', R(arc(80, 70, drift)).career === 'E2');
 }
 
 /* ============ (5) E3／E5 職務入口（單元） ============ */
@@ -253,18 +253,18 @@ function R(save){ S = save; return resolveEnding410(S); }
   const rNo = R(arc(100, 100, {
     careerStats95: stats95({ total: 30, byMedium: { film: 8, tv: 8, music: 6, variety: 4, ad: 4 }, genreIdentified: 10, genreComedy: 2, genreAction: 2 }),
   }));
-  ok('ID：fame 100／credit 100、無強制增量 → 唔入 ID（落 CR）', rNo.career === 'CR');
+  ok('ID：fame 100／credit 100、無強制增量 → 唔入 ID（落 E2）', rNo.career === 'E2');
   /* 同數值＋強制帳 {direct:15, fame:5}：對照信用＝round(95×0.5)=48＋(50−15)=83 ≤90 → ID */
   const rYes = R(arc(100, 100, {
     forcedCredit392: { direct: 15, fame: 5, wraps: 5, choices: 3, backfilled: false },
     careerStats95: stats95({ total: 30, byMedium: { film: 8, tv: 8, music: 6, variety: 4, ad: 4 }, genreIdentified: 10, genreComedy: 2, genreAction: 2 }),
   }));
-  ok('ID：同數值＋強制增量 15／強制 fame 5 → 對照信用 83，但實信用主導 → CR（v432 CR 先過 ID）', rYes.career === 'CR' && rYes.snapshot.forcedCredit392.counterCredit === 83);
+  ok('ID：同數值＋強制增量 15／強制 fame 5 → 對照信用 83，實信用領先 0 → E2（v448）', rYes.career === 'E2' && rYes.snapshot.forcedCredit392.counterCredit === 83);
   /* 對照組：同終局 fame、靠自選推高信用（無強制帳）→ 唔入 ID */
   const rSelf = R(arc(100, 100, {
     careerStats95: stats95({ total: 30, byMedium: { film: 8, tv: 8, music: 6, variety: 4, ad: 4 }, genreIdentified: 10, genreComedy: 2, genreAction: 2 }),
   }));
-  ok('ID 對照組：自選推高信用、無強制增量 → 唔入 ID', rSelf.career === 'CR');
+  ok('ID 對照組：自選推高信用、無強制增量 → 唔入 ID（落 E2）', rSelf.career === 'E2');
 }
 
 /* ============ (7) E0——低名望＋低投入 ============ */

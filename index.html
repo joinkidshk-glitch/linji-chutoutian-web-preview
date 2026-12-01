@@ -15493,7 +15493,7 @@ const ENDING95_T = {
   genreMinSample: 6,                                           /* 片種佔比最低可辨識樣本，防 1/1 刷格 */
   e4ExposureMin: 6, e4ExposureMonths: 3,                       /* E4 自選宣傳／偶像曝光下限（v20a393）：≥6 宗＋橫跨 ≥3 個月 */
   idFame: 60, idCreditLo: 30, idCreditHi: 60, idNegMax: 2,     /* ID 人氣偶像：紅而未沉（同 E4 信用 <30 分家；v20a373 上限 54→60；v20a378 上限改跟聲望掛鈎 max(60, fame×0.9)——自然信用 fame 80–110 時 70–95，固定窗要刻意壓信用先入到） */
-  crCredit: 55, crFameLo: 35, crDualMin: 150,                  /* CR 實力派演員（v432：刪 fame 上限 110——真玩自然 fame 190+，上限同自然增長矛盾；改信用主導帶 credit≥fame−10＋雙軌≥150，SS 門檻 300 以下嘅實力中段） */
+  crCredit: 55, crFameLo: 35, crDualMin: 150, crLeadMin: 30,    /* CR 實力派演員（v448：信用明顯領先 credit−fame≥+30＋雙軌≥150，排 SS 之前——v432 覆驗證 SS 排先令 CR 實際封頂 300、高雙軌實力派被 SS 截走；領先未達 +30 嘅高分局照落 SS） */
   e3StrongDuties: 4, e3StrongKinds: 2, e3StrongProductions: 3, /* E3 強幕後門檻（v432：職務≥4 宗＋≥2 種＋≥3 製作，排專長格之前判定） */
   e3BossFavor: 5                                               /* E3 製片老闆變體：人情總量（已清＋持有）門檻 */
 };
@@ -16145,6 +16145,7 @@ function end95BuildGaps(ctx){
    E1→E3強幕後→FK→TK→SK→GH→CK→AK→E3→E5→E4→SS→CR→E2→ID→E0；
    E3 強幕後（職務≥4＋≥2 種＋≥3 製作）排專長格之前；CR 刪 fame 上限改信用主導＋雙軌≥150；
    E2 加信用主導守門；ID 移到 SS／CR／E2 之後做聲望型兜底；1991 評核地板 100→120（E7 拉近）；
+   v448：CR 改信用明顯領先（credit−fame≥+30）並排 SS 之前；E2 加雙軌<300 對齊中段帶；ID 不變。
    ID／E2 加入 1992 兜底 floor 豁免（明確身份格）。
    E6 只認 opts.quit（"job"｜"leave"）主動入口，旗本身唔會令純函數自己入 E6。
    opts.exodus 可由前夕抉擇覆寫去留軸（"leave"）。回傳 {career, careerVariant, romance, exodus, title, reasons, snapshot}。 */
@@ -16254,19 +16255,19 @@ function resolveEnding410(st, opts){
     career = "E4";
     variant = (favor.creditsHeld>=T.e4RescueCredits) ? "rescued" : "sunk";
     reasons.push("E4：聲望 "+fame+"≥"+T.e4Fame+"、自選曝光 "+expo392.count+" 宗橫跨 "+expo392.months+" 個月、電影擔正 0／電視擔正 0（靠曝光紅起、未有影視擔正）；債權持有 "+favor.creditsHeld+" → "+(variant==="rescued"?"沉唔死版":"真沉版"));
+  } else if(credit>=T95.crCredit && fame>=T95.crFameLo && credit-fame>=T95.crLeadMin && sum>=T95.crDualMin && !lowAct392 && !driftFinal421){
+    /* v448 CR：信用明顯領先（credit−fame≥+30）＋雙軌≥150，排 SS 之前——實力派靠業內口碑
+       明顯行先過聲望，係具體身份，合「有具體身份先過 SS」；v432 覆驗 CR 指向局 +68 曾被
+       SS 封頂截走，領先太薄（+18）嘅高分局照落 SS，一線巨星屬合理落格。 */
+    career = "CR"; reasons.push("CR 實力派演員：信用 "+credit+"≥"+T95.crCredit+"、聲望 "+fame+"≥"+T95.crFameLo+"、信用領先聲望 "+(credit-fame)+"≥"+T95.crLeadMin+"、雙軌 "+sum+"≥"+T95.crDualMin);
   } else if(sum>=T95.ssDual && fame>=T95.ssFame && credit>=T95.ssCredit && neg<=T95.ssNegMax){
-    /* v421 SS 兜底＋v432 次序：SS 排 CR／E2／ID 之前——雙軌≥300 係一線巨星嘅成績，
-       派 SS 先合「派最好」；CR／E2 係雙軌 300 以下（或聲望未到 60／負標籤多）嘅實力身份，
-       ID 係聲望主導嘅人氣身份，排最後做聲望型兜底。真玩 CR／SS／E2 指向局雙軌 498–581
-       原被 ID 截走，現照成績落 SS。 */
+    /* v421 SS 兜底＋v448 次序：SS 排 CR 之後、E2／ID 之前——雙軌≥300 係一線巨星嘅成績，
+       信用未明顯領先（<+30）嘅高分局照成績落 SS；ID 係聲望主導嘅人氣身份，排最後做兜底。 */
     career = "SS"; reasons.push("SS 一線巨星：雙軌 "+sum+"≥"+T95.ssDual+"、聲望 "+fame+"≥"+T95.ssFame+"、信用 "+credit+"≥"+T95.ssCredit+"、負標籤 "+neg+"≤"+T95.ssNegMax+"（未齊 E1 質性閘：獎 "+(awards95.hasWin?"有":"冇")+"／擔正組合 電影 "+(e1Lead422.film||0)+"・電視 "+(e1Lead422.tv||0)+"・唱片 "+(e1Lead422.music||0)+"・綜藝主持 "+(e1Lead422.variety||0)+"・廣告 "+(e1Lead422.ad||0)+"／主線脊骨 "+(spine95.done?"已走完":"尚欠 "+spine95.missing.join("、"))+"）");
-  } else if(credit>=T95.crCredit && fame>=T95.crFameLo && credit>=fame-10 && sum>=T95.crDualMin && !lowAct392 && !driftFinal421){
-    /* v432 CR：信用主導（credit≥fame−10）＋雙軌≥150——實力派靠業內口碑企穩，唔靠聲望紅；
-       刪 fame 上限後自然打法入得到，唔使刻意壓聲望。 */
-    career = "CR"; reasons.push("CR 實力派演員：信用 "+credit+"≥"+T95.crCredit+"、聲望 "+fame+"≥"+T95.crFameLo+"、信用主導（信用≥聲望−10）、雙軌 "+sum+"≥"+T95.crDualMin);
-  } else if(credit>=T.e2Credit && fame>=T.e2Fame && credit>=fame-10 && !lowAct392 && !driftFinal421){
-    /* v432 E2：加信用主導守門——甘草王係信用企穩嘅配角老將；聲望主導嘅中段玩家改落 ID，身份唔混。 */
-    career = "E2"; reasons.push("E2：信用 "+credit+"≥"+T.e2Credit+"、聲望 "+fame+"≥"+T.e2Fame+"、信用主導（信用≥聲望−10）");
+  } else if(credit>=T.e2Credit && fame>=T.e2Fame && credit>=fame-10 && sum<T95.ssDual && !lowAct392 && !driftFinal421){
+    /* v448 E2：信用主導守門＋雙軌<300——甘草王係 SS 線以下、信用企穩嘅配角老將；
+       雙軌過 300 又未達 CR 領先門檻嘅中段玩家落 SS／ID，身份唔混。 */
+    career = "E2"; reasons.push("E2：信用 "+credit+"≥"+T.e2Credit+"、聲望 "+fame+"≥"+T.e2Fame+"、信用主導（信用≥聲望−10）、雙軌 "+sum+"<"+T95.ssDual);
   } else if(fame>=T95.idFame && credit>=T95.idCreditLo && idCredit392<=Math.max(T95.idCreditHi, fame*0.9) && neg<=T95.idNegMax && !driftFinal421){
     /* v432 ID 移到 SS／CR／E2 之後：ID 係聲望主導、未沉未升嘅人氣身份，
        有實力身份（SS／CR／E2）先派，ID 只接聲望型中段，唔再截走高分局。 */
