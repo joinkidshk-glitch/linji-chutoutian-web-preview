@@ -20,7 +20,7 @@ ip = seg('function intel381PickGig(){', 'function intel381Buy(def){')
 ok('情報站查 req', 'v422Auditionable(g)' in ip)
 ok('情報站擴低級別', 'ti>=0&&ti<=hi' in ip)
 ok('情報站無空缺不收費文案', '現時未有符合你現時條件的補位空缺，情報費不收' in html)
-ok('茶餐廳開閘線索', '達 25 後可購買獨家補位試鏡消息' in html)
+ok('茶餐廳開閘線索', '達 25 後可購買\\n獨家補位試鏡消息。' in html)
 
 tp = seg('function tape383PickGig(type){', 'function tape383FmtDay')
 ok('試鏡帶查 req', 'v422Auditionable(g)' in tp)
