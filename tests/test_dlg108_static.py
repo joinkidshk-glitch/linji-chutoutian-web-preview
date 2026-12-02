@@ -48,11 +48,11 @@ i = src.find(".story-play .dlg106-char{")
 seg = src[i:i + 320] if i >= 0 else ""
 ck("主線人物高 60%（--dlg108-char-h，唔設值 60%）",
    "height:var(--dlg108-char-h,60%)" in seg)
-ck("主線人物腳底 bottom:-16%（v454 用戶拍板：紙面自然遮住鞋部）", "bottom:-16%" in seg)
+ck("主線人物切位錨定紙頂（v461：--dlg461-anchor 減 45% 人物高，可見 55%；鞋部自然被紙面遮住）", "bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))" in seg)
 ck("反證：人物高改回 50% 後 60% 斷言必須 FAIL",
    "height:var(--dlg108-char-h,60%)" not in seg.replace("height:var(--dlg108-char-h,60%)", "height:50%"))
-ck("全屏模式人物腳底同樣 bottom:-16%",
-   "#mask.story-play-on .story-play .dlg106-char{bottom:-16%}" in src)
+ck("全屏模式人物切位同樣錨定紙頂",
+   "#mask.story-play-on .story-play .dlg106-char{bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))}" in src)
 ck("主線對話框定高 118px（height＋min＋max 三齊）",
    ".story-play .dlg106-plate{height:118px;min-height:118px;max-height:118px;flex:1}" in src)
 ck("旁白板同樣入 dlg106-plate（定高適用旁白）",
@@ -66,17 +66,17 @@ ck("主線牌疊喺人物之上（.sp-stage-inner z-index:3 ＞ .dlg106-chars z-
 # ---------- 巧遇：盒疊舞台＋60%＋遮腿 ----------
 def enc_css(s):
     return all(x in s for x in [
-        "#enc79-overlay .e79-char{position:absolute;bottom:-28%;height:var(--dlg108-char-h,60%)",
-        "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:5;",
+        "#enc79-overlay .e79-char{position:absolute;bottom:calc(-0.45 * var(--dlg108-char-h,60%));height:var(--dlg108-char-h,60%)",
+        "#enc79-overlay .e79-box{position:relative;flex:0 0 auto;z-index:5;",
         "#enc79-overlay .e79-line{margin:0 0 10px;line-height:1.55;font-size:1rem;height:4.65em;min-height:4.65em;overflow-y:auto;",
         "#enc79-overlay .e79-name{font-weight:800;color:#6d5715;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
     ])
-ck("巧遇 CSS 齊全（人物 60%＋bottom:-28% 鞋部自然被紙面遮住（v454 用戶拍板）＋盒 absolute 疊底 z-index:5＋對白行定 3 行＋名牌行定高）",
+ck("巧遇 CSS 齊全（人物 60%＋切位錨定盒頂可見 55%（v461）＋盒 flex 流程位 z-index:5＋對白行定 3 行＋名牌行定高）",
    enc_css(src))
 ck("反證：盒 z-index 改 1 後 enc_css 必須轉 False",
    not enc_css(src.replace(
-       "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:5;",
-       "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:1;")))
+       "#enc79-overlay .e79-box{position:relative;flex:0 0 auto;z-index:5;",
+       "#enc79-overlay .e79-box{position:relative;flex:0 0 auto;z-index:1;")))
 # 合併更新（統籌）：D-5 將巧遇盒改做米紙框（同主線牌統一），DLG108 幾何不變。
 # 舊深色盒／金字斷言喺合併後代碼下必然 FAIL——已實證；新斷言喺合併前 dlg 分支代碼下 FAIL，屬反證。
 ck("巧遇盒底色不透明（D-5 米紙漸變三色皆實色 hex）",

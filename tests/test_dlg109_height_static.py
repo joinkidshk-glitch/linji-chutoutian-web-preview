@@ -75,11 +75,11 @@ i = src.find(".story-play .dlg106-char{")
 seg = src[i:i + 320] if i >= 0 else ""
 ck("主線人物高仍係 60% 基礎（--dlg108-char-h，唔設值 60%）",
    "height:var(--dlg108-char-h,60%)" in seg)
-ck("主線人物腳底 bottom:-16%（v454 用戶拍板：紙面自然遮住鞋部，半身裁切）", "bottom:-16%" in seg)
-ck("全屏模式人物腳底同樣 bottom:-16%",
-   "#mask.story-play-on .story-play .dlg106-char{bottom:-16%}" in src)
-ck("巧遇人物仍係 60% 基礎＋bottom:-28%（v454 回退地面接合抬高，鞋部自然被紙面遮住）",
-   "#enc79-overlay .e79-char{position:absolute;bottom:-28%;height:var(--dlg108-char-h,60%)" in src)
+ck("主線人物切位錨定紙頂（v461：可見 55%，鞋部自然被紙面遮住）", "bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))" in seg)
+ck("全屏模式人物切位同樣錨定紙頂",
+   "#mask.story-play-on .story-play .dlg106-char{bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))}" in src)
+ck("巧遇人物仍係 60% 基礎＋切位錨定盒頂（v461：可見 55%，鞋部自然被紙面遮住）",
+   "#enc79-overlay .e79-char{position:absolute;bottom:calc(-0.45 * var(--dlg108-char-h,60%));height:var(--dlg108-char-h,60%)" in src)
 ck("主線對話框定高 118px 未郁",
    ".story-play .dlg106-plate{height:118px;min-height:118px;max-height:118px;flex:1}" in src)
 

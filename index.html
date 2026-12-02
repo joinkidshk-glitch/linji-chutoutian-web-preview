@@ -1913,7 +1913,7 @@ button.g, .start button.g{
    渲染嘅純文字行，落喺 sticky #modal-btns 底，長期可見、唔可撳；故事播放嗰陣掣欄係深色，
    用淺金字。 */
 .dayend-next202{margin:10px 0 2px;padding-top:8px;border-top:1px dashed #cbb98d;font-size:.85rem;font-weight:700;color:#6b4e2e;line-height:1.4}
-.modal-note202{flex:1 1 100%;text-align:center;font-size:.78rem;line-height:1.4;color:#7a6248;padding:2px 4px}
+.modal-note202{flex:1 1 100%;text-align:center;font-size:.78rem;line-height:1.4;color:#7a6248;padding:2px 4px;word-break:keep-all;line-break:strict} /* v461 UI60：說明小字詞組唔拆行（GPT 反覆點名拆字） */
 #mask.story-play-on .modal-note202{color:rgba(255,232,170,.75)}
 /* v17x: sticky 保留首屏，但唔食垂直 pan（padding／gradient pointer-events:none） */
 #modal-inner .gig-actions{
@@ -5710,7 +5710,7 @@ body.day-res-open .day-row{
    翻轉 class、固定高對話框同電話名牌色。作用域限 .dlg106-on 舞台，
    舊 bust 路徑（冇 fullbody 嘅 speaker）版面零影響。 */
 .story-play .dlg106-chars{position:absolute;inset:0;z-index:2;pointer-events:none}
-.story-play .dlg106-char{position:absolute;bottom:-16%;height:var(--dlg108-char-h,60%);max-width:48%;width:auto; /* v454 UI53：用戶拍板對話不露出鞋部，紙面自然遮住鞋部（半身裁切），不抬高人物 */
+.story-play .dlg106-char{position:absolute;bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%));height:var(--dlg108-char-h,60%);max-width:48%;width:auto; /* v461 UI60：切位錨定紙面頂邊（--dlg461-anchor 由 dlg108FitApply 實量紙頂距舞台底），可見固定渲染高 55%（頭＋肩＋軀幹，切位落腰至大腿）；鞋部遮住屬用戶拍板，唔追露鞋 */
 #mask.story-play-on .story-play .dlg106-char{ height:calc(var(--dlg108-char-h,60%) - 3%); } /* v447 UI48：立繪略收高，裙襬唔再俾紙卡頂遮住 */
   object-fit:contain;object-position:bottom center;transition:filter 250ms ease}
 .story-play .dlg106-char.dlg106-left{left:6px}
@@ -5722,7 +5722,7 @@ body.day-res-open .day-row{
    （fit 只 query .dlg106-char；光暈高跟 --dlg108-char-h var，影身高比 1.00 所以同高）。
    「影」黑卡（.dlg119-sil）沿用舊版 sp-bust-sil 配色（深啡漸變＋虛線金邊＋淡金「影」字），
    只係改做 dlg106-char 幾何（企立位），由 __dlg106Err 喺影圖 404 走盡嗰陣換入。 */
-.story-play .dlg119-halo{position:absolute;bottom:-16%;height:var(--dlg108-char-h,60%);max-width:48%;width:auto;
+.story-play .dlg119-halo{position:absolute;bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%));height:var(--dlg108-char-h,60%);max-width:48%;width:auto; /* v461 UI60：跟人物同一紙頂錨定 */
   object-fit:contain;object-position:bottom center;pointer-events:none}
 .story-play .dlg119-halo.dlg106-left{left:6px}
 .story-play .dlg119-halo.dlg106-right{right:6px}
@@ -5735,7 +5735,7 @@ body.day-res-open .day-row{
 .story-play .dlg106-plate{height:118px;min-height:118px;max-height:118px;flex:1}
 .story-play .sp-speaker.dlg106-phone-name{color:#33566e}
 .story-play .dlg106-plate.dlg106-plate-phone{border-color:rgba(80,120,150,.55);border-style:dashed}
-#mask.story-play-on .story-play .dlg106-char{bottom:-16%}
+#mask.story-play-on .story-play .dlg106-char{bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))} /* v461 UI60：紙頂錨定（見上） */
 /* === v20a106 DLG106 完 === */
 /* === v20a108 DLG108 對話舞台微調（遮腿＋60%＋自動收細＋對話框定高＋下一句文字鏈） ===
    (1) 對話框遮腿（VN 標準做法，取代地面錨線——錨線方案已撤銷，呢度唔留錨線 code）：
@@ -5950,11 +5950,11 @@ body.day-res-open .day-row{
 #mask.wf4-stage-on #modal-inner .story-play .sp-stage{ min-height:min(480px,52dvh); }
 /* N16：巧遇第三方講者（副導／導演／場務／伙記）中間影格——平時隱藏，第三方句先出；
    企中間、矮一截（52% vs 60%）、z-index 低過兩位主角，讀做企後少少嘅第三者。 */
-#enc79-overlay .e79-char3{ position:absolute; left:50%; bottom:-28%; height:52%; max-width:40%;
+#enc79-overlay .e79-char3{ position:absolute; left:50%; bottom:-23.4%; height:52%; max-width:40%; /* v461 UI60：同雙人同一錨定（可見 55%＝-0.45×52%），切位相對盒頂 */
   object-fit:contain; object-position:bottom center; transform:translateX(-50%); z-index:2;
   filter:brightness(var(--speaker-brightness,1)) drop-shadow(0 1px 3px rgba(30,22,14,.42)); display:none; } /* v424 UI26 */
 #enc79-overlay .e79-char3.on{ display:block; }
-#enc79-overlay .e79-char3-halo{ position:absolute; left:50%; bottom:-28%; height:52%; max-width:40%;
+#enc79-overlay .e79-char3-halo{ position:absolute; left:50%; bottom:-23.4%; height:52%; max-width:40%; /* v461 UI60：跟 char3 同一錨定 */
   object-fit:contain; object-position:bottom center; transform:translateX(-50%); z-index:1; display:none; }
 #enc79-overlay .e79-char3-halo.on{ display:block; }
 
@@ -6597,8 +6597,8 @@ body.day-res-open .day-row{
   /* v424 UI26：JS 只寫 --speaker-brightness，CSS 合成 brightness＋短影（唔再俾 inline filter 蓋走陰影） */
   filter:brightness(var(--speaker-brightness,1)) drop-shadow(0 1px 3px rgba(30,22,14,.42));
 }
-/* v420：立繪腳底上移 28px，鞋身完全藏喺對話紙框後（框底距舞台底固定 79px，舊 bottom:10% 喺短屏令鞋尖伸出框底、似企喺枱面） */
-.story-play .dlg106-char, .story-play .dlg119-halo{ margin-bottom:28px; }
+/* v461 UI60：切位改紙頂錨定後腳底自然沉入紙後／舞台底裁切，v420 嘅 28px 上移唔再需要（會令切位偏離錨定比例） */
+.story-play .dlg106-char, .story-play .dlg119-halo{ margin-bottom:0; }
 .story-play .dlg106-char.char-in362{ animation:charFade362 .2s ease-out; }
 /* 抉擇紙（選項掣做通告紙） */
 #mask.story-play-on .sp-choices-layout #modal-btns button,
@@ -8694,7 +8694,7 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app:has(#v-map.view.on) .toast{ top:98px !important; bottom:auto !important; }
 #app #loc-sheet.sheet.locpanel118::before{ height:300px; background:linear-gradient(rgba(20,14,8,.82),rgba(20,14,8,.55) 58%,transparent); }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act > div.act-txt118{ justify-content:flex-start !important; }
-#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ margin-top:auto !important; color:#5a3d1e !important; border-color:rgba(90,61,30,.65) !important; background:rgba(255,248,232,.85); }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ margin-top:auto !important; color:#5a3d1e !important; border:none !important; background:transparent !important; padding:0 !important; } /* v461 UI60：成本籤去框去底，讀成卡底標示唔似獨立掣（GPT v460 點名） */
 /* v450 UI50：結局主掣去雙描邊；標題紙籤加紙紋膠紙、讀檔邊框降金 */
 #mask:has(.ending375-sheet) #modal-btns button.p{ border:1px solid #7c241a !important; box-shadow:0 2px 0 rgba(60,20,10,.35) !important; outline:none !important; }
 .ending375-sheet .keep450, .ending375-sheet .keep452{ white-space:nowrap; } .ending375-sheet p{ line-break:strict; text-wrap:pretty; }
@@ -8780,7 +8780,8 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #loc-sheet .locpanel118-tag{ white-space:normal !important; text-align:center; line-height:1.3; max-width:172px; }
 #loc-sheet .loc-owner-k457{ display:block; font-size:10px; font-weight:700; letter-spacing:.18em; color:#d8c49a; margin-bottom:1px; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-paid457{ border-color:#a67c2e !important; box-shadow:inset 0 0 0 1px rgba(166,124,46,.35), 0 1px 3px rgba(60,40,20,.16) !important; }
-#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-paid457 .cost{ background:#f3dfae !important; border-color:#a67c2e !important; color:#5a3c10 !important; font-weight:800 !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-paid457 .cost{ background:transparent !important; border:none !important; color:#7a5510 !important; font-weight:800 !important; } /* v461 UI60：付費金額去金框，改「收費」標示字，一眼讀成整卡收費 */
+/* v461 UI60：「收費」字由費用欄正規化統一加（cost105），唔再靠 ::before 避免重複 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-lookup457{ background:rgba(255,252,244,.6) !important; border-style:dashed !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-lookup457 .n{ color:#5a4328 !important; }
 .nowrap457{ white-space:nowrap; } .keep458{ white-space:nowrap; } .hosp458-line{ display:block; } /* v458 UI57：語意詞組不拆行；醫院效果分行 */
@@ -8796,8 +8797,9 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act-go460 span{ display:block; font-weight:400; font-size:12px; color:#6b5636; margin-top:2px; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460, #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460{ position:relative; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460 .cost, #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460 .cost{ position:absolute; right:12px; bottom:10px; margin-top:0 !important; border:none !important; background:transparent !important; font-size:13px !important; font-weight:800 !important; color:#5a3c10 !important; padding:0 !important; }
-#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460.act-paid457 .cost{ background:#f3dfae !important; border:1px solid #a67c2e !important; border-radius:3px; padding:1px 7px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460.act-paid457 .cost{ background:transparent !important; border:none !important; padding:0 !important; } /* v461 UI60：醫院 $50 去金章框，保留收費標示字 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-hosp460:active, #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460:active{ filter:brightness(.96); }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-commit460 .act-go460 span{ padding-right:60px; } /* v461 UI60：副行留位俾右下成本字，唔重疊 */
 #mask.day-res .act-fx102 video, #mask.day-res .dayres-still374 img{ filter:saturate(.58) sepia(.06) brightness(.98) !important; object-position:center 32% !important; } /* v458 UI57：訓練圖地墊再降存在感，人物輪廓保留 */
 #mask.day-res .dayres-newcourse457{ font-weight:800; color:#7a4a12; }
 #mask.day-res .dayres-cost457{ display:inline-block; margin-left:4px; padding:0 5px; border-radius:3px; background:#f3d9d2; color:#8a332d; font-size:.78em; font-weight:800; vertical-align:1px; }
@@ -13265,6 +13267,18 @@ function dlg108FitApply(stage){
   try{
     if(!stage) return false;
     var isEnc = stage.classList.contains('e79-stage');
+    /* v461 UI60：主線切位錨定紙面頂邊——實量紙頂距舞台底落 --dlg461-anchor，
+       CSS bottom 用佢減 45% 人物高，令可見固定 55%（紙高隨文長變都唔走樣）。
+       巧遇唔使（盒係 flex 流程位，舞台底即盒頂，CSS calc 已錨定）。 */
+    if(!isEnc){
+      try{
+        var plate461 = stage.querySelector('.dlg106-plate');
+        if(plate461){
+          var sr461 = stage.getBoundingClientRect(), pr461 = plate461.getBoundingClientRect();
+          if(sr461.height>0 && pr461.height>0) stage.style.setProperty('--dlg461-anchor', Math.round(sr461.bottom - pr461.top) + 'px');
+        }
+      }catch(_e461){}
+    }
     var imgs = stage.querySelectorAll(isEnc ? '.e79-char' : '.dlg106-char');
     if(!imgs || imgs.length < 1) return false;
     /* v20a109 DLG109：每張圖嘅角色 id——主線 data-dlg-id，巧遇 _sid106（paintChar106 落）；搵唔到（舊圖後備／剪影）→ 1.00。 */
@@ -13321,6 +13335,16 @@ try{
   };
   window.DLG108 = { fitPct:dlg108FitPct, fitApply:dlg108FitApply,
     aweiRefAr:DLG199_AWEI_REF_AR, isAweiId:dlg199IsAweiId, fitAr:dlg199FitAr, pctCap:dlg199PctCap };
+  /* v461 UI60：視口尺寸變（轉向／瀏覽器工具列收放）嗰陣重算 fit＋紙頂錨定，
+     唔好留舊尺寸嘅錨點令切位走樣。 */
+  var _rs461 = 0;
+  window.addEventListener('resize', function(){
+    if(_rs461) return;
+    _rs461 = requestAnimationFrame(function(){
+      _rs461 = 0;
+      try{ document.querySelectorAll('.sp-stage, .e79-stage').forEach(function(st461){ dlg108FitApply(st461); }); }catch(_e461r){}
+    });
+  });
 }catch(_e){}
 /* ===== DLG108 模組完 ===== */
 /* ===== v20a109 DLG109 per-character 身高比（對話舞台）=====
@@ -25727,7 +25751,7 @@ function confirmWeekAccel(thenGo){
   try{ const _m218 = document.getElementById("mask"); if(_m218) _m218.classList.remove("day-res"); }catch(_e){}
   const lis = days.map(d=>`<li>週${d.name} · ${d.planName}</li>`).join("");
   modal(`<h3>確認加速本週</h3>
-    <p>會先執行今日安排，再逐日執行並結算下列日子的已排行程（期間跳過地圖自由操作）。殺青／試鏡仍會停下。</p>
+    <p>先執行今日安排，再逐日結算下列日子的行程（期間跳過地圖操作）。遇殺青或試鏡會停下。</p>
     <ul style="margin:6px 0 0;padding-left:1.2em">${lis}</ul>`,[
     {label:"返回日結", role:"g"},
     {label:"開始加速", role:"d", on:()=>{
@@ -25910,7 +25934,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label:`先執行今日行程，再逐日執行並結算其後 ${rem} 日的已排行程；期間跳過地圖自由操作，遇上殺青或試鏡會停下。`, role:"note"}); /* v460 UI59：寫明其後日子逐日執行已排行程，唔係略過 */
+      btns.push({label:`先執行今日，再逐日結算其後 ${rem} 日行程；期間跳過地圖操作，遇殺青或試鏡停下。`, role:"note"}); /* v461 UI60：縮短說明方便掃讀，唔再長句拆字（GPT v460 點名「已排行程」跨行） */
     }
   }catch(_e){}
   return btns;
@@ -34164,7 +34188,7 @@ const MOCK_ASK = {
     /* v20a389 UI389（共識項）：act_ho_tvb_rules（請教何生入廠守則）與茶餐廳
        act_cha_tvb_rules 同一段 intelText，兩地重複——刪事務所一份，情報只留茶餐廳。 */
     { id:"act_ho_choi_news", title:"詢問采兒近況", hint:"向何生打聽采兒最新動向", cost:"免費", toast:"何生透露采兒正籌備新戲。", source:"何生事務所", intelText:"采兒最近頻密接拍賀歲片，更想物色新臨記做替身。" },
-    { id:"act_ho_repay", title:"還人情 / 送禮", hint:"以現金或庫存禮物償還一筆人情債。", choiceHint:"以現金或庫存禮物償還一筆人情債。", cost:"禮物／現金", toast:"何生收低，話「大家自己人」。", resultHint:"何生心情好咗，提咗句年尾有筍盤。", source:"何生事務所", repay:true },
+    { id:"act_ho_repay", title:"還人情 / 送禮", hint:"以現金或禮物償還人情債。", choiceHint:"以現金或禮物償還人情債。", cost:"禮物／現金", toast:"何生收低，話「大家自己人」。", resultHint:"何生心情好咗，提咗句年尾有筍盤。", source:"何生事務所", repay:true },
     { id:"act_ho_rumor", title:"聽風聲", hint:"每日一則紅星動向或開鏡消息。", cost:"無", toast:"何生壓低聲講咗一單真風聲。", source:"何生事務所" }, /* v457 UI56：短句唔再句號孤行 */
     /* v20a383 TAPE383：自費試鏡帶（1991 年起每季一次；moneyCost 由 mockAskDefs 按季定價 $1,200–1,800，專屬流程 tape383OpenPicker） */
     { id:"act_ho_tape383", title:"自費拍攝試鏡帶", hint:"每季一次（1991 年起）。付款前列明通告與資格；試鏡按一般規則，不保證入選。", choiceHint:"每季一次，付款前列明資格。", cost:"試鏡帶費", toast:"", source:"何生事務所" }, /* v457 UI56：短句唔拆「資格」 */
@@ -34201,8 +34225,8 @@ function mockAskDefs(locId){
       const listened460 = !!(S.flags && S.flags.enc79AgencyWindDay === (S.dayIndex|0));
       out = out.map(d=> d.id==="act_ho_rumor"
         ? Object.assign({}, d, {
-            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>",
-            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。" : "即時聽取今日消息；何生信任 +3–5。") })
+            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>" + "<span class=\"ho460-line\">引薦由何生另行派發</span>",
+            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。引薦由何生另行派發。" : "即時聽取今日消息；何生信任 +3–5。引薦由何生另行派發。") }) /* v461 UI60：寫明聽風聲唔觸發引薦（GPT v460 點名） */
         : d);
     }
     if(locId==="agency_ho" && typeof tape383State==="function"){
@@ -47081,13 +47105,13 @@ function enc79EnsureCss(){
          （選項掣還原舊全寬深色掣）。
          v20a197 B1：「下一句」改全寬深色掣，同主線 #modal-btns 同一粒（370×44、同一位
          同一樣，置中；文字鏈設計作廢）。選項掣同樣 370px 置中。 */
-      "#enc79-overlay .e79-char{position:absolute;bottom:-28%;height:var(--dlg108-char-h,60%);max-width:48%;object-fit:contain;object-position:bottom center;transition:filter 250ms ease;filter:brightness(var(--speaker-brightness,1)) drop-shadow(0 1px 3px rgba(30,22,14,.42));}", /* v454 UI53：用戶拍板對話不露出鞋部——回退 v453 地面接合抬高，紙面自然遮住鞋部（半身裁切），人物不浮空 */
+      "#enc79-overlay .e79-char{position:absolute;bottom:calc(-0.45 * var(--dlg108-char-h,60%));height:var(--dlg108-char-h,60%);max-width:48%;object-fit:contain;object-position:bottom center;transition:filter 250ms ease;filter:brightness(var(--speaker-brightness,1)) drop-shadow(0 1px 3px rgba(30,22,14,.42));}", /* v461 UI60：切位錨定對話盒頂（舞台底＝盒頂，盒改 flex 流程位）——可見固定渲染高 55%（頭＋肩＋軀幹，切位落腰至大腿），唔再用舞台底百分比硬推；鞋部遮住屬用戶拍板，唔追露鞋 */
       "#enc79-overlay .e79-char-l{left:2%;}",
       "#enc79-overlay .e79-char-r{right:2%;}",
       "#enc79-overlay .e79-char.flip{transform:scaleX(-1);}",
       /* v20a108 合併：DLG108 幾何（absolute 疊人物＋固定行高）＋D-5 米紙框配色 */
       "#enc79-overlay .e79-name.phone{color:#2f6fed;}",
-      "#enc79-overlay .e79-box{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(168deg,#f8f0dd 0%,#f2e6cc 58%,#ebdfc1 100%);border-top:2px solid #92702c;padding:12px 14px calc(9px + env(safe-area-inset-bottom));color:#2a2118;}",
+      "#enc79-overlay .e79-box{position:relative;flex:0 0 auto;z-index:5;background:linear-gradient(168deg,#f8f0dd 0%,#f2e6cc 58%,#ebdfc1 100%);border-top:2px solid #92702c;padding:12px 14px calc(9px + env(safe-area-inset-bottom));color:#2a2118;}", /* v461 UI60：盒改 flex 流程位（唔再 absolute 疊舞台底）——舞台高自動扣盒高，人物切位相對盒頂錨定，盒高隨狀態變（對白／選項）切位唔走樣 */
       "#enc79-overlay .e79-name{font-weight:800;color:#6d5715;margin:0 0 4px;font-size:.95rem;line-height:1.5;min-height:1.5em;}",
       "#enc79-overlay .e79-line{margin:0 0 10px;line-height:1.55;font-size:1rem;height:4.65em;min-height:4.65em;overflow-y:auto;white-space:pre-wrap;}",
       "#enc79-overlay .e79-row{display:flex;gap:8px;flex-wrap:wrap;}",
@@ -49814,7 +49838,7 @@ function openLoc(id, opts){
       const dayM = cost105.match(/(\+\s?1\s?日|耗時\s?1\s?日|用去\s?1\s?日|耗一日)/); /* v440 UI41：耗時字串同屬日數成本，唔再跌入 flavor 變「不耗日」自相矛盾 */
       const known105 = ["免費","無","不耗日","已聽過","今日已滿","未開放","—","-","沽清","買下","禮物／現金","幫手","庫存空","今日已送","生效中","1991 年開放","本季已用"]; /* v459 UI58：醫院生效中紙章、試鏡帶停用狀態字原樣保留 */
       if(moneyM){
-        cost105 = moneyM[0].replace(/\s/g,"");
+        cost105 = "收費 " + moneyM[0].replace(/\s/g,""); /* v461 UI60：金額費用一律標「收費」，讀成整卡收費而非掣 */
         if(dayM && hint105.indexOf("+1日")<0) hint105 = (hint105?hint105+" · ":"") + "要用一日";
       } else if(dayM){
         cost105 = "耗時 1 日";
@@ -50088,7 +50112,7 @@ function openLoc(id, opts){
         add(act.title, act.hint, "免費", ()=>{
           closeSheet();
           try{ if(!commit48Play(act.id)) toast("暫時未能前往"); }catch(_e){ toast("暫時未能前往"); }
-        }, "act-priority act-story act-commit460", "<div class=\"act-go460\">前往赴約 ›<span>確認後即赴約並播放劇情</span></div>"); /* v460 UI59：主卡寫明點按後果，唔靠金框推斷 */
+        }, "act-priority act-story act-commit460", "<div class=\"act-go460\">前往赴約 ›<span>確認後即赴約並播放劇情；到訪已計入出行額度，不另計</span></div>"); /* v461 UI60：寫明赴約同出行額度關係（到訪已計、赴約不另計，GPT v460 點名） */
       });
     }
   }catch(_e){}
