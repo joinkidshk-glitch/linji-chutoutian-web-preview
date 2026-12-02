@@ -46,8 +46,8 @@ def ratio(fg, bg):
 
 # ---- (1) 設定深啡條對比度 9 項 fail ----
 ok("v399 設定行改淺紙底配深墨字（唔再深啡 #4a433c 配近黑字）",
-   ".settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:#fbf4dd;border:1px solid #a98d4f;border-radius:10px;color:#1a1410}" in src
-   and ".settings-row .hint{font-size:.68rem;color:#5c4a1f;margin-top:2px}" in src)
+   ".settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--paper-face-soft);border:1px solid #a98d4f;border-radius:10px;color:#1a1410}" in src
+   and "--paper-face-soft:#fbf3df" in src and ".settings-row .hint{font-size:.68rem;color:#5c4a1f;margin-top:2px}" in src)
 ok("v399 設定行唔再用深啡 panel2 底",
    "background:var(--panel2)" not in seg(".settings-row{display:flex", ".settings-row select"))
 ok("v399 設定 lab／hint／速度掣對比度實算全部 ≥4.5:1",

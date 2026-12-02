@@ -45,13 +45,13 @@ ok('B2：subtab 掣仲齊（作品／獎項／回憶／帳目／庫存／資料�
 
 # --- B1：編輯態掣群紙面化 ---
 ok('B1：快捷四掣改紙標籤＋手寫字（直屬 > button，唔搶訓練選擇器掣；15px 要 !important 蓋 v17l）',
-   '.nb-quick > button{ font-family:"Kaiti TC"' in src and 'font-size:15px !important' in src
+   '.nb-quick > button{ font-family:var(--hand363);' in src and '--hand363:"LXGW WenKai","Kaiti TC"' in src and 'font-size:15px !important' in src
    and 'border-radius:3px' in src and 'background:#fbf3df' in src)
 ok('B1：複製 chip 改紙標籤（radius 3px、選中紅墨邊 #c0452c）',
    '.nb-copy-chips button, .nb-copy-chips .chip-day{ border-radius:3px' in src
    and '.nb-copy-chips button.on, .nb-copy-chips .chip-day.on{ background:#fdf6e0; border-color:#c0452c' in src)
 ok('B1：複製預設＋套用改紙標籤手寫字；套用 .ink 由深啡實底改紅墨字',
-   '.nb-copy-actions button{ font-family:"Kaiti TC"' in src
+   '.nb-copy-actions button{ font-family:var(--hand363);' in src
    and '.nb-copy-actions button.ink{ background:rgba(192,69,44,.07); color:#c0452c; border:2px solid #c0452c; }' in src)
 ok('B1：每行「複製」改手寫墨字＋虛線底線（唔再係米色 pill）',
    '.day-row .cp{ background:transparent; border:0; border-bottom:1px dashed #b99b62' in src

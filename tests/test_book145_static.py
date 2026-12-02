@@ -32,7 +32,7 @@ ok('五個大 tab／備忘紙／吊牌唔郁（v141 選擇器仲喺度；v20a197
    '#home-tabs .home-tab.on{ height:32px' in src and 'class="memo141" id="home-stats"' in src
    and 'width:102px !important' in src)
 ok('v143 B1 紙標籤／B2 其餘四組 subtab 規則仲喺度',
-   '.nb-quick > button{ font-family:"Kaiti TC"' in src
+   '.nb-quick > button{ font-family:var(--hand363);' in src and '--hand363:"LXGW WenKai","Kaiti TC"' in src
    and '#home-subtabs .hsub-group:not([data-hsubgroup="plan"]) .home-tab.on::after' in src)
 
 # --- B2：其餘五組 pane 底換紙面（跟 v131 B2 事業三頁同一套；v389 重組後 pane 清單） ---
