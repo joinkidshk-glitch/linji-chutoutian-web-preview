@@ -133,7 +133,7 @@ const gateTv = awards62GateLineHtml(gatePack('tv'));
 ok('N2：電視版閘句逐字不變', gateTv.indexOf('嗰年未做過主角／配角級作品，入圍唔到演員獎') >= 0);
 const gateNom = awards62GateLineHtml({ medium: 'music',
   standing62: { tier: 'nominee', wraps: 2, wrapMin: 2, dualOk: true, gapWorks: 0, gapWin: 0, repTitle: '大碟' } });
-ok('N2：nominee 分支唔受影響（音樂入圍門檻行照出；v453 門檻段唔重述代表作）', /入圍門檻已達標（該年 2 部唱片作品）/.test(gateNom) && !/《大碟》/.test(gateNom));
+ok('N2：nominee 分支唔受影響（音樂入圍門檻行照出；v453 門檻段唔重述代表作）', /本屆入圍門檻：該年有 2 部唱片作品/.test(gateNom) && !/《大碟》/.test(gateNom));
 
 /* ---- C3＋C4：結果卡／請柬呈現層 ---- */
 eval(extractConst('EMOJI_ICON112').replace('const EMOJI_ICON112 =', 'var EMOJI_ICON112 ='));

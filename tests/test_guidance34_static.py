@@ -70,7 +70,7 @@ ok('debt origin table exists with four opening debts',
        ['debt_family_home', 'card_ho_spring', 'card_zhang_spring', 'debt_ho_tutorial']))
 debt_seg = seg('function renderDebtPane(){', 'function playPushDoor()')
 ok('debt pane renders origin lines for season + mock cards', debt_seg.count('DEBT_ORIGIN_LINES34') >= 3 and '來歷：' in debt_seg)
-ok('debt pane intro line present', '這頁記住誰欠阿偉、阿偉欠誰' in debt_seg)
+ok('debt pane intro line present', '這頁記錄誰欠阿偉、阿偉欠誰' in debt_seg)
 ok('v267 renderRumorPane 已刪', 'function renderRumorPane(' not in html)
 ok('v267 傳聞頁介紹句已刪', '呢頁係你聽返嚟嘅傳聞碎片' not in html)
 ok('v267 傳聞卡來源 fallback 已刪', '街坊傳聞' not in html)

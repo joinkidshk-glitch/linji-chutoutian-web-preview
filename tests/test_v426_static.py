@@ -32,9 +32,9 @@ ok('角色職位標籤刪', '<span class="k">角色職位</span>' not in html)
 ok('每週唔重複日數', '不必每週做滿' in html and '實際只需通告' not in html)
 
 # 4 confirm receipt
-ok('確認等候消息', '請等候試鏡消息。取消後日期不變，並返回通告詳情' in html)
+ok('確認等候消息', '請等候試鏡消息。取消後日期不變，畫面會返回通告詳情' in html)
 ok('確認唔再講進入試鏡', '並進入試鏡' not in html)
-ok('主掣提交報名', 'confirmLabel:"提交報名"' in html)
+ok('主掣提交報名', 'confirmLabel:"確認報名"' in html)
 ok('回條 class 掛鈎', 'audition-confirm426' in html and 'maskEl.classList.toggle("audition-confirm426"' in html)
 ok('1 日不可拆行', 'nowrap426' in html)
 

@@ -93,7 +93,7 @@ chk('B3 F2 覆寫改行 ending361FloorExempt', '!ending361FloorExempt(res.career
 # B4：負標籤即時預警＋gaps95 交代
 ntw = slice_fn('negTagWarn361')
 chk('B4 negTagWarn361 兩段文案在位',
-    '負面印記「' in ntw and '天王與巨星那兩格最多容許一個' in ntw and '現有' in ntw)
+    '負面印記「' in ntw and '天王與巨星兩個稱號最多容許一項負面紀錄' in ntw and '現有' in ntw)
 ac = slice_fn('applyCastingTags')
 chk('B4 applyCastingTags 新增後呼叫 negTagWarn361', 'negTagWarn361(added)' in ac)
 bg = slice_fn('end95BuildGaps')

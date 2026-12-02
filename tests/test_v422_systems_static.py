@@ -31,7 +31,7 @@ ok('引薦槽三格', 'REF422_LABELS' in html and '何生引薦' in html and '�
 ok('引薦舊檔兼容', 'o.ref422' in html)
 ok('引薦板面豁免', 'isRef422' in html)
 ok('何生引薦閘 60', 'rel>=60' in seg('function ho422Tick(){', 'function pang422Tick(){'))
-ok('何生進度常駐行動', '何生信任：' in html and '尚差 ' in html and '點達 60' in html and '何生親自引薦一次' in html)
+ok('何生進度常駐行動', '何生信任：' in html and '尚差 ' in html and '達 60 後' in html and '何生親自引薦一次' in html)
 ok('彭引薦閘 70', 'fav>=70' in seg('function pang422Tick(){', 'function duty422ProgressText(){'))
 ok('彭拍檔線索', '彭少祺已當你是拍檔' in html)
 
@@ -46,7 +46,7 @@ ok('試鏡歸因 src422', 'src422' in html and '此試鏡經「' in html)
 ok('動作試鏡歸因', 'function stamina422AudNote(g)' in html)
 
 ok('負標籤警告點名', '負面印記「' in html)
-ok('負標籤頁後果', '負面印記：天王與巨星兩格最多容許一個' in html)
+ok('負標籤頁後果', '負面印記：天王與巨星兩個稱號最多容許一項' in html)
 lad = seg('function resolveEnding410(st, opts){', 'function endingEveOptions410')
 ok('SS 次序（SS 在 ID 前，v432）', lad.index('career = "SS"') < lad.index('career = "ID"'))
 ok('E3 在 SS 前', lad.index('career = "E3"') < lad.index('career = "SS"'))

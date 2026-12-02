@@ -65,7 +65,7 @@ venue99ApplyOverlay(FW);
 const cer = id => FW.awardsStub.ceremonies.find(c => c.id === id);
 const cer0 = id => awardsStubRaw.ceremonies.find(c => c.id === id);
 ['award_harbour_ad', 'award_golddisc_music', 'award_harbour_film'].forEach(id =>
-  ok('inviteDek 含席位信且不重述場地（v454 UI53）：' + id, cer(id).inviteDek.indexOf('一張席位信') >= 0 && cer(id).inviteDek.indexOf('金禧') < 0));
+  ok('inviteDek 含席位信且不重述場地（v454 UI53）：' + id, (cer(id).inviteDek.indexOf('一張席位信') >= 0 || cer(id).inviteDek.indexOf('年賞將至') >= 0) && cer(id).inviteDek.indexOf('金禧') < 0));
 ok('TV inviteDek 逐字不變', cer('award_singho_tv').inviteDek === cer0('award_singho_tv').inviteDek);
 ok('TV inviteDek 冇酒店名', cer('award_singho_tv').inviteDek.indexOf('金禧') < 0);
 

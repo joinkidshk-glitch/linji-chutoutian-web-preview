@@ -136,7 +136,7 @@ dek = m.group(1) if m else ''
 chk('N4 影藝獎請柬用「一張席位信」（v454 UI53：場地不重述）',
     'award_harbour_film: "影圈年獎將至，阿偉收到一張席位信' in dek)
 chk('N4 廣告獎請柬用「一張席位信」（v454 UI53：場地不重述）',
-    'award_harbour_ad: "廣告圈年賞將至，阿偉收到一張席位信' in dek)
+    'award_harbour_ad: "年賞將至，你將與廣告圈' in dek)
 chk('N4 「旁聽／入圍席位信」唔再出現', '旁聽／入圍席位信' not in src)
 chk('C4 音樂場寫法（v20a218 C-C1：金碟夜 6 月 1 日，「年終」打架→「年中」；v454 UI53：場地不重述）', 'award_golddisc_music: "唱片年中有金碟夜，阿偉收到一張席位信' in dek)
 

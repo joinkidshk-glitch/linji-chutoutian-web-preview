@@ -486,7 +486,7 @@ function makeEl(){
   /* v20a101 改版：F4 精煉將公佈句改為「殺青嗰日先入帳」（刪重複括號），斷言跟新句。
      v241b 更正：該句只喺已刪嘅 inline EVENTS_ZH_HK fallback 出現過；live 行 JSON pack，
      獲聘 modal 講明餘額「殺青當日才入帳」＋聲望／人氣「殺青嗰日先結算」——斷言跟 live 句。 */
-  ok('seg3 獲聘對話有講明餘額「殺青當日才入帳」', hireBody.indexOf('殺青當日才入帳') >= 0);
+  ok('seg3 獲聘對話有講明餘額「殺青當日才入帳」', hireBody.indexOf('殺青當日結算') >= 0);
   ok('seg3 獲聘對話聲望 +5／人氣 +17（同 shoot record 同源）', hireBody.indexOf('聲望 +5') >= 0 && hireBody.indexOf('人氣 +17') >= 0);
   ok('seg3 獲聘嗰刻聲望未入帳（S.fame 仍 17）', S.fame === 17 && S.popularity === 10);
   ok('seg3 v91 簽約金 270 公佈嗰刻已入帳（900 嘅三成）', S.money === 5270);

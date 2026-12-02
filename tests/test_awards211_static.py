@@ -119,7 +119,7 @@ chk('C2 卡列留位唔郁（visibility:hidden＋glamour-hide display:none 仲�
     '.awd63-cards{display:flex' in src and 'glamour-hide' in play_fn)
 
 # --- C3：gallery 請柬席位去重 ---
-chk('C3 gallery 唔出 tierBit（留返 gate 行）', '(pack.tier === "gallery") ? ""' in inv_fn)
+chk('C3 gallery 唔出 tierBit（留返 gate 行）', '(pack.tier === "gallery" || pack.tier === "nominee") ? ""' in inv_fn)
 chk('N3 nominee 保留 tierBit（資格：入圍／提名，v454 改稱避誤讀座位）', '資格：${pack.tierLabel}' in inv_fn)
 chk('N3 gate 行「今晚席位：觀禮。」仲在', '今晚席位：觀禮。' in slice_fn('awards62GateLineHtml'))
 chk('N3 請柬其餘行唔郁（席位信／獎項行／代表作行）',

@@ -96,7 +96,7 @@ ok('v235：to_backstage／to_support 呈現覆寫已刪（res.career 唔再喺�
    'res.career = "E3"' not in blk and 'res.career = "E2"' not in blk and '由泡沫轉幕後' not in blk and '前夕爭男配' not in blk)
 ok('v235：leave_follow 組裝分支已刪', 'key==="leave_follow"' not in blk)
 ok('summary: title card + favor totals + who-left list',
-   'ending410-title' in blk and '人情總帳' in blk and '哪些人離開了' in blk and '差啲嗰條路' not in blk and 'ENDING410_ADJ_RUMOR' in blk)
+   'ending410-title' in blk and '人情總帳' in blk and '已經離開' in blk and '差啲嗰條路' not in blk and 'ENDING410_ADJ_RUMOR' in blk)
 ok('clippings pane review card wired', 'ending410-review-btn' in html and 'showEndingSummary410()' in html)
 ok('summary CSS present', '.ending410-title-card' in html and '.ending410-title{' in html)
 
