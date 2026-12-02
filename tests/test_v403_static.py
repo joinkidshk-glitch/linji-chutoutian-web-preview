@@ -31,7 +31,7 @@ chk('① paintBar 定位前唔推撞（map403LabelsReady 守門）', 'map403Labe
 chk('② modal 抬頭固定＋捲動安全區', 'scroll-padding-top:12px' in src and '#modal-inner > h3:first-child' in src)
 chk('② 捲底頂沿對齊（align403ScrollEdges）', 'align403ScrollEdges' in src)
 chk('② 教學舞台卡收窄置中', '.tut-board-stage .gig-board-list{ max-width:300px' in src)
-chk('② 支票 memo 上移 80.5%', '.ck-memo{left:6%;top:80.5%' in src)
+chk('② 支票 memo 落回備註格 85.5%', '.ck-memo{left:6%;top:85.5%' in src)
 # (3) fade 改版
 chk('③ 26px mask 已拆', 'calc(100% - 26px),transparent 100%)' not in src)
 chk('③ 紙邊下接提示', 'awd-next403' in src and 'awd403FoldAndHint' in src)
