@@ -57,7 +57,7 @@ ok('B1：giftGateBadge 仍然回傳呢兩個狀態字',
    'if(/庫存/.test(r)) return "庫存空";' in src
    and 'if(/今天|今日|人情急|先到這裡/.test(r)) return "今日已送";' in src)
 ok('B1：已知狀態字分支喺 flavor 分支之前（入咗清單就唔會被移入 hint）',
-   src.find('known105.indexOf(cost105)<0') > src.find('const known105 = ['))
+   src.find('known105.indexOf(cost105)>=0') > src.find('const known105 = ['))  # v464 UI63：已知狀態字入 state464，分支次序不變
 ok('B1：其他 known105 狀態字唔郁（「今日已滿」「未開放」「沽清」仲喺度）',
    all(x in src for x in ('"今日已滿"', '"未開放"', '"沽清"')))
 ok('B1：ok 態「不耗日」→「免費」映射唔郁（UI105 既有決定，唔喺呢票改）',

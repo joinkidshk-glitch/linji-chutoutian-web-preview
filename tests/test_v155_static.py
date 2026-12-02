@@ -69,7 +69,7 @@ ok('B3：.mn68 15 張標籤樣式唔郁',
    '.mn68{ position:absolute; transform:translate(-50%,0); white-space:nowrap; pointer-events:none;' in src
    and 'font-size:12.5px; font-weight:800; letter-spacing:.08em; color:#43301c; line-height:1.2;' in src)
 ok('B3：會場標籤 HTML／位置（v397：left:86%;top:calc(24% + 30px)）',
-   '<div class="md97 md97-venue99" style="left:86%;top:calc(24% + 30px)">金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>' in src)
+   '<div class="md97 md97-venue99" style="left:86%;top:calc(24% + 30px)">金禧大酒店<span class="venue-sub431">頒獎禮會場</span><span class="venue-state464">典禮日開放</span></div>' in src)
 ok('B3：positionMapLabels137 位置邏輯唔郁',
    'document.querySelectorAll(".map-names68 .mn68, #map-districts97 .md97-venue99")' in src)
 

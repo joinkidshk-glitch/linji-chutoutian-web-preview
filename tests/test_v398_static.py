@@ -149,7 +149,7 @@ ok("v398 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in sr
 ok("v398 softRev 不變 s107", 'SOFT_REV = "s107"' in src)
 ok("v398 ?v= 不變 v=20a10", "v=20a10" in src)
 ok("v398 靜態 <button 總數 111（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
-   src.count("<button") == 112)
+   src.count("<button") == 113)  # v464 UI63：結局頁加跳轉掣 +1
 
 print(f"\n{total[0] - len(fails)}/{total[0]} passed")
 sys.exit(1 if fails else 0)

@@ -159,7 +159,7 @@ ok("openClothingShop265：在位＋先確認後扣錢（confirmChoice236＋buyCo
 ok("openClothingShop265：鎖住寫明要求", '未合要求：' in shop_src)
 ok("openClothingShop265：已擁有顯示，唔可以重複買", '"已擁有"' in shop_src)
 ok("openLoc 服裝店出「買衫」掣",
-   'if(L.id==="clothing_shop") add("買衫", "花園街成衣店","免費", ()=>openClothingShop265(L), "act-priority");' in src)
+   'if(L.id==="clothing_shop") add("買衫", "查看款式及售價","免費", ()=>openClothingShop265(L), "act-priority");' in src)  # v464 UI63：入口卡 hint 改查看款式及售價
 
 # ---------- 6. 瞓覺掣／衣櫃入口 ----------
 ok("HTML 有 #btn-sleep265（瞓覺掣）", 'id="btn-sleep265"' in src)

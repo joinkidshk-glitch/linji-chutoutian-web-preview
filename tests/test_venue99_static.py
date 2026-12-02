@@ -40,7 +40,7 @@ ok('獎項頁 when 行帶場地', '(e.venue99 ? (" · " + e.venue99) : "")' in s
 ok('__awards 暴露 venue99（駕駛／除錯）', 'venue99: function(id)' in src)
 
 # --- (3) 地圖景物標籤：唔開 LOCS、只加細字標籤 ---
-ok('地圖有酒店細字標籤恰好一個', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>' in src)
+ok('地圖有酒店細字標籤恰好一個', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店<span class="venue-sub431">頒獎禮會場</span><span class="venue-state464">典禮日開放</span></div>' in src)  # v464 UI63：加明文狀態字
 md = re.findall(r'<div class="md97"[^>]*>([^<]+)</div>', src)
 ok('地區名恰好 0 個（v137 已拎走；酒店標籤唔計入地區名）', len(md) == 0)
 locs_seg = src.split('const LOCS')[1].split('const NPCS')[0] if 'const LOCS' in src else ''

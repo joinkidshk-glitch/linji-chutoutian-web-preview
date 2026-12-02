@@ -197,7 +197,7 @@ const back236 = (modalCalls[1].btns || []).find(b => b.label === "返回重選")
 ok(!!back236, "236：確認框有「返回重選」掣");
 back236.on();
 ok(S.money === 5000 && !!S.conseq61.sick && afterDayCalls.length === 0, "236：返去唔扣錢、病程唔郁、唔結算");
-ok(modalCalls.length === 3 && modalCalls[2].html.indexOf("病倒") >= 0, "236：返去重開治療選擇");
+ok(modalCalls.length === 3 && modalCalls[2].html.indexOf("病假安排") >= 0, "236：返去重開治療選擇");
 
 /* ---------- (4) 探病 ---------- */
 console.log("[4] 探病場景");

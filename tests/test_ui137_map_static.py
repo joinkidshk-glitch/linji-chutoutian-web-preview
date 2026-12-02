@@ -79,7 +79,7 @@ ok('換算讀 computed object-position（唔同 CSS 硬抄兩份）', 'getComput
 # --- (3) 地區名拎走、會場標籤保留 ---
 md = re.findall(r'<div class="md97"[^>]*>([^<]+)</div>', src)
 ok('地區名恰好 0 個', len(md) == 0)
-ok('會場標籤恰好一個（金禧大酒店保留）', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店<span class="venue-sub431">頒獎禮會場</span></div>' in src)
+ok('會場標籤恰好一個（金禧大酒店保留）', src.count('<div class="md97 md97-venue99"') == 1 and '>金禧大酒店<span class="venue-sub431">頒獎禮會場</span><span class="venue-state464">典禮日開放</span></div>' in src)
 ok('地區層容器仍在（淨低會場標籤）', 'id="map-districts97"' in src)
 _dist_seg = src[src.index('id="map-districts97"'):src.index('id="map-districts97"') + 800]
 ok('地區層入面淨低金禧大酒店', '金禧大酒店' in _dist_seg and '中環' not in _dist_seg
