@@ -172,7 +172,7 @@ ck("v20a154 B3：影講者／聽者跟正常 bright 計算（註釋有寫）",
 ck("影貼光暈層（人物背後、底圖之上）",
    "dlg119HaloUrl(stem119)" in src and 'class="dlg119-halo ' in src)
 ck("光暈 CSS 齊（同人物幾何、唔入 fit 計算）",
-   ".dlg119-halo{" in src and "height:var(--dlg108-char-h,60%)" in src)
+   ".dlg119-halo{" in src and "height:var(--dlg108-char-h,80%)" in src)
 ck("影唔行 bust 後備鏈（唔接 spBustUrl／spBustCandidates）",
    "if(stem119){" in src and "cands = dlg119Candidates(stem119, !isActive);" in src)
 

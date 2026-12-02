@@ -27,15 +27,15 @@ ck("產品 ?v= 不變", "v20a10" in src)
 def mod_ok(s):
     return all(x in s for x in [
         "DLG109_HEIGHT_SCALE", "dlg109HeightScale", "dlg109ScaledPct", "window.DLG109",
-        "dlg108FitPct(a[0], a[1], sw, sh, margin, 0.48, sc[0], sc[1])",
+        "eff:scaleOf(im) * fig.s",
     ])
 ck("DLG109 接線齊全（身高比表＋scale／scaledPct＋window.DLG109＋fitApply 傳比）", mod_ok(src))
 ck("反證：整爛接線（DLG109_HEIGHT_SCALE 改名）後 mod_ok 必須轉 False",
    not mod_ok(src.replace("DLG109_HEIGHT_SCALE", "DLG109_HEIGHT_SCALX")))
-ck("fitApply 逐張落 inline height（基礎高 × 身高比）",
-   "imgs[j].style.height" in src and "pctOf(pct, sc[j])" in src)
-ck("fitApply 單人步同樣 × 比（唔係淨係雙人；v20a199 DLG199：阿偉單人 pct1＝min(60, 天花板)，其餘 60%）",
-   "imgs[0].style.height = pctOf(pct1, scaleOf(imgs[0]))" in src and "var pct1 = 60;" in src)
+ck("fitApply 逐張落 inline height（人物高 × 身高比／hfrac，v466）",
+   "jt.im.style.height" in src and "var figH = base * jt.eff;" in src)
+ck("fitApply 單人步同樣 × 比（唔係淨係雙人；v466：單人同雙人共用 base 計算）",
+   "var n = Math.min(imgs.length, 2), items = [];" in src and "eff:scaleOf(im) * fig.s" in src)
 ck("角色 id 來源雙路：主線 data-dlg-id＋巧遇 _sid106",
    "im.getAttribute('data-dlg-id') || im._sid106" in src)
 ck("未知 id 默認 1.00（舊圖後備唔郁）",
@@ -73,13 +73,13 @@ ck("其餘 31 個 id 一律 1.00（唔估身高；v119 新加 5 鍵全部 1.00�
 # ---------- 遮腿幾何不變（v108 規格，109 唔郁） ----------
 i = src.find(".story-play .dlg106-char{")
 seg = src[i:i + 320] if i >= 0 else ""
-ck("主線人物高仍係 60% 基礎（--dlg108-char-h，唔設值 60%）",
-   "height:var(--dlg108-char-h,60%)" in seg)
-ck("主線人物切位錨定紙頂（v461：可見 55%，鞋部自然被紙面遮住）", "bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))" in seg)
+ck("主線人物高 fallback 80%（v466 放大）",
+   "height:var(--dlg108-char-h,80%)" in seg)
+ck("主線人物切位錨定紙頂（v461：可見 55%，鞋部自然被紙面遮住）", "bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,80%))" in seg)
 ck("全屏模式人物切位同樣錨定紙頂",
-   "#mask.story-play-on .story-play .dlg106-char{bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,60%))}" in src)
-ck("巧遇人物仍係 60% 基礎＋切位錨定盒頂（v461：可見 55%，鞋部自然被紙面遮住）",
-   "#enc79-overlay .e79-char{position:absolute;bottom:calc(-0.45 * var(--dlg108-char-h,60%));height:var(--dlg108-char-h,60%)" in src)
+   "#mask.story-play-on .story-play .dlg106-char{bottom:calc(var(--dlg461-anchor,144px) - 0.45*var(--dlg108-char-h,80%))}" in src)
+ck("巧遇人物 fallback 96%＋切位錨定盒頂（v466 放大／v461 錨定：可見 55%，鞋部自然被紙面遮住）",
+   "#enc79-overlay .e79-char{position:absolute;bottom:calc(-0.45 * var(--dlg108-char-h,96%));height:var(--dlg108-char-h,96%)" in src)
 ck("主線對話框定高 118px 未郁",
    ".story-play .dlg106-plate{height:118px;min-height:118px;max-height:118px;flex:1}" in src)
 

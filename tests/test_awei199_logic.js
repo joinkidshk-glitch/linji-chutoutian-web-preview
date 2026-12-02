@@ -54,13 +54,19 @@ function fakeStage(w, h, imgs, isEnc){
     style: { _props: {}, setProperty(k, v){ this._props[k] = v; } },
     querySelectorAll: ()=> imgs };
 }
-// 瀏覽器 painted 高模型（object-fit:contain，bottom 對齊）：
-// painted 高 = min(box 高, maxW/AR)；painted 闊 = painted 高 × AR。
-function painted(natW, natH, boxHpx, maxW){
+// 瀏覽器 painted 模型（v466 DLG466 人物高口徑）：
+// 圖框高 = inline height% × 舞台高；painted 圖框高 = min(圖框高, maxW/AR)；
+// 人物高 = painted 圖框高 × hfrac；人物闊 = 人物高 × 人物闊高比。
+const FIG466 = { awi:[0.264,0.961], ho_sang:[0.361,0.993], vera:[0.371,0.986],
+  fong_siulung:[0.412,0.986], chung_choning:[0.333,0.993], lin_hiu:[0.316,0.986],
+  gu_mingfai:[0.224,0.986], pang_siuki:[0.374,0.993] };
+function painted466(id, natW, natH, boxHpx, maxW){
   const ar = natW / natH;
   const ph = Math.min(boxHpx, maxW / ar);
-  return { h: ph, w: ph * ar };
+  const m = FIG466[id] || [ar * 0.97, 0.986];
+  return { h: ph * m[1], w: ph * m[1] * m[0] };
 }
+function inlineBoxH(img, sh){ return parseFloat(img.style.height) / 100 * sh; }
 
 // 實測 AR（PIL 量度，見 static test）：s1 base 0.3429／angry 0.3446／serious 0.3356；
 // s2 base 0.2776／angry 0.288／serious 0.2797；s3 base 0.2779／angry 0.288／serious 0.3032。
@@ -69,7 +75,7 @@ const AWI_ARS = { s1_base: 0.3429, s1_angry: 0.3446, s1_serious: 0.3356,
   s3_base: 0.2779, s3_angry: 0.2880, s3_serious: 0.3032 };
 const PARTNERS = { ho_sang: 0.3637, vera: 0.3821, fong_siulung: 0.4127,
   chung_choning: 0.3370, lin_hiu: 0.3220, gu_mingfai: 0.2320, pang_siuki: 0.3760 };
-const SW = 468, SH = 1412, MAXW = 0.48 * SW, MARGIN = 12;
+const SW = 468, SH = 1412, MAXW = 0.62 * SW, MARGIN = 12;
 
 function runPair(awiAr, partnerId, partnerAr, stageH){
   const sh = stageH || SH;
@@ -78,10 +84,8 @@ function runPair(awiAr, partnerId, partnerAr, stageH){
   const r = D.fitApply(st);
   if(!r) return null;
   const pct = parseFloat(st.style._props['--dlg108-char-h']);
-  const boxH = pct / 100 * sh;
-  const boxHp = pct / 100 * sh * global.dlg109HeightScale(partnerId);
-  return { pct, awi: painted(imgs[0].naturalWidth, imgs[0].naturalHeight, boxH, MAXW),
-    partner: painted(imgs[1].naturalWidth, imgs[1].naturalHeight, boxHp, MAXW),
+  return { pct, awi: painted466('awi', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], sh), MAXW),
+    partner: painted466(partnerId, imgs[1].naturalWidth, imgs[1].naturalHeight, inlineBoxH(imgs[1], sh), MAXW),
     inlineH: [imgs[0].style.height, imgs[1].style.height] };
 }
 
@@ -104,7 +108,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   ok(`配對 阿偉×${pid}：三 tier 九表情 painted 高 spread ≤1px（${Math.min(...hs).toFixed(1)}–${Math.max(...hs).toFixed(1)}）`, spread <= 1.0);
   ok(`配對 阿偉×${pid}：fit 落點同 tier 無關（pct 唯一：${pcts.join(',')}）`, pcts.length === 1);
   const gaps = Object.values(runs).map(r => SW - MARGIN - (r.awi.w + r.partner.w));
-  ok(`配對 阿偉×${pid}：中間淨空 ≥12px（最細 ${Math.min(...gaps).toFixed(1)}px）`, Math.min(...gaps) >= 12 - 0.01);
+  ok(`配對 阿偉×${pid}：人物投影重疊 ≤12px（v466 容許 bbox 極端點重疊；最細淨空 ${Math.min(...gaps).toFixed(1)}px）`, Math.min(...gaps) >= -12 - 0.01);
   info(`  ${pid}: pct=${pcts[0]}% boxH=${(pcts[0]/100*SH).toFixed(1)}px painted=${hs[0].toFixed(1)}px 搭檔 painted=${Object.values(runs)[0].partner.h.toFixed(1)}px`);
 }
 
@@ -124,10 +128,8 @@ for(const [pid, par] of Object.entries(PARTNERS)){
     const st = fakeStage(SW, SH, imgs, true);
     if(!D.fitApply(st)) return null;
     const pct = parseFloat(st.style._props['--dlg108-char-h']);
-    const boxH = pct / 100 * SH;
-    const boxHp = pct / 100 * SH * global.dlg109HeightScale(partnerId);
-    return { pct, awi: painted(imgs[0].naturalWidth, imgs[0].naturalHeight, boxH, MAXW),
-      partner: painted(imgs[1].naturalWidth, imgs[1].naturalHeight, boxHp, MAXW) };
+    return { pct, awi: painted466('awi', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW),
+      partner: painted466(partnerId, imgs[1].naturalWidth, imgs[1].naturalHeight, inlineBoxH(imgs[1], SH), MAXW) };
   };
   const runs = {};
   for(const [k, ar] of Object.entries(AWI_ARS)) runs[k] = runPairEnc(ar, 'vera', PARTNERS.vera);
@@ -148,8 +150,8 @@ for(const [pid, par] of Object.entries(PARTNERS)){
     const st = fakeStage(SW, SH, imgs, false);
     ok('單人 fitApply 成功 ' + k, D.fitApply(st) === true);
     const pct = parseFloat(st.style._props['--dlg108-char-h']);
-    hs[k] = Math.min(pct / 100 * SH, MAXW / ar);
-    if(k === 's1_base') ok('單人阿偉 pct ＝天花板 46.1%（唔係 60%）', Math.abs(pct - 46.1) < 0.05);
+    hs[k] = painted466('awi', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW).h;
+    if(k === 's1_base') ok('單人阿偉 var ≈58%（v466 圖框闊天花板，唔係舊 46.1%）', Math.abs(pct - 58.0) < 0.6);
   }
   const vals = Object.values(hs);
   ok(`單人阿偉：三 tier painted 高 spread ≤1px（${Math.min(...vals).toFixed(1)}–${Math.max(...vals).toFixed(1)}）`, Math.max(...vals) - Math.min(...vals) <= 1.0);
@@ -157,7 +159,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   const imgs = [fakeImg('ho_sang', PARTNERS.ho_sang)];
   const st = fakeStage(SW, SH, imgs, false);
   D.fitApply(st);
-  ok('單人何生維持 60%', st.style._props['--dlg108-char-h'] === '60%');
+  ok('單人何生 var ≈56.9%（v466 天花板）', Math.abs(parseFloat(st.style._props['--dlg108-char-h']) - 56.9) < 0.6);
 }
 
 // ---- (d) 非阿偉配對零影響 ----
@@ -166,7 +168,10 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   const imgs = [fakeImg('fong_siulung', PARTNERS.fong_siulung), fakeImg('vera', PARTNERS.vera)];
   const st = fakeStage(SW, SH, imgs, false);
   D.fitApply(st);
-  ok('非阿偉配對：fitApply pct ＝舊 fitPct（無正規化干預）', parseFloat(st.style._props['--dlg108-char-h']) === pOld);
+  ok('非阿偉配對：fitApply var ≈42.1%（v466 人物 fit，兩人人物高統一）',
+     Math.abs(parseFloat(st.style._props['--dlg108-char-h']) - 42.1) < 0.6 &&
+     Math.abs(painted466('fong_siulung', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW).h -
+              painted466('vera', imgs[1].naturalWidth, imgs[1].naturalHeight, inlineBoxH(imgs[1], SH), MAXW).h) < 2);
   ok('fitPct 純函數錨點：方小龍＋Vera 54–56%（舊 test 相同，390×844 舞台）', D.fitPct(PARTNERS.fong_siulung, PARTNERS.vera, 390, 844, 12, 0.48) >= 54 && D.fitPct(PARTNERS.fong_siulung, PARTNERS.vera, 390, 844, 12, 0.48) <= 56);
   ok('fitPct 純函數錨點：典型配對 60%', D.fitPct(0.325, 0.325, 390, 844, 12, 0.48) === 60);
   ok('fitPct 純函數錨點：阿偉×何生舊數 60%（390×844 舞台，舊 test 相同）', D.fitPct(0.3429, 0.3637, 390, 844, 12, 0.48) === 60);

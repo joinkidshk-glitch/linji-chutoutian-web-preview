@@ -31,7 +31,7 @@ ok('引薦槽三格', 'REF422_LABELS' in html and '何生引薦' in html and '�
 ok('引薦舊檔兼容', 'o.ref422' in html)
 ok('引薦板面豁免', 'isRef422' in html)
 ok('何生引薦閘 60', 'rel>=60' in seg('function ho422Tick(){', 'function pang422Tick(){'))
-ok('何生進度常駐行動', '何生信任 ' in html and '信任達 60 後，' in html and '何生會親自引薦你一次' in html)
+ok('何生進度常駐行動', '何生信任：' in html and '尚差 ' in html and '點達 60' in html and '何生親自引薦一次' in html)
 ok('彭引薦閘 70', 'fav>=70' in seg('function pang422Tick(){', 'function duty422ProgressText(){'))
 ok('彭拍檔線索', '彭少祺已當你是拍檔' in html)
 

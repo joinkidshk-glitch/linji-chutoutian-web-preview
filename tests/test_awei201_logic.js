@@ -106,12 +106,16 @@ function fakeStage(w, h, imgs, isEnc){
     style: { _props: {}, setProperty(k, v){ this._props[k] = v; } },
     querySelectorAll: ()=> imgs };
 }
-function painted(natW, natH, boxHpx, maxW){
+const FIG466 = { awi:[0.264,0.961], ho_sang:[0.361,0.993], vera:[0.371,0.986],
+  fong_siulung:[0.412,0.986], gu_mingfai:[0.224,0.986], pang_siuki:[0.374,0.993] };
+function painted466(id, natW, natH, boxHpx, maxW){
   const ar = natW / natH;
   const ph = Math.min(boxHpx, maxW / ar);
-  return { h: ph, w: ph * ar };
+  const m = FIG466[id] || [ar * 0.97, 0.986];
+  return { h: ph * m[1], w: ph * m[1] * m[0] };
 }
-const SW = 468, SH = 1412, MAXW = 0.48 * SW;
+function inlineBoxH(img, sh){ return parseFloat(img.style.height) / 100 * sh; }
+const SW = 468, SH = 1412, MAXW = 0.62 * SW;
 const PARTNERS = { ho_sang: 0.3637, vera: 0.3821, fong_siulung: 0.4127,
   gu_mingfai: 0.2320, pang_siuki: 0.3760 };
 function runPair(awiAr, partnerId, partnerAr){
@@ -120,9 +124,8 @@ function runPair(awiAr, partnerId, partnerAr){
   if(!D.fitApply(st)) return null;
   const pct = parseFloat(st.style._props['--dlg108-char-h']);
   const boxH = pct / 100 * SH;
-  return { pct, awi: painted(imgs[0].naturalWidth, imgs[0].naturalHeight, boxH, MAXW),
-    partner: painted(imgs[1].naturalWidth, imgs[1].naturalHeight,
-      pct / 100 * SH * global.dlg109HeightScale(partnerId), MAXW) };
+  return { pct, awi: painted466('awi', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW),
+    partner: painted466(partnerId, imgs[1].naturalWidth, imgs[1].naturalHeight, inlineBoxH(imgs[1], SH), MAXW) };
 }
 // 24 個新 AR（8 表情 × 3 tier）全部同高
 for(const [pid, par] of Object.entries(PARTNERS)){
@@ -141,8 +144,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
       const imgs = [fakeImg('awi', ARS[emo][t])];
       const st = fakeStage(SW, SH, imgs, false);
       D.fitApply(st);
-      const pct = parseFloat(st.style._props['--dlg108-char-h']);
-      hs.push(Math.min(pct / 100 * SH, MAXW / ARS[emo][t]));
+      hs.push(painted466('awi', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW).h);
     }
   ok(`單人阿偉：新 AR 表 24 格 painted 高 spread ≤1px（${Math.min(...hs).toFixed(1)}–${Math.max(...hs).toFixed(1)}）`,
      spread(hs) <= 1.0);

@@ -57,9 +57,9 @@ try:
 except ImportError:
     info("PIL 缺席：AR 量度跳過（環境問題，唔係遊戲問題）")
 
-ck("fitApply 用參考 AR 計 fit", "a.push(dlg199FitAr(idOf(im), im.naturalWidth/im.naturalHeight));" in src)
-ck("fitApply 有阿偉天花板", "if(hasAwi199){ var cap199 = dlg199PctCap(sw, sh, 0.48); if(cap199 < pct) pct = cap199; }" in src)
-ck("單人步有阿偉天花板", "pct1 = Math.min(60, dlg199PctCap(sw1, sh1, 0.48));" in src)
+ck("fitApply 用參考 AR 計 fit（v466：boxAR 經 dlg199FitAr）", "boxAR:dlg199FitAr(idOf(im), ar)" in src)
+ck("fitApply 有圖框闊天花板（v466：62% 舞台闊，阿偉經 REF AR 計）", "var boxCap = 0.62 * sw * it.fig.hfrac / (it.eff * it.boxAR);" in src)
+ck("單人步共用同一天花板計算（v466）", "var n = Math.min(imgs.length, 2), items = [];" in src and "var base = 1.09 * sceneH;" in src)
 ck("DLG108 匯出有 DLG199 鍵", "aweiRefAr:DLG199_AWEI_REF_AR" in src and "pctCap:dlg199PctCap" in src)
 ck("dlg108FitPct 純函數無改名／無改簽名",
    "function dlg108FitPct(arL, arR, stageW, stageH, marginPx, maxWfrac, scaleL, scaleR){" in src)

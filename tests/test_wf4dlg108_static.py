@@ -51,8 +51,8 @@ i = src.find("/* === v20a106 DLG106 對話呈現層")
 seg = src[i:i + 1400] if i >= 0 else ""
 # 合併更新（統籌）：DLG108 將人物高由 50% 改為 60%（--dlg108-char-h，遮腿用），
 # 舊 50% 斷言喺合併後代碼下必然 FAIL——已實證；新斷言喺 v106 基線（無 --dlg108-char-h）下 FAIL，屬反證。
-ck("分工：對話組件 CSS 現行規則在場（DLG108 人物高 60%＋250ms 過渡）",
-   "--dlg108-char-h,60%" in seg and "250ms" in seg)
+ck("分工：對話組件 CSS 現行規則在場（DLG108 人物高 fallback 80%（v466）＋250ms 過渡）",
+   "--dlg108-char-h,80%" in seg and "250ms" in seg)
 
 # ---------- 盤點表：由 index.html 事件數據獨立計出，再對預期集合 ----------
 def extract_events(s):

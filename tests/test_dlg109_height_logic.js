@@ -99,46 +99,53 @@ ok('反證：表缺一個 GAZE id，覆蓋斷言必須 FAIL',
    !GAZE_IDS.every(id => typeof Object.assign({}, D109.SCALE, { ho_sang: undefined })[id] === 'number'));
 // （舊反證刪 vera；v297 後 vera 已唔喺 GAZE_IDS，刪佢唔再觸發覆蓋 FAIL，改刪 ho_sang。）
 
-// ---- fitApply：逐張 inline height（mock DOM）----
-function mockStage(isEnc, imgs){
+// ---- fitApply：逐張 inline height（mock DOM，v466 DLG466 人物高口徑）----
+// v466：fit 以實際人物高計（目標 106% 場景高、闊度 fit 用人物闊高比）；
+// inline height 係圖框高 %（人物高／hfrac），斷言改驗人物高（圖框高×hfrac）：
+// 左右人物高按身高比統一（彭少祺 0.85／顧明輝 1.05），唔再驗舊 60% 圖框口徑。
+const HFRAC466 = { awi:0.961, pang_siuki:0.993, gu_mingfai:0.986, ho_sang:0.993, fong_siulung:0.986 };
+function figH466(st, i, id){
+  const boxH = parseFloat(st.querySelectorAll()[i].style.height) / 100 * st.clientHeight;
+  return boxH * (HFRAC466[id] || 0.986);
+}
+function mockStage(isEnc, imgs, h){
   const vars = {};
   return { _vars: vars,
     classList: { contains: (c) => isEnc && c === 'e79-stage' },
     querySelectorAll: () => imgs,
     style: { setProperty: (k, v) => { vars[k] = v; } },
-    clientWidth: 390, clientHeight: 844 };
+    clientWidth: 390, clientHeight: h || 844 };
 }
 function mockImg(id, nw, nh, viaSid){
   return { naturalWidth: nw, naturalHeight: nh, _sid106: viaSid ? id : null, style: {},
     getAttribute: (n) => (!viaSid && n === 'data-dlg-id') ? id : null };
 }
-let st = mockStage(true, [mockImg('awi', 480, 1400, true), mockImg('pang_siuki', 789, 2100, true)]);
+let st = mockStage(true, [mockImg('awi', 480, 1400, true), mockImg('pang_siuki', 789, 2100, true)], 644);
 ok('fitApply 巧遇 阿偉×彭少祺成功', apply(st) === true);
-ok('fitApply 巧遇：舞台 var 仍係基礎高 60%', st._vars['--dlg108-char-h'] === '60%');
-ok('fitApply 巧遇：阿偉 inline 高 60%／彭少祺 51%',
-   st.querySelectorAll()[0].style.height === '60%' && st.querySelectorAll()[1].style.height === '51%');
-st = mockStage(true, [mockImg('awi', 480, 1400, true), mockImg('gu_mingfai', 604, 2604, true)]);
-ok('fitApply 巧遇 阿偉×顧明輝：顧明輝 inline 高 63%',
-   apply(st) === true && st.querySelectorAll()[1].style.height === '63%');
+ok('fitApply 巧遇：舞台 var 已放大（>60%，舊細人幾何已退役）', parseFloat(st._vars['--dlg108-char-h']) > 60);
+ok('fitApply 巧遇：彭少祺人物高＝阿偉×0.85（身高比保留）',
+   Math.abs(figH466(st,1,'pang_siuki') / figH466(st,0,'awi') - 0.85) < 0.01);
+ok('fitApply 巧遇：阿偉可見人物高 ≥53% 舞台高（0.55×人物高／644，目標約 55–60%）',
+   0.55 * figH466(st,0,'awi') / 644 >= 0.53);
+st = mockStage(true, [mockImg('awi', 480, 1400, true), mockImg('gu_mingfai', 604, 2604, true)], 644);
+ok('fitApply 巧遇 阿偉×顧明輝：顧明輝人物高＝阿偉×1.05',
+   apply(st) === true && Math.abs(figH466(st,1,'gu_mingfai') / figH466(st,0,'awi') - 1.05) < 0.01);
 st = mockStage(false, [mockImg('awi', 480, 1400), mockImg('ho_sang', 763, 2098)]);
-ok('fitApply 主線 阿偉×何生：兩人皆 60%（v108 不變）',
-   apply(st) === true && st.querySelectorAll()[0].style.height === '60%' &&
-   st.querySelectorAll()[1].style.height === '60%');
+ok('fitApply 主線 阿偉×何生：左右人物高統一（同為 1.00 比）',
+   apply(st) === true && Math.abs(figH466(st,1,'ho_sang') - figH466(st,0,'awi')) < 2);
 st = mockStage(false, [mockImg('fong_siulung', 577, 1398), mockImg('vera', 543, 1421)]);
-ok('fitApply 主線 最闊配對：基礎高收至 54–56%，兩人同高',
-   apply(st) === true && parseFloat(st._vars['--dlg108-char-h']) >= 54 &&
-   parseFloat(st._vars['--dlg108-char-h']) <= 56 &&
-   st.querySelectorAll()[0].style.height === st.querySelectorAll()[1].style.height);
+ok('fitApply 主線 最闊配對：闊度 fit 收細但兩人人物高仍統一',
+   apply(st) === true && Math.abs(figH466(st,1,'vera') - figH466(st,0,'fong_siulung')) < 2 &&
+   figH466(st,0,'fong_siulung') < 1.09 * 700 && figH466(st,0,'fong_siulung') > 400);
 st = mockStage(false, [mockImg('pang_siuki', 789, 2100)]);
-ok('fitApply 單人彭少祺：var 60%／inline 高 51%',
-   apply(st) === true && st._vars['--dlg108-char-h'] === '60%' &&
-   st.querySelectorAll()[0].style.height === '51%');
+ok('fitApply 單人彭少祺：人物高＝圖框闊天花板×0.85（場景高 700＝844−144 錨點後備）',
+   apply(st) === true && Math.abs(figH466(st,0,'pang_siuki') - 752 * 0.85) < 4);
 st = mockStage(false, [mockImg('mystery_npc', 500, 1400)]);
-ok('fitApply 未知 id 單人：inline 高 60%（默認 1.00）',
-   apply(st) === true && st.querySelectorAll()[0].style.height === '60%');
+ok('fitApply 未知 id 單人：後備 metrics 照放大（人物高 >60% 舞台）',
+   apply(st) === true && figH466(st,0,'mystery_npc') > 0.60 * 844);
 st = mockStage(false, [mockImg('awi', 0, 0)]);
 ok('fitApply 未載入圖回 false（唔亂設高）', apply(st) === false);
 
-info('渲染高一覽（基礎 60%）：awi=60 pang=51 gu=63 ho=60 chung=60 fong+vera~54.6');
+info('v466 人物高口徑：目標 106% 場景高，左右按身高比統一（pang 0.85／gu 1.05）');
 console.log(fails.length ? ('RESULT FAIL (' + fails.length + ')') : 'RESULT PASS');
 process.exit(fails.length ? 1 : 0);
