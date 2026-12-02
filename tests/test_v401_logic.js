@@ -3,7 +3,7 @@
 // 嘅 fixture 寫法）＋ renderPostShootRewardHtml（抽函數＋iconHtml112／postShootDisplayTitle）。
 // 斷言：(a) 雙值嗰陣輸出同舊版逐字相同「幕前聲望 +1 · 業內信用 +2」；
 //       (b) 單值嗰陣只出有值嗰項，冇加分嗰項成個名都唔列（唔再裸標籤）；
-//       (c) 零值嗰陣成行唔出；(d) 他人奪獎＋陳偉翔入圍：P2 主標「陳偉翔散場」，奪獎行降小標，
+//       (c) 零值嗰陣成行唔出；(d) 他人奪獎＋陳偉翔入圍：P2 主標「陳偉翔入圍，未能奪獎」，奪獎行降小標，
 //       lead 唔再重複奪獎行；(e) 玩家奪獎：P2 冇相、主標本身就係玩家，沿用舊主標；
 //       (f) 旁聽（冇代表作）沿用舊主標，冇小標。
 // 用法：node tests/test_v401_logic.js [path-to-index.html]
@@ -131,7 +131,7 @@ ok("b2 殺青卡只得信用：唔裸列聲望", psrCredit.includes("業內信�
 const psrZero = renderPostShootRewardHtml({ title: "試玩通告", type: "電影", cards: [], dualDelta: {} });
 ok("c2 殺青卡零值：成行唔出", !psrZero.includes("psr-dual"));
 // ---- (d) 他人奪獎＋陳偉翔入圍：主標對調 ----
-ok("d1 P2 主標係「陳偉翔散場」", outBoth.includes('<h3 class="np214-headline2">陳偉翔散場</h3>'));
+ok("d1 P2 主標係「陳偉翔入圍，未能奪獎」", outBoth.includes('<h3 class="np214-headline2">陳偉翔入圍，未能奪獎</h3>'));
 ok("d2 奪獎行降做小標（np214-subhead401）",
   outBoth.includes("np214-subhead401") && outBoth.includes("駱家聲憑《熱浪之夏》奪獎"));
 ok("d3 奪獎行全篇只出一次（小標；唔再主標＋lead 各一次）",

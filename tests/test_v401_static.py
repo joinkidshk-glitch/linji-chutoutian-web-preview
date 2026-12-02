@@ -83,7 +83,7 @@ chk('③ 金掣深色實字（--ink #1A1410）', 'color:var(--ink)' in gold)
 # ===== (4) 35c：dual 組裝＋主標對調＋小檔案旁註 =====
 awd = slice_fn('renderAwardResultHtml')
 chk('④ 35c dual 逐項組裝（dualParts401）', 'dualParts401' in awd)
-chk('④ 35c 主標「陳偉翔散場」（metricHead401）', 'metricHead401' in awd and '"陳偉翔散場"' in awd)
+chk('④ 35c 主標「陳偉翔入圍，未能奪獎」（metricHead401）', 'metricHead401' in awd and '"陳偉翔入圍，未能奪獎"' in awd)
 chk('④ 35c 奪獎行降小標（metricSub401／np214-subhead401）', 'metricSub401' in awd and 'np214-subhead401' in src)
 chk('④ 35c 小標樣式在位', '.np214-subhead401' in src)
 chk('④ 35c lead 唔再以奪獎行開頭', '散場報道的觀察對象，是憑《' in awd)

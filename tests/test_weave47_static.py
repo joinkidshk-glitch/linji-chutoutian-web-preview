@@ -63,7 +63,7 @@ ok('openLoc hook AFTER DualMeet block',
    html.index('DualMeet.actionsAt(L.id).forEach') < html.index('choice47ActionsAt(L.id).forEach'))
 ok('openLoc hook plays via choice47Play', 'choice47Play(act.id)' in html)
 ok('debt pane: choice47Html composed after family cards',
-   'banner+overdueNote404+urgentHtml419+famCardsHtml+choice47Html+cardHtml' in html)
+   'overdueNote404+urgentHtml419+banner+famCardsHtml+choice47Html+cardHtml' in html)
 seg_start = html.index('function renderDebtPane(')
 seg = html[seg_start:html.index('\nfunction ', seg_start + 10)]
 onclick_seg = seg[seg.index('box.onclick=(ev)=>{'):] if 'box.onclick=(ev)=>{' in seg else ''

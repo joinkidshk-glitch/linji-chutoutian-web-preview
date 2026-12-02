@@ -13,7 +13,7 @@ def ok(name, cond):
 
 # --- 基線不變 ---
 ok('SAVE key／softRev／?v= 不變', 'starVolunteer_map_v19w' in src and 's107' in src and 'v20a10' in src)
-ok('簡介句文字本身唔改（v442 加 <br> 分行，文字不變）', '港產新人<strong>陳偉翔（阿偉）</strong><br>自己跑通告——<br>臨記埋位，一步一步上。' in src)
+ok('簡介句文字本身唔改（v442 加 <br> 分行，文字不變）', '臨記新人<strong>陳偉翔（阿偉）</strong><br>自己跑通告——<br>臨記埋位，一步一步上。' in src)
 ok('企位唔郁：v53 bottom:170px／height:min(52%,430px) 原封不動',
    '#app #v-start .start52 .start-standee{\n  bottom:170px;\n  height:min(52%,430px);\n}' in src)
 ok('v52 企位基線唔郁（bottom:148px／height:min(44%,372px) 仲喺度）',

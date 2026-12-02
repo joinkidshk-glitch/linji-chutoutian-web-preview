@@ -97,7 +97,7 @@ chk('B4 negTagWarn361 兩段文案在位',
 ac = slice_fn('applyCastingTags')
 chk('B4 applyCastingTags 新增後呼叫 negTagWarn361', 'negTagWarn361(added)' in ac)
 bg = slice_fn('end95BuildGaps')
-chk('B4 gaps95 負標籤交代行在位', '負面紀錄留下了' in bg and 'negTags: neg' in src)
+chk('B4 gaps95 負標籤交代行在位', '項負面紀錄' in bg and 'negTags: neg' in src)
 
 print('TOTAL FAIL' if fails else 'ALL PASS', len(fails))
 sys.exit(1 if fails else 0)

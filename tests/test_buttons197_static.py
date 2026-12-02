@@ -48,7 +48,7 @@ ok('D1：三個呼叫點齊（renderNotebook／setUnderlyingInert／confirmPlan 
 
 # --- B3：頒獎禮「跳過」釘死喺舞台固定位 ---
 ok('B3：跳過掣搬入 canvaswrap（480×432 固定比例，v20a207 B2，唔跟 beat 高度走）',
-   'awd62-skip">跳過 <span class="awd447-ff" aria-hidden="true">»</span></button> <!-- v447 UI48：快轉改單色細字元，唔再用橙色 emoji 搶眼 -->\' + "</div>" + glamHtml' in src)
+   'awd62-skip">跳過揭曉</button> <!-- v447 UI48：快轉改單色細字元，唔再用橙色 emoji 搶眼 -->\' + "</div>" + glamHtml' in src)
 ok('B3：跳過掣 CSS 搬去底邊（v20a207 B3：absolute bottom:8 right:8，唔再壓框角「角度」pill）',
    '.awd62-skip{position:absolute;bottom:8px;right:8px' in src)
 
@@ -72,7 +72,7 @@ ok('B5：地點 sheet「返回地圖」改全寬',
 ok('B5：手帳頁頂吊牌高改 44px（保留頁頂右位置＋吊牌形）',
    '#home-tab-exit #home-back-map-tabs{ flex:0 0 auto; width:102px !important; min-height:44px; height:44px;' in src)
 ok('B5：日結 modal 嗰粒已經係全寬（唔郁）',
-   'label:"前往回家結算"' in src)
+   'label:"回家結算"' in src)
 
 # --- B6：地圖「過一日」開 sheet 唔走位 ---
 ok('B6：舊 v18a compact HUD 拎走（top:42px／max-width:280px／細字／收起 help 行）',
@@ -128,8 +128,8 @@ ok('N4：教學掣次序唔郁（.p order:1／.tut-skip order:2／.tut-replay-st
    and 'order: 3 !important;' in src)
 # v20a236 resync：請柬出席／推辭掣改兩步——on 由直接 attend／skip 改做開確認框再確定（掣本身次序唔郁：出席行先、推辭行後）。
 ok('N4：全部 modal DOM 次序本身已經係肯定行先（出席→推辭、確定→取消）',
-   '{ label: "出席", role: "p", on: ()=>{' in src
-   and '{ label: "推辭", role: "g", on: ()=>{' in src
+   '{ label: "出席", role: "p", cls: "awd-attend468", on: ()=>{' in src
+   and '{ label: "推辭", role: "g", cls: "awd-decline468", on: ()=>{' in src
    and '{ label:"確定過一日", role:"d", on:()=>endBrowseDayGoHome() },' in src)
 
 # --- C5：抉擇卡齊高 ---

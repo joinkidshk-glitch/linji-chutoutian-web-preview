@@ -156,7 +156,7 @@ ok("buyCostume265：未有售嘅衫買唔到（P2 衫守門）", '"這件衫暫�
 shop_src = extract_fn("openClothingShop265")
 ok("openClothingShop265：在位＋先確認後扣錢（confirmChoice236＋buyCostume265）",
    "confirmChoice236({" in shop_src and "buyCostume265(id)" in shop_src)
-ok("openClothingShop265：鎖住寫明要求", '未合要求：' in shop_src)
+ok("openClothingShop265：鎖住寫明要求", 'lockDisp468' in shop_src and '須達' in shop_src)
 ok("openClothingShop265：已擁有顯示，唔可以重複買", '"已擁有"' in shop_src)
 ok("openLoc 服裝店出「買衫」掣",
    'if(L.id==="clothing_shop") add("買衫", "查看款式及售價","免費", ()=>openClothingShop265(L), "act-priority");' in src)  # v464 UI63：入口卡 hint 改查看款式及售價

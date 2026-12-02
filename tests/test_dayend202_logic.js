@@ -150,7 +150,7 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan[1] = 'scout_all';
   ok('b map next line says 到處逛逛＋返地圖自由行',
     dayEndNextLine202(false) === '<p class="dayend-next202 dayend-next447">今日安排：到處逛逛（返回地圖自由行動）</p>');
-  ok('b ended: next line names home settlement (v447)', dayEndNextLine202(true) === '<p class="dayend-next202 dayend-next447">今日：本週行程已完成</p>');
+  ok('b ended: next line names home settlement (v447)', dayEndNextLine202(true) === '<p class="dayend-next202 dayend-next447">今日：結算後開展新一週</p>');
 })();
 
 /* ---- (c) storyResultDestLine202：slot peek（唔消費）＋今日 framing ---- */
@@ -206,7 +206,7 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   afterDayModal('<p>RESULT-BODY</p>', '訓練', null, true, null, {});
   const m = lastModal();
-  ok('d ended: next line names home settlement, no dismiss note (v447)', m.html.indexOf('本週行程已完成') >= 0 && !m.btns.some(b => b && b.role === 'note'));
+  ok('d ended: next line names home settlement, no dismiss note (v447)', m.html.indexOf('結算後開展新一週') >= 0 && !m.btns.some(b => b && b.role === 'note'));
   m.opts.onDismiss();
   ok('d ended: dismiss still goes home (週結唔推進日期）', homeCalls === 1 && schedCalls === 0 && mapCalls === 0);
 })();

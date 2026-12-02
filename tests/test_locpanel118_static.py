@@ -121,7 +121,7 @@ quota_src = extract_fn("locpanel118QuotaHtml")
 ck("pill 唔再三重編碼（v466：圓點＋剩餘）", "已用 " not in quota_src)
 ck("pill 有「還可去 N 處」（v442）", "今日還可到訪 " in quota_src and " 處" in quota_src)
 ck("pill 唔再重複交代扣額（v429：已用數已反映）", "已扣除" not in quota_src)
-ck("pill 交代剩餘＋規則（v466）", "今日還可到訪" in quota_src and "毋須再扣次" in quota_src)
+ck("pill 交代剩餘＋規則（v466）", "今日還可到訪" in quota_src and "不會再扣減到訪額度" in quota_src)
 ck("pill 讀 TRAVEL114_DAILY_CAP（唔 hardcode 2）", "TRAVEL114_DAILY_CAP" in quota_src)
 ck("pill 有兩粒點（dots loop＋used 填金）",
    "lp118-dot" in quota_src and '" used"' in quota_src)

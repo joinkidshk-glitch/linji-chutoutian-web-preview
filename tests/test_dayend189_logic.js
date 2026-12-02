@@ -79,7 +79,7 @@ function findBtn(btns, sub){ return (btns || []).find(b => String(b.label || '')
   S.weekPlan = ['rest', 'street', 'rest', 'rest', 'rest', 'rest', 'scout_all'];
   const btns = dayEndContinueButtons(false, goRunSchedule);
   ok('a v196 soft has only schedule + accel-link (no 返回地圖)',
-    JSON.stringify(labels(btns)) === JSON.stringify(['執行今日行程', '加速本週（最多 5 日）', '加速期間跳過地圖操作，遇殺青或試鏡會停下。']));
+    JSON.stringify(labels(btns)) === JSON.stringify(['執行今日行程', '先執行今日，再加速其後（共 5 日）', '加速期間跳過地圖操作，遇殺青或試鏡會停下。']));
   ok('a soft has no 返回地圖 button', !findBtn(btns, '返回地圖'));
   const schedBtn = findBtn(btns, '執行今日行程');
   ok('a soft schedule button IS goRunSchedule', schedBtn && schedBtn.on === goRunSchedule);
@@ -112,7 +112,7 @@ function findBtn(btns, sub){ return (btns || []).find(b => String(b.label || '')
 (function(){
   reset();
   const btns = dayEndContinueButtons(true, goRunSchedule);
-  ok('d ended has only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['前往回家結算']));
+  ok('d ended has only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['回家結算']));
   ok('d ended goes home via goRunSchedule', btns[0].on === goRunSchedule);
 })();
 

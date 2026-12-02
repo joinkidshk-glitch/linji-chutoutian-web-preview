@@ -31,7 +31,7 @@ ok("主掣報名試鏡", 'readyLabel:"報名試鏡"' in html)
 ok("印章可報名試鏡", 'readyTag:"可報名試鏡"' in html)
 ok("鎖定印章試鏡報名未開放", 'lockedTag:"試鏡報名未開放"' in html)
 ok("返回通告欄", 'leaveLabel:"返回通告欄"' in html)
-ok("底部成本句常駐", "用去 1 日</b>；能否獲聘視乎試鏡結果。" in html)  # v464 UI63：詳情只交代承諾
+ok("底部成本句常駐", '需時 <b class=\\"cost-day431\\">1 日</b>；能否獲聘視乎試鏡結果。' in html)  # v464 UI63：詳情只交代承諾
 ok("確認標題與主掣（v426：主掣改提交報名）", 'title:"報名試鏡"' in html and 'confirmLabel:"提交報名"' in html)
 ok("取消/dismiss 重開詳情", "onCancel:()=>openCastingNoticeDetail(g, L)" in html and "onDismiss:()=>openCastingNoticeDetail(g, L)" in html)
 ok("ready 人情為次操作", '{label:"用人情免試鏡", role:"g", cls:"btn_favor425"' in html)

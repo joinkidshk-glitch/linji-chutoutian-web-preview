@@ -38,7 +38,7 @@ ok('主線壓制：storyPending 檢查在位', 'function enc79StoryPendingAt(' i
 ok('初遇保底：主場 5 日計數', 'homeVisits' in src and '>=5' in src)
 ok('對話殼：全屏 overlay＋企立候補＋場景底', 'enc79-overlay' in src and 'function enc79StandCandidates(' in src and 'function enc79SceneSrc(' in src)
 ok('殺青掛點：resolvePlannedDay 入面 enc79OnWrap', 'enc79OnWrap(sh)' in src)
-ok('人脈頁：紅星段＋未遇剪影＋範疇（唔畀名）', 'function enc79PeopleHtml()' in src and '？？？' in src and '常在' in src)
+ok('人脈頁：紅星段＋未遇剪影＋範疇（唔畀名）', 'function enc79PeopleHtml()' in src and '？？？' in src and '尚未見面' in src)
 ok('報紙花邊 → 風聲掛點（v267：commitMorningPaper 直叫 enc79PaperWhisper(sh.sideId)）', 'enc79PaperWhisper(sh.sideId)' in src and 'function enc79PaperWhisper(sideId)' in src)
 
 # --- 二、處置表 ---

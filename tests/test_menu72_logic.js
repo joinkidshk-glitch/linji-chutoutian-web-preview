@@ -79,7 +79,7 @@ ok('拍攝簿空態：標題＋未有紀錄＋去通告欄掣', h.indexOf('拍�
 S = { booked: [], shoots: [{ id: 'sh1', gigId: 'g1', title: '測試戲', type: '電影', locId: LOCS[0].id, doneDays: 1, totalDays: 3, pay: 5000, fame: 10, popularity: 5 }], wrapHistory: [], flags: {}, weekPlan: [], dayIndex: 0 };
 h = jobs72SectionHtml();
 ok('拍攝簿拍攝中：段名＋戲名＋進度＋剩餘 2 日＋去通告地點掣', h.indexOf('拍攝中／已獲聘') >= 0 && h.indexOf('測試戲') >= 0
-  && h.indexOf('進度 1/3') >= 0 && h.indexOf('剩餘 2 日') >= 0 && h.indexOf('jobs72-goloc') >= 0 && h.indexOf('去通告地點') >= 0);
+  && h.indexOf('進度 1/3') >= 0 && h.indexOf('剩餘 2 日') >= 0 && h.indexOf('jobs72-goloc') >= 0 && h.indexOf('去通告欄看新通告') >= 0);
 ok('拍攝簿拍攝中：🎥 換手繪場記板圖（icon_clapper.png，無 🎥 字面）',
   h.indexOf('icon_clapper.png') >= 0 && h.indexOf('🎥') < 0);
 S = { booked: [], shoots: [], wrapHistory: [{ gigId: 'g9', title: '舊戲', type: '電視', totalDays: 2, pay: 3000, fame: 5, rating: '好評如潮' }], flags: {}, weekPlan: [], dayIndex: 0 };
@@ -115,7 +115,7 @@ ok('拍攝簿待試鏡散工（無 gig 卡）：🎬 換手繪場記板圖（ico
 /* ---------- (3) 人脈列 ---------- */
 S = { npcs: { agent: 40 } };
 h = people72Html();
-ok('人脈：標題＋門檻說明在位', h.indexOf('人脈') >= 0 && h.indexOf('人情足夠便多談些：閒談 10') >= 0);
+ok('人脈：標題＋門檻說明在位', h.indexOf('人脈') >= 0 && h.indexOf('好感越高，傾談話題越多（閒談 10') >= 0);
 ok('人脈：何生列（名＋經理人＋好感 40＋去找何生事務所）', h.indexOf('何生') >= 0 && h.indexOf('經理人') >= 0
   && h.indexOf('40／100') >= 0 && h.indexOf('data-loc="agency_ho"') >= 0 && h.indexOf('people-go') >= 0);
 ok('人脈：其他 NPC 列齊（林曉晴在列）', h.indexOf('林曉晴') >= 0 && h.indexOf('同期演員') >= 0);
