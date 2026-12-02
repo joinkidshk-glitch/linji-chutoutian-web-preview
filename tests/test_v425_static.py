@@ -14,7 +14,7 @@ ok("板頭狀態行 data-board-state425", "data-board-state425" in html)
 ok("狀態行出排序先後", "其餘按" in html and "媒介：" in html)
 ok("篩選生效出媒介紙籤", "board-media-tag425" in html and "媒介：${filter392}" in html)
 ok("解除篩選掣與 handler", "data-clear-filter425" in html and '_boardFilter392 = "all"' in html)
-ok("整理掣改名排序與篩選", "<span class=\"board-state447\">更改排序與篩選 ▾</span>" in html and "整理 · " not in html)  # v464 UI63：入口掣直接講明可更改
+ok("整理掣改名排序與篩選", "<span class=\"board-state447\">排序與篩選 ▾</span>" in html and "整理 · " not in html)  # v464 UI63：入口掣直接講明可更改
 ok("選項 aria-pressed", 'aria-pressed="${_boardSort392===k}"' in html and 'aria-pressed="${filter392===m}"' in html)
 ok("返回地點書面語", 'label:"返回地點"' in html and "返去地點" not in html)
 ok("細板承接篩選出狀態行", "board-state-small425" in html)

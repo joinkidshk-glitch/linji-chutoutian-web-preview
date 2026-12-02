@@ -41,7 +41,7 @@ ok('合併行：額度用完只留頂欄（v440 去重）', '出行額度已用�
 ok('合併行：舊分行寫法唔見', '今日計劃：' not in tpl and '今日出行：' not in tpl)
 
 # 5. 保留嘅嘢：日期＋週數、audLine108、過一日掣（行為唔變）
-ok('日期行保留（fmtDate 含週數）', 'fmtDate()' in tpl)
+ok('日期行保留（fmtDate 含週數）', 'fmtDateMap467' in tpl)
 ok('audLine108 保留（有等緊先顯示）', 'map-hint-aud108' in tpl)
 ok('過一日掣保留', '過一日' in tpl and 'id="map-end-day"' in tpl)
 

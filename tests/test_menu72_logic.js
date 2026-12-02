@@ -78,15 +78,15 @@ ok('拍攝簿空態：標題＋未有紀錄＋去通告欄掣', h.indexOf('拍�
   && h.indexOf('jobs72-goboard') >= 0 && h.indexOf('去通告欄') >= 0);
 S = { booked: [], shoots: [{ id: 'sh1', gigId: 'g1', title: '測試戲', type: '電影', locId: LOCS[0].id, doneDays: 1, totalDays: 3, pay: 5000, fame: 10, popularity: 5 }], wrapHistory: [], flags: {}, weekPlan: [], dayIndex: 0 };
 h = jobs72SectionHtml();
-ok('拍攝簿拍攝中：段名＋戲名＋進度＋剩餘 2 日＋去相關地點掣', h.indexOf('拍攝中／已獲聘') >= 0 && h.indexOf('測試戲') >= 0
-  && h.indexOf('進度 1/3') >= 0 && h.indexOf('剩餘 2 日') >= 0 && h.indexOf('jobs72-goloc') >= 0 && h.indexOf('去相關地點') >= 0);
+ok('拍攝簿拍攝中：段名＋戲名＋進度＋剩餘 2 日＋去通告地點掣', h.indexOf('拍攝中／已獲聘') >= 0 && h.indexOf('測試戲') >= 0
+  && h.indexOf('進度 1/3') >= 0 && h.indexOf('剩餘 2 日') >= 0 && h.indexOf('jobs72-goloc') >= 0 && h.indexOf('去通告地點') >= 0);
 ok('拍攝簿拍攝中：🎥 換手繪場記板圖（icon_clapper.png，無 🎥 字面）',
   h.indexOf('icon_clapper.png') >= 0 && h.indexOf('🎥') < 0);
 S = { booked: [], shoots: [], wrapHistory: [{ gigId: 'g9', title: '舊戲', type: '電視', totalDays: 2, pay: 3000, fame: 5, rating: '好評如潮' }], flags: {}, weekPlan: [], dayIndex: 0 };
 h = jobs72SectionHtml();
 ok('拍攝簿履歷：已殺青履歷＋戲名＋評價保留', h.indexOf('已殺青履歷') >= 0 && h.indexOf('舊戲') >= 0 && h.indexOf('好評如潮') >= 0);
-ok('拍攝簿履歷：完成狀態只留殺青印章（v427 刪重複綠剔，無 ✅ 字面）',
-  h.indexOf('clip-stamp375') >= 0 && h.indexOf('ic-check112') < 0 && h.indexOf('✅') < 0);
+ok('拍攝簿履歷：完成狀態由段題交代，逐卡不再蓋殺青章（v467 去重，無 ✅ 字面）',
+  h.indexOf('clip-stamp375') < 0 && h.indexOf('ic-check112') < 0 && h.indexOf('✅') < 0);
 GIGS = [{ id: 'gb1', loc: LOCS[0].id, title: '待試鏡戲' }];
 S = { booked: [{ gigId: 'gb1', title: '待試鏡戲' }], shoots: [], wrapHistory: [], flags: {}, weekPlan: [], dayIndex: 0 };
 h = jobs72SectionHtml();

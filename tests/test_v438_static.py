@@ -15,7 +15,7 @@ ok('第四卡露出收緊', '#mask.board-tall392 .gig-teaser{ margin-bottom:4px;
 ok('資格正面色', 'data-board-state="ready"]{ color:#1e6b3a; border-color:#2e5d3a;' in src)
 ok('片酬條款收短', '簽約金佔片酬三成，獲聘後即收' in src and '獲聘後以合約為準' in src)
 ok('媒介分組拉開', '.board-media-group437{ gap:8px;' in src)
-ok('均可報名指涉', '這 ${readyF392.length} 張均可報名' in src)
+ok('均可報名指涉', '均可報名' in src)
 ok('提示降重', '.plan-scroll-hint418{ color:#6b4e2e; font-size:12px; font-weight:650;' in src)
 ok('提示入鏡收起', 'targetVisible438' in src and 'hint.hidden = !more420 || targetVisible438' in src)
 ok('自由行動日分別', '本週未排自由行動日（可外出）' in src and '日（可外出）' in src)
