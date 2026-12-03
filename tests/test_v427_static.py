@@ -11,7 +11,7 @@ def ok(name, cond):
 # 1 board density: zero locked count hidden, priority wording unambiguous
 ok('零值未達標唔列', '${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}' in html)
 ok('篩選零值未達標唔列', '${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}' in html)
-ok('推介措辭加總字', '總片酬最高者置頂，其餘按' in html)  # v434 UI35：板頭瘦身，前綴刪走，「總」字保留
+ok('推介措辭講明置頂例外（v472）', '推介通告置頂，其餘按' in html)  # v434 UI35：板頭瘦身，前綴刪走，「總」字保留
 ok('卡尾指示留邊', '.gig-teaser .gt-more416{ margin-left:auto; margin-right:10px;' in html)
 
 # 2 detail: sign-fee note in full-width basis, period label disambiguated

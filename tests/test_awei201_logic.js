@@ -114,8 +114,8 @@ function painted466(id, natW, natH, boxHpx, maxW){
   const m = FIG466[id] || [ar * 0.97, 0.986];
   return { h: ph * m[1], w: ph * m[1] * m[0] };
 }
-function inlineBoxH(img, sh){ return parseFloat(img.style.height) / 100 * sh; }
-const SW = 468, SH = 1412, MAXW = 0.62 * SW;
+function inlineBoxH(img, sh){ const v = String(img.style.height || ''); return v.endsWith('px') ? parseFloat(v) : parseFloat(v) / 100 * sh; } /* v472：fit 改寫 px 高 */
+const SW = 468, SH = 1412, MAXW = 0.70 * SW /* v472：CSS 圖框闊上限 70% */;
 const PARTNERS = { ho_sang: 0.3637, vera: 0.3821, fong_siulung: 0.4127,
   gu_mingfai: 0.2320, pang_siuki: 0.3760 };
 function runPair(awiAr, partnerId, partnerAr){

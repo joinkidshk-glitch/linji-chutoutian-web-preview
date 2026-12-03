@@ -163,7 +163,7 @@ modalCalls[0].btns[0].on();
 /* v20a236：揀醫先彈確認框，撳「確定」先扣 $60。 */
 ok(modalCalls.length === 2 && modalCalls[1].html.indexOf("reconfirm236") >= 0, "236：揀醫出確認框");
 const treatOk236 = (modalCalls[1].btns || []).find(b => b.label === "確定選擇");
-ok(!!treatOk236 && modalCalls[1].btns.map(b => b.label).join("/") === "返回重選/確定選擇", "236：確認框有返去／確定兩掣");
+ok(!!treatOk236 && modalCalls[1].btns.map(b => b.label).join("/") === "取消/確定選擇", "236：確認框有返去／確定兩掣");
 treatOk236.on();
 ok(S.money === 5000 - LOC96_CFG.treatFee, "揀醫：扣 $60");
 ok(S.conseq61.sick === null, "揀醫：今日結算後病程完結（聽日好返）");
@@ -193,7 +193,7 @@ S = mkSick(baseSave(), 10, 12); modalCalls = []; afterDayCalls = [];
 hosp96TreatGate("rest");
 modalCalls[0].btns[0].on();
 ok(modalCalls.length === 2 && modalCalls[1].html.indexOf("reconfirm236") >= 0, "236：揀醫出確認框");
-const back236 = (modalCalls[1].btns || []).find(b => b.label === "返回重選");
+const back236 = (modalCalls[1].btns || []).find(b => b.label === "取消");
 ok(!!back236, "236：確認框有「返回重選」掣");
 back236.on();
 ok(S.money === 5000 && !!S.conseq61.sick && afterDayCalls.length === 0, "236：返去唔扣錢、病程唔郁、唔結算");

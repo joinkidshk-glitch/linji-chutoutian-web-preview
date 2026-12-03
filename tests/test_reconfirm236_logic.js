@@ -44,7 +44,7 @@ eval(extractFn('confirmChoice236'));
   const m = modalCalls[0];
   ok('236 確認框帶 reconfirm236 標記', m.html.indexOf('reconfirm236') >= 0);
   ok('236 確認框顯示選項原文＋後果', m.html.indexOf('留低') >= 0 && m.html.indexOf('不可更改') >= 0);
-  ok('236 掣序：返回重選行先、確定行後', (m.buttons || []).map(b=>b.label).join('/') === '返回重選/確定選擇');
+  ok('236 掣序：返回重選行先、確定行後', (m.buttons || []).map(b=>b.label).join('/') === '取消/確定選擇');
   m.buttons[1].on();
   ok('236 撳確定：onConfirm 行一次，onCancel 唔行', confirmed === 1 && cancelled === 0);
 

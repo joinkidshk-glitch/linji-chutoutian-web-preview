@@ -66,7 +66,7 @@ function painted466(id, natW, natH, boxHpx, maxW){
   const m = FIG466[id] || [ar * 0.97, 0.986];
   return { h: ph * m[1], w: ph * m[1] * m[0] };
 }
-function inlineBoxH(img, sh){ return parseFloat(img.style.height) / 100 * sh; }
+function inlineBoxH(img, sh){ const v = String(img.style.height || ''); return v.endsWith('px') ? parseFloat(v) : parseFloat(v) / 100 * sh; } /* v472：fit 改寫 px 高 */
 
 // 實測 AR（PIL 量度，見 static test）：s1 base 0.3429／angry 0.3446／serious 0.3356；
 // s2 base 0.2776／angry 0.288／serious 0.2797；s3 base 0.2779／angry 0.288／serious 0.3032。
@@ -75,7 +75,7 @@ const AWI_ARS = { s1_base: 0.3429, s1_angry: 0.3446, s1_serious: 0.3356,
   s3_base: 0.2779, s3_angry: 0.2880, s3_serious: 0.3032 };
 const PARTNERS = { ho_sang: 0.3637, vera: 0.3821, fong_siulung: 0.4127,
   chung_choning: 0.3370, lin_hiu: 0.3220, gu_mingfai: 0.2320, pang_siuki: 0.3760 };
-const SW = 468, SH = 1412, MAXW = 0.62 * SW, MARGIN = 12;
+const SW = 468, SH = 1412, MAXW = 0.70 * SW /* v472：CSS 圖框闊上限 70% */, MARGIN = 12;
 
 function runPair(awiAr, partnerId, partnerAr, stageH){
   const sh = stageH || SH;
@@ -108,7 +108,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   ok(`配對 阿偉×${pid}：三 tier 九表情 painted 高 spread ≤1px（${Math.min(...hs).toFixed(1)}–${Math.max(...hs).toFixed(1)}）`, spread <= 1.0);
   ok(`配對 阿偉×${pid}：fit 落點同 tier 無關（pct 唯一：${pcts.join(',')}）`, pcts.length === 1);
   const gaps = Object.values(runs).map(r => SW - MARGIN - (r.awi.w + r.partner.w));
-  ok(`配對 阿偉×${pid}：人物投影重疊 ≤12px（v466 容許 bbox 極端點重疊；最細淨空 ${Math.min(...gaps).toFixed(1)}px）`, Math.min(...gaps) >= -12 - 0.01);
+  ok(`配對 阿偉×${pid}：人物投影重疊 ≤60px（v472：bbox 極端點重疊容許 60px，高屏可見比守住五成二；最細淨空 ${Math.min(...gaps).toFixed(1)}px）`, Math.min(...gaps) >= -60 - 0.01);
   info(`  ${pid}: pct=${pcts[0]}% boxH=${(pcts[0]/100*SH).toFixed(1)}px painted=${hs[0].toFixed(1)}px 搭檔 painted=${Object.values(runs)[0].partner.h.toFixed(1)}px`);
 }
 
@@ -138,7 +138,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   ok(`巧遇 e79 阿偉×Vera：三 tier 九表情 painted 高 spread ≤1px（${Math.min(...hs).toFixed(1)}–${Math.max(...hs).toFixed(1)}）`, Math.max(...hs) - Math.min(...hs) <= 1.0);
   ok(`巧遇 e79 阿偉×Vera：fit 落點同 tier 無關（pct 唯一：${pcts.join(',')}）`, pcts.length === 1);
   const gaps = Object.values(runs).map(r => SW - ENC_MARGIN - (r.awi.w + r.partner.w));
-  ok(`巧遇 e79 阿偉×Vera：無重疊、無溢出（margin 後淨空最細 ${Math.min(...gaps).toFixed(1)}px，margin 用 sw*0.04）`, Math.min(...gaps) >= 0);
+  ok(`巧遇 e79 阿偉×Vera：投影重疊 ≤60px、無溢出（v472；margin 後淨空最細 ${Math.min(...gaps).toFixed(1)}px，margin 用 sw*0.04）`, Math.min(...gaps) >= -60);
   info(`  e79: pct=${pcts[0]}% painted=${hs[0].toFixed(1)}px 搭檔 painted=${Object.values(runs)[0].partner.h.toFixed(1)}px`);
 }
 
@@ -151,7 +151,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
     ok('單人 fitApply 成功 ' + k, D.fitApply(st) === true);
     const pct = parseFloat(st.style._props['--dlg108-char-h']);
     hs[k] = painted466('awi', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW).h;
-    if(k === 's1_base') ok('單人阿偉 var ≈58%（v466 圖框闊天花板，唔係舊 46.1%）', Math.abs(pct - 58.0) < 0.6);
+    if(k === 's1_base') ok('單人阿偉 var ≈872px（v472：px 高，66% 參考帽＋預留雙人幾何）', Math.abs(pct - 872) < 14);
   }
   const vals = Object.values(hs);
   ok(`單人阿偉：三 tier painted 高 spread ≤1px（${Math.min(...vals).toFixed(1)}–${Math.max(...vals).toFixed(1)}）`, Math.max(...vals) - Math.min(...vals) <= 1.0);
@@ -159,7 +159,7 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   const imgs = [fakeImg('ho_sang', PARTNERS.ho_sang)];
   const st = fakeStage(SW, SH, imgs, false);
   D.fitApply(st);
-  ok('單人何生 var ≈56.9%（v466 天花板）', Math.abs(parseFloat(st.style._props['--dlg108-char-h']) - 56.9) < 0.6);
+  ok('單人何生 var ≈810px（v472：px 高，預留雙人幾何）', Math.abs(parseFloat(st.style._props['--dlg108-char-h']) - 810) < 16);
 }
 
 // ---- (d) 非阿偉配對零影響 ----
@@ -168,8 +168,8 @@ for(const [pid, par] of Object.entries(PARTNERS)){
   const imgs = [fakeImg('fong_siulung', PARTNERS.fong_siulung), fakeImg('vera', PARTNERS.vera)];
   const st = fakeStage(SW, SH, imgs, false);
   D.fitApply(st);
-  ok('非阿偉配對：fitApply var ≈42.1%（v466 人物 fit，兩人人物高統一）',
-     Math.abs(parseFloat(st.style._props['--dlg108-char-h']) - 42.1) < 0.6 &&
+  ok('非阿偉配對：fitApply var ≈653px（v472：px 高，兩人人物高統一）',
+     Math.abs(parseFloat(st.style._props['--dlg108-char-h']) - 653) < 14 &&
      Math.abs(painted466('fong_siulung', imgs[0].naturalWidth, imgs[0].naturalHeight, inlineBoxH(imgs[0], SH), MAXW).h -
               painted466('vera', imgs[1].naturalWidth, imgs[1].naturalHeight, inlineBoxH(imgs[1], SH), MAXW).h) < 2);
   ok('fitPct 純函數錨點：方小龍＋Vera 54–56%（舊 test 相同，390×844 舞台）', D.fitPct(PARTNERS.fong_siulung, PARTNERS.vera, 390, 844, 12, 0.48) >= 54 && D.fitPct(PARTNERS.fong_siulung, PARTNERS.vera, 390, 844, 12, 0.48) <= 56);

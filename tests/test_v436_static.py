@@ -15,7 +15,7 @@ ok('底部印章右下小印（148px）',
    and 'justify-content:flex-end; } /* v436 UI37' in src)
 ok('手帳捲動提示加強（800／#7a3b12）',
    'color:#7a3b12; border:0; border-radius:0; font-size:13px; font-weight:800;' in src)
-ok('通告板頭捲動提示已刪', '向下捲動查看更多通告' not in src and 'board-scrollhint433' not in src)
+ok('通告續讀提示（v472：新提示 board-scroll-hint472，舊 433 仍刪）', 'board-scroll-hint472' in src and '向下捲動查看更多通告 ↓' in src and 'board-scrollhint433' not in src)
 ok('片酬重量對齊（推介總片酬900、預期日薪600）',
    '.gt-pay404{ font-size:1.05rem !important; font-weight:900 !important; color:#7c1d12 !important; }' in src
    and '.gig-teaser .gt-exp416{ font-weight:600; color:#6b5a44; }' in src)

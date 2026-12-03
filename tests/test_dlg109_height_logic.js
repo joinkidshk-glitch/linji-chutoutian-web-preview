@@ -105,7 +105,7 @@ ok('反證：表缺一個 GAZE id，覆蓋斷言必須 FAIL',
 // 左右人物高按身高比統一（彭少祺 0.85／顧明輝 1.05），唔再驗舊 60% 圖框口徑。
 const HFRAC466 = { awi:0.961, pang_siuki:0.993, gu_mingfai:0.986, ho_sang:0.993, fong_siulung:0.986 };
 function figH466(st, i, id){
-  const boxH = parseFloat(st.querySelectorAll()[i].style.height) / 100 * st.clientHeight;
+  const _hv = String(st.querySelectorAll()[i].style.height || ''); const boxH = _hv.endsWith('px') ? parseFloat(_hv) : parseFloat(_hv) / 100 * st.clientHeight; /* v472：fit 改寫 px 高 */
   return boxH * (HFRAC466[id] || 0.986);
 }
 function mockStage(isEnc, imgs, h){
@@ -138,8 +138,10 @@ ok('fitApply 主線 最闊配對：闊度 fit 收細但兩人人物高仍統一'
    apply(st) === true && Math.abs(figH466(st,1,'vera') - figH466(st,0,'fong_siulung')) < 2 &&
    figH466(st,0,'fong_siulung') < 1.09 * 700 && figH466(st,0,'fong_siulung') > 400);
 st = mockStage(false, [mockImg('pang_siuki', 789, 2100)]);
-ok('fitApply 單人彭少祺：人物高＝圖框闊天花板×0.85（場景高 700＝844−144 錨點後備）',
-   apply(st) === true && Math.abs(figH466(st,0,'pang_siuki') - 752 * 0.85) < 4);
+const _singlePang472 = apply(st) === true ? figH466(st,0,'pang_siuki') : -1;
+st = mockStage(false, [mockImg('awi', 480, 1400), mockImg('pang_siuki', 789, 2100)]);
+ok('fitApply 單人彭少祺：預留雙人幾何，人物高同雙人場景一致（v472，搭檔入場唔縮細）',
+   apply(st) === true && Math.abs(_singlePang472 - figH466(st,1,'pang_siuki')) < 2);
 st = mockStage(false, [mockImg('mystery_npc', 500, 1400)]);
 ok('fitApply 未知 id 單人：後備 metrics 照放大（人物高 >60% 舞台）',
    apply(st) === true && figH466(st,0,'mystery_npc') > 0.60 * 844);

@@ -47,7 +47,7 @@ function statRow(nm, val, cls){
   const html = `<div class="result-notes">${statRow('演技','+6')}${statRow('台風','+1')}${statRow('現金','−$20','bad')}${statRow('壓力','+12')}${statRow('演技','+1')}${statRow('壓力','−2','bad')}<div class="result-line res-note374">電視台排練結束，阿偉記住鏡頭位置。</div></div>`;
   const out = dayResLedger397(html);
   ok('ledger 同名合併：演技 +6＋+1 → +7；壓力 +12／−2 → +10（v452 色義 class＋v454 壓力加代價小標）',
-     out.indexOf('dl447-n">演技</span> <span class="dl447-v dl452-gain">+7</span>') >= 0 && out.indexOf('dl447-n">壓力<span class="dl454-tag dl452-cost">代價</span></span> <span class="dl447-v dl452-cost">+10</span>') >= 0);
+     out.indexOf('dl447-n">演技</span> <span class="dl447-v dl452-gain">+7</span>') >= 0 && out.indexOf('dl447-n">壓力</span> <span class="dl447-v dl452-cost">+10</span><span class="dl454-tag dl452-cost">代價</span>') >= 0 /* v472：小標落數值之後 */);
   ok('ledger 一行齊：現金 −$20、台風 +1',
      out.indexOf('dl447-n">現金</span> <span class="dl447-v dl452-cost">−$20</span>') >= 0 && out.indexOf('dl447-n">台風</span> <span class="dl447-v dl452-gain">+1</span>') >= 0);
   ok('ledger 用 dayres-ledger397 class（手帳記錄，每行最多三項）',

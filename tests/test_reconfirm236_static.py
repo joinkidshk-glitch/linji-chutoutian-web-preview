@@ -37,7 +37,7 @@ ok('A helper confirmChoice236 已定義', 'function confirmChoice236(opts){' in 
 helper = fn_block('function confirmChoice236(opts){')
 ok('A helper 有 reconfirm236 標記', 'reconfirm236' in helper)
 ok('A helper 標題＋文案係書面語', '確定後便會即時生效' in helper)
-ok('A helper 掣序：返回重選／確定', '返回重選' in helper and '"確定選擇"' in helper)
+ok('A helper 掣序：取消／確定選擇（v472）', '"取消"' in helper and '"確定選擇"' in helper)
 ok('A helper onDismiss 等同返去（行 onCancel）', 'onDismiss' in helper and 'onCancel' in helper)
 ok('A helper 選項原文有 esc', 'esc236' in helper and '&lt;' in helper)
 
@@ -69,7 +69,7 @@ ok('B3 WF4 seen 封印時序唔郁（wf4Fire 照寫 seen＋save）',
 # ---- B4. ENC79 ----
 enc79 = block_between('function enc79PlayEncounter(starId, locId, wasMet){', '/* ===== v20a176 ROM176')
 ok('B4 ENC79 抉擇行內確認（唔經 modal，唔俾 mask 蓋）',
-   '確定選擇「' in enc79 and '返回重選' in enc79)
+   '確定選擇「' in enc79 and '"取消"' in enc79)
 ok('B4 ENC79 確定先加好感＋runChoiceFx', 'enc79AddFav(starId, fx.fav, "enc")' in enc79 and 'enc79RunChoiceFx(fx.fx)' in enc79)
 ok('B4 ENC79 後果預覽行 enc79ChoiceFx', 'enc79ChoiceFx(step.seg, opt.label)' in enc79)
 

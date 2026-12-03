@@ -57,9 +57,9 @@ try:
 except ImportError:
     info("PIL 缺席：AR 量度跳過（環境問題，唔係遊戲問題）")
 
-ck("fitApply 用參考 AR 計 fit（v466：boxAR 經 dlg199FitAr）", "boxAR:dlg199FitAr(idOf(im), ar)" in src)
-ck("fitApply 有圖框闊天花板（v466：62% 舞台闊，阿偉經 REF AR 計）", "var boxCap = 0.62 * sw * it.fig.hfrac / (it.eff * it.boxAR);" in src)
-ck("單人步共用同一天花板計算（v466）", "var n = Math.min(imgs.length, 2), items = [];" in src and "var base = 1.09 * sceneH;" in src)
+ck("fitApply 用固定參考 AR 計 fit（v472：boxAR 經 refBoxAR472，表情闊窄唔令人物逐句縮放）", "boxAR:refBoxAR472(idOf(im), fig, ar)" in src)
+ck("fitApply 有圖框闊天花板（v472：66% 舞台闊參考帽，CSS 上限 70% 留餘量）", "var boxCap = 0.66 * sw * it.fig.hfrac / (it.eff * it.boxAR);" in src and "max-width:70%" in src)
+ck("單人步預留雙人幾何共用天花板計算（v472：phantom partner）", "var n = Math.min(imgs.length, 2), items = [], fitItems = [];" in src and "phantomFig472" in src and "var base = 1.09 * sceneH;" in src)
 ck("DLG108 匯出有 DLG199 鍵", "aweiRefAr:DLG199_AWEI_REF_AR" in src and "pctCap:dlg199PctCap" in src)
 ck("dlg108FitPct 純函數無改名／無改簽名",
    "function dlg108FitPct(arL, arR, stageW, stageH, marginPx, maxWfrac, scaleL, scaleR){" in src)

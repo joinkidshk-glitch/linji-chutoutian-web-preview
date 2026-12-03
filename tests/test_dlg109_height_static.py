@@ -34,8 +34,8 @@ ck("反證：整爛接線（DLG109_HEIGHT_SCALE 改名）後 mod_ok 必須轉 Fa
    not mod_ok(src.replace("DLG109_HEIGHT_SCALE", "DLG109_HEIGHT_SCALX")))
 ck("fitApply 逐張落 inline height（人物高 × 身高比／hfrac，v466）",
    "jt.im.style.height" in src and "var figH = base * jt.eff;" in src)
-ck("fitApply 單人步同樣 × 比（唔係淨係雙人；v466：單人同雙人共用 base 計算）",
-   "var n = Math.min(imgs.length, 2), items = [];" in src and "eff:scaleOf(im) * fig.s" in src)
+ck("fitApply 單人步同樣 × 比（v472：單人預留雙人幾何，搭檔入場唔縮細）",
+   "var n = Math.min(imgs.length, 2), items = [], fitItems = [];" in src and "phantomFig472" in src and "eff:scaleOf(im) * fig.s" in src)
 ck("角色 id 來源雙路：主線 data-dlg-id＋巧遇 _sid106",
    "im.getAttribute('data-dlg-id') || im._sid106" in src)
 ck("未知 id 默認 1.00（舊圖後備唔郁）",
