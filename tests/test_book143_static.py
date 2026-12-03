@@ -36,11 +36,11 @@ ok('B2：手寫字體 17px、未選褪色 #a08a68、選中紅墨圈（%23c0452c 
    and '#home-subtabs .hsub-group:not([data-hsubgroup="plan"]) .home-tab.on{ background:transparent' in src)
 ok('B2：四組容器同 plan 組一樣排版（gap 22px、左 inset 46px）',
    '#home-subtabs .hsub-group:not([data-hsubgroup="plan"]){ justify-content:flex-start; gap:22px; padding:4px 12px 4px 46px' in src)
-# v389：subtab 改 7 子（作品／獎項／回憶／帳目／庫存／資料卡；稱號摺入作品、剪報併入回憶、
+# v389：subtab 改 7 子（作品／獎項／回憶／帳目／庫存／能力與狀態；稱號摺入作品、剪報併入回憶、
 # 人情債／人脈改單頁分段掣，唔再係 subtab）。v471：帳目頁籤改名「記數簿」，與頁題一致。
-ok('B2：subtab 掣仲齊（作品／獎項／回憶／記數簿／庫存／資料卡；v471）',
+ok('B2：subtab 掣仲齊（作品／獎項／回憶／記數簿／庫存／能力與狀態；v471）',
    all(('>%s</button>' % s) in src for s in
-       ['作品', '獎項', '回憶', '記數簿', '庫存', '資料卡'])
+       ['作品', '獎項', '回憶', '記數簿', '庫存', '能力與狀態'])
    and '>傳聞</button>' not in src and '>剪報</button>' not in src and '>稱號</button>' not in src)
 
 # --- B1：編輯態掣群紙面化 ---

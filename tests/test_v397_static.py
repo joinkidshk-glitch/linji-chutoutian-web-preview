@@ -1,4 +1,4 @@
-# v433 UI34 resync：index.html 淨 +66 行（54053→54119）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
+# v433 UI34 resync：index.html 淨 +66 行（54055→54121）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
 # v406：選單刪「返回」列，靜態 <button 111→110（有意圖改動）。
 # v404 意圖更新：確認閘刪除後 40 號掣層級斷言改做新掣名。
 # v397：第五輪 UI 檢視頭五項必修 — 靜態測試（釘字串／接線／禁區守門）。
@@ -125,7 +125,7 @@ ok("v397 「未開放」改不可撳紙標",
    and '<button type="button" class="sp-play" disabled' not in src
    and "劇情未開放" in src)
 ok("v397 33b 回顧唯讀收起編輯工具",
-   'ct397.style.display = (editable && !selLocked) ? "" : "none"' in src
+   'ct397.style.display = (editable && !selLocked && !(nbMon105 + planSelDay < S.dayIndex)) ? "" : "none"' in src
    and 'ib397.style.display = editable ? "" : "none"' in src
    and "ending78Locked" in src)
 

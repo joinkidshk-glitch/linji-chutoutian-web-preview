@@ -1,166 +1,166 @@
-# v462 UI61 resync：index.html 淨 +7 行（55021→55028）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v462 文案更新；見 qa462/resync462.py。
-# v446 UI47 resync：index.html 淨 +57 行（54624→54681）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa446/resync446.py。
-# v445 UI46 resync：index.html 淨 +13 行（54611→54624）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa445/resync445.py。
-# v444 UI45 resync：index.html 淨 +5 行（54606→54611）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa444/resync444.py。
-# v443 UI44 resync：index.html 淨 +38 行（54568→54606）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa443/resync443.py。
-# v442 UI43 resync：index.html 淨 +102 行（54466→54568）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa442/resync442.py。
-# v441 UI42 resync：index.html 淨 +57 行（54409→54466）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa441/resync441.py。
-# v440 UI41 resync：index.html 淨 +134 行（54234→54466）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa440/resync440.py。
-# v436 UI37 resync：index.html 淨 +7 行（54129→54161）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa436/resync436.py。
-# v434 UI35 resync：index.html 淨 +10 行（54119→54161）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa434/resync434.py。
-# v433 UI34 resync：index.html 淨 +66 行（54053→54161）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
-# v432 ending-fix resync：index.html 淨 +19 行（54034→54161）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa432/resync432.py。
-# v431 UI33 resync：index.html 淨 +25 行（54009→54161）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
-# v430 UI32 resync：index.html 淨 +12 行（53997→54161）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
-# v428 UI30 resync：index.html 淨 +47 行（53886→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa428/resync428.py。
-# v427 UI29 resync：index.html 淨 +28 行（53858→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa427/resync427.py。
-# v426 UI28 resync：index.html 淨 +35 行（53823→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
-# v425 UI27 resync：index.html 淨 +64 行（53933→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa425/resync425.py。
-# v425 resync：index.html 淨 +38 行（53721→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync425.py。
-# v424 resync：index.html 淨 +187 行（53534→53721）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync424.py。
-# v423 resync：index.html 淨 +113 行（53420→53533）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa423/resync423.py。
-# v422C resync：index.html 淨 +29 行（53391→53420）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422c.py。
-# v422B resync：index.html 淨 +179 行（53212→53391）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422b.py。
-# v422 resync：index.html 淨 +113 行（53099→53212）；總行數＋釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422.py。
-# v421 resync：index.html 淨 +29 行（53070→53099）；總行數＋釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa421/resync421.py。
-# v420 resync：index.html 淨 +14 行（53056→53070）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa420/resync420.py。
-# v419 resync：index.html 淨 +61 行（52995→53056）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa419/resync419.py。
-# v418 resync：index.html 淨 +110 行（52885→52995）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa418/resync418.py。
-# v417 resync：index.html 淨 +30 行（52806→52836）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa417/resync417.py。
-# v416 resync：index.html 淨 +30 行（52806→52836）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa416/resync416.py。
-# v415 resync：index.html 淨 +113 行（52693→52806）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa415/resync415.py。
-# v414 resync：index.html 淨 +86 行（52607→52693）；見 qa414/resync414.py。
-# v413 resync：index.html 淨 +60 行（52547→52607）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa413/resync413.py。
+# v462 UI61 resync：index.html 淨 +7 行（55069→55076）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v462 文案更新；見 qa462/resync462.py。
+# v446 UI47 resync：index.html 淨 +57 行（54672→54729）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa446/resync446.py。
+# v445 UI46 resync：index.html 淨 +13 行（54659→54672）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa445/resync445.py。
+# v444 UI45 resync：index.html 淨 +5 行（54654→54659）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa444/resync444.py。
+# v443 UI44 resync：index.html 淨 +38 行（54616→54654）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa443/resync443.py。
+# v442 UI43 resync：index.html 淨 +102 行（54514→54616）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa442/resync442.py。
+# v441 UI42 resync：index.html 淨 +57 行（54457→54514）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa441/resync441.py。
+# v440 UI41 resync：index.html 淨 +134 行（54282→54514）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa440/resync440.py。
+# v436 UI37 resync：index.html 淨 +7 行（54177→54209）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa436/resync436.py。
+# v434 UI35 resync：index.html 淨 +10 行（54167→54209）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa434/resync434.py。
+# v433 UI34 resync：index.html 淨 +66 行（54101→54209）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
+# v432 ending-fix resync：index.html 淨 +19 行（54082→54209）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa432/resync432.py。
+# v431 UI33 resync：index.html 淨 +25 行（54057→54209）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
+# v430 UI32 resync：index.html 淨 +12 行（54045→54209）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
+# v428 UI30 resync：index.html 淨 +47 行（53934→53981）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa428/resync428.py。
+# v427 UI29 resync：index.html 淨 +28 行（53906→53981）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa427/resync427.py。
+# v426 UI28 resync：index.html 淨 +35 行（53871→53981）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
+# v425 UI27 resync：index.html 淨 +64 行（53981→53981）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa425/resync425.py。
+# v425 resync：index.html 淨 +38 行（53769→53981）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync425.py。
+# v424 resync：index.html 淨 +187 行（53582→53769）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync424.py。
+# v423 resync：index.html 淨 +113 行（53468→53581）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa423/resync423.py。
+# v422C resync：index.html 淨 +29 行（53439→53468）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422c.py。
+# v422B resync：index.html 淨 +179 行（53260→53439）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422b.py。
+# v422 resync：index.html 淨 +113 行（53147→53260）；總行數＋釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422.py。
+# v421 resync：index.html 淨 +29 行（53118→53147）；總行數＋釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa421/resync421.py。
+# v420 resync：index.html 淨 +14 行（53104→53118）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa420/resync420.py。
+# v419 resync：index.html 淨 +61 行（53043→53104）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa419/resync419.py。
+# v418 resync：index.html 淨 +110 行（52933→53043）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa418/resync418.py。
+# v417 resync：index.html 淨 +30 行（52854→52884）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa417/resync417.py。
+# v416 resync：index.html 淨 +30 行（52854→52884）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa416/resync416.py。
+# v415 resync：index.html 淨 +113 行（52741→52854）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa415/resync415.py。
+# v414 resync：index.html 淨 +86 行（52655→52741）；見 qa414/resync414.py。
+# v413 resync：index.html 淨 +60 行（52595→52655）；總行數＋openLoc DEF 釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa413/resync413.py。
 # v409 resync：釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa409/resync409.py。
-# v408 resync：index.html 淨 +63 行（52253→52316）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa408/resync408.py。
-# v407 resync：總行數 52373→52253；openLoc DEF lines[48762]→[47036]（內容逐字核實純漂移）。
-# v406 resync D：總行數 52373；openLoc DEF lines[48762]。
-# v406 resync：總行數 52227→52361；openLoc DEF lines[48606]→[47129]；L4872 釘 lines[5418]→[5457]（內容逐字核實純漂移）。
-# v405 resync：index.html 淨 +129 行（52085→52214）；openLoc DEF 46912→46987；見 qa405/resync405.py。
-# v404 resync：index.html 淨 +189 行（51896→52085）；openLoc DEF 按 difflib 映射重寫；見 qa404/resync404.py。
-# v403 resync：index.html 淨 +125 行（51771→51896）；openLoc DEF 46522→46647；見 qa403/resync403.py。
-# v402 resync：index.html 淨 +210 行（51561→51771）；openLoc DEF 46334→46522；見 qa402/resync402.py。
-# v401 resync：index.html 淨 +192 行（51369→51561）；openLoc DEF 46159→46334；見 qa401/resync401.py。
-# v400 resync：index.html 淨 +186 行（51183→51369）；openLoc DEF 45973→46159；見 qa400/resync400.py。
-# v399 resync：index.html 淨 +72 行（51111→51183）；openLoc DEF 45945→45973；見 qa399/resync399.py。
-# v398 resync：index.html 淨 +132 行（50979→51111）；openLoc DEF 45873→45945；見 qa398/resync398.py。
-# v397 resync：index.html 淨 +338 行（50641→50979）；見 qa397/resync397.py。
-# v396 resync：index.html 淨 +129 行（50512→50641）；見 qa396/resync396.py。
-# v395 resync：index.html 淨 +1 行（檔尾 minigame395.js script 標籤）；總行數 50511→50512，行數鏈 ＋v395 +1；其餘釘行唔郁。
+# v408 resync：index.html 淨 +63 行（52301→52364）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa408/resync408.py。
+# v407 resync：總行數 52421→52301；openLoc DEF lines[48810]→[47084]（內容逐字核實純漂移）。
+# v406 resync D：總行數 52421；openLoc DEF lines[48810]。
+# v406 resync：總行數 52275→52409；openLoc DEF lines[48654]→[47177]；L4872 釘 lines[5418]→[5457]（內容逐字核實純漂移）。
+# v405 resync：index.html 淨 +129 行（52133→52262）；openLoc DEF 46960→47035；見 qa405/resync405.py。
+# v404 resync：index.html 淨 +189 行（51944→52133）；openLoc DEF 按 difflib 映射重寫；見 qa404/resync404.py。
+# v403 resync：index.html 淨 +125 行（51819→51944）；openLoc DEF 46570→46695；見 qa403/resync403.py。
+# v402 resync：index.html 淨 +210 行（51609→51819）；openLoc DEF 46382→46570；見 qa402/resync402.py。
+# v401 resync：index.html 淨 +192 行（51417→51609）；openLoc DEF 46207→46382；見 qa401/resync401.py。
+# v400 resync：index.html 淨 +186 行（51231→51417）；openLoc DEF 46021→46207；見 qa400/resync400.py。
+# v399 resync：index.html 淨 +72 行（51159→51231）；openLoc DEF 45993→46021；見 qa399/resync399.py。
+# v398 resync：index.html 淨 +132 行（51027→51159）；openLoc DEF 45921→45993；見 qa398/resync398.py。
+# v397 resync：index.html 淨 +338 行（50689→51027）；見 qa397/resync397.py。
+# v396 resync：index.html 淨 +129 行（50560→50689）；見 qa396/resync396.py。
+# v395 resync：index.html 淨 +1 行（檔尾 minigame395.js script 標籤）；總行數 50559→50560，行數鏈 ＋v395 +1；其餘釘行唔郁。
 # v375 resync：index.html 淨 +116 行（UI375 CSS 層＠L6501 +115＋作品卡殺青印行 +1）；釘行按 git hunk 段移位，錨點內容逐字核實純漂移。
 # v371 resync：index.html 淨 +99 行（頒獎專攻公式＋季節限期提示＋結局總結修正＋兼職數值）；釘行按 git hunk 段移位，錨點內容逐字核實純漂移。
 # v20a369b resync：週加速摘要補蓋章注入 +2 行（總淨 +181）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa369/resync369b.py。
 # v20a369 resync：index.html 淨 +179 行（UI369 CSS＋JS＋HTML 掣／票角＋殺青印＋送禮分級行＋StoryPlay rel 強調＋pin 可打聽／輕跳＋人情頁高亮排序）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa369/resync369.py。
-# v20a368 resync：總行數 47865→47913、openLoc DEF 43086→43134（試鏡曲線＋兼職收入淨 +48，插入點全部喺釘行之前）。
-# v20a363 resync：總行數 47428→47865、openLoc DEF 42649→43086（UI363 淨 +437，插入點全部喺釘行之前）。
+# v20a368 resync：總行數 47913→47961、openLoc DEF 43134→43182（試鏡曲線＋兼職收入淨 +48，插入點全部喺釘行之前）。
+# v20a363 resync：總行數 47476→47913、openLoc DEF 42697→43134（UI363 淨 +437，插入點全部喺釘行之前）。
 # v20a360 resync：index.html 淨 +69 行（P0 三修：normalize 回填呼叫 +2／defaultWeekPlan 輪替 +7／enterHome 懶掃 +3／genre 標籤授予＋回填 +41／aud91PresentDue 自癒 +16）；釘行按 difflib 映射重寫，內容逐字核實純漂移（qa360_resync.py）。
-# v20a362 resync：總行數 47161→47428、openLoc DEF 42382→42649（UI362 淨 +267，插入點全部喺釘行之前）。
+# v20a362 resync：總行數 47209→47476、openLoc DEF 42430→42697（UI362 淨 +267，插入點全部喺釘行之前）。
 # v20a356 resync：index.html 淨 +20 行（支線複檢 (a) 類修復：WF2 B0＋1／rom159 葉 crisis 分流＋12／enc158 synopsis＋1／lost_role＋4／顧哼歌＋1／鍾追問者＋1）；釘行按段 shift，內容逐字核實純漂移。
-# v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘）；總行數 47386→47420、openLoc DEF 42606→42640，純漂移。
-# v20a352 resync：index.html 淨 +18 行（ending410EveNode 回憶過濾＠舊 L13117 後）；總行數 47368→47386、openLoc DEF 42588→42606，內容逐字核實純漂移。
-# v20a345 resync：index.html 淨 +52 行（F1 警告呈現＋F2 floor 檢查；插入點舊 L13229 +3／L13625 +14／L13636 +2／L19827 +1／L19849 +7／L20446 +23／L20472 +2；總行數 47316→47368；釘行按段 shift，內容逐行核實純漂移，見 qa345/resync345.py）。
-# v20a342 resync：index.html 淨 +20 行（STORY_LOC_SOFT 派 R_ 節點 locId ＋20＠舊 L6758 後；總行數 47296→47316；其後錨點一律 +20，內容逐行核實純漂移，見 qa342/resync342.py）。
-# v20a336 resync：跨年即派修復 drift（grant229GigById 全庫 fallback ＋17＠舊 L27148–27151＋DeliverOne 補入 GIGS ＋7＠舊 L27282 後；總計淨 +24，47272→47296；錨點按段 shift：≤27148 唔郁、27149–27151 ＋5、27152–27282 ＋17、≥27283 ＋24；內容逐行核實，見 qa336/resync336.py）。
-# v20a335 resync335b：第二層 drift（+7 座標→最終：≤2089 唔郁、2090–42415 ＋2、42416–42643 ＋7、≥42644 ＋9；總計淨 +16，47256→47272；內容逐行核實純漂移，見 qa335/resync335b.py）。
-# v20a335 resync：index.html 淨 +7 行（板短卡金提示：CSS ＋2＠舊 L2937 後＋teaser 計算 ＋4＠舊 L18031 後＋template ＋1＠舊 L18050 後；總行數 47256→47263；錨點按段 shift（≤2937 唔郁、2938–18031 ＋2、≥18032 ＋7），內容逐行核實純漂移，見 qa335/resync335.py）。
-# v20a333 resync：index.html 淨 +7 行（enc79HasDoneStuntDouble helper＋7＠舊 L39872 之後＋暖版 heart 閘加 ngai_walk_past 軟條件；總行數 47249→47256；其後錨點一律 +7，內容逐行核實純漂移，見 qa333/resync333.py）。
-# v20a329 resync：index.html 淨 −13 行（刪死函數 19 行＠舊 L45312–45330＋doAudition fail branch 搬入教學 toast 6 行＠舊 L45531 之後；總行數 47262→47249；其後錨點按段 shift（45331–45531 −19、≥45532 −13），difflib 對位核實純漂移，見 qa329/resync329.py）。
-# v20a328 resync：index.html 淨 ＋18 行（A1 choi299PrepareNode 加 push2 回call分支＋18＠舊 L27705 之後／A4 暖版閘同行改寫，行數不變；其後錨點一律 ＋18，之前唔郁，difflib 對位核實純漂移，見 qa328/resync328.py）。
-# v20a327 resync：index.html 淨 −36 行（刪死鎖：函數舊 L17426–17450＋兩 try block 舊 L17510–17513／17559–17562＋__freeplay 三行舊 L35370／35450／35484；總行數 47280→47244；其後錨點按段 −33／−34／−35／−36，difflib 對位核實純漂移，見 qa327/resync327.py）。
-# v20a326 resync：index.html 淨 −1 行（刪死常數舊 L27959；總行數 47281→47280；其後錨點一律 −1，difflib 對位核實純漂移，見 qa326/resync326.py）。
-# v20a323 resync：index.html 淨 −9 行（刪 TEXTFIX57 死映射 5 條＋KEY_RENAME＋walk hook 簡化，刪除區間舊 L14401–14487；總行數 47290→47281；其後錨點一律 −9，difflib 對位核實純漂移，見 qa323/resync323.py）。
-# v20a322 resync：index.html 淨 +4 行（lok_patron 引薦句變體：舊 L40194 一行 → 新 5 行；總行數 47286→47290；其後錨點一律 +4，difflib 對位核實純漂移，見 qa322/resync322.py）。
-# v20a319 resync：index.html 淨 +1 行（BR89 加第 18 對：表頭註解 ＋1 @舊 L26703 後；總行數 47285→47286；錨點按段 shift（≤26702 唔郁、≥26704 ＋1），difflib 對位核實純漂移，見 qa319/resync319.py）。
-# v20a317 resync：index.html 淨 +2 行（BR89 加第 17 對：表頭註解 ＋1 @舊 L26702 後＋tv_114 映射行 ＋1 @舊 L26710 後；總行數 47283→47285；錨點按段 shift（＜26702 唔郁、26702 同行改內容、26703–26710 ＋1、≥26711 ＋2），difflib 對位核實純漂移，見 qa317/resync317.py）。
-# v20a316 resync：index.html 淨 +2 行（BR89 加第 16 對：表頭註解 ＋1 @舊 L26701 後＋rec_112 映射行 ＋1 @舊 L26711 後；總行數 47281→47283；錨點按段 shift（＜26702 唔郁、26702–26711 ＋1、≥26712 ＋2），difflib 對位核實純漂移，見 qa316/resync316.py）。
-# v20a315 resync：index.html 淨 +15 行（Q25：鍾 Beat 3 泄漏花邊 build block ＋13 @舊 L34338 前＋commit 記旗 ＋2 @舊 L34621 前；總行數 47266→47281；錨點按段 shift（＜34338 唔郁、34338–34620 ＋13、≥34621 ＋15），difflib 對位核實純漂移，見 qa315/resync315.py）。
-# v20a313 resync：index.html 淨 −19 行（Q26：結果卡 rivalHeadBit 14 行＋典禮 koF208 5 行刪；總行數 47285→47266；＜31295 唔郁、≥32174 −19，difflib 對位核實純漂移，見 qa313/resync313.py）。
-# v20a310 resync：index.html 淨 +10 行（Q23：enc79BuildScript ching_e4 N15 變體分流 ＋10 @舊 L40244 前；總行數 47275→47285；其後釘行一律 ＋10，difflib 對位核實純漂移，見 qa310/resync310.py）。
-# v20a309 resync：index.html 淨 +33 行（Q22：pang_n17_cold ＋29 @舊 L38159 前／dispatch 冷版分支 ＋4 @舊 L40117 前；總行數 47242→47275；其後釘行按段 ＋29／＋33，difflib 對位核實純漂移，見 qa309/resync309.py）。
-# v20a308 resync：index.html 淨 +3 行（Q20：cover 版關鍵句換懷疑版，1 行→4 行＠舊 L40239；其後錨點各 ＋3），difflib 對位核實純漂移（唯一 hunk 係 L40239 舊插入行→新 4 行 block；37 處錨點內容逐字相同）。
-# v20a306 resync：index.html 淨 +10 行；總行數 47229→47239、openLoc DEF 42438→42448（鏈尾加 ＋v306 +10；DEF guard 42444→42454、index 42437→42447）。
-# v20a305 resync：index.html 淨 +35 行；總行數 47194→47229、openLoc DEF 42403→42438（鏈尾加 ＋v305 +35；DEF guard 42409→42444、index 42402→42437）。
-# v20a304 resync：index.html 淨 +38 行（Q17：ngai heartCold ＋11 @舊 L36673 後／lok heartCold ＋11 @舊 L37305 後／chai heartCold ＋11 @舊 L37648 後／dispatch 冷版分支 ＋5 @舊 L40140 前；總行數 47156→47194；其後釘行按段 ＋11／＋22／＋33／＋38，difflib 對位核實純漂移，見 qa304/resync304.py）。
-# v20a302 resync：index.html 淨 +19 行（Q15：buildNewspaperEdition 告別花邊注入 ＋14 @舊 L34343 後／commitMorningPaper 記已出旗 ＋5 @舊 L34621 後；總行數 47137→47156；其後釘行按段 ＋14／＋19，difflib 對位核實純漂移，見 qa302/resync302.py）。
-# v20a300 resync：index.html 淨 +44 行（Q13：詳情頁 ＋7 @舊 L18723 後／158 頭註解 ＋1／helper＋重寫 ＋36 淨；總行數 47093→47137；其後釘行按段 ＋7／＋44，difflib 對位核實純漂移，見 qa300/resync300.py）。
-# v20a299 resync：index.html 淨 +280 行（Q12 三旗跟進：choi hook ＋1 @舊 L10699 後／Q12 池＋merge ＋235 @舊 L22979 後／choi299PrepareNode ＋43 @舊 L27493 前／merge hook ＋1 @舊 L43293 後；總行數 46813→47093；鏈尾加 ＋v299 +280）。
+# v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘）；總行數 47434→47468、openLoc DEF 42654→42688，純漂移。
+# v20a352 resync：index.html 淨 +18 行（ending410EveNode 回憶過濾＠舊 L13164 後）；總行數 47416→47434、openLoc DEF 42636→42654，內容逐字核實純漂移。
+# v20a345 resync：index.html 淨 +52 行（F1 警告呈現＋F2 floor 檢查；插入點舊 L13276 +3／L13672 +14／L13683 +2／L19874 +1／L19896 +7／L20493 +23／L20519 +2；總行數 47364→47416；釘行按段 shift，內容逐行核實純漂移，見 qa345/resync345.py）。
+# v20a342 resync：index.html 淨 +20 行（STORY_LOC_SOFT 派 R_ 節點 locId ＋20＠舊 L6758 後；總行數 47344→47364；其後錨點一律 +20，內容逐行核實純漂移，見 qa342/resync342.py）。
+# v20a336 resync：跨年即派修復 drift（grant229GigById 全庫 fallback ＋17＠舊 L27196–27199＋DeliverOne 補入 GIGS ＋7＠舊 L27330 後；總計淨 +24，47320→47344；錨點按段 shift：≤27196 唔郁、27197–27199 ＋5、27200–27330 ＋17、≥27331 ＋24；內容逐行核實，見 qa336/resync336.py）。
+# v20a335 resync335b：第二層 drift（+7 座標→最終：≤2089 唔郁、2090–42463 ＋2、42464–42691 ＋7、≥42692 ＋9；總計淨 +16，47304→47320；內容逐行核實純漂移，見 qa335/resync335b.py）。
+# v20a335 resync：index.html 淨 +7 行（板短卡金提示：CSS ＋2＠舊 L2937 後＋teaser 計算 ＋4＠舊 L18078 後＋template ＋1＠舊 L18097 後；總行數 47304→47311；錨點按段 shift（≤2937 唔郁、2938–18078 ＋2、≥18079 ＋7），內容逐行核實純漂移，見 qa335/resync335.py）。
+# v20a333 resync：index.html 淨 +7 行（enc79HasDoneStuntDouble helper＋7＠舊 L39920 之後＋暖版 heart 閘加 ngai_walk_past 軟條件；總行數 47297→47304；其後錨點一律 +7，內容逐行核實純漂移，見 qa333/resync333.py）。
+# v20a329 resync：index.html 淨 −13 行（刪死函數 19 行＠舊 L45360–45378＋doAudition fail branch 搬入教學 toast 6 行＠舊 L45579 之後；總行數 47310→47297；其後錨點按段 shift（45379–45579 −19、≥45580 −13），difflib 對位核實純漂移，見 qa329/resync329.py）。
+# v20a328 resync：index.html 淨 ＋18 行（A1 choi299PrepareNode 加 push2 回call分支＋18＠舊 L27753 之後／A4 暖版閘同行改寫，行數不變；其後錨點一律 ＋18，之前唔郁，difflib 對位核實純漂移，見 qa328/resync328.py）。
+# v20a327 resync：index.html 淨 −36 行（刪死鎖：函數舊 L17473–17497＋兩 try block 舊 L17557–17560／17606–17609＋__freeplay 三行舊 L35418／35498／35532；總行數 47328→47292；其後錨點按段 −33／−34／−35／−36，difflib 對位核實純漂移，見 qa327/resync327.py）。
+# v20a326 resync：index.html 淨 −1 行（刪死常數舊 L28007；總行數 47329→47328；其後錨點一律 −1，difflib 對位核實純漂移，見 qa326/resync326.py）。
+# v20a323 resync：index.html 淨 −9 行（刪 TEXTFIX57 死映射 5 條＋KEY_RENAME＋walk hook 簡化，刪除區間舊 L14448–14534；總行數 47338→47329；其後錨點一律 −9，difflib 對位核實純漂移，見 qa323/resync323.py）。
+# v20a322 resync：index.html 淨 +4 行（lok_patron 引薦句變體：舊 L40242 一行 → 新 5 行；總行數 47334→47338；其後錨點一律 +4，difflib 對位核實純漂移，見 qa322/resync322.py）。
+# v20a319 resync：index.html 淨 +1 行（BR89 加第 18 對：表頭註解 ＋1 @舊 L26751 後；總行數 47333→47334；錨點按段 shift（≤26750 唔郁、≥26752 ＋1），difflib 對位核實純漂移，見 qa319/resync319.py）。
+# v20a317 resync：index.html 淨 +2 行（BR89 加第 17 對：表頭註解 ＋1 @舊 L26750 後＋tv_114 映射行 ＋1 @舊 L26758 後；總行數 47331→47333；錨點按段 shift（＜26750 唔郁、26750 同行改內容、26751–26758 ＋1、≥26759 ＋2），difflib 對位核實純漂移，見 qa317/resync317.py）。
+# v20a316 resync：index.html 淨 +2 行（BR89 加第 16 對：表頭註解 ＋1 @舊 L26749 後＋rec_112 映射行 ＋1 @舊 L26759 後；總行數 47329→47331；錨點按段 shift（＜26750 唔郁、26750–26759 ＋1、≥26760 ＋2），difflib 對位核實純漂移，見 qa316/resync316.py）。
+# v20a315 resync：index.html 淨 +15 行（Q25：鍾 Beat 3 泄漏花邊 build block ＋13 @舊 L34386 前＋commit 記旗 ＋2 @舊 L34669 前；總行數 47314→47329；錨點按段 shift（＜34386 唔郁、34386–34668 ＋13、≥34669 ＋15），difflib 對位核實純漂移，見 qa315/resync315.py）。
+# v20a313 resync：index.html 淨 −19 行（Q26：結果卡 rivalHeadBit 14 行＋典禮 koF208 5 行刪；總行數 47333→47314；＜31343 唔郁、≥32222 −19，difflib 對位核實純漂移，見 qa313/resync313.py）。
+# v20a310 resync：index.html 淨 +10 行（Q23：enc79BuildScript ching_e4 N15 變體分流 ＋10 @舊 L40292 前；總行數 47323→47333；其後釘行一律 ＋10，difflib 對位核實純漂移，見 qa310/resync310.py）。
+# v20a309 resync：index.html 淨 +33 行（Q22：pang_n17_cold ＋29 @舊 L38207 前／dispatch 冷版分支 ＋4 @舊 L40165 前；總行數 47290→47323；其後釘行按段 ＋29／＋33，difflib 對位核實純漂移，見 qa309/resync309.py）。
+# v20a308 resync：index.html 淨 +3 行（Q20：cover 版關鍵句換懷疑版，1 行→4 行＠舊 L40287；其後錨點各 ＋3），difflib 對位核實純漂移（唯一 hunk 係 L40287 舊插入行→新 4 行 block；37 處錨點內容逐字相同）。
+# v20a306 resync：index.html 淨 +10 行；總行數 47277→47287、openLoc DEF 42486→42496（鏈尾加 ＋v306 +10；DEF guard 42492→42502、index 42485→42495）。
+# v20a305 resync：index.html 淨 +35 行；總行數 47242→47277、openLoc DEF 42451→42486（鏈尾加 ＋v305 +35；DEF guard 42457→42492、index 42450→42485）。
+# v20a304 resync：index.html 淨 +38 行（Q17：ngai heartCold ＋11 @舊 L36721 後／lok heartCold ＋11 @舊 L37353 後／chai heartCold ＋11 @舊 L37696 後／dispatch 冷版分支 ＋5 @舊 L40188 前；總行數 47204→47242；其後釘行按段 ＋11／＋22／＋33／＋38，difflib 對位核實純漂移，見 qa304/resync304.py）。
+# v20a302 resync：index.html 淨 +19 行（Q15：buildNewspaperEdition 告別花邊注入 ＋14 @舊 L34391 後／commitMorningPaper 記已出旗 ＋5 @舊 L34669 後；總行數 47185→47204；其後釘行按段 ＋14／＋19，difflib 對位核實純漂移，見 qa302/resync302.py）。
+# v20a300 resync：index.html 淨 +44 行（Q13：詳情頁 ＋7 @舊 L18770 後／158 頭註解 ＋1／helper＋重寫 ＋36 淨；總行數 47141→47185；其後釘行按段 ＋7／＋44，difflib 對位核實純漂移，見 qa300/resync300.py）。
+# v20a299 resync：index.html 淨 +280 行（Q12 三旗跟進：choi hook ＋1 @舊 L10746 後／Q12 池＋merge ＋235 @舊 L23026 後／choi299PrepareNode ＋43 @舊 L27541 前／merge hook ＋1 @舊 L43341 後；總行數 46861→47141；鏈尾加 ＋v299 +280）。
 
-# v20a298 resync：index.html 淨 +143 行（Q11 拒單債到期循環：advanceDay tick ＋2 @舊 L19559 後／mergeFavorGigs 改寫＋ripple block ＋140 @舊 L22881 起／手帳 backfill ＋1 @舊 L27996 後；總行數 46670→46813；鏈尾加 ＋v298 +143）。
+# v20a298 resync：index.html 淨 +143 行（Q11 拒單債到期循環：advanceDay tick ＋2 @舊 L19606 後／mergeFavorGigs 改寫＋ripple block ＋140 @舊 L22928 起／手帳 backfill ＋1 @舊 L28044 後；總行數 46718→46861；鏈尾加 ＋v298 +143）。
 
-# v20a297 resync：index.html 淨 −64 行（Vera＋關海媚成個移除，刪除點散佈全檔）；總行數 46734→46670（count('\n')；splitlines 46735→46671）、openLoc DEF 41976→41917（鏈尾加 ＋v297 −64／DEF ＋v297 −59；標籤＋lines[] guard 一併更新），difflib 對位核實純漂移。
-# v20a294 resync：index.html 淨 +17 行；總行數 46717→46734、openLoc DEF 41959→41976（鏈尾加 ＋v294 +17；DEF guard 41965→41982、index 41958→41975）。
-# v20a290 resync：index.html 淨 +461 行；釘行按 difflib 映射重寫（內容逐字核實純漂移；ok() 名入面嘅 Lxxxxx 歷史標籤唔郁）；總行數 46256→46717。
-# v20a289 resync：index.html 淨 +36 行（Q1 劣評判定 enc79WrapPerf＋註解，插入點舊 L40373 起；總行數 46220→46256、openLoc DEF 41462→41498；鏈尾加 ＋v289 +36）。
-# v20a288 resync：index.html 淨 −90 行（A1 刪 DUR90 整組；總行數 46310→46220、openLoc DEF 41552→41462；鏈尾加 ＋v288 −90）。
-# v20a286 resync：index.html 淨 +9 行（contFromSlot sync＋6＠舊 L45704 之後／softSeed sync＋3＠舊 L14392 之後；總行數 46301→46310、openLoc DEF 41549→41552；鏈尾加 ＋v286 +9／DEF ＋v286 +3）。
-# v20a284 resync：index.html 淨 +58 行（插入點全部喺釘行之前：F／C2 註解＋3／mockAskDefs＋10／E＋42／G＋3；總行數 46243→46301、openLoc DEF 41491→41549；鏈尾加 ＋v284 +58；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a297 resync：index.html 淨 −64 行（Vera＋關海媚成個移除，刪除點散佈全檔）；總行數 46782→46718（count('\n')；splitlines 46783→46719）、openLoc DEF 42024→41965（鏈尾加 ＋v297 −64／DEF ＋v297 −59；標籤＋lines[] guard 一併更新），difflib 對位核實純漂移。
+# v20a294 resync：index.html 淨 +17 行；總行數 46765→46782、openLoc DEF 42007→42024（鏈尾加 ＋v294 +17；DEF guard 42013→42030、index 42006→42023）。
+# v20a290 resync：index.html 淨 +461 行；釘行按 difflib 映射重寫（內容逐字核實純漂移；ok() 名入面嘅 Lxxxxx 歷史標籤唔郁）；總行數 46304→46765。
+# v20a289 resync：index.html 淨 +36 行（Q1 劣評判定 enc79WrapPerf＋註解，插入點舊 L40421 起；總行數 46268→46304、openLoc DEF 41510→41546；鏈尾加 ＋v289 +36）。
+# v20a288 resync：index.html 淨 −90 行（A1 刪 DUR90 整組；總行數 46358→46268、openLoc DEF 41600→41510；鏈尾加 ＋v288 −90）。
+# v20a286 resync：index.html 淨 +9 行（contFromSlot sync＋6＠舊 L45752 之後／softSeed sync＋3＠舊 L14439 之後；總行數 46349→46358、openLoc DEF 41597→41600；鏈尾加 ＋v286 +9／DEF ＋v286 +3）。
+# v20a284 resync：index.html 淨 +58 行（插入點全部喺釘行之前：F／C2 註解＋3／mockAskDefs＋10／E＋42／G＋3；總行數 46291→46349、openLoc DEF 41539→41597；鏈尾加 ＋v284 +58；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
 # v20a276 resync：index.html 淨 +1 行（#loc-title 米紙圓底 chip 新規則，插入點舊 L4010）；本檔釘行／鏈尾一律 +1，內容逐字核實純漂移。
-# v20a274 resync：index.html 淨 +2 行（BR89 映射重對 6 對＋R-4 接線由 rec_105 搬去 rec_205，改動區舊 L26400–26450）；其後錨點各 +2，之前唔郁；內容逐行核實純漂移。
-# v20a273 resync：index.html 淨 +34 行（顧 heart fx 修復＋顧 Beat 2 天台抉擇＋六線 fx 關鍵字修復＋陸 foreshadow 放寬；插入點新 L26803（＋1）／L36411（＋18）／L38466（＋2）／L38493（＋4）／L38606（＋4）／L38647（＋5）；其後錨點按段 ＋1／＋19／＋21／＋25／＋29／＋34，之前唔郁；內容逐行核實純漂移）。
-# v20a272 resync：index.html 淨 +3 行（enterHome setHomeTab 加防禦，插入點新 L20675；其後錨點各 +3，之前唔郁；difflib 對位核實內容逐字相同，純漂移；rebase 上 v271 f25df08 後重做）。
-# v20a271 resync：index.html 淨 +91 行（支線第二批：交心旗＋陸頂一晚新機制＋初遇好感差異；插入點舊 L19690–39960；awei195 S4 wrap hook 改一行寫法保 3 行窗）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa271/resync271.py。
-# v20a269 resync：index.html 淨 +73 行（廖／顧／麥第一批：flags 欄位＋冷版 beats＋registry 閘＋BuildScript 變體；插入點舊 L35391–39885）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa269/resync269.py。
-# v20a268 resync：角色刪除，淨 −236 行（WF2 Vera 覆寫 −233／MEET_SOFT −1／SCENE_OVERRIDE154 −1／CONTRA98 R_tang 行 −1；總 count 45543→45307；openLoc DEF 40785→40549；內容逐字核實純漂移，見 qa268/resync268.py）。
-# v20a280 resync：index.html 淨 +38 行（sideline280GrantCompletion helper ＋37 @舊 L38870 之後＋ngai_vouch fx 行 ＋1 @舊 L39065；15 處 grants() 單行原地改，行數不變）；釘行按 difflib 映射重算（插入點之前唔郁、38870–39064 者 ＋37、其後者 ＋38；本批全部受影響釘行喺 ＋38 區），內容逐行核實純漂移（見 qa280/resync280.py）。
-# v20a279 resync：index.html 淨 +99 行；總行數 46030→46129、openLoc DEF 41280→41377（鏈尾加 ＋v279 +99／DEF ＋v279 +97；標籤＋lines[] guard 一併更新），difflib 對位核實純漂移（見 qa279/resync279.py）。
-# v20a283 resync：index.html 淨 +76 行（殺青鉤通用分支 ＋2＠舊 L21490 之後／R5-A＋H 新函數＋對照表 ＋74＠舊 L26493 之後；總行數 46167→46243、openLoc DEF 41415→41491；鏈尾加 ＋v283 +76；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a278 resync：index.html 淨 +527 行；總行數 45503→46030、openLoc DEF 40753→41280（鏈尾加 ＋v278 +527；標籤＋lines[] guard 一併更新），difflib 對位核實純漂移（見 qa278/resync278.py）。
-# v20a267 resync：傳聞系統刪除，淨 −1399 行（總 count 46942→45543；openLoc DEF 42125→40785；v266 名內總行數 46953 已比真數多 11，舊差承接，鏈尾加 ＋v267 −1399／DEF ＋v267 −1340）。
-# v20a266 resync：index.html 淨 +328 行；總行數帳本鏈尾加 ＋v266 +328（總行數 46625→46953）；openLoc DEF 41797→42125。
-# v20a265 resync：index.html 淨 +378 行（總行數 46236→46614，標籤 46247→46625，鏈尾加 ＋v265 +378）；openLoc DEF 41447→41797（DEF 之前淨 ＋350，鏈尾加 ＋v265 +350；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a162 resync：index.html 淨 +118 行；總行數斷言 46118→46236，標籤 46129→46247，鏈尾加 ＋v162 +118；openLoc DEF 41329→41447（DEF 之前淨 ＋118，鏈尾加 ＋v162 +118；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a158 resync：index.html 淨 +165 行；總行數斷言 45953→46118（標籤 45964→46129，鏈尾加 ＋v158 +165）；openLoc DEF 41299→41329（DEF 之前插入＋30：gigCardHtml＋4／詳情頁＋11／GRANT229_ENC79＋15，鏈尾加 ＋v158 +30；lines[] guard 一併更新）；difflib 對位核實內容逐字相同，純漂移。
-# v20a139 resync：index.html 淨 +6 行（actFx102Html 加 6 個 ?v=20a139 early return，插入點舊 L43040）；總行數斷言 45947→45953，標籤 45958→45964，鏈尾加 ＋v139 +6；openLoc DEF 41299 喺插入點之前唔郁；內容純漂移。
-# v20a159 resync：index.html 淨 +1235 行（感情線大改＋約會層：地點 15→21）；總行數斷言 44712→45947，標籤 44723→45958，鏈尾加 ＋v159 +1235；openLoc DEF 40136→41299（＋1163，鏈尾加 ＋v159 +1163；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a163 resync：index.html 淨 −33 行（刪 #map-stress-tip：CSS −7＠舊 L3494–3500／story-play-lock 死規則行合併 −1＠舊 L4055–4056／HTML 元素 −1＠舊 L6031／drawMap() 呼叫 −1＠舊 L22365／updateMapStressTip() 函數 −23＠舊 L41473–41495）；釘行按 difflib 映射重寫，內容逐字核實純漂移；ok() 名入面嘅 Lxxxxx 歷史標籤唔郁。
-# 總行數斷言 44712→45947，標籤 44723→45958，鏈尾加 ＋v159 +1235；openLoc DEF 40136→41299（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a259 resync：index.html 淨 +41 行（R1＋R2 helper＋註解、c13 註解、R4 結局頁分佈＋人情頁分組、R3 守衛＋定義註解；插入點舊 L12516＋9／L13288＋1／L13401＋15／L13418＋1／L23033＋1／L23073＋4／L23101＋1／L27364＋9；兩處呼叫改註解行數不變）；釘行按 difflib 映射重寫（/tmp/v259_resync.py，67 錨點零 mismatch，內容逐字相同，純漂移；標籤 Lxxxxx 歷史名唔郁）。
-# v20a254 工人 C resync：index.html 淨 +2 行（STORY_TITLE_SOFT 對齊註解，插入點舊 L6519；favorDelta 刪欄同行，行數不變）；總行數斷言 44638→44640，標籤 44649→44651；openLoc DEF 40039→40041（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a254 resync：index.html 淨 +61 行（BR89 映射重對＋R-4 接線＋FAVOR_DUE 幫忙通告恢復；總行數斷言 44577→44638，標籤 44588→44649，鏈尾加 ＋v254 +61＋v254C +2）；openLoc DEF 39978→40039（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a253 resync：index.html 淨 +115 行；總行數斷言 44462→44577（標籤 44473→44588，鏈尾加 ＋v253 +115＋v254 +61）；openLoc DEF 39863→39978（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
-# v20a252 resync：index.html 相對 HEAD（v251）淨 +240 行（v252 進行中改動，未落地）；總行數斷言 44222→44462、鏈尾加 ＋v250 −187＋v251 +17＋v252 +240（標籤＝斷言＋11，沿 v236–v249 慣例）；內容純漂移。
-# v20a252 resync（DEF）：openLoc DEF 39623→39863（difflib 映射，內容逐字相同，純漂移；標籤＋鏈＋lines[] guard 一併更新）。
-# v20a251 resync：index.html 淨 +17 行（GRANT229 加 B 組 17 鍵，插入點舊 L25429 之後）；釘行按 difflib 映射重寫（/tmp/v251_resync.py），內容逐字核實純漂移；ok() 名入面嘅 Lxxxxx 歷史標籤唔郁。
-# v20a250 resync：index.html 淨 -187 行（刪 BR89 內嵌表 197 行＋soft N6F 條目 1 行；GRANT229 ＋10；scrub 祖父條款註解 ＋1）；總行數 44392→44205；釘行按 difflib 映射重寫，內容逐字核實純漂移。
-# v20a249 resync：index.html 淨 +21 行（GRANT229 收窄＋E1 脊骨＋D8 升格）；總行數 44371→44392（標籤 44382→44403，鏈尾加 ＋v249 +21）；openLoc DEF 39772→39793（標籤＋鏈＋lines[] guard 一併 +21，內容逐字核實純漂移）。
-# castmig resync：index.html 淨 −13 行（刪 ensureCastingTagsState() 舊存檔遷移 loop，舊 L27840–27852）；總行數鏈尾加 ＋castmig −13（標籤 44395→44382，斷言 44384→44371）；openLoc DEF 39785→39772（標籤＋鏈＋lines[] guard 一併 −13，內容逐字核實純漂移）。
+# v20a274 resync：index.html 淨 +2 行（BR89 映射重對 6 對＋R-4 接線由 rec_105 搬去 rec_205，改動區舊 L26448–26498）；其後錨點各 +2，之前唔郁；內容逐行核實純漂移。
+# v20a273 resync：index.html 淨 +34 行（顧 heart fx 修復＋顧 Beat 2 天台抉擇＋六線 fx 關鍵字修復＋陸 foreshadow 放寬；插入點新 L26851（＋1）／L36459（＋18）／L38514（＋2）／L38541（＋4）／L38654（＋4）／L38695（＋5）；其後錨點按段 ＋1／＋19／＋21／＋25／＋29／＋34，之前唔郁；內容逐行核實純漂移）。
+# v20a272 resync：index.html 淨 +3 行（enterHome setHomeTab 加防禦，插入點新 L20722；其後錨點各 +3，之前唔郁；difflib 對位核實內容逐字相同，純漂移；rebase 上 v271 f25df08 後重做）。
+# v20a271 resync：index.html 淨 +91 行（支線第二批：交心旗＋陸頂一晚新機制＋初遇好感差異；插入點舊 L19737–40008；awei195 S4 wrap hook 改一行寫法保 3 行窗）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa271/resync271.py。
+# v20a269 resync：index.html 淨 +73 行（廖／顧／麥第一批：flags 欄位＋冷版 beats＋registry 閘＋BuildScript 變體；插入點舊 L35439–39933）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa269/resync269.py。
+# v20a268 resync：角色刪除，淨 −236 行（WF2 Vera 覆寫 −233／MEET_SOFT −1／SCENE_OVERRIDE154 −1／CONTRA98 R_tang 行 −1；總 count 45591→45355；openLoc DEF 40833→40597；內容逐字核實純漂移，見 qa268/resync268.py）。
+# v20a280 resync：index.html 淨 +38 行（sideline280GrantCompletion helper ＋37 @舊 L38918 之後＋ngai_vouch fx 行 ＋1 @舊 L39113；15 處 grants() 單行原地改，行數不變）；釘行按 difflib 映射重算（插入點之前唔郁、38918–39112 者 ＋37、其後者 ＋38；本批全部受影響釘行喺 ＋38 區），內容逐行核實純漂移（見 qa280/resync280.py）。
+# v20a279 resync：index.html 淨 +99 行；總行數 46078→46177、openLoc DEF 41328→41425（鏈尾加 ＋v279 +99／DEF ＋v279 +97；標籤＋lines[] guard 一併更新），difflib 對位核實純漂移（見 qa279/resync279.py）。
+# v20a283 resync：index.html 淨 +76 行（殺青鉤通用分支 ＋2＠舊 L21537 之後／R5-A＋H 新函數＋對照表 ＋74＠舊 L26541 之後；總行數 46215→46291、openLoc DEF 41463→41539；鏈尾加 ＋v283 +76；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a278 resync：index.html 淨 +527 行；總行數 45551→46078、openLoc DEF 40801→41328（鏈尾加 ＋v278 +527；標籤＋lines[] guard 一併更新），difflib 對位核實純漂移（見 qa278/resync278.py）。
+# v20a267 resync：傳聞系統刪除，淨 −1399 行（總 count 46990→45591；openLoc DEF 42173→40833；v266 名內總行數 47001 已比真數多 11，舊差承接，鏈尾加 ＋v267 −1399／DEF ＋v267 −1340）。
+# v20a266 resync：index.html 淨 +328 行；總行數帳本鏈尾加 ＋v266 +328（總行數 46673→47001）；openLoc DEF 41845→42173。
+# v20a265 resync：index.html 淨 +378 行（總行數 46284→46662，標籤 46295→46673，鏈尾加 ＋v265 +378）；openLoc DEF 41495→41845（DEF 之前淨 ＋350，鏈尾加 ＋v265 +350；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a162 resync：index.html 淨 +118 行；總行數斷言 46166→46284，標籤 46177→46295，鏈尾加 ＋v162 +118；openLoc DEF 41377→41495（DEF 之前淨 ＋118，鏈尾加 ＋v162 +118；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a158 resync：index.html 淨 +165 行；總行數斷言 46001→46166（標籤 46012→46177，鏈尾加 ＋v158 +165）；openLoc DEF 41347→41377（DEF 之前插入＋30：gigCardHtml＋4／詳情頁＋11／GRANT229_ENC79＋15，鏈尾加 ＋v158 +30；lines[] guard 一併更新）；difflib 對位核實內容逐字相同，純漂移。
+# v20a139 resync：index.html 淨 +6 行（actFx102Html 加 6 個 ?v=20a139 early return，插入點舊 L43088）；總行數斷言 45995→46001，標籤 46006→46012，鏈尾加 ＋v139 +6；openLoc DEF 41347 喺插入點之前唔郁；內容純漂移。
+# v20a159 resync：index.html 淨 +1235 行（感情線大改＋約會層：地點 15→21）；總行數斷言 44760→45995，標籤 44771→46006，鏈尾加 ＋v159 +1235；openLoc DEF 40184→41347（＋1163，鏈尾加 ＋v159 +1163；標籤＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a163 resync：index.html 淨 −33 行（刪 #map-stress-tip：CSS −7＠舊 L3494–3500／story-play-lock 死規則行合併 −1＠舊 L4055–4056／HTML 元素 −1＠舊 L6031／drawMap() 呼叫 −1＠舊 L22412／updateMapStressTip() 函數 −23＠舊 L41521–41543）；釘行按 difflib 映射重寫，內容逐字核實純漂移；ok() 名入面嘅 Lxxxxx 歷史標籤唔郁。
+# 總行數斷言 44760→45995，標籤 44771→46006，鏈尾加 ＋v159 +1235；openLoc DEF 40184→41347（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a259 resync：index.html 淨 +41 行（R1＋R2 helper＋註解、c13 註解、R4 結局頁分佈＋人情頁分組、R3 守衛＋定義註解；插入點舊 L12563＋9／L13335＋1／L13448＋15／L13465＋1／L23080＋1／L23120＋4／L23148＋1／L27412＋9；兩處呼叫改註解行數不變）；釘行按 difflib 映射重寫（/tmp/v259_resync.py，67 錨點零 mismatch，內容逐字相同，純漂移；標籤 Lxxxxx 歷史名唔郁）。
+# v20a254 工人 C resync：index.html 淨 +2 行（STORY_TITLE_SOFT 對齊註解，插入點舊 L6519；favorDelta 刪欄同行，行數不變）；總行數斷言 44686→44688，標籤 44697→44699；openLoc DEF 40087→40089（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a254 resync：index.html 淨 +61 行（BR89 映射重對＋R-4 接線＋FAVOR_DUE 幫忙通告恢復；總行數斷言 44625→44686，標籤 44636→44697，鏈尾加 ＋v254 +61＋v254C +2）；openLoc DEF 40026→40087（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a253 resync：index.html 淨 +115 行；總行數斷言 44510→44625（標籤 44521→44636，鏈尾加 ＋v253 +115＋v254 +61）；openLoc DEF 39911→40026（標籤＋鏈＋lines[] guard 一併更新），內容逐字核實純漂移。
+# v20a252 resync：index.html 相對 HEAD（v251）淨 +240 行（v252 進行中改動，未落地）；總行數斷言 44270→44510、鏈尾加 ＋v250 −187＋v251 +17＋v252 +240（標籤＝斷言＋11，沿 v236–v249 慣例）；內容純漂移。
+# v20a252 resync（DEF）：openLoc DEF 39671→39911（difflib 映射，內容逐字相同，純漂移；標籤＋鏈＋lines[] guard 一併更新）。
+# v20a251 resync：index.html 淨 +17 行（GRANT229 加 B 組 17 鍵，插入點舊 L25476 之後）；釘行按 difflib 映射重寫（/tmp/v251_resync.py），內容逐字核實純漂移；ok() 名入面嘅 Lxxxxx 歷史標籤唔郁。
+# v20a250 resync：index.html 淨 -187 行（刪 BR89 內嵌表 197 行＋soft N6F 條目 1 行；GRANT229 ＋10；scrub 祖父條款註解 ＋1）；總行數 44440→44253；釘行按 difflib 映射重寫，內容逐字核實純漂移。
+# v20a249 resync：index.html 淨 +21 行（GRANT229 收窄＋E1 脊骨＋D8 升格）；總行數 44419→44440（標籤 44430→44451，鏈尾加 ＋v249 +21）；openLoc DEF 39820→39841（標籤＋鏈＋lines[] guard 一併 +21，內容逐字核實純漂移）。
+# castmig resync：index.html 淨 −13 行（刪 ensureCastingTagsState() 舊存檔遷移 loop，舊 L27888–27900）；總行數鏈尾加 ＋castmig −13（標籤 44443→44430，斷言 44432→44419）；openLoc DEF 39833→39820（標籤＋鏈＋lines[] guard 一併 −13，內容逐字核實純漂移）。
 # v20a236 resync：index.html 淨 +146 行（reconfirm 接線 11 處）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa236/resync236.py。
-# v20a214 rebase 上 main d1239d4 resync：index.html 淨 +358 行，總行數 61994→62352、DEF 56466→56824（difflib 對位核實純漂移，見 qa214/resync214_rebase.py）。
+# v20a214 rebase 上 main d1239d4 resync：index.html 淨 +358 行，總行數 61996→62354、DEF 56468→56826（difflib 對位核實純漂移，見 qa214/resync214_rebase.py）。
 # v20a207 resync (part 2).
-# v20a195 resync：index.html 淨 +87 行（見 qa195/resync195.py difflib 對位核實純漂移），總行數 60522→60609、DEF 55018→55102。
-# v20a203 resync：index.html 淨 +233 行（見 qa203/resync203.py difflib 對位核實純漂移），總行數 61167→61400、DEF 55639→55872。
-# v20a206 C1 resync：index.html 淨 +22 行（WF4 保底，插入點舊 L41129–41496）；總行數 61400→61422、DEF 55872→55894（qa206/resync206.py difflib 對位核實純漂移）。
-# v20a206 C2 resync：index.html 淨 +3 行（WF4 覆寫表頭註解＋3，插入點舊 L41271 之後）；總行數 61422→61425、DEF 55894→55897（qa206/resync206c2.py difflib 對位核實純漂移）。
-# v20a208 resync：index.html 淨 +223 行（見 qa208/resync208.py difflib 對位核實純漂移；rebase 上 main b7ddb37 後 qa208/resync208_rebase.py 再對位核實），總行數 61491→61714、DEF 55963→56186。
-# v20a212 resync：index.html 淨 +39 行（見 qa212/resync212.py difflib 對位核實純漂移），總行數 61714→61753、DEF 56186→56225。
-# v20a215 resync：index.html 淨 +140 行（見 qa215/resync215.py difflib 對位核實純漂移），總行數 61795→61935、DEF 56267→56407（名公式補返漏咗嘅 v211 +42；真 DEF 喺 56267 唔係 56225）。
-# v20a216 resync：index.html 淨 +263 行（見 qa216/resync216.py difflib 對位核實純漂移），總行數 62492→62755、DEF 56964→57227。
-# v20a217 resync：標籤遷移 ＋3 行，總行數 62755→62758、DEF 57227→57230。
-# v20a218 resync：index.html 淨 +136 行（見 qa218/resync218.py difflib 對位核實純漂移），總行數 62758→62894、DEF 57230→57350。
-# v20a219 resync：index.html 淨 +3 行（CONTRA98 stub，插入點舊 L31845 之後），總行數 62894→62897、DEF 57350→57353（difflib 對位核實純漂移，見 qa219/resync219.py）。
-# v20a225 resync：index.html 淨 +272 行（對手線強化 rebase 上 main 719975f；difflib 對位核實純漂移，見 qa225/resync225.py），總行數 62860→63132、DEF 57316→57527。
-# v20a227 resync：index.html 淨 +2 行（WF4 day24 banner 裁切位：註解 1 行→3 行，插入點舊 L41729；chain 原地換值行數不變），總行數 63132→63134、DEF 57527→57529（difflib 對位核實純漂移，見 qa227/resync227.py）。
-# v20a210 resync：index.html 淨 +40 行（舊存檔遷移 c2n210MigrateSave 函數 ＋36 行＠舊 L36730 之後＋呼叫點 ＋4 行＠舊 L33790；difflib 對位核實純漂移）。總行數 63134→63174、DEF 57529→57569。
-# v20a228 resync：index.html 淨 −170 行（拎走四個存檔遷移函數，見 qa228/delete228.py；刪除區間舊 L31647／31696–31735／31744–31797／32142／33783–33793／36706–36768），總行數 63174→63004、DEF 57569→57399（difflib 對位核實純漂移，見 qa228/resync228.py）。
-# v20a229 resync：index.html 淨 +41 行（新通告庫地基 B1：STORY_WIRE ＋1／sync 新庫優先 ＋5／loader ＋22／normalize ＋14；淨 +41），總行數 63004→63045、DEF 57399→57440（difflib 對位核實純漂移，見 qa229/resync229.py）。
-# v20a229 B2 resync：index.html 淨 +48 行（真五級引擎，見 qa229/resync229_b2.py），總行數 63045→63093、DEF 57440→57477（difflib 對位核實純漂移）。
-# v20a229 B3 resync：index.html 淨 −15612 行（換庫，見 qa229/resync229_b3.py），總行數 63093→47481、DEF 57477→42947（difflib 對位核實純漂移）。
-# v20a229 B4 resync：index.html 淨 +103 行（提名計數＋LEAD229，見 qa229/resync229_b4.py），總行數 47481→47584、DEF 42947→43049（difflib 對位核實純漂移）。
-# v20a229 B5 resync：index.html 淨 +250 行（觸發系統＋BR89 擴充，見 qa229/resync229_b5.py），總行數 47584→47834、DEF 43049→43292（difflib 對位核實純漂移）。
-# v20a229 B6 resync：index.html 淨 +332 行（抉擇即派＋定期合約制，見 qa229/resync229_b6.py），總行數 47834→48166、DEF 43292→43624（difflib 對位核實純漂移）。
-# v20a229 B7 resync：index.html 淨 +54 行（報紙分類 A10＋忠告卡 Q6，見 qa229/resync229_b7.py），總行數 48166→48220、DEF 43624→43638（difflib 對位核實純漂移）。
-# v20a234 resync：index.html 淨 −2869 行（刪五個內嵌主線表＋覆寫函數／載入呼叫；刪除區間全部喺 openLoc DEF 之前，DEF 同總行數一併 −2869），總行數 48220→45351、DEF 43638→40769。
-# v20a235 resync：index.html 淨 −24 行（N17 前夕刪三選項，改動點全部喺 openLoc DEF 之前，DEF 同總行數一併 −24），總行數 45351→45327、DEF 40769→40745。
-# v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表，改動點全部喺 openLoc DEF 之前，DEF 同總行數一併 −144），總行數 44608→44464、DEF 40009→39865。
-# v20a222 resync：index.html 淨 −37 行（P3 書面語改寫：刪 G1 rumorEcho／echo 物件＋G9 nodeRipple 死碼；其餘 917 句為同行改寫，行數不變），總行數 62897→62860、DEF 57353→57316（內容逐字核實純漂移）。
+# v20a195 resync：index.html 淨 +87 行（見 qa195/resync195.py difflib 對位核實純漂移），總行數 60524→60611、DEF 55066→55150。
+# v20a203 resync：index.html 淨 +233 行（見 qa203/resync203.py difflib 對位核實純漂移），總行數 61169→61402、DEF 55687→55920。
+# v20a206 C1 resync：index.html 淨 +22 行（WF4 保底，插入點舊 L41177–41544）；總行數 61402→61424、DEF 55920→55942（qa206/resync206.py difflib 對位核實純漂移）。
+# v20a206 C2 resync：index.html 淨 +3 行（WF4 覆寫表頭註解＋3，插入點舊 L41319 之後）；總行數 61424→61427、DEF 55942→55945（qa206/resync206c2.py difflib 對位核實純漂移）。
+# v20a208 resync：index.html 淨 +223 行（見 qa208/resync208.py difflib 對位核實純漂移；rebase 上 main b7ddb37 後 qa208/resync208_rebase.py 再對位核實），總行數 61493→61716、DEF 56011→56188。
+# v20a212 resync：index.html 淨 +39 行（見 qa212/resync212.py difflib 對位核實純漂移），總行數 61716→61755、DEF 56188→56227。
+# v20a215 resync：index.html 淨 +140 行（見 qa215/resync215.py difflib 對位核實純漂移），總行數 61797→61937、DEF 56269→56409（名公式補返漏咗嘅 v211 +42；真 DEF 喺 56269 唔係 56227）。
+# v20a216 resync：index.html 淨 +263 行（見 qa216/resync216.py difflib 對位核實純漂移），總行數 62494→62757、DEF 56966→57229。
+# v20a217 resync：標籤遷移 ＋3 行，總行數 62757→62760、DEF 57229→57232。
+# v20a218 resync：index.html 淨 +136 行（見 qa218/resync218.py difflib 對位核實純漂移），總行數 62760→62896、DEF 57232→57352。
+# v20a219 resync：index.html 淨 +3 行（CONTRA98 stub，插入點舊 L31893 之後），總行數 62896→62899、DEF 57352→57355（difflib 對位核實純漂移，見 qa219/resync219.py）。
+# v20a225 resync：index.html 淨 +272 行（對手線強化 rebase 上 main 719975f；difflib 對位核實純漂移，見 qa225/resync225.py），總行數 62862→63134、DEF 57318→57529。
+# v20a227 resync：index.html 淨 +2 行（WF4 day24 banner 裁切位：註解 1 行→3 行，插入點舊 L41777；chain 原地換值行數不變），總行數 63134→63136、DEF 57529→57531（difflib 對位核實純漂移，見 qa227/resync227.py）。
+# v20a210 resync：index.html 淨 +40 行（舊存檔遷移 c2n210MigrateSave 函數 ＋36 行＠舊 L36778 之後＋呼叫點 ＋4 行＠舊 L33838；difflib 對位核實純漂移）。總行數 63136→63176、DEF 57531→57571。
+# v20a228 resync：index.html 淨 −170 行（拎走四個存檔遷移函數，見 qa228/delete228.py；刪除區間舊 L31695／31744–31783／31792–31845／32190／33831–33841／36754–36816），總行數 63176→63006、DEF 57571→57401（difflib 對位核實純漂移，見 qa228/resync228.py）。
+# v20a229 resync：index.html 淨 +41 行（新通告庫地基 B1：STORY_WIRE ＋1／sync 新庫優先 ＋5／loader ＋22／normalize ＋14；淨 +41），總行數 63006→63047、DEF 57401→57442（difflib 對位核實純漂移，見 qa229/resync229.py）。
+# v20a229 B2 resync：index.html 淨 +48 行（真五級引擎，見 qa229/resync229_b2.py），總行數 63047→63095、DEF 57442→57479（difflib 對位核實純漂移）。
+# v20a229 B3 resync：index.html 淨 −15659 行（換庫，見 qa229/resync229_b3.py），總行數 63095→47529、DEF 57479→42995（difflib 對位核實純漂移）。
+# v20a229 B4 resync：index.html 淨 +103 行（提名計數＋LEAD229，見 qa229/resync229_b4.py），總行數 47529→47632、DEF 42995→43097（difflib 對位核實純漂移）。
+# v20a229 B5 resync：index.html 淨 +250 行（觸發系統＋BR89 擴充，見 qa229/resync229_b5.py），總行數 47632→47882、DEF 43097→43340（difflib 對位核實純漂移）。
+# v20a229 B6 resync：index.html 淨 +332 行（抉擇即派＋定期合約制，見 qa229/resync229_b6.py），總行數 47882→48214、DEF 43340→43672（difflib 對位核實純漂移）。
+# v20a229 B7 resync：index.html 淨 +54 行（報紙分類 A10＋忠告卡 Q6，見 qa229/resync229_b7.py），總行數 48214→48268、DEF 43672→43686（difflib 對位核實純漂移）。
+# v20a234 resync：index.html 淨 −2869 行（刪五個內嵌主線表＋覆寫函數／載入呼叫；刪除區間全部喺 openLoc DEF 之前，DEF 同總行數一併 −2869），總行數 48268→45399、DEF 43686→40817。
+# v20a235 resync：index.html 淨 −24 行（N17 前夕刪三選項，改動點全部喺 openLoc DEF 之前，DEF 同總行數一併 −24），總行數 45399→45375、DEF 40817→40793。
+# v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表，改動點全部喺 openLoc DEF 之前，DEF 同總行數一併 −144），總行數 44656→44512、DEF 40057→39913。
+# v20a222 resync：index.html 淨 −37 行（P3 書面語改寫：刪 G1 rumorEcho／echo 物件＋G9 nodeRipple 死碼；其餘 917 句為同行改寫，行數不變），總行數 62899→62862、DEF 57355→57318（內容逐字核實純漂移）。
 # -*- coding: utf-8 -*-
-# v20a197 resync：index.html 淨 +94 行，總行數 60490→60584、DEF 54986→55080（difflib 對位核實純漂移，見 qa197/resync197.py；B4 補丁再 +9 行）。
-# v20a196 resync：index.html 淨 +83 行，總行數 60490→60573、DEF 54986→55060（difflib 對位核實內容逐字相同，純漂移）。
-# v20a196 落地合併上 main 2de5026：總行數 60817→60900、DEF 55310→55384（v197 ＋94 之上再 ＋83）。
-# v20a202 resync：index.html 淨 +88 行（見 qa202/resync202.py），總行數 60900→60988、DEF 55384→55460。
-# v20a191 resync：index.html 淨 +47 行，總行數 60155→60202、DEF 54651→54698。
-# v20a191 rebase 上 main b3db32f resync：總行數 60443→60490、DEF 54940→54986。
-# v20a191 rebase 上 main 593a845 resync：總行數 60409→60456、DEF 54905→54952。
+# v20a197 resync：index.html 淨 +94 行，總行數 60492→60586、DEF 55034→55128（difflib 對位核實純漂移，見 qa197/resync197.py；B4 補丁再 +9 行）。
+# v20a196 resync：index.html 淨 +83 行，總行數 60492→60575、DEF 55034→55108（difflib 對位核實內容逐字相同，純漂移）。
+# v20a196 落地合併上 main 2de5026：總行數 60819→60902、DEF 55358→55432（v197 ＋94 之上再 ＋83）。
+# v20a202 resync：index.html 淨 +88 行（見 qa202/resync202.py），總行數 60902→60990、DEF 55432→55508。
+# v20a191 resync：index.html 淨 +47 行，總行數 60157→60204、DEF 54699→54746。
+# v20a191 rebase 上 main b3db32f resync：總行數 60445→60492、DEF 54988→55034。
+# v20a191 rebase 上 main 593a845 resync：總行數 60411→60458、DEF 54953→55000。
 # v20a171 靜態測試：v169 review C1＋C2。
 # 修法選擇（見 NOTES_V20A171.md，唔好假設）：
 #  C1：push 並存態成版掣過長，最尾掣要碌先見，首屏冇提示——揀 acts 區底加淡出
@@ -179,38 +179,38 @@
 # 唔郁：v167 review C1（接受現狀）、咖啡豆句、push1 到唔到、玫瑰扣庫存、v170／v149。
 # 行號：全部同行改動（CSS 規則 append 入 L4832 v169 行、add() 同行加 class、
 #      sync 定義＋scroll wiring append 入 resize 守門行、resize handler／rAF／openLoc 尾
-#      同行加呼叫），總行數 59171 不變，openLoc DEF 行 53690 不變——
-#      （v20a170 resync：P2 fallback 註解 +2 行 → 總行數 59173，openLoc DEF 行 53692）
-# v20a149 rebase 上 main e8c3a73（v170）resync：淨 ＋98 行（CSS ＋13／JS ＋85），總行數 59173→59271、DEF 53692→53790；其餘斷言唔郁。
-# v20a149 fixup3（rebase 上 e8c3a73）：reveal 行融返一行（−1），總行數 59271→59270、DEF 53790→53789。
+#      同行加呼叫），總行數 59173 不變，openLoc DEF 行 53738 不變——
+#      （v20a170 resync：P2 fallback 註解 +2 行 → 總行數 59175，openLoc DEF 行 53740）
+# v20a149 rebase 上 main e8c3a73（v170）resync：淨 ＋98 行（CSS ＋13／JS ＋85），總行數 59175→59273、DEF 53740→53838；其餘斷言唔郁。
+# v20a149 fixup3（rebase 上 e8c3a73）：reveal 行融返一行（−1），總行數 59273→59272、DEF 53838→53837。
 #      test_tang152／travel114／kwan151 釘行全部唔使 resync。
-# v20a153 第三輪 rebase 上 main a500536（v149）resync：總行數 59270→59341、DEF 53789→53860（difflib 對位核實純漂移，見 qa153/resync_rebase153c.py）。
+# v20a153 第三輪 rebase 上 main a500536（v149）resync：總行數 59272→59343、DEF 53837→53908（difflib 對位核實純漂移，見 qa153/resync_rebase153c.py）。
 # v20a173 更新（見 NOTES_V20A173 §1–§2）：淡出實色 stop 78%→60%、鎖住態 .h 加
 #      !important——下面兩條斷言跟住改，舊值斷言搬咗去 test_tang173_static.py
 #      （驗新值存在＋舊值唔存在），唔係刪咗守門。
-# v20a173 rebase 上 main 0ecaeb3（v153）：同行改動，總行數 59341、DEF 53860 不變。
-# v20a172 rebase 上 main a500536（v149）resync：v149 淨 ＋97，總行數 59285、openLoc DEF 行 53804（qa172/resync172b.py difflib 對位核實）。
-# v20a172 rebase 上 main e2add29（v174）resync：v172 4 hunks 淨 ＋15，總行數 59341→59356、DEF 53860→53875（qa172/resync172c.py difflib 對位核實純漂移）。
-# v20a175 rebase 上 main f09fa1b（v177）resync：index.html 淨 ＋78，總行數 59356→59434、DEF 53875→53953。
-# v20a178 第二次 rebase 上 main 91f264a（v175）resync：v178 ＋25 行（AWARDS64 註解＋1／ko sprite＋3／fellows 特別名額＋21）疊喺 v175 ＋78 之上，總行數 59434→59459、DEF 53953→53978（qa178/resync178b.py difflib 對位核實純漂移；三檔 rebase 衝突後以 v175 版為底重算）。
-# v20a178 strip 上 91f264a resync：strip 淨 −4 行（AWARDS64 註解＋1／ko sprite＋3），總行數 59459→59455、DEF 53978→53974（qa178/resync178c.py difflib 對位核實純漂移）。
-# v20a181 resync：index.html 淨 ＋8（awards CSS ＋13／頒獎禮區淨 −26／尾段 ＋8），總行數 59434→59442、DEF 53953→53961（difflib 對位核實純漂移）。
-# v20a181 rebase 上 main 9640c6f（v183）resync：總行數 60127→60135、DEF 54623→54631（difflib 對位核實純漂移）。
-# v20a181 第二次 rebase 上 main 77603b3（v184）resync：總行數 60135→60151、DEF 54631→54647（v184 淨 ＋16 全喺 DEF 之前；difflib 對位核實純漂移，見 qa181/resync181_rebase2.py）。
-# v20a186 resync：index.html 淨 ＋4 行（結果卡同屆提名行移出逐類別卡，插入點 L45783–45826），總行數 60151→60155、DEF 54647→54651；L4862 唔郁（喺插入點之前）。
-# v20a188 resync：index.html 淨 +225 行（AWARDS188 覆寫表＋角色閘，插入點 L45380–46310）；其後釘行各 +225，之前唔郁；總行數 60155→60380。
-# v20a188 resync 補 +29：上一手 +225 計少咗其後再加嘅 NP_WIN 覆寫＋load 呼叫＋gate 行＋debug 入口（淨 +29）；總淨變 +254，總行數 60409；difflib 對位核實全部錨點純漂移，見 qa188/resync188_verify.py。
+# v20a173 rebase 上 main 0ecaeb3（v153）：同行改動，總行數 59343、DEF 53908 不變。
+# v20a172 rebase 上 main a500536（v149）resync：v149 淨 ＋97，總行數 59287、openLoc DEF 行 53852（qa172/resync172b.py difflib 對位核實）。
+# v20a172 rebase 上 main e2add29（v174）resync：v172 4 hunks 淨 ＋15，總行數 59343→59358、DEF 53908→53923（qa172/resync172c.py difflib 對位核實純漂移）。
+# v20a175 rebase 上 main f09fa1b（v177）resync：index.html 淨 ＋78，總行數 59358→59436、DEF 53923→54001。
+# v20a178 第二次 rebase 上 main 91f264a（v175）resync：v178 ＋25 行（AWARDS64 註解＋1／ko sprite＋3／fellows 特別名額＋21）疊喺 v175 ＋78 之上，總行數 59436→59461、DEF 54001→54026（qa178/resync178b.py difflib 對位核實純漂移；三檔 rebase 衝突後以 v175 版為底重算）。
+# v20a178 strip 上 91f264a resync：strip 淨 −4 行（AWARDS64 註解＋1／ko sprite＋3），總行數 59461→59457、DEF 54026→54022（qa178/resync178c.py difflib 對位核實純漂移）。
+# v20a181 resync：index.html 淨 ＋8（awards CSS ＋13／頒獎禮區淨 −26／尾段 ＋8），總行數 59436→59444、DEF 54001→54009（difflib 對位核實純漂移）。
+# v20a181 rebase 上 main 9668c6f（v183）resync：總行數 60129→60137、DEF 54671→54679（difflib 對位核實純漂移）。
+# v20a181 第二次 rebase 上 main 77603b3（v184）resync：總行數 60137→60153、DEF 54679→54695（v184 淨 ＋16 全喺 DEF 之前；difflib 對位核實純漂移，見 qa181/resync181_rebase2.py）。
+# v20a186 resync：index.html 淨 ＋4 行（結果卡同屆提名行移出逐類別卡，插入點 L45831–45874），總行數 60153→60157、DEF 54695→54699；L4862 唔郁（喺插入點之前）。
+# v20a188 resync：index.html 淨 +225 行（AWARDS188 覆寫表＋角色閘，插入點 L45428–46358）；其後釘行各 +225，之前唔郁；總行數 60157→60382。
+# v20a188 resync 補 +29：上一手 +225 計少咗其後再加嘅 NP_WIN 覆寫＋load 呼叫＋gate 行＋debug 入口（淨 +29）；總淨變 +254，總行數 60411；difflib 對位核實全部錨點純漂移，見 qa188/resync188_verify.py。
 # 反證：喺 pristine main（56141a3／v169）index 上行，新行為斷言會乾淨 FAIL，
 #      唔會 crash。守門斷言喺 pristine 都 PASS（佢哋守「舊嘢冇郁過」）。
 # 用法：python3 tests/test_tang171_static.py [path-to-index.html]
-# v20a176 resync：淨 ＋538 行（NPCS ＋7／星收尾掣 ＋12／ROM176 block ＋501／茶聽 ＋12／addLoc −13／openLoc 掛點 ＋5／doGiveGift ＋4／人脈頁 ＋10），總行數 59341→59879、DEF 53860→54379（qa176/resync176.py 逐行核實內容逐字相同，純漂移）。
-# v20a176 rebase 上 main 91f264a（v175）resync：v175 淨 ＋78（CSS ＋10／toast ＋15／prog175 ＋51＋render ＋2），總行數 59894→59972、DEF 54394→54472（qa176/resync176_rebase.py difflib 對位核實純漂移）。
-# v20a176 第三輪 rebase 上 main c682cc2（v178）resync：v178 淨 ＋21（fellows 特別名額＋21；註解＋sprite 來回 ＋4−4 抵消），總行數 59972→59993、DEF 54472→54493（qa176/resync176_rebase3.py difflib 對位核實純漂移；三檔 rebase 衝突後取 v176 嗰邊，v178 註解行補返）。
+# v20a176 resync：淨 ＋538 行（NPCS ＋7／星收尾掣 ＋12／ROM176 block ＋501／茶聽 ＋12／addLoc −13／openLoc 掛點 ＋5／doGiveGift ＋4／人脈頁 ＋10），總行數 59343→59881、DEF 53908→54427（qa176/resync176.py 逐行核實內容逐字相同，純漂移）。
+# v20a176 rebase 上 main 91f264a（v175）resync：v175 淨 ＋78（CSS ＋10／toast ＋15／prog175 ＋51＋render ＋2），總行數 59896→59974、DEF 54442→54520（qa176/resync176_rebase.py difflib 對位核實純漂移）。
+# v20a176 第三輪 rebase 上 main c682cc2（v178）resync：v178 淨 ＋21（fellows 特別名額＋21；註解＋sprite 來回 ＋4−4 抵消），總行數 59974→59995、DEF 54520→54541（qa176/resync176_rebase3.py difflib 對位核實純漂移；三檔 rebase 衝突後取 v176 嗰邊，v178 註解行補返）。
 # v20a183 resync：v183 淨 ＋117 行（N7 CSS ＋2／prefKind ＋1／TryIntercept ＋1／PlayEncounter ＋2／ROM183 block ＋107／確認 modal ＋3／goBit ＋1；difflib 對位核實純漂移，見 qa183/resync183.py）。
-# v20a184 rebase 上 main 0f90dc7（v183）resync：v184 淨 ＋16 行（C2 helper＋9／請柬＋1／結果卡＋1／C1 DEEPS＋4／漸變＋1 淨）；＜45748 者唔郁、其後者 ＋16（difflib 對位核實純漂移，見 qa184/resync184_rebase.py）。
-# v20a182 resync：v182 淨 ＋17 行（CSS＋2／請柬＋4／presentAwardInvite＋6／N1 JS＋5），總行數 59993→60010、DEF 54493→54510（qa182/resync182.py difflib 對位核實純漂移）。
-# v20a189 resync：index.html 淨 ＋34 行（accel-link CSS ＋15 @~1831／day-res 92dvh media ＋10 @~3235／hint 刪除 −10 @37990／soft map 掣 ＋3／accel link push ＋12／day-res class ＋4；difflib 對位核實純漂移，見 qa189/resync189.py）。
-# v20a189 rebase 上 main 0c29f03（v188）resync：DEF 54685→54939（+254，v188；difflib 對位核實純漂移，見 qa189/resync189_rebase.py）。
+# v20a184 rebase 上 main 0f90dc7（v183）resync：v184 淨 ＋16 行（C2 helper＋9／請柬＋1／結果卡＋1／C1 DEEPS＋4／漸變＋1 淨）；＜45796 者唔郁、其後者 ＋16（difflib 對位核實純漂移，見 qa184/resync184_rebase.py）。
+# v20a182 resync：v182 淨 ＋17 行（CSS＋2／請柬＋4／presentAwardInvite＋6／N1 JS＋5），總行數 59995→60012、DEF 54541→54558（qa182/resync182.py difflib 對位核實純漂移）。
+# v20a189 resync：index.html 淨 ＋34 行（accel-link CSS ＋15 @~1831／day-res 92dvh media ＋10 @~3235／hint 刪除 −10 @38038／soft map 掣 ＋3／accel link push ＋12／day-res class ＋4；difflib 對位核實純漂移，見 qa189/resync189.py）。
+# v20a189 rebase 上 main 0c29f03（v188）resync：DEF 54733→54987（+254，v188；difflib 對位核實純漂移，見 qa189/resync189_rebase.py）。
 import sys
 from pathlib import Path
 p = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / 'index.html'
@@ -236,10 +236,10 @@ def contrast(fg, bg):
 
 # --- 紀律：SAVE key／softRev／?v= 不變；零行數漂移 ---
 ok('SAVE key／softRev／?v= 不變', 'starVolunteer_map_v19w' in src and 's107' in src and 'v20a10' in src)
-ok('零行數漂移：總行數 54603（v193 61167＋v203 +233＋v204 +32＋v206 C1 +22＋v206 C2 +3＋v207 +34＋v208 +223＋v211 +42＋v212 +39＋v213 +199＋v214 +358＋v215 +140＋v216 +263＋v217 +3＋v218 +136＋v219 +3＋v222 −37＋v225 +272＋v227 +2＋v210 +40＋v228 −170＋v229 +41＋v229 B2 +48＋v229 B3 −15612＋v229 B4 +103＋v229 B5 +250＋v229 B6 +332＋v229 B7 +54＋v234 −2869＋v235 −24＋v236 +146＋v241b −6＋v241 −859＋v242 −144＋v243 −11＋RW-7A −69＋castmig −13＋v249 +21＋v250 −187＋v251 +17＋v252 +240＋v253 +115＋v254 +61＋v254C +2＋v259 +41＋v163 −33＋v154 +64＋v159 +1235＋v139 +6＋v158 +165＋v162 +118＋v265 +378＋v266 +328＋v267 −1399＋v268 −236＋v269 +73＋v270 −8＋v271 +91＋v272 +3＋v273 +34＋v274 +2＋v276 +1＋v278 +527＋v279 +99＋v280 +38＋v283 +76＋v284 +58＋v286 +9＋v288 −90＋v289 +36＋v290 +461＋v294 +17＋v297 −64＋v298 +143＋v299 +280＋v300 +44＋v302 +19＋v304 +38＋v305 +35＋v306 +10＋v308 +3＋v309 +33＋v310 +10＋v313 −19＋v315 +15＋v316 +2＋v317 +2＋v319 +1＋v322 +4＋v323 −9＋v326 −1＋v327 −36＋v328 ＋18＋v329 −13＋v333 +7＋v335 +7＋v335b +9＋v336 +24＋v342 +20＋v345 +52＋v352 +18＋v355 +34＋v356 +20＋v358 −441＋v360 +69＋v361 +93＋v362 +267＋v363 +437＋v368 +48＋v369 +181＋v371 +99＋v372 +76＋v373 +67＋v374 +130＋v375 +116＋v376 +23＋v377 +15＋v378 +134＋v379 +50＋v381 +164＋v382 +99＋v383 +163＋v384 +40＋v385 +20＋v386 +40＋v387 +4＋v388 +18＋v389 +80＋v390 +26＋v391 +243＋v392 +146＋v393-endings +607＋v394 +5＋v395 +1＋v396 +129＋v397 +338＋v398 +132＋v399 +72＋v400 +186＋v401 +192＋v402 +210＋v403 +125＋v404 +189＋v405 +142＋v406 +146＋v407 −120＋v408 +63＋v411 +64＋v412 +99＋v413 +60＋v414 +86＋v415 +113＋v416 +30＋v417 +49＋v418 +110＋v419 +61＋v420 +14＋v421 +29＋v422 +113＋v422B +179＋v422C +29＋v423 +114＋v424 +187＋v425 +38＋UI27 +64＋v426 +35＋v427 +28＋v428 +47＋v429 +64＋v430 +12＋v431 +25＋v432 +19＋v433 +66＋v434 +10＋v439 +36＋v441 +57＋v442 +102＋v443 +38＋v444 +5＋v445 +13＋v446 +57＋v448 +1＋v449 +14＋v450 +48＋v451 +99＋v452 +2＋v462 +7＋v463 +58＋v464 +77＋v465 +59＋v466 +39＋v467 +43＋v474 +180＋v475 +23＋v476 +6）', src.count('\n') == 56071)
-ok('零行數漂移：openLoc DEF 行 46205（v193 55639＋v203 +233＋v204 +32＋v206 C1 +22＋v206 C2 +3＋v207 +34＋v208 +223＋v211 +42＋v212 +39＋v213 +199＋v214 +358＋v215 +140＋v216 +263＋v217 +3＋v218 +120＋v219 +3＋v222 −37＋v225 +211＋v227 +2＋v210 +40＋v228 −170＋v229 +41＋v229 B2 +48＋v229 B3 −15612＋v229 B4 +103＋v229 B5 +243＋v229 B6 +332＋v229 B7 +54＋v234 −2869＋v235 −24＋v236 +83＋v241b −6＋v241 −859＋v242 −144＋v243 −11＋RW-7A −69＋castmig −13＋v249 +21＋v250 −187＋v251 +17＋v252 +240＋v253 +115＋v254C +2＋v259 +41＋v163 −10＋v154 +64＋v159 +1163＋v158 +30＋v162 +118＋v265 +350＋v266 +328＋v267 −1340＋v268 −236＋v269 +73＋v271 +91＋v272 +3＋v273 +34＋v274 +2＋v276 +1＋v278 +527＋v279 +97＋v280 +38＋v283 +76＋v284 +58＋v286 +3＋v288 −90＋v289 +36＋v290 +461＋v294 +17＋v297 −59＋v298 +143＋v299 +280＋v300 +7＋v302 +19＋v304 +38＋v305 +35＋v306 +10＋v308 +3＋v309 +33＋v310 +10＋v313 −19＋v315 +15＋v316 +2＋v317 +2＋v319 +1＋v322 +4＋v323 −9＋v326 −1＋v327 −36＋v328 ＋18＋v333 +7＋v335 +7＋v335b +9＋v336 +24＋v342 +20＋v345 +52＋v356 +20＋v358 −424＋v360 +53＋v361 +93＋v362 +267＋v363 +437＋v368 +48＋v369 +181＋v371 +99＋v372 +76＋v373 +67＋v374 +130＋v375 +116＋v376 +23＋v377 +15＋v378 +98＋v379 +46＋v381 +162＋v382 +99＋v383 +163＋v384 +40＋v385 +20＋v386 +40＋v387 +4＋v388 +18＋v389 +38＋v390 +26＋v391 +243＋v392 +146＋v393-endings +546＋v394 +5＋v396 +103＋v397 +281＋v411 +64＋v412 +99＋v413 +60＋v414 +86＋v415 +113＋v416 +30＋v417 +49＋v418 +110＋v419 +61＋v420 +14＋v421 +23＋v422 +111＋v422B +163＋v422C +29＋v423 +72＋v424 +187＋v449 +14＋v450 +48＋v451 +76＋v452 +2＋v463 +58＋v465 +38＋v466 +37＋v469 −30＋v474 +173＋v475 +23，travel114 釘行）',
-   len(lines) >= 47000 and 'function openLoc(id, opts){' in lines[50647])
-# v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫，qa215 resync 核實純漂移（總行數 62352→62492；DEF 56824→56964）。# --- §1. N1：捲動提示（淡出漸變） ---
+ok('零行數漂移：總行數 54651（v193 61169＋v203 +233＋v204 +32＋v206 C1 +22＋v206 C2 +3＋v207 +34＋v208 +223＋v211 +42＋v212 +39＋v213 +199＋v214 +358＋v215 +140＋v216 +263＋v217 +3＋v218 +136＋v219 +3＋v222 −37＋v225 +272＋v227 +2＋v210 +40＋v228 −170＋v229 +41＋v229 B2 +48＋v229 B3 −15659＋v229 B4 +103＋v229 B5 +250＋v229 B6 +332＋v229 B7 +54＋v234 −2869＋v235 −24＋v236 +146＋v241b −6＋v241 −859＋v242 −144＋v243 −11＋RW-7A −69＋castmig −13＋v249 +21＋v250 −187＋v251 +17＋v252 +240＋v253 +115＋v254 +61＋v254C +2＋v259 +41＋v163 −33＋v154 +64＋v159 +1235＋v139 +6＋v158 +165＋v162 +118＋v265 +378＋v266 +328＋v267 −1399＋v268 −236＋v269 +73＋v270 −8＋v271 +91＋v272 +3＋v273 +34＋v274 +2＋v276 +1＋v278 +527＋v279 +99＋v280 +38＋v283 +76＋v284 +58＋v286 +9＋v288 −90＋v289 +36＋v290 +461＋v294 +17＋v297 −64＋v298 +143＋v299 +280＋v300 +44＋v302 +19＋v304 +38＋v305 +35＋v306 +10＋v308 +3＋v309 +33＋v310 +10＋v313 −19＋v315 +15＋v316 +2＋v317 +2＋v319 +1＋v322 +4＋v323 −9＋v326 −1＋v327 −36＋v328 ＋18＋v329 −13＋v333 +7＋v335 +7＋v335b +9＋v336 +24＋v342 +20＋v345 +52＋v352 +18＋v355 +34＋v356 +20＋v358 −441＋v360 +69＋v361 +93＋v362 +267＋v363 +437＋v368 +48＋v369 +181＋v371 +99＋v372 +76＋v373 +67＋v374 +130＋v375 +116＋v376 +23＋v377 +15＋v378 +134＋v379 +50＋v381 +164＋v382 +99＋v383 +163＋v384 +40＋v385 +20＋v386 +40＋v387 +4＋v388 +18＋v389 +80＋v390 +26＋v391 +243＋v392 +146＋v393-endings +607＋v394 +5＋v395 +1＋v396 +129＋v397 +338＋v398 +132＋v399 +72＋v400 +186＋v401 +192＋v402 +210＋v403 +125＋v404 +189＋v405 +142＋v406 +146＋v407 −120＋v408 +63＋v411 +64＋v412 +99＋v413 +60＋v414 +86＋v415 +113＋v416 +30＋v417 +49＋v418 +110＋v419 +61＋v420 +14＋v421 +29＋v422 +113＋v422B +179＋v422C +29＋v423 +114＋v424 +187＋v425 +38＋UI27 +64＋v426 +35＋v427 +28＋v428 +47＋v429 +64＋v430 +12＋v431 +25＋v432 +19＋v433 +66＋v434 +10＋v439 +36＋v441 +57＋v442 +102＋v443 +38＋v444 +5＋v445 +13＋v446 +57＋v448 +1＋v449 +14＋v450 +48＋v451 +99＋v452 +2＋v462 +7＋v463 +58＋v464 +77＋v465 +59＋v466 +39＋v467 +43＋v474 +180＋v475 +23＋v476 +6）', src.count('\n') == 56119)
+ok('零行數漂移：openLoc DEF 行 46253（v193 55687＋v203 +233＋v204 +32＋v206 C1 +22＋v206 C2 +3＋v207 +34＋v208 +223＋v211 +42＋v212 +39＋v213 +199＋v214 +358＋v215 +140＋v216 +263＋v217 +3＋v218 +120＋v219 +3＋v222 −37＋v225 +211＋v227 +2＋v210 +40＋v228 −170＋v229 +41＋v229 B2 +48＋v229 B3 −15659＋v229 B4 +103＋v229 B5 +243＋v229 B6 +332＋v229 B7 +54＋v234 −2869＋v235 −24＋v236 +83＋v241b −6＋v241 −859＋v242 −144＋v243 −11＋RW-7A −69＋castmig −13＋v249 +21＋v250 −187＋v251 +17＋v252 +240＋v253 +115＋v254C +2＋v259 +41＋v163 −10＋v154 +64＋v159 +1163＋v158 +30＋v162 +118＋v265 +350＋v266 +328＋v267 −1340＋v268 −236＋v269 +73＋v271 +91＋v272 +3＋v273 +34＋v274 +2＋v276 +1＋v278 +527＋v279 +97＋v280 +38＋v283 +76＋v284 +58＋v286 +3＋v288 −90＋v289 +36＋v290 +461＋v294 +17＋v297 −59＋v298 +143＋v299 +280＋v300 +7＋v302 +19＋v304 +38＋v305 +35＋v306 +10＋v308 +3＋v309 +33＋v310 +10＋v313 −19＋v315 +15＋v316 +2＋v317 +2＋v319 +1＋v322 +4＋v323 −9＋v326 −1＋v327 −36＋v328 ＋18＋v333 +7＋v335 +7＋v335b +9＋v336 +24＋v342 +20＋v345 +52＋v356 +20＋v358 −424＋v360 +53＋v361 +93＋v362 +267＋v363 +437＋v368 +48＋v369 +181＋v371 +99＋v372 +76＋v373 +67＋v374 +130＋v375 +116＋v376 +23＋v377 +15＋v378 +98＋v379 +46＋v381 +162＋v382 +99＋v383 +163＋v384 +40＋v385 +20＋v386 +40＋v387 +4＋v388 +18＋v389 +38＋v390 +26＋v391 +243＋v392 +146＋v393-endings +546＋v394 +5＋v396 +103＋v397 +281＋v411 +64＋v412 +99＋v413 +60＋v414 +86＋v415 +113＋v416 +30＋v417 +49＋v418 +110＋v419 +61＋v420 +14＋v421 +23＋v422 +111＋v422B +163＋v422C +29＋v423 +72＋v424 +187＋v449 +14＋v450 +48＋v451 +76＋v452 +2＋v463 +58＋v465 +38＋v466 +37＋v469 −30＋v474 +173＋v475 +23，travel114 釘行）',
+   len(lines) >= 47048 and 'function openLoc(id, opts){' in lines[50695])
+# v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫，qa215 resync 核實純漂移（總行數 62354→62494；DEF 56826→56966）。# --- §1. N1：捲動提示（淡出漸變） ---
 ok('N1：淡出漸變 CSS 規則存在（loc-acts-more171::after＋linear-gradient）',
    '#loc-acts.loc-acts-more171::after' in src
    and 'linear-gradient(to bottom, rgba(248,241,222,0), #f8f1de 60%)' in src)  # v20a173：stop 78%→60%

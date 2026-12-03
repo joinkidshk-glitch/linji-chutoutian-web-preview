@@ -1,16 +1,16 @@
-# v462 UI61 resync：index.html 淨 +7 行（55021→55028）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v462 文案更新；見 qa462/resync462.py。
-# v432 ending-fix resync：index.html 淨 +19 行（54034→54053）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa432/resync432.py。
-# v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
-# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
-# v428 UI30 resync：index.html 淨 +47 行（53886→53933）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa428/resync428.py。
-# v427 UI29 resync：index.html 淨 +28 行（53858→53886）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa427/resync427.py。
-# v426 UI28 resync：index.html 淨 +35 行（53823→53858）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
-# v425 UI27 resync：index.html 淨 +64 行（53759→53823）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa425/resync425.py。
-# v425 resync：index.html 淨 +38 行（53721→53759）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync425.py。
-# v424 resync：index.html 淨 +187 行（53534→53721）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync424.py。
-# v423 resync：index.html 淨 +113 行（53420→53533）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa423/resync423.py。
-# v422C resync：index.html 淨 +29 行（53391→53420）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422c.py。
-# v422B resync：index.html 淨 +179 行（53212→53391）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422b.py。
+# v462 UI61 resync：index.html 淨 +7 行（55069→55076）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v462 文案更新；見 qa462/resync462.py。
+# v432 ending-fix resync：index.html 淨 +19 行（54082→54101）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa432/resync432.py。
+# v431 UI33 resync：index.html 淨 +25 行（54057→54082）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
+# v430 UI32 resync：index.html 淨 +12 行（54045→54057）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
+# v428 UI30 resync：index.html 淨 +47 行（53934→53981）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa428/resync428.py。
+# v427 UI29 resync：index.html 淨 +28 行（53906→53934）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa427/resync427.py。
+# v426 UI28 resync：index.html 淨 +35 行（53871→53906）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa426/resync426.py。
+# v425 UI27 resync：index.html 淨 +64 行（53807→53871）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa425/resync425.py。
+# v425 resync：index.html 淨 +38 行（53769→53807）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync425.py。
+# v424 resync：index.html 淨 +187 行（53582→53769）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa424/resync424.py。
+# v423 resync：index.html 淨 +113 行（53468→53581）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa423/resync423.py。
+# v422C resync：index.html 淨 +29 行（53439→53468）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422c.py。
+# v422B resync：index.html 淨 +179 行（53260→53439）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa422/resync422b.py。
 # v421 resync：index.html 淨 +29 行；4 個 line_has 釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa421/resync421.py。
 # v420 resync：index.html 淨 +14 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa420/resync420.py。
 # v419 resync：index.html 淨 +61 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa419/resync419.py。
@@ -22,7 +22,7 @@
 # v413 resync：index.html 淨 +60 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa413/resync413.py。
 # v412 resync：index.html 淨 +99 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa412/resync412.py。
 # v409 resync：釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa409/resync409.py。
-# v408 resync：index.html 淨 +63 行（52253→52316）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa408/resync408.py。
+# v408 resync：index.html 淨 +63 行（52301→52364）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa408/resync408.py。
 # v407 resync：index.html 淨 −120 行（約會層收起）；6 釘行＋全佳行按內容重對，逐字核實純漂移。
 # v406 resync D：6 釘行＋全佳行各 +12。
 # v406 resync：釘行按內容重對（qa406/resync406.py），純漂移。
@@ -31,11 +31,11 @@
 # v403 resync：index.html 淨 +125 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa403/resync403.py。
 # v402 resync：index.html 淨 +210 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa402/resync402.py。
 # v401 resync：index.html 淨 +192 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移；見 qa401/resync401.py。
-# v400 resync：index.html 淨 +186 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（28226→28412、9476→9487、29134→29320、11656→11667、16288→16299、28989→29175、全佳 28254→28440），內容逐字核實純漂移；見 qa400/resync400.py。
-# v399 resync：index.html 淨 +72 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（28202→28226、9452→9476、29110→29134、11632→11656、16264→16288、28965→28989、全佳 28230→28254），內容逐字核實純漂移；見 qa399/resync399.py。
-# v398 resync：index.html 淨 +128 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（28133→28202、9413→9452、29041→29110、11593→11632、16225→16264、28896→28965、全佳 28161→28230），內容逐字核實純漂移；見 qa398/resync398.py。
-# v397 resync：index.html 淨 +338 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（27908→28133、9338→9413、28816→29041、11518→11593、16150→16225、28671→28896、全佳 27936→28161），內容逐字核實純漂移；見 qa397/resync397.py。
-# v396 resync：index.html 淨 +129 行；3 個 line_has 釘行按 difflib 映射重寫（27807→27908、9289→9338、28715→28816），內容逐字核實純漂移；見 qa396/resync396.py。
+# v400 resync：index.html 淨 +186 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（28274→28460、9523→9534、29182→29368、11703→11714、16335→16346、29037→29223、全佳 28302→28488），內容逐字核實純漂移；見 qa400/resync400.py。
+# v399 resync：index.html 淨 +72 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（28250→28274、9480→9523、29158→29182、11679→11703、16311→16335、29013→29037、全佳 28278→28302），內容逐字核實純漂移；見 qa399/resync399.py。
+# v398 resync：index.html 淨 +128 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（28181→28250、9413→9480、29089→29158、11640→11679、16272→16311、28944→29013、全佳 28209→28278），內容逐字核實純漂移；見 qa398/resync398.py。
+# v397 resync：index.html 淨 +338 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（27956→28181、9338→9413、28864→29089、11565→11640、16197→16272、28719→28944、全佳 27984→28209），內容逐字核實純漂移；見 qa397/resync397.py。
+# v396 resync：index.html 淨 +129 行；3 個 line_has 釘行按 difflib 映射重寫（27855→27956、9289→9338、28763→28864），內容逐字核實純漂移；見 qa396/resync396.py。
 # v394 resync：index.html 淨 +5 行（E0 豁免註解）；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移，見 qa394/resync394.py。
 # v393-endings resync：index.html 淨 +607 行（結局梯十項修復，底係 cfd8b2b）；6 個 line_has 釘行＋全佳行按 difflib 映射重寫，內容逐字核實純漂移，見 qa392/resync393_endings.py。
 # v392 resync：index.html 淨 +146 行（UI392 頭五項＋TDZ 修正）；6 個 line_has 釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa392/resync392.py。
@@ -46,42 +46,42 @@
 # v371 resync：index.html 淨 +99 行（頒獎專攻公式＋季節限期提示＋結局總結修正＋兼職數值）；釘行按 git hunk 段移位，錨點內容逐字核實純漂移。
 # v20a369b resync：週加速摘要補蓋章注入 +2 行（總淨 +181）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa369/resync369b.py。
 # v20a369 resync：index.html 淨 +179 行（UI369 CSS＋JS＋HTML 掣／票角＋殺青印＋送禮分級行＋StoryPlay rel 強調＋pin 可打聽／輕跳＋人情頁高亮排序）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa369/resync369.py。
-# v20a368 resync：index.html 淨 +48 行；4 個行號釘＋全佳行各 +48（25892→25940、26786→26834、26641→26689、全佳 25920→25968；8659／10819／15049 喺插入點之前唔郁），內容逐字核實純漂移。
-# v20a363 resync：index.html 淨 +437 行（UI363 CSS＋JS）；6 個 line_has 釘行按 difflib 映射重寫（25455→25892、8327→8659、26349→26786、10487→10819、14717→15049、26204→26641），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a368 resync：index.html 淨 +48 行；4 個行號釘＋全佳行各 +48（25940→25988、26834→26882、26689→26737、全佳 25968→26016；8659／10866／15096 喺插入點之前唔郁），內容逐字核實純漂移。
+# v20a363 resync：index.html 淨 +437 行（UI363 CSS＋JS）；6 個 line_has 釘行按 difflib 映射重寫（25502→25940、8327→8659、26397→26834、10534→10866、14764→15096、26252→26689），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 # v20a360 resync：index.html 淨 +69 行（P0 三修：normalize 回填呼叫 +2／defaultWeekPlan 輪替 +7／enterHome 懶掃 +3／genre 標籤授予＋回填 +41／aud91PresentDue 自癒 +16）；釘行按 difflib 映射重寫，內容逐字核實純漂移（qa360_resync.py）。
-# v20a362 resync：index.html 淨 +267 行（UI362 CSS＋JS）；4 個釘行按內容實量重寫（25188→25455、8173→8327、26082→26349、10316→10487），內容逐字相同，純漂移。
-# v20a358 resync＋手術：支線複檢 (b) 類潤飾 27 處（_FIX358_KO 3＋_FIX358 24）＋soft 層鄧麗萍清理令 index.html 淨 −441 行，6 個行號釘＋全佳行按內容重對（25100／8173／25994／10316／14421／25849／25128），內容逐字核實純漂移。
+# v20a362 resync：index.html 淨 +267 行（UI362 CSS＋JS）；4 個釘行按內容實量重寫（25235→25502、8173→8327、26130→26397、10363→10534），內容逐字相同，純漂移。
+# v20a358 resync＋手術：支線複檢 (b) 類潤飾 27 處（_FIX358_KO 3＋_FIX358 24）＋soft 層鄧麗萍清理令 index.html 淨 −441 行，6 個行號釘＋全佳行按內容重對（25147／8173／26042／10363／14468／25896／25175），內容逐字核實純漂移。
 # v20a356 resync：rival_mentor 支線複檢 (a) 類矛盾修復——已有 dict 條目 live 值更新＋_FIX356 新增條目＋crisis B0 中立交代句（見各段）；釘行按段 shift（index.html 淨 +20）。
-# v20a352 resync：index.html 淨 +18 行（ending410EveNode 回憶過濾＠舊 L13117 後）；4 個行號釘＋全佳行各 +18，內容逐字核實純漂移；story_detail_n1_to_n17.json 因主線複檢 26 項修復唔入「pack 冇直改」清單，改精確替代斷言（見下）。
+# v20a352 resync：index.html 淨 +18 行（ending410EveNode 回憶過濾＠舊 L13164 後）；4 個行號釘＋全佳行各 +18，內容逐字核實純漂移；story_detail_n1_to_n17.json 因主線複檢 26 項修復唔入「pack 冇直改」清單，改精確替代斷言（見下）。
 # v20a347 resync：rival_mentor 文字潤飾第二批（ko 餘 3 批 13 行＋7 弧 213 行，官方 qwen4-max；結構/旗標/id 不變）；精確替代斷言：ko 段擴至 35 處、A_tsijun_crisis 段改精確替代（加句＋6 處）、7 弧新增 207 處（見下面 v347 段）。
 # v20a346 resync：rival_mentor ko 弧文字潤飾第一批（22 行文字改動，結構/旗標/id 不變）；「同 pristine 逐字一致」斷言剔除 A_ko_*，改用下面 v346 精確替代斷言（22 處原文對位＋套用後逐字一致）。
-# v20a345 resync：index.html 淨 +52 行（F1 警告呈現＋F2 floor 檢查；插入點舊 L13229 +3／L13625 +14／L13636 +2／L19827 +1／L19849 +7／L20446 +23／L20472 +2；總行數 47316→47368；釘行按段 shift，內容逐行核實純漂移，見 qa345/resync345.py）。
-# v20a342 resync：index.html 淨 +20 行（STORY_LOC_SOFT 派 R_ 節點 locId ＋20＠舊 L6758 後；總行數 47296→47316；其後錨點一律 +20，內容逐行核實純漂移，見 qa342/resync342.py）。
-# v20a335 resync335b：第二層 drift（地點掣金提示：CSS ＋2＠舊 L2089 後＋favor158Gold 計算 ＋5＠舊 L42408 後＋add() 簽名註解 ＋2＠舊 L42636；總計淨 +16，47256→47272；錨點按段 shift，內容逐行核實純漂移，見 qa335/resync335b.py）。
-# v20a327 resync：index.html 淨 −36 行（刪死鎖；4 個釘行各 −33（25457→25424、26305→26272、26206→26173、全佳 25485→25452；8241／10699／14774 喺刪除點之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁，見 qa327/resync327b.py）。
-# v20a323 resync：index.html 淨 −9 行（刪 TEXTFIX57 死映射，刪除區間舊 L14401–14487）；5 個釘行各 −9（25466→25457、26314→26305、14783→14774、26215→26206、全佳 25494→25485；8241／10699 喺刪除區間之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
-# v20a300 resync：index.html 淨 +44 行（Q13：詳情頁 ＋7 @舊 L18723 後／158 頭註解 ＋1／helper＋重寫 ＋36 淨；總行數 47093→47137；其後釘行按段 ＋7／＋44，difflib 對位核實純漂移，見 qa300/resync300.py）。
-# v20a299 resync：index.html 淨 +280 行；5 個釘行按段重算（25223→25459、26071→26307、14782→14783、25972→26208、全佳 25251→25487；8241／10699 喺插入點之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a345 resync：index.html 淨 +52 行（F1 警告呈現＋F2 floor 檢查；插入點舊 L13276 +3／L13672 +14／L13683 +2／L19874 +1／L19896 +7／L20493 +23／L20519 +2；總行數 47364→47416；釘行按段 shift，內容逐行核實純漂移，見 qa345/resync345.py）。
+# v20a342 resync：index.html 淨 +20 行（STORY_LOC_SOFT 派 R_ 節點 locId ＋20＠舊 L6758 後；總行數 47344→47364；其後錨點一律 +20，內容逐行核實純漂移，見 qa342/resync342.py）。
+# v20a335 resync335b：第二層 drift（地點掣金提示：CSS ＋2＠舊 L2089 後＋favor158Gold 計算 ＋5＠舊 L42456 後＋add() 簽名註解 ＋2＠舊 L42684；總計淨 +16，47304→47320；錨點按段 shift，內容逐行核實純漂移，見 qa335/resync335b.py）。
+# v20a327 resync：index.html 淨 −36 行（刪死鎖；4 個釘行各 −33（25504→25471、26353→26320、26254→26221、全佳 25532→25499；8241／10746／14821 喺刪除點之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁，見 qa327/resync327b.py）。
+# v20a323 resync：index.html 淨 −9 行（刪 TEXTFIX57 死映射，刪除區間舊 L14448–14534）；5 個釘行各 −9（25513→25504、26362→26353、14830→14821、26263→26254、全佳 25541→25532；8241／10746 喺刪除區間之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a300 resync：index.html 淨 +44 行（Q13：詳情頁 ＋7 @舊 L18770 後／158 頭註解 ＋1／helper＋重寫 ＋36 淨；總行數 47141→47185；其後釘行按段 ＋7／＋44，difflib 對位核實純漂移，見 qa300/resync300.py）。
+# v20a299 resync：index.html 淨 +280 行；5 個釘行按段重算（25270→25506、26119→26355、14829→14830、26020→26256、全佳 25298→25534；8241／10746 喺插入點之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 
-# v20a298 resync：index.html 淨 +143 行；4 個釘行按段重算（25081→25223、25929→26071、25830→25972、全佳 25109→25251；8241／10699／14782 喺插入點之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a298 resync：index.html 淨 +143 行；4 個釘行按段重算（25128→25270、25977→26119、25877→26020、全佳 25156→25298；8241／10746／14829 喺插入點之前唔郁），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 
-# v20a297 resync：index.html 淨 −64 行（Vera＋關海媚成個移除，刪除點散佈全檔）；6 個釘行＋全佳行按 difflib 映射重寫（25119→25081、8247→8241、25967→25929、10717→10699、14818→14782、25868→25830、全佳 25147→25109；內容逐字相同，純漂移）；pack sha 清單改精確替代斷言（見下面 v297 段）；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a297 resync：index.html 淨 −64 行（Vera＋關海媚成個移除，刪除點散佈全檔）；6 個釘行＋全佳行按 difflib 映射重寫（25166→25128、8247→8241、26015→25977、10764→10746、14865→14829、25915→25877、全佳 25194→25156；內容逐字相同，純漂移）；pack sha 清單改精確替代斷言（見下面 v297 段）；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 # v20a296 resync：rival_mentor pack 出 sha 清單（A_tsijun_crisis 加 1 句 angry 對白
 # 「收聲，聽我講埋先。」；見下面精確替代斷言）；lan_xu pack R_xu_crisis 同樣加 1 句
 # serious 對白（見下面針對性斷言）。
-# v20a294 resync：index.html 淨 +17 行（Q7：CMT 閘 ＋2 @舊 L25060 後／HE 換選擇 ＋14 @舊 L25906 後／危機改寫 ＋1 @舊 L27342）；釘行按段重算（25117→25119、25951→25967、25866→25868、全佳 25145→25147；內容逐字相同，純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁）。
-# v20a288 resync：index.html 淨 −90 行（A1 刪 DUR90 整組；釘行 25207→25117、26041→25951、25956→25866、全佳 25235→25145；ok() 名入面嘅 L 號係歷史標籤，唔郁）。
-# v20a286 resync：index.html 淨 +9 行（contFromSlot sync＋6＠舊 L45704 之後／softSeed sync＋3＠舊 L14392 之後；釘行按段重算：＜14392 唔郁、14392–45703 各 ＋3、≥45704 各 ＋9；內容逐字核實純漂移）。 25204→25207、26038→26041、14815→14818、25953→25956、全佳 25232→25235；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a294 resync：index.html 淨 +17 行（Q7：CMT 閘 ＋2 @舊 L25107 後／HE 換選擇 ＋14 @舊 L25954 後／危機改寫 ＋1 @舊 L27390）；釘行按段重算（25164→25166、25999→26015、25913→25915、全佳 25192→25194；內容逐字相同，純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁）。
+# v20a288 resync：index.html 淨 −90 行（A1 刪 DUR90 整組；釘行 25254→25164、26089→25999、26004→25913、全佳 25282→25192；ok() 名入面嘅 L 號係歷史標籤，唔郁）。
+# v20a286 resync：index.html 淨 +9 行（contFromSlot sync＋6＠舊 L45752 之後／softSeed sync＋3＠舊 L14439 之後；釘行按段重算：＜14439 唔郁、14439–45751 各 ＋3、≥45752 各 ＋9；內容逐字核實純漂移）。 25251→25254、26086→26089、14862→14865、26001→26004、全佳 25279→25282；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 # v20a276 resync：index.html 淨 +1 行（#loc-title 米紙圓底 chip 新規則，插入點舊 L4010）；本檔釘行／鏈尾一律 +1，內容逐字核實純漂移。
-# v20a272 resync：index.html 淨 +3 行（enterHome setHomeTab 加防禦，插入點新 L20675；其後錨點各 +3，之前唔郁；difflib 對位核實內容逐字相同，純漂移；rebase 上 v271 f25df08 後重做）。
-# v20a271 resync：index.html 淨 +91 行（支線第二批：交心旗＋陸頂一晚新機制＋初遇好感差異；插入點舊 L19690–39960；awei195 S4 wrap hook 改一行寫法保 3 行窗）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa271/resync271.py。
+# v20a272 resync：index.html 淨 +3 行（enterHome setHomeTab 加防禦，插入點新 L20722；其後錨點各 +3，之前唔郁；difflib 對位核實內容逐字相同，純漂移；rebase 上 v271 f25df08 後重做）。
+# v20a271 resync：index.html 淨 +91 行（支線第二批：交心旗＋陸頂一晚新機制＋初遇好感差異；插入點舊 L19737–40008；awei195 S4 wrap hook 改一行寫法保 3 行窗）；釘行按 difflib 映射重寫，內容逐字核實純漂移，見 qa271/resync271.py。
 # v20a268 resync：index.html 淨 −236 行（WF2 Vera 覆寫 −233／MEET_SOFT −1／SCENE_OVERRIDE154 −1／CONTRA98 R_tang 行 −1）；
-# 7 個釘行按 difflib 映射重寫（25431→25195、8480→8246、26265→26029、10950→10716、15050→14814、26180→25944、全佳註解 25459→25223；
+# 7 個釘行按 difflib 映射重寫（25478→25242、8480→8246、26313→26077、10997→10763、15097→14861、26228→25992、全佳註解 25506→25270；
 # 內容逐字相同，純漂移，見 qa268/resync268.py；ok() 名內歷史行號標籤不變）。
-# v20a267 resync：傳聞系統刪除，淨 −1399 行；7 個釘行按內容重對（26135→25431、8623→8480、26969→26265、11171→10950、15495→15050、26884→26180、全佳註解 26163→25459；內容逐字相同，ok() 名內歷史行號標籤不變）。
+# v20a267 resync：傳聞系統刪除，淨 −1399 行；7 個釘行按內容重對（26183→25478、8623→8480、27017→26313、11218→10997、15542→15097、26932→26228、全佳註解 26211→25506；內容逐字相同，ok() 名內歷史行號標籤不變）。
 # v20a266 resync：index.html 淨 +328 行（V158 block ＋284／StoryPlay hook ＋1／載入呼叫 ＋1／enc158 hook ＋42）；釘行按 difflib 映射重寫，內容逐字相同，純漂移。
-# v20a265 resync：index.html 淨 +378 行；6 個釘行＋全佳行按 difflib 映射重寫（25511→25849、8032→8339、26345→26683、10565→10886、14889→15210、26260→26598、全佳 25527→25877），內容逐字相同，純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
-# v20a283 resync：index.html 淨 +76 行（殺青鉤通用分支 ＋2＠舊 L21490 之後／R5-A＋H 新函數＋對照表 ＋74＠舊 L26493 之後；3 個釘行＋全佳行各 ＋2，全部喺第二插入點之前），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a265 resync：index.html 淨 +378 行；6 個釘行＋全佳行按 difflib 映射重寫（25558→25896、8032→8339、26393→26731、10612→10933、14936→15257、26308→26646、全佳 25574→25924），內容逐字相同，純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+# v20a283 resync：index.html 淨 +76 行（殺青鉤通用分支 ＋2＠舊 L21537 之後／R5-A＋H 新函數＋對照表 ＋74＠舊 L26541 之後；3 個釘行＋全佳行各 ＋2，全部喺第二插入點之前），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 # v20a139 resync：pristine 改由 git show 846e952（v154 main HEAD，v159 落地前最後一個 main）讀，唔再用 ~/workspace/linji-repo（佢個 main 而家已經係 v159，唔再係 pristine）；反證＋pack 對照不變。
 # v20a159 ROM159 Phase 1＋v159 感情線重排 static 測試：紀律釘（SAVE/softRev/?v=、pack JSON 冇直改）
 # ＋修復標記在場＋pristine 反證（同一批斷言對 pristine main 乾淨 FAIL，唔 crash）。
@@ -226,19 +226,19 @@ ok("ending commit 分支六人", 'rom.lan.committed' in idx and 'rom.yip.committ
 def line_has(n, frag):
     return 1 <= n <= len(idx_lines) and frag in idx_lines[n - 1]
 
-ok("行號釘 ROM159 block 頭 25511", line_has(32361, "v20a159 ROM159 Phase 1"))
-ok("行號釘 bumpRel 凍結鉤 8032", line_has(11823, "rom159GainAllowed(k)"))
-ok("行號釘 CMT_lan_commit 26345", line_has(33287, "COMMIT48_NODES.CMT_lan_commit"))
-ok("行號釘 StoryPlay 預備鉤 10565", line_has(14239, "rom159PrepareNode(node)"))
-ok("行號釘載入覆寫呼叫 14889", line_has(19103, "rom159ApplyGiftOverrides()"))
-ok("行號釘 rom159SoMeetGate 26260", line_has(33142, "function rom159SoMeetGate"))
+ok("行號釘 ROM159 block 頭 25558", line_has(32409, "v20a159 ROM159 Phase 1"))
+ok("行號釘 bumpRel 凍結鉤 8032", line_has(11870, "rom159GainAllowed(k)"))
+ok("行號釘 CMT_lan_commit 26393", line_has(33335, "COMMIT48_NODES.CMT_lan_commit"))
+ok("行號釘 StoryPlay 預備鉤 10612", line_has(14286, "rom159PrepareNode(node)"))
+ok("行號釘載入覆寫呼叫 14936", line_has(19150, "rom159ApplyGiftOverrides()"))
+ok("行號釘 rom159SoMeetGate 26308", line_has(33190, "function rom159SoMeetGate"))
 
 # costsDay:true 殘留已拎走（code 值；註解提到舊值唔計）
 ok("giveGift 回傳冇 costsDay:true", "before, after, costsDay:true" not in idx)
 ok("全檔冇 after, costsDay:true", "after, costsDay:true" not in idx)
 
 # 「全佳 7 分」查實：code 入面從來冇「全佳」閘門——唯一一次出現係 ROM159 註解嘅查實說明
-ok("全佳只出現喺 ROM159 查實註解", idx.count("全佳") == 1 and "查實" in idx_lines[32388])  # v449 resync（31296→31310，difflib 核實）  # v446 resync（31233→31270，difflib 核實）  # v444 resync（31215→31220，difflib 核實）  # v443 resync（31192→31206，grep 核實）  # v441 resync（31034→31090，difflib 核實）  # v440 resync（30869→31034，difflib 核實）  # v434 resync（30740→30750，difflib 核實）  # v392 resync（27225→27284，difflib 核實）  # v393-endings resync（27284→27830，difflib 核實）  # v391 resync（26982→27225，difflib 核實）  # v390 resync（26964→26982，difflib 核實）  # v389 resync（26945→26964，difflib 核實）  # v377 resync（26604→26609，difflib 核實）  # v376 resync（26580→26604，difflib 核實）  # v375 resync（26464→26580，grep 核實）  # v374 resync（26349→26464，grep 核實）  # v373 resync +41（26308→26349，grep 核實）  # v372 resync +76  # v20a159 整合：B1＋B2 後行號 +86；v20a358 resync −424；v361 resync +76；v363 resync +437；v369 resync +181（25968→26136，difflib 核實純漂移）
+ok("全佳只出現喺 ROM159 查實註解", idx.count("全佳") == 1 and "查實" in idx_lines[32436])  # v449 resync（31344→31358，difflib 核實）  # v446 resync（31281→31318，difflib 核實）  # v444 resync（31263→31268，difflib 核實）  # v443 resync（31240→31254，grep 核實）  # v441 resync（31082→31138，difflib 核實）  # v440 resync（30917→31082，difflib 核實）  # v434 resync（30788→30798，difflib 核實）  # v392 resync（27273→27332，difflib 核實）  # v393-endings resync（27332→27878，difflib 核實）  # v391 resync（27030→27273，difflib 核實）  # v390 resync（27012→27030，difflib 核實）  # v389 resync（26993→27012，difflib 核實）  # v377 resync（26652→26657，difflib 核實）  # v376 resync（26628→26652，difflib 核實）  # v375 resync（26512→26628，grep 核實）  # v374 resync（26397→26512，grep 核實）  # v373 resync +41（26356→26397，grep 核實）  # v372 resync +76  # v20a159 整合：B1＋B2 後行號 +86；v20a358 resync −424；v361 resync +76；v363 resync +437；v369 resync +181（26016→26184，difflib 核實純漂移）
 ok("rel 上限 7 校準說明在場", "理論最高 7" in idx)
 
 # ROM159_WOMEN：最終六人，37 場（spots 順序照任務表）

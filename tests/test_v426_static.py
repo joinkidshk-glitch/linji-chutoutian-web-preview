@@ -1,4 +1,4 @@
-# v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
+# v430 UI32 resync：index.html 淨 +12 行（53999→54011）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # -*- coding: utf-8 -*-
 # v426 UI28 static checks: board head priority, pay basis, schedule hierarchy,
 # audition confirm receipt, notebook preselect/status wording.
@@ -43,7 +43,7 @@ ok('手帳唔再漸隱', '#notebook{ -webkit-mask-image:none !important; mask-im
 ok('預選首個可編輯日', 'firstEditable426' in html)
 ok('鎖定日查閱指示', '檔期已定，只可查閱；其餘日子可編輯' in html and 'weekdayName(planSelDay)' in html)  # v434 UI35：點名鎖定日＋其餘日子可編輯
 ok('全週鎖定指示', '本週日期均已定，只可查閱行程' in html)
-ok('查閱收起分類掣', '(editable && !selLocked)' in html)
+ok('查閱收起分類掣', '(editable && !selLocked && !(nbMon105 + planSelDay < S.dayIndex))' in html)
 ok('未開拍狀態', '已排期，尚未開拍' in html)
 ok('進行中狀態', '拍攝進行中' in html)
 ok('已完成日數寫法', '已完成 ${sh.doneDays||0} 日／共 ${sh.totalDays} 日' in html)
