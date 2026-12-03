@@ -41,17 +41,17 @@ ok('forced branch names the work (v404：開始拍攝／開始工作 on goRunSch
 ok('map branch unchanged (v20a4 comment + 返回地圖 on goRunSchedule)',
    'v20a4' in fn and 'label:"返回地圖", role:"p", on: (typeof goRunSchedule==="function") ? goRunSchedule' in fn)
 ok('ended branch unchanged (回家結算 on goRunSchedule)',
-   'btns.push({label:"回家結算", role:"p", on:goRunSchedule});' in fn)
+   'btns.push({label:"回家開始新一週", role:"p", on:goRunSchedule});' in fn)
 
 # ---- 3：加速降級做細連結 ----
 ok('no big accel button any more', 'label:"加速本週剩餘"' not in fn)
 ok('accel is a link entry (role link, label names accel)',
-   'role:"link"' in fn and '執行今日，再快進其後' in fn)
+   'role:"link"' in fn and '快進 ${rem+1} 日（包括今日）' in fn)
 ok('accel link still wires confirmWeekAccel + goRunSchedule',
    'confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })' in fn)
 ok('accel link pushed after main buttons (renders below the row)',
-   idx(fn, '執行今日，再快進其後') > 0
-   and idx(fn, '執行今日，再快進其後') > idx(fn, '休息並過日'))
+   idx(fn, '快進 ${rem+1} 日（包括今日）') > 0
+   and idx(fn, '快進 ${rem+1} 日（包括今日）') > idx(fn, '休息並過日'))
 
 # ---- 4：modal() 識得 render link ----
 modal_seg = seg('function modal(', 'function closeModal()')

@@ -9372,6 +9372,41 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 /* 試鏡帶：片名與角色詞組不拆行 */
 .tape383-cat > span:first-child{ word-break:keep-all !important; overflow-wrap:anywhere !important; }
 /* ===== v472 UI71 完 ===== */
+/* ===== v473 UI72：跌屏 nitpick＋續清（GPT_PLAN473 A/B/C 方案對照）===== */
+/* 地點面板：巧遇狀態升到行動卡之下、規則之前，字重加強；規則退次層 */
+#app #loc-sheet.sheet.locpanel118 #loc-who, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ order:5 !important; font-size:14px !important; line-height:1.45 !important; font-weight:600 !important; color:#39291F !important; padding:8px 12px 2px !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3{ order:6 !important; padding:2px 12px 0 !important; font-size:12.5px !important; font-weight:400 !important; color:#62533F !important; }
+/* 地點行動卡成本列：左齊同卡名共用左緣，去分隔短線；免費項同耗時同字重 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ justify-content:flex-start !important; border-top:0 !important; padding-top:2px !important; margin-top:4px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-time464{ font-weight:500 !important; color:#62533F !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464{ font-weight:700 !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464.ac-free472{ font-weight:500 !important; }
+/* 確認焦點環：2px 暖褐、外置 3px，靜態不與主掣爭焦，鍵盤聚焦仍可辨 */
+#app #mask #modal-btns button:focus-visible{ outline:2px solid #8B7044 !important; outline-offset:3px !important; border-color:#796448 !important; }
+#mask:not(.tut-on) #modal-btns button.g:focus-visible{ outline:2px solid #8B7044 !important; outline-offset:3px !important; border-color:#796448 !important; }
+/* 結局共用版式：稱號標籤與結果貼合；頁尾句貼近操作區，剩餘空間由內容吸收 */
+.ending410-title-card .sub{ margin:0 0 8px !important; font-size:13px !important; }
+.ending410-title{ margin:0 !important; font-size:1.6rem !important; }
+#modal-inner:has(.ending375-sheet) .ending375-sheet{ display:flex !important; flex-direction:column !important; min-height:calc(100% - 4px) !important; }
+#modal-inner:has(.ending375-sheet) .ending375-sheet > p:last-child{ margin-top:auto !important; padding-top:24px !important; }
+#mask:has(.ending375-sheet) #modal-btns button{ min-height:56px !important; }
+/* 日結帳目：單一項目全寬帳目列，唔留半幅空框 */
+#mask.day-res .dayres-ledger447:has(> .dl447:only-child){ grid-template-columns:1fr !important; }
+#mask.day-res .dayres-ledger447:has(> .dl447:only-child) .dl447{ border-bottom:1px solid rgba(107,83,64,.3); padding-bottom:6px; }
+#mask.day-res .result-notes:not(:has(> .res-stat374 ~ .res-stat374)) .res-stat374{ flex:1 1 100% !important; max-width:none !important; }
+.cn-summary .cn-contract401 .cn-sum-row:not(:first-child){ font-weight:600; color:#6b5840; }
+.cn-summary .cn-contract401 .cn-sum-row:not(:first-child) .cn-money-main425{ font-weight:600; }
+/* 通告板續讀提示去掣感：純文字、常規字重 */
+.board-scroll-hint472{ background:transparent !important; border:0 !important; box-shadow:none !important; font-weight:400 !important; font-size:13px !important; color:#62533F !important; margin-top:8px !important; }
+/* 通告詳情：資格狀態去框用勾號；續讀提示常規字重 */
+.notice_sheet_frame.cn-paper30v2 .notice_tag_recruiting.elig473{ background:transparent !important; border:0 !important; box-shadow:none !important; color:#25624C !important; font-weight:600 !important; padding-left:0 !important; }
+.cn-scroll-hint468{ font-weight:400 !important; }
+/* 手帳行程：捲動區底緣淡出遮罩（未捲到底先顯示），提示同虛線留距 */
+#notebook:not(.nb-end420){ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),rgba(0,0,0,.35)) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 16px),rgba(0,0,0,.35)) !important; }
+#home-pane-plan #plan-scroll-hint418{ margin-top:12px !important; }
+/* 報紙：捲動區底緣淡出，首屏底邊唔硬切半行 */
+#mask.paper-on #modal-inner{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),rgba(0,0,0,.4)); mask-image:linear-gradient(180deg,#000 calc(100% - 16px),rgba(0,0,0,.4)); }
+/* ===== v473 UI72 完 ===== */
 
 
 
@@ -9673,9 +9708,9 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
           <button type="button" class="favor389-segbtn" id="favor389-seg-people" data-favor389="people">人脈</button>
         </div>
         <div class="journal-scroll" id="debt-list" aria-label="人情債"></div>
-        <p class="journal-hint471" id="debt-hint471" hidden>向下捲動查看更多 ↓</p>
+        <p class="journal-hint471" id="debt-hint471" hidden>下滑查看更多</p>
         <div class="journal-scroll" id="people-list" aria-label="人脈" hidden></div>
-        <p class="journal-hint471" id="people-hint471" hidden>向下捲動查看更多 ↓</p>
+        <p class="journal-hint471" id="people-hint471" hidden>下滑查看更多</p>
       </div>
       <div class="home-pane" id="home-pane-inv">
         <div class="journal-scroll" id="inv-list" aria-label="庫存"></div>
@@ -10133,7 +10168,7 @@ function openClothingShop265(L){
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
   const box = document.getElementById("clothing-shop265-list");
-  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.textContent="下方還有內容 ↓"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件服裝。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=!scrollable471; hint471.style.visibility=more471?"visible":"hidden"; }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){}
+  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.textContent="下滑查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件服裝。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=!scrollable471; hint471.style.visibility=more471?"visible":"hidden"; }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){}
   if(box){
     box.querySelectorAll("[data-buy265]").forEach(row=>{
       row.addEventListener("click", ()=>{
@@ -19700,7 +19735,7 @@ function locScrollHint430(){
     const sheet=document.getElementById("loc-sheet"); const box=document.getElementById("loc-acts");
     if(!sheet||!box) return;
     let hint=sheet.querySelector(".loc-scroll-hint430");
-    if(!hint){ hint=document.createElement("div"); hint.className="loc-scroll-hint430"; hint.textContent="下方還有內容 ↓"; hint.style.display="none"; const brow443=sheet.querySelector(".btnrow"); if(brow443) brow443.insertBefore(hint, brow443.firstChild); else sheet.appendChild(hint); } /* v443 UI44：提示入底欄左側，唔再浮壓卡片下緣 */
+    if(!hint){ hint=document.createElement("div"); hint.className="loc-scroll-hint430"; hint.textContent="下滑查看其餘內容"; hint.style.display="none"; const brow443=sheet.querySelector(".btnrow"); if(brow443) brow443.insertBefore(hint, brow443.firstChild); else sheet.appendChild(hint); } /* v443 UI44：提示入底欄左側，唔再浮壓卡片下緣 */
     const upd=()=>{ const more=box.scrollHeight > box.clientHeight + 4 && box.scrollTop + box.clientHeight < box.scrollHeight - 4; /* v465 UI64：判準改以容器可捲範圍為準，涵蓋非 .act 嘅鎖定摺疊列；捲到底自動收起 */ hint.style.display=more?"":"none"; };
     if(!box.dataset.hint430){ box.dataset.hint430="1"; box.addEventListener("scroll",upd,{passive:true}); window.addEventListener("resize",upd,{passive:true}); }
     upd(); setTimeout(upd, 600); /* v441 UI42：版面安定後重判，唔好喺圖片未載入時誤出提示 */
@@ -22530,7 +22565,7 @@ function gigCardHtml(g, opts){
   try{
     const ed2 = effectiveShootDays(g);
     const ddl = effectiveShootDeadlineDays(g, ed2);
-    metaBits.push(`獲聘後 ${ddl} 日內完成`);
+    metaBits.push(`獲聘後 ${ddl} 日內完成${g.type==="唱片通告"?"錄音":"拍攝"}`);
   }catch(_e){}
   const meta = metaBits.length ? `<div class="meta">${metaBits.join(" · ")}</div>` : "";
   /* PLAN §2.1 板面短標 */
@@ -22889,7 +22924,7 @@ function gigSchedSummary424(g, hideDdl446){
     const verb=(typeof gigScheduleVerb==="function")?gigScheduleVerb(g):"拍攝";
     let daysN=null;
     try{ daysN=effectiveShootDays(g); }catch(_e){}
-    if(daysN!=null) parts.push(`${verb}約${daysN}日`);
+    if(daysN!=null) parts.push(`完成${verb}約${daysN}日`);
     try{ const hint424=(typeof gigCastingWeekdayHint==="function")?gigCastingWeekdayHint(g):""; const lab=hint424?(hint424+verb):shootWeekdayLabel(effectiveShootWeekdays(g), g); if(lab) parts.push(lab); }catch(_e){} /* v424 UI26：連續日用「逢週一至五」短寫，窄欄唔逐字折 */
     try{ const at=gigApplyDeadlineText(g); if(at) parts.push(at); }catch(_e){}
     try{ const ddl=effectiveShootDeadlineDays(g, effectiveShootDays(g)); if(ddl && !hideDdl446) parts.push(`獲聘後${ddl}日內完成`); }catch(_e){} /* v446 UI47：「聘後」改「獲聘後」較自然；全板同一期限時改板頭共用註記，卡面唔重複 */
@@ -23377,11 +23412,11 @@ function castingNoticeDetailHtml(g){
   const producerLine = gigProducerLineHtml(g);
   const boardState = (st.label==="已殺青" || st.label==="已取消" || st.label==="製作中" || st.label==="已獲聘" || st.label==="拍攝中" || st.label==="待試鏡") ? "" : gigBoardCardState(g);
   const castCopy = phase3CastCopy();
-  const stateLabel = boardState==="locked" ? castCopy.lockedTag : (boardState==="ready" ? "符合試鏡資格" : st.label); /* v436 UI37：詳情印章改純狀態措辭，同主掣「報名試鏡」分開讀（板卡 readyTag 不變） */
+  const stateLabel = boardState==="locked" ? castCopy.lockedTag : (boardState==="ready" ? "✓ 符合試鏡資格" : st.label); /* v436 UI37：詳情印章改純狀態措辭，同主掣「報名試鏡」分開讀（板卡 readyTag 不變） */
   const stateSub = boardState==="locked"
     ? gigLockReasonLine(g)
     : ""; /* v436 UI37：ready 態由印章＋達標行交代，唔再重複一句「可報名試鏡」 */
-  const statusCls = (st.alt || boardState==="locked") ? "notice_tag_recruiting alt" : "notice_tag_recruiting";
+  const statusCls = (st.alt || boardState==="locked") ? "notice_tag_recruiting alt" : (boardState==="ready" ? "notice_tag_recruiting elig473" : "notice_tag_recruiting");
   let starHtml="";
   for(let i=1;i<=5;i++){
     starHtml += i<=stars.n
@@ -23751,7 +23786,7 @@ function openCastingNoticeDetail(g, L){
   try{
     const nb468=document.querySelector("#modal-inner .notice_sheet_body");
     if(nb468){
-      const hint468=document.createElement("div"); hint468.className="cn-scroll-hint468"; hint468.textContent="下方還有內容 ↓"; nb468.after(hint468); /* v471 UI70：提示入固定槽位，唔再浮壓檔期正文 */
+      const hint468=document.createElement("div"); hint468.className="cn-scroll-hint468"; hint468.textContent="下滑查看其餘資料"; nb468.after(hint468); /* v471 UI70：提示入固定槽位，唔再浮壓檔期正文 */
       const upd468=()=>{ const scrollable468 = nb468.scrollHeight > nb468.clientHeight + 4; const more468 = scrollable468 && nb468.scrollTop + nb468.clientHeight < nb468.scrollHeight - 4; hint468.hidden = !scrollable468; hint468.style.visibility = more468 ? "visible" : "hidden"; };
       nb468.addEventListener("scroll", upd468, {passive:true}); setTimeout(upd468, 120); setTimeout(upd468, 600);
       const align472=()=>{ try{ if(nb468.scrollTop>2) return; const br472=nb468.getBoundingClientRect(); let best472=null; nb468.querySelectorAll("div,p,li,tr").forEach(el472=>{ const r472=el472.getBoundingClientRect(); if(r472.top<br472.bottom-2 && r472.bottom>br472.bottom+2 && r472.height>8 && r472.height<80){ if(!best472 || r472.height<best472.height) best472=r472; } }); if(best472){ const shrink472=br472.bottom-best472.top; if(shrink472>2 && shrink472<best472.height) nb468.style.maxHeight=(nb468.clientHeight-shrink472)+"px"; } }catch(_a472){} }; /* v472 UI71：詳情初始底邊落完整一行之後，唔再露下一行字頂 */
@@ -25253,7 +25288,7 @@ function confirmSpendDay(actionLabel, onYes, opts){
   const next = nextPlanPreviewAfterSpend();
   let nextLine;
   if(next.weekEnds){
-    nextLine = `之後進入新一週——會<strong>回家結算</strong>再排行程。`;
+    nextLine = `之後進入新一週——會<strong>回家開始新一週</strong>再排行程。`;
   } else {
     nextLine = `確定後，週${next.name}會依手帳自動執行「<b>${next.planName}</b>」。`;
   }
@@ -25361,7 +25396,7 @@ function afterDayModal(resultHtml, title, L, ended, summary, opts){
     /* v20a196 D1／D7：degraded 路徑一樣跟下一日行程（排程日唔出「返回地圖」）。 */
     let mapNext196 = true;
     try{ mapNext196 = nextDayIsMap(); }catch(_e2){}
-    btns.push({label: ended?"前往回家結算":(mapNext196?"返回地圖":"開始今日行程"), role:"p", on: ended?go:(mapNext196?()=>goToMapForBrowse():go)});
+    btns.push({label: ended?"回家開始新一週":(mapNext196?"返回地圖":"開始今日行程"), role:"p", on: ended?go:(mapNext196?()=>goToMapForBrowse():go)});
   }
   const liveHint = livingCostDayEndHint();
   const fx102Html = ((typeof actFx102Html==="function") ? actFx102Html(opts.fx102Kind) : "") || (typeof dayResStill374==="function" ? dayResStill374(opts.still374) : ""); /* v20a102 FX102＋v374 冇片活動定格圖 */
@@ -25668,9 +25703,9 @@ function planScrollHint418(){
     const below471 = el => !!el && el.getBoundingClientRect().bottom > nbRect.bottom - 4;
     const editing471 = nb.dataset.editing418==="1" && !document.querySelector("#nb-days .day-row.on.locked");
     let hintText471 = "";
-    if(editing471 && below471(first)) hintText471 = sunHidden434 ? "向下捲動查看週日與活動選項 ↓" : "向下捲動查看活動選項 ↓";
-    else if(!editing471 && below471(detail471)) hintText471 = sunHidden434 ? "向下捲動查看週日與" + selDay468 + "詳情 ↓" : "向下捲動查看" + selDay468 + "詳情 ↓";
-    else if(sunHidden434) hintText471 = "向下捲動查看週日 ↓";
+    if(editing471 && below471(first)) hintText471 = sunHidden434 ? "下滑查看週日與活動選項" : "下滑查看活動選項";
+    else if(!editing471 && below471(detail471)) hintText471 = sunHidden434 ? "下滑查看週日與" + selDay468 + "詳情" : "下滑查看" + selDay468 + "詳情";
+    else if(sunHidden434) hintText471 = "下滑查看週日";
     hint.textContent = hintText471;
     hint.hidden = !hintText471;
     nb.classList.toggle("nb-end420", !more420);
@@ -26604,7 +26639,7 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日" + (td447 ? " · " + td447 : "") + "：結算後開展新一週")}</p>`; /* v468 UI67：完結由印章講，呢行只講下一步 */ /* v450 UI50：週結下一步只留掣講，呢行唔再重複「回家結算」 */
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日" + (td447 ? " · " + td447 : ""))}</p>`; /* v468 UI67：完結由印章講，呢行只講下一步 */ /* v450 UI50：週結下一步只留掣講，呢行唔再重複「回家結算」 */
   const d = nextDayLabel202();
   const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
@@ -26628,7 +26663,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
   opts = opts || {};
   const btns = [];
   if(ended){
-    btns.push({label:"回家結算", role:"p", on:goRunSchedule}); /* v468 UI67：掣名直接講動作 */ /* v447 UI48：週結已出結果，掣名講明係前往結算流程，唔係再結算一次 */
+    btns.push({label:"回家開始新一週", role:"p", on:goRunSchedule}); /* v468 UI67：掣名直接講動作 */ /* v447 UI48：週結已出結果，掣名講明係前往結算流程，唔係再結算一次 */
     return btns;
   }
   const nextId = (()=>{ try{
@@ -26662,11 +26697,11 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
     const rem = countRemainingAutoDays();
     if(rem>0){
       btns.push({
-        label:`執行今日，再快進其後 ${rem} 日`, /* v470 UI69：其後日數直接寫明，唔使再推算包唔包今日 */
+        label:`快進 ${rem+1} 日（包括今日）`, /* v470 UI69：其後日數直接寫明，唔使再推算包唔包今日 */
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label: `加速期間跳過地圖操作，遇殺青或試鏡會停下。`, role:"note"}); /* v464 UI63：推進範圍寫入掣面同緊貼說明，唔再只靠淡字 */
+      btns.push({label: `快進期間會跳過地圖操作，遇上殺青或試鏡會停下。`, role:"note"}); /* v464 UI63：推進範圍寫入掣面同緊貼說明，唔再只靠淡字 */
     }
   }catch(_e){}
   return btns;
@@ -26684,7 +26719,7 @@ function flushWeekAccelSummary(finalTitle, finalBody, ended, summary, contFn){
   let replay = "";
   try{ replay = `<p class="gold" style="margin-top:8px">${weekBestReplayLine()}</p>`; }catch(_e){}
   modal(`${head}${finalBody||""}${extra}${replay}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
-    {label: ended?"前往回家結算":"繼續", role:"p", on:contFn}
+    {label: ended?"前往回家開始新一週":"繼續", role:"p", on:contFn}
   ], {onDismiss: contFn});
 }
 function resolveWeekRemaining(opts){
@@ -27222,7 +27257,7 @@ else if(typeof TRAIN75_SPEC !== "undefined" && TRAIN75_SPEC[id]){ notes=train75A
     /* v20a196 D1／D7：degraded 路徑一樣跟下一日行程（排程日唔出「返回地圖」）。 */
     let mapNext196 = true;
     try{ mapNext196 = nextDayIsMap(); }catch(_e2){}
-    btns = [{label: ended?"前往回家結算":(mapNext196?"返回地圖":"開始今日行程"), role:"p", on: ended?nextNbReward:(mapNext196?()=>afterDayRes(()=>goToMapForBrowse()):nextNbReward)}];
+    btns = [{label: ended?"前往回家開始新一週":(mapNext196?"返回地圖":"開始今日行程"), role:"p", on: ended?nextNbReward:(mapNext196?()=>afterDayRes(()=>goToMapForBrowse()):nextNbReward)}];
   }
   /* Wrap button handlers so reward sheet follows kill-green settle */
   try{
@@ -29022,7 +29057,7 @@ function awd403FoldAndHint(){
     if(!sheet) return;
     if(!document.querySelector("#modal-btns .awd-next403")){
       const hint = document.createElement("span");
-      hint.className = "awd-next403"; hint.setAttribute("aria-hidden","true"); hint.textContent = "下方還有內容 ↓"; /* v468 UI67：續讀提示講明 */
+      hint.className = "awd-next403"; hint.setAttribute("aria-hidden","true"); hint.textContent = "下滑查看其餘內容"; /* v468 UI67：續讀提示講明 */
       const row403 = document.getElementById("modal-btns");
       if(row403) row403.insertBefore(hint, row403.firstChild);
       const upd = ()=>{ try{ hint.hidden = !(mi.scrollHeight > mi.clientHeight + 4) || (mi.scrollTop + mi.clientHeight >= mi.scrollHeight - 4); }catch(_e){} };
@@ -32960,7 +32995,7 @@ function rom159DateScene(who, spot, L, ended, summary){
       const deltaTxt = delta>0 ? "好感 +1（目前 " + nv + "）" : (delta<0 ? "好感 -1（目前 " + nv + "）" : "好感 ±0");
       const paceNote422 = (delta===0 && typeof romance422PaceCapped==="function" && romance422PaceCapped(who)) ? `<p class="sub">關係已到目前劇情階段的上限；下一步要靠劇情推進，單靠約會不會再增加。</p>` : "";
       modal(`<div class="date409"><h3>約會 · ${w.name}</h3>${bg407}${dlg379(line)}<p class="gold">${deltaTxt}</p>${paceNote422}${ended?`<p class="dayres-stamp397">一週完結</p>`:""}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()} · 約會用去一日</p></div>`, /* v20a413 P7：結果屏同主屏同一紙面＋場景圖 */
-        [{label: ended?"回家結算":"關閉", role: ended?"p":"g", on:go}], {onDismiss: go, keepScene397:true}); /* v20a398 UI398-5：44 號約會結果卡用 scene 模式 */
+        [{label: ended?"回家開始新一週":"關閉", role: ended?"p":"g", on:go}], {onDismiss: go, keepScene397:true}); /* v20a398 UI398-5：44 號約會結果卡用 scene 模式 */
     };
     modal(`<div class="date409"><h3>約會 · ${w.name}（${spot.label}）</h3>${bg407}${dlg379(spot.intro)}<p class="sub">請選擇一句回應——回應合適，兩人可能更親近，但不會越過目前劇情階段的上限；回應不合適，她會變得冷淡。</p></div>`,[
       {label: spot.good.label, role:"g", cls:"date409-choice", on:()=>{ /* v20a409：兩回應同權重，取消金底預設 */
@@ -36195,7 +36230,7 @@ function renderProgressPane71(){
     if(el.scrollHeight > el.clientHeight + 4){
       const _h420 = document.createElement("p");
       _h420.className = "plan-scroll-hint418 prog420-scrollhint";
-      _h420.textContent = "下方還有內容 ↓";
+      _h420.textContent = "下滑查看其餘內容";
       el.parentNode.insertBefore(_h420, el.nextSibling); /* v420：提示籤放列表外下方，唔浮喺內容上面遮字 */
       el.addEventListener("scroll", function(){ _h420.hidden = (el.scrollHeight - el.scrollTop - el.clientHeight <= 4); }, {passive:true});
     }
@@ -50891,7 +50926,7 @@ function openLoc(id, opts){
         add(act.title, act.hint, "免費", ()=>{
           closeSheet();
           try{ if(!commit48Play(act.id)) toast("暫時未能前往"); }catch(_e){ toast("暫時未能前往"); }
-        }, "act-priority act-story act-commit460", "<div class=\"act-go460\">前往赴約 ›<span>確認後即赴約</span></div>"); /* v461 UI60：寫明赴約同出行額度關係（到訪已計、赴約不另計，GPT v460 點名） */
+        }, "act-priority act-story act-commit460", "<div class=\"act-go460\">前往赴約 ›</div>"); /* v461 UI60：寫明赴約同出行額度關係（到訪已計、赴約不另計，GPT v460 點名） */
       });
     }
   }catch(_e){}
@@ -51197,7 +51232,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完 · 仍可使用服務')+'</b></span>' /* v472 UI71：額度用完嗰刻即刻交代仍可用服務，唔使讀到行動卡下方先知 */
-    +'<span class="lp118-l3"><span class="keep471">進入地點時已用去一次到訪機會。</span><span class="keep471">在此行動，不會再扣減到訪額度。</span><span class="keep471">額度用完仍可使用服務。</span></span>'; /* v471 UI70：三句短句，詞組不拆行 */
+    +'<span class="lp118-l3"><span class="keep471">進入時已用去 1 次到訪機會。</span><span class="keep471">在此行動不再扣減到訪額度，額度用完後仍可使用服務。</span></span>'; /* v471 UI70：三句短句，詞組不拆行 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -52089,7 +52124,7 @@ function doScout(L){
         + `<div class="board-filter392"><button type="button" class="board-chip392${filter392==="all"?" on":""}" data-filter392="all" aria-pressed="${filter392==="all"}">全部</button>`
         + media392.map(m=>`<button type="button" class="board-chip392${filter392===m?" on":""}" data-filter392="${m}" aria-pressed="${filter392===m}">${m}</button>`).join("")
         + `</div></div>`
-        + (sharedDdl446 ? `<div class="board-ddl446 board-ddl447">通告 · 獲聘後 ${sharedDdl446} 日內完成</div>` : ""); /* v463 UI62：篩選態下「所有通告」同「顯示 X/Y 張」矛盾，去「所有」 */
+        + (sharedDdl446 ? `<div class="board-ddl446 board-ddl447">通告 · 獲聘後 ${sharedDdl446} 日內完成拍攝</div>` : ""); /* v463 UI62：篩選態下「所有通告」同「顯示 X/Y 張」矛盾，去「所有」 */
       body+=`<div class="gig-board-list${_boardSort392==="exp"?" board-sort-exp466":""}" id="gig-board-list">`; /* v466 UI65：按預期日薪排序時，卡內預期日薪做主掃讀數字 */
       const allReady433 = (readyF392.length>0 && !lockedF392.length); /* v433 UI34：所顯示通告全部可報名（連篩選後）先收起逐卡資格籤，板頭交代範圍 */
       if(featured392) body+=gigBoardTeaserHtml(featured392, { closest:false, featured:true, hideReadyBadge433: allReady433, hideMedium439: filter392!=="all", hideDdl446: !!sharedDdl446 });
@@ -52131,7 +52166,7 @@ function doScout(L){
     const mi440=document.getElementById("modal-inner"); const bl440=document.getElementById("gig-board-list");
     if(mi440 && bl440){
       const align452=()=>{ try{ if(mi440.scrollTop>2) return; mi440.style.maxHeight=""; const mb=mi440.getBoundingClientRect().bottom; const cards452=[...bl440.querySelectorAll(".gig-teaser")]; const cross=cards452.find(c=>{ const r=c.getBoundingClientRect(); return r.top<mb-4 && r.bottom>mb+4; }); if(!cross) return; const cr=cross.getBoundingClientRect(); const title471=cross.querySelector(".gt-title"); const tr471=title471 ? title471.getBoundingClientRect() : cr; const target471 = (tr471.bottom <= mb+48) ? tr471.bottom+4 : cr.top+2; const shrink471 = mb-target471; if(shrink471>2 && shrink471<cr.height+60) mi440.style.maxHeight=(mi440.clientHeight-shrink471)+"px"; /* v471 UI70：底邊落在完整標題下方或只露卡邊，唔再切第二行標題 */ }catch(_a452){} };
-      const bh472=document.createElement("div"); bh472.className="board-scroll-hint472"; bh472.textContent="向下捲動查看更多通告 ↓"; const mb472=document.getElementById("modal-btns"); if(mb472 && mb472.parentNode) mb472.parentNode.insertBefore(bh472, mb472); else mi440.appendChild(bh472); /* v472 UI71：提示入內容與行動區之間固定槽位，唔壓卡面 */
+      const bh472=document.createElement("div"); bh472.className="board-scroll-hint472"; bh472.textContent="下滑查看其餘通告"; const mb472=document.getElementById("modal-btns"); if(mb472 && mb472.parentNode) mb472.parentNode.insertBefore(bh472, mb472); else mi440.appendChild(bh472); /* v472 UI71：提示入內容與行動區之間固定槽位，唔壓卡面 */
       const updBh472=()=>{ const more472 = mi440.scrollHeight - mi440.scrollTop - mi440.clientHeight > 12; bh472.hidden = !more472; };
       mi440.addEventListener("scroll", updBh472, {passive:true}); setTimeout(updBh472, 400); setTimeout(updBh472, 1000);
       mi440.addEventListener("scroll", align452, {passive:true});
@@ -52373,7 +52408,7 @@ function presentRestSleepDayEnd(opts){
     /* v20a196 D1／D7：degraded 路徑一樣跟下一日行程（排程日唔出「返回地圖」）。 */
     let mapNext196 = true;
     try{ mapNext196 = nextDayIsMap(); }catch(_e2){}
-    btns = [{label: ended?"前往回家結算":(mapNext196?"返回地圖":"開始今日行程"), role:"p", on: ended?goSchedule:(mapNext196?goMap:goSchedule)}]; /* v447 UI48：後備路徑掣名同步 */
+    btns = [{label: ended?"前往回家開始新一週":(mapNext196?"返回地圖":"開始今日行程"), role:"p", on: ended?goSchedule:(mapNext196?goMap:goSchedule)}]; /* v447 UI48：後備路徑掣名同步 */
   }
   try{
     btns = (btns||[]).map(b=>{
@@ -52388,7 +52423,7 @@ function presentRestSleepDayEnd(opts){
         }});
       }
       if(lab.indexOf("返回地圖")>=0) return Object.assign({}, b, { on: goMap });
-      if(lab.indexOf("回家結算")>=0) return Object.assign({}, b, { on: goSchedule });
+      if(lab.indexOf("回家開始新一週")>=0) return Object.assign({}, b, { on: goSchedule });
       if(lab.indexOf("開始今日行程")>=0 || lab.indexOf("執行今日行程")>=0 || lab.indexOf("休息並過日")>=0 || lab.indexOf("開始拍攝")>=0 || lab.indexOf("開始工作")>=0) return Object.assign({}, b, { on: goSchedule }); /* v447 UI48＋v450 UI50：掣名配對跟新名 */
       const orig = b.on;
       /* v20a196 D1／D7：未識別掣唔可以預設 goMap——有 orig 就行 orig；冇 orig 先跟下一日行程。 */
@@ -53255,7 +53290,7 @@ function doTalk(npcId, L){
       <p style="margin-top:8px;font-size:.75rem;color:var(--muted)">${dayNote}</p>
     </div>`,(()=>{
       /* v20a159 ROM159：傾談結果加「邀約外出」＋「交換電話號碼」（只限感情線女角）。 */
-      const btns = [{label: ended?"回家結算":"關閉", role: ended?"p":"g", on:go}];
+      const btns = [{label: ended?"回家開始新一週":"關閉", role: ended?"p":"g", on:go}];
       try{ if(typeof rom159TalkButtons==="function") rom159TalkButtons(npcId, L).forEach(b=>btns.push(b)); }catch(_e){}
       return btns;
     })());
@@ -53924,7 +53959,7 @@ function doAudition(gig, L){
     <p class="var-note">成功率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響）。等候期間可照常生活，亦可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職，毋須空等；手帳「事業」頁可查看正在等候的通告。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
-    {label: ended?"回家結算":"繼續", role:"p", on:cont}
+    {label: ended?"回家開始新一週":"繼續", role:"p", on:cont}
   ], {onDismiss: cont, keepScene397:true, scenePaper401:true}); /* v20a399 UI399-2：試鏡卡 scene 模式；v20a401 UI401-1：實物紙卡 */
   saveQ();
 }
@@ -53984,7 +54019,7 @@ function openGiftShop(shopId, L){
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
   const box = document.getElementById("gift-shop-list");
-  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.textContent="下方還有內容 ↓"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件禮物。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=!scrollable471; hint471.style.visibility=more471?"visible":"hidden"; }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){} /* v471 UI70：提示入行動區上方固定槽位，唔再排喺清單頂 */
+  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.textContent="下滑查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件禮物。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=!scrollable471; hint471.style.visibility=more471?"visible":"hidden"; }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){} /* v471 UI70：提示入行動區上方固定槽位，唔再排喺清單頂 */
   if(box){
     box.querySelectorAll("[data-buy]").forEach(row=>{
       row.addEventListener("click", ()=>{
@@ -54079,7 +54114,7 @@ function doGiveGift(npcKey, itemId, L){
     ${paceNote422}
     <p class="sub">${dayNote}</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}`,[
-    {label: ended?"回家結算":"關閉", role: ended?"p":"g", on:go}
+    {label: ended?"回家開始新一週":"關閉", role: ended?"p":"g", on:go}
   ], {onDismiss: go});
   saveQ();
 }

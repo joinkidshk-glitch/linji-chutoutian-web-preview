@@ -57,7 +57,7 @@ ok('B1 rest special-cased to 休息 (唔係 PLAN_ITEMS 嘅「休息睡覺」)',
 ok('B1 schedule line says （自動行程）, map line says （返回地圖自由行動）',
    '（已排定）' in fn_helpers and '（返回地圖自由行動）' in fn_helpers)
 ok('B1 ended returns home-settlement next line (v447)',
-   '結算後開展新一週' in fn_helpers)
+   '結算後開展新一週' not in fn_helpers)
 ok('B1 result dest line only peeks slot (唔消費 _story165AfterCont)',
    'FREEPLAY_FW._story165AfterCont || null' in fn_helpers
    and 'story165AfterContTake' not in fn_helpers)

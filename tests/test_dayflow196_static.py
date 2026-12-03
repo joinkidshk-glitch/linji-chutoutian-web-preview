@@ -91,9 +91,9 @@ ok('soft branch no longer emits 返回地圖 (only one such label left: the map 
    and '開始今日行程' in fn_dayend and '休息並過日' in fn_dayend)
 ok('forced/map/ended branches unchanged',
    '開始拍攝' in fn_dayend and '開始工作' in fn_dayend
-   and 'btns.push({label:"回家結算", role:"p", on:goRunSchedule});' in fn_dayend
+   and 'btns.push({label:"回家開始新一週", role:"p", on:goRunSchedule});' in fn_dayend
    and 'label:"返回地圖", role:"p", on: (typeof goRunSchedule==="function") ? goRunSchedule' in fn_dayend)
-ok('accel link unchanged', 'role:"link"' in fn_dayend and '執行今日，再快進其後' in fn_dayend)
+ok('accel link unchanged', 'role:"link"' in fn_dayend and '快進 ${rem+1} 日（包括今日）' in fn_dayend)
 ok('afterDayModal dismiss follows v392 (撳外面唔推進日期：週結去結算，非週結只收起卡）',
    'const dismissFn = ended ? go : null;' in fn_after
    and 'if(nextDayIsMap()) goToMapForBrowse(); else go();' not in fn_after)

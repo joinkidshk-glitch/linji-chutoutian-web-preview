@@ -73,8 +73,8 @@ for gone in ('獲聘後，拍攝日已排進行程。', '開工前看手帳和�
              '記數簿記收支；行程記拍攝與本週安排', '教學先到這裡（可跳過；選單可重看）。',
              '下一步：訓練／通告欄／進度。', '社交與觀察課就會開放'):
     ok('S-42 舊電報句已清「' + gone[:14] + '」', gone_cleared(gone))
-ok('S-42 何生組唔郁（TUT_WELCOME 仍係何生）',
-   any(s.get('id') == 'TUT_WELCOME' and s.get('speaker') == '何生' for s in tut_json.get('steps', [])))
+ok('S-42 教學首步去名牌（v473：TUT_WELCOME 無講者標籤，標題講明第一步目標）',
+   any(s.get('id') == 'TUT_WELCOME' and s.get('speaker') == '' and s.get('title') == '接到第一份工作' for s in tut_json.get('steps', [])))
 
 # ---- S-42（live 路徑）：v241：JSON 做唯一來源——v108 新句已直接寫入 content/tutorial_zh_HK.json，
 #    6 個舊 EXACT 覆寫（源頭舊句已唔喺任何 content pack）隨死映射一併刪除；呢度改釘「舊 key 已清＋新值喺 JSON」。

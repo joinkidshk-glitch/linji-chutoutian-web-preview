@@ -17,7 +17,7 @@ ok('詳情肖像身分（通告發出人標籤）', 'cn-issuer-lab437">通告發
 ok('檔期層級視覺化（次要行虛線分隔）', 'cn-sched-sub426{ border-top:1px dashed' in src)
 ok('外出日定義（自由行動日）', '本週已排自由行動日 " + n423 + " 日' in src and '本週未排自由行動日' in src)
 ok('底部印章再收佔位（118×30）', '#nb-actions #btn-confirm-plan.is-locked{ width:118px; height:30px;' in src)
-ok('手帳提示具體化（當日詳情；v471 文案）', '"向下捲動查看" + selDay468 + "詳情 ↓"' in src)
+ok('手帳提示具體化（當日詳情；v471 文案）', '"下滑查看" + selDay468 + "詳情"' in src)
 ok('鎖定狀態去重（標題唔重複只可查閱）', '（只可查閱）`' not in src and '檔期已定 · 不可改' in src)
 
 print('FAILURES: ' + ' | '.join(fails) if fails else 'ALL PASS')

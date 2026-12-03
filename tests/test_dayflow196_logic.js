@@ -203,7 +203,7 @@ function lastModal(){ return modalCalls[modalCalls.length - 1]; }
 (function(){
   reset();
   const btns = dayEndContinueButtons(true, runScheduleFromTodayStub);
-  ok('b ended: only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['回家結算']));
+  ok('b ended: only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['回家開始新一週']));
 })();
 
 /* ---- (c) morningChain196：次序＋兩種 finalFn＋mapMode kick ---- */
