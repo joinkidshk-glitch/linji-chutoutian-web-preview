@@ -40,7 +40,7 @@ ok('B1 CSS：沿用作品牆色水（虛線金 rgba(185,138,47,.6)／米紙 rgba
    'rgba(185,138,47,.6)' in css and 'rgba(255,248,232,.55)' in css and 'color:#6b4e2e' in css)
 
 # --- B1：獎項空狀態（四格典禮框） ---
-awd_empty = seg_between('未有頒獎紀錄', '</div>\';', src)
+awd_empty = seg_between('未有頒獎紀錄', '+ nextHtml474;', src)
 ok('B1 獎項：空狀態原文一字唔郁', '未有頒獎紀錄。每年四季各有一場典禮' in src)
 ok('B1 獎項：四格典禮框（廣告賞春／金碟夜夏／影藝獎秋／台慶冬）',
    'empty156-frames cols2' in awd_empty

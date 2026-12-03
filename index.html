@@ -16577,6 +16577,20 @@ function leadStats229Of(st){
   }
   return end229DeriveLeadStats(s);
 }
+/* v474：E4 守門警告（顯示用）——第一宗電影／電視擔正會令曝光路線失去資格；
+   觸發與判定同源（end229ClassifyLead＋leadStats229Of），文案只講失去資格，不保證結局。 */
+function e474FirstLeadWarning(gig){
+  try{
+    if(!gig || typeof end229ClassifyLead !== "function" || typeof leadStats229Of !== "function") return "";
+    const m474 = end229ClassifyLead(gig);
+    if(m474 !== "film" && m474 !== "tv") return "";
+    const ls474 = leadStats229Of((typeof S !== "undefined") ? S : {});
+    if(((ls474.byMedium.film | 0) === 0) && ((ls474.byMedium.tv | 0) === 0)){
+      return "若獲聘並完成此通告，將失去靠曝光入格的資格：該格須未有電影或電視擔正。";
+    }
+    return "";
+  }catch(_e){ return ""; }
+}
 /* 殺青寫入點：未有計數器先以「當刻」wrapHistory（未含本單）衍生種子，再加本單。
    呼叫時機必須喺結算寫 wrapHistory 之前，否則種子會雙計本單。 */
 function end229AddWrap(Sref, gig){
@@ -17108,6 +17122,18 @@ function resolveEnding410(st, opts){
   const idCredit392 = (creditCounter392 == null) ? credit : creditCounter392;
   const duties392 = backstageDuties392Of(s);
   const forced392 = forcedCredit392Of(s);
+  /* v474：顯示用快照擴充（同判定同源，只加欄位，判定不變）——信用領先、ID 窗、
+     專長佔比（連分母口徑）、強幕後門檻，稱號頁直接讀快照，不另計一套。 */
+  const shares474 = [
+    { key: "film", label: "電影作品", num: (stats95.byMedium.film | 0), den: total95, pct: share95(stats95.byMedium.film), basis: "以全部作品為分母" },
+    { key: "tv", label: "電視作品", num: (stats95.byMedium.tv | 0), den: total95, pct: share95(stats95.byMedium.tv), basis: "以全部作品為分母" },
+    { key: "music", label: "唱片作品", num: (stats95.byMedium.music | 0), den: total95, pct: share95(stats95.byMedium.music), basis: "以全部作品為分母" },
+    { key: "variety", label: "自選綜藝作品", num: (sel95.byMedium.variety | 0), den: selTotal95, pct: selShare95(sel95.byMedium.variety), basis: "以自選作品為分母" },
+    { key: "comedy", label: "喜劇作品", num: (stats95.genreComedy | 0), den: (stats95.genreIdentified | 0), pct: genreShare95(stats95.genreComedy), basis: "以可辨識片種作品為分母，須達 " + T95.genreMinSample + " 部樣本" },
+    { key: "action", label: "動作作品", num: (stats95.genreAction | 0), den: (stats95.genreIdentified | 0), pct: genreShare95(stats95.genreAction), basis: "以可辨識片種作品為分母，須達 " + T95.genreMinSample + " 部樣本" }
+  ];
+  let bestShare474 = null;
+  shares474.forEach(sh474=>{ if(sh474.den > 0 && (!bestShare474 || sh474.pct > bestShare474.pct || (sh474.pct === bestShare474.pct && sh474.num > bestShare474.num))) bestShare474 = sh474; });
   /* v421 E0 浮沉收尾：1991 靠安全線過評核（drift421 標記）且最終雙軌仍低過 1992 地板 140 嘅玩家，
      係真浮沉路線——主線強制 fame 會把 fame 推入 ID／CR／E2 窗，舊低投入定義（活動≤2）同評核地板
      互斥（過 1990 地板要訓練，活動必然 >2），故以安全線標記做浮沉身份證據，免被 ID／CR／E2 截走。
@@ -17226,7 +17252,12 @@ function resolveEnding410(st, opts){
       exposure392: { count: expo392.count, months: expo392.months },
       activity392: { wraps: act392.wraps, auditions: act392.auditions, training: act392.training, total: act392.total },
       duties392: { total: duties392.total, kinds: duties392.kinds.slice(), productions: duties392.productions.slice() },
-      forcedCredit392: { direct: (forced392.direct | 0), fame: (forced392.fame | 0), counterCredit: idCredit392 }
+      forcedCredit392: { direct: (forced392.direct | 0), fame: (forced392.fame | 0), counterCredit: idCredit392 },
+      creditLead474: credit - fame, creditLeadMin474: T95.crLeadMin,
+      idWindow474: { fame: fame, fameMin: T95.idFame, credit: credit, counterCredit: idCredit392, lo: T95.idCreditLo, hi: Math.max(T95.idCreditHi, fame * 0.9), neg: neg, negMax: T95.idNegMax },
+      exposureMin474: { count: T95.e4ExposureMin, months: T95.e4ExposureMonths },
+      shares474: shares474, bestShare474: bestShare474,
+      dutiesStrong474: { duties: T95.e3StrongDuties, kinds: T95.e3StrongKinds, productions: T95.e3StrongProductions }
     }
   };
 }
@@ -23520,7 +23551,7 @@ function castingNoticeDetailHtml(g){
       ${limitsHtml}
       ${costume382DetailRowHtml(g)}
       ${(()=>{ try{ return (g && g.duty392 && typeof duty422ProgressText==="function")?`<div class="cn-sum-row"><span class="k">幕後履歷</span><span class="v">${duty422ProgressText()}</span></div>`:""; }catch(_e){ return ""; } })()}
-      ${(()=>{ try{ return (typeof stamina422IsActionGig==="function" && stamina422IsActionGig(g))?`<div class="cn-sum-row"><span class="k">動作底子</span><span class="v">武師班 ${stamina422Lessons()} 堂${stamina422Lessons()>=5?"（已成形）":"（5 堂成形）"}</span></div>`:""; }catch(_e){ return ""; } })()}
+      ${(()=>{ try{ return (typeof stamina422IsActionGig==="function" && stamina422IsActionGig(g))?`<div class="cn-sum-row"><span class="k">動作底子</span><span class="v">武師班 ${stamina422Lessons()} 堂（結局身份條件須 5 堂${stamina422Lessons()>=5?"，已達":""}；試鏡只看體能數值）</span></div>`:""; }catch(_e){ return ""; } })()}
       <div class="cn-lab cn-sec424">檔期</div>
       <div class="cn-sched425">
       ${deadlineRow30v2}
@@ -23711,7 +23742,7 @@ function openCastingNoticeDetail(g, L){
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
         title:"報名試鏡", auditionConfirm426:true,
-        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p class="confirm464-cost">耗時：<span class="nowrap426">1 日</span></p><p>試鏡安排在 <span class="nowrap426">${dateLabel464(0)}</span> 全日，該日原定行程會改為試鏡；提交後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡結果。</p><p>取消後日期不變，畫面會返回通告詳情。</p>`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷 */
+        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p class="confirm464-cost">耗時：<span class="nowrap426">1 日</span></p><p>試鏡安排在 <span class="nowrap426">${dateLabel464(0)}</span> 全日，該日原定行程會改為試鏡；提交後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡結果。</p><p>取消後日期不變，畫面會返回通告詳情。</p>${(()=>{ try{ const w474=(typeof e474FirstLeadWarning==="function")?e474FirstLeadWarning(g):""; return w474?`<p class="bad">${w474}</p>`:""; }catch(_e474){ return ""; } })()}`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷；v474 尾加 E4 守門條件句 */
         confirmLabel:"確認報名", cancelLabel:"取消",
         onCancel:()=>openCastingNoticeDetail(g, L),
         onDismiss:()=>openCastingNoticeDetail(g, L)
@@ -24549,7 +24580,7 @@ function enrolledTrainItems(){
     const n=(S.trainCount&&S.trainCount[id])||0;
     /* v20a75 LEVELS75：手帳訓練清單 hint 寫明級別（舊 d.mid 分支隨進階課併入級別作廢） */
     const lvName75 = (typeof TRAIN75_SPEC !== "undefined" && TRAIN75_SPEC[id]) ? LEVELS75_NAMES[levels75Level(S, id)] : "";
-    const act422 = id==="train_stamina" ? (" · 動作底子 "+n+"／5 堂"+(n>=5?"（已成形）":"")) : "";
+    const act422 = id==="train_stamina" ? (" · 動作底子 "+n+"／5 堂（結局身份條件須 5 堂"+(n>=5?"，已達":"")+"）") : ""; /* v474：明示口徑 */
     items.push({ id, icon:d.icon, name:d.name, hint: (lvName75 ? `${d.hint} · ${lvName75} · 已練 ${n} 次` : `${d.hint} · 已練 ${n} 次`) + act422 });
   });
   return items;
@@ -24586,7 +24617,7 @@ function train75ApplyLesson(cid){
   const roll = levels75GainRoll(cid, lvBefore);
   if(roll) out.push(...applyGain60(roll));
   S.trainCount[cid] = (Number(S.trainCount[cid]) || 0) + 1;
-  if(cid==="train_stamina" && S.trainCount[cid]===5) out.push(`<span class="gold">武師班底子已成形——動作試鏡時，站位與拳腳已有根基。</span>`);
+  if(cid==="train_stamina" && S.trainCount[cid]===5) out.push(`<span class="gold">武師班底子已成形——5 堂是結局身份條件；試鏡仍只看體能數值。</span>`); /* v474：明示口徑 */
   const lvAfter = levels75Level(S, cid);
   if(lvAfter > lvBefore){
     const cname = ((typeof COURSE_DEFS !== "undefined" && COURSE_DEFS[cid]) || {}).name || cid;
@@ -34980,13 +35011,19 @@ function mockAskDefs(locId){
       }
     }
     if(locId==="cafe_cha"){
-      /* v20a381 INTEL381：補位消息——未開閘（陸好感<25）／本月名額已用就唔出掣；出掣嗰陣按月定價寫入 moneyCost＋cost 面。 */
-      const can381 = (typeof intel381Available==="function") ? intel381Available() : false;
-      out = out.filter(d=> d.id!=="act_cha_intel381" || can381);
-      if(can381 && typeof intel381Price==="function"){
+      /* v474：補位消息入口常駐——可用時按月定價；未開閘／本月已用時保留行動加鎖定態
+         （仿試鏡帶停用態：狀態 cost＋hint，點擊由地點面板攔截交代原因），不再隱藏。 */
+      const lock474 = (typeof intel381Lock474==="function") ? intel381Lock474() : { locked:false };
+      if(lock474.locked){
+        out = out.map(d=> d.id==="act_cha_intel381"
+          ? Object.assign({}, d, { moneyCost:0, cost:lock474.cost, intel381Off474:true,
+              choiceHint:lock474.short,
+              hint:"向陸柏言購買傳聞，取得獨家補位試鏡的消息。" + lock474.short })
+          : d);
+      } else if(typeof intel381Price==="function"){
         const p381 = intel381Price();
         out = out.map(d=> d.id==="act_cha_intel381"
-          ? Object.assign({}, d, { moneyCost:p381, cost:"$"+p381+" 情報費" })
+          ? Object.assign({}, d, { moneyCost:p381, cost:"$"+p381+" 情報費", intel381Off474:false })
           : d);
       }
     }
@@ -35480,6 +35517,16 @@ function renderDebtPane(){
        但「信任通去邊」嘅指向按審計修法原文搬嚟人情頁定性承載——講方向唔講數字門檻，
        保住 E5 路線可發現性（護欄原意），又唔再喺地點板攤開結局條件。 */
     +`<p class="pane-intro">何生的信任不只可用來換取情報：信任足夠深厚，自己的債清還完畢，手上又保留人情債權，日後自有一條江湖路可走。</p>`; /* v469 UI68：說明改書面語，唔再口語句式 */
+  /* v474：人情總帳（讀 favorLedgerCounts，同結局判定同源，不直接數債權清單）——
+     已還清與持有債權分開交代，並寫明兩者方向不同：兌現減少持有，還清增加已還清。 */
+  let totalHtml474 = "";
+  try{
+    if(typeof favorLedgerCounts==="function"){
+      const fc474 = favorLedgerCounts() || {};
+      const settled474 = fc474.settled|0, held474 = fc474.creditsHeld|0;
+      totalHtml474 = `<p class="pane-intro">人情總帳：已還清 ${settled474} 筆，持有債權 ${held474} 筆，兩者合計 ${settled474+held474} 筆。兌現債權後，持有數目減少，靠人情脫困與江湖總量都會受影響；還清債務後，已還清數目增加，只對江湖總量有利，靠人情脫困只認持有數目。</p>`;
+    }
+  }catch(_e474h){ totalHtml474 = ""; }
   const repayBtn = (id, isSeason)=>{
     return `<div class="debt-cta-wrap"><button type="button" class="debt-repay-btn" data-repay-id="${journalText(id)}" data-season="${isSeason?"1":"0"}">去還</button></div>`;
   };
@@ -35557,7 +35604,7 @@ function renderDebtPane(){
       overdueNote404 = `<p class="debt-overdue404" role="note">有 ${urgent419.length} 筆人情已逾期：逾期後仍可償還；若一直未還，這筆人情會作廢，債主對你的好感也會受損。詳情見下方債卡，請盡快處理。</p>`; /* v469 UI68：講明逾期仍可還，唔同「去還」掣矛盾 */
     }
   }catch(_e404){}
-  box.innerHTML=overdueNote404+banner+urgentHtml419+famCardsHtml+choice47Html+cardHtml+creditHtml+debtHtml+introHtml469+emptyHtml; /* v469 UI68：逾期提示→季節壓力列→連續債卡→說明，季節列唔再插喺債卡之間 */
+  box.innerHTML=overdueNote404+banner+urgentHtml419+famCardsHtml+choice47Html+cardHtml+creditHtml+debtHtml+totalHtml474+introHtml469+emptyHtml; /* v469 UI68：逾期提示→季節壓力列→連續債卡→說明，季節列唔再插喺債卡之間；v474 總帳喺說明之前 */
   /* v19z11：委派點擊；debtId 必須嚟自該卡，永唔走 openHoRepaySheet／何生 fallback */
   box.onclick=(ev)=>{
     try{
@@ -35955,7 +36002,22 @@ function prog71GateItems(id){
     }catch(_e){}
     if(!wl){ try{ if(typeof CALIB60_NODE_WINDOWS !== "undefined" && CALIB60_NODE_WINDOWS[id]) wl = CALIB60_NODE_WINDOWS[id].whenLabel || ""; }catch(_e){} }
     const unmet413 = items.filter(it=>!it.ok).length;
-    items.push({ ok:winOk, text:(winOk ? "時間條件相符：" : "時間條件未到：")+(wl || "指定年份／季節")+((winOk && unmet413>0) ? "（尚有 "+unmet413+" 項未達）" : "") }); /* v20a413 P4：措辭講明只係時間條件，唔改判定 */
+    /* v474：脊骨節點逐幕後果分句——時間未到或窗口將截止（30 日內，日期同源 season371WindowDays）時，
+       在時間句後交代錯過此窗的後果；判定不變，主線期限欄不重複加欄。 */
+    let cons474 = "";
+    try{
+      const isSpine474 = (typeof SPINE95_REQUIRED!=="undefined" && Array.isArray(SPINE95_REQUIRED) && SPINE95_REQUIRED.indexOf(id)>=0);
+      if(isSpine474){
+        let closing474 = false;
+        try{
+          const w474 = (typeof season371WindowDays==="function") ? season371WindowDays(id) : null;
+          const today474 = Number((typeof S!=="undefined" && S && S.dayIndex) || 0);
+          if(w474 && today474 >= w474.startDay && (w474.endDay - today474) >= 0 && (w474.endDay - today474) <= 30) closing474 = true;
+        }catch(_w474){}
+        if(!winOk || closing474) cons474 = "；錯過此窗，將無法走完整條主線。";
+      }
+    }catch(_e474g){}
+    items.push({ ok:winOk, text:(winOk ? "時間條件相符：" : "時間條件未到：")+(wl || "指定年份／季節")+((winOk && unmet413>0) ? "（尚有 "+unmet413+" 項未達）" : "")+cons474 }); /* v20a413 P4：措辭講明只係時間條件，唔改判定 */
   }
   return items;
 }
@@ -36425,10 +36487,11 @@ function applyGigTagOnComplete(gigId){
        可讀卡面由呢頁承載。
    (3) 稱號區（同一頁）：現時稱號（報紙點名級＋軌跡提示）／結局梯即時位置／已攞獎項數目＋跳轉。
        梯即時位置：live 唯讀呼叫 resolveEnding410(S)（唔傳 opts，唔掂 E6／去留軸），
-       淨係取 career／careerVariant（經 ENDING410_CAREER_NAMES 做格名）＋ ladder95 三項質性事實
-       （獎／擔正媒介數／主線鏈）；gaps95 嘅句子唔逐字照搬——佢哋係結局回望口吻
-       （「頒獎禮嗰幾晚，你仲係坐喺台下面嗰個」）唔啱 live 語境，數字行（「仲差 N」）
-       更加唔准出玩家面；同一組質性事實改由 ladder95 以現在式重述，零數字承諾。
+       取 career／careerVariant（經 ENDING410_CAREER_NAMES 做格名）＋ ladder95 質性事實
+       （獎／擔正媒介數／主線鏈）＋ snapshot 距離事實；gaps95 嘅句子唔逐字照搬——佢哋係結局回望口吻
+       （「頒獎禮嗰幾晚，你仲係坐喺台下面嗰個」）唔啱 live 語境。v474 口徑修訂（用戶批准）：
+       距離數字可以出玩家面供自查，但須寫入完整句子交代口徑，齋列「仲差 N」式數字行仍然唔准；
+       數字一律讀 snapshot／判定常數，同判定同源，不另計一套。
        早期（未有 wrap、stats 空）career 係 E0——誠實顯示「浮沉未定」，唔扮有格。
    (4) 進度頁頂一行現時稱號（titles162ProgressLine162），同呢頁同一來源。 ===== */
 const TRAJ162_LABEL = { idol:"偶像", craft:"實力派", support:"甘草", backstage:"幕後", jianghu:"江湖" };
@@ -36477,8 +36540,9 @@ function titles162Current162(){
   }
   return { tier: tier, ref: ref, traj: traj };
 }
-/* 結局梯即時位置（唯讀）：resolveEnding410(S) 唔傳 opts；淨取 career／variant／ladder95 三項質性事實。
-   數字行一律唔出；早期 career E0 誠實顯示「浮沉未定」。失敗（S 未齊）回 null，成段唔出。 */
+/* 結局梯即時位置（唯讀）：resolveEnding410(S) 唔傳 opts；取 career／variant／ladder95 質性事實
+   ＋ snapshot 距離事實（v474：數字入句供自查，同判定同源）；早期 career E0 誠實顯示「浮沉未定」。
+   失敗（S 未齊）回 null，成段唔出。 */
 function titles162Ladder162(){
   try{
     if(typeof resolveEnding410!=="function") return null;
@@ -36492,7 +36556,7 @@ function titles162Ladder162(){
     const lb422 = lad.leadByMedium || {};
     const T422 = (typeof ENDING95_T!=="undefined" && ENDING95_T) ? ENDING95_T : {};
     const miss422 = [];
-    if((lb422.film|0) < (T422.e1LeadFilm||2)) miss422.push("電影擔正");
+    if((lb422.film|0) < (T422.e1LeadFilm==null?1:T422.e1LeadFilm)) miss422.push("電影擔正"); /* v474：fallback 跟常數 1，修舊漂移，判定結果不變 */
     if((lb422.tv|0) < (T422.e1LeadTv||1)) miss422.push("電視擔正");
     if((lb422.music|0) < (T422.e1LeadMusic||1)) miss422.push("唱片主唱");
     if((lb422.variety|0) < (T422.e1LeadVariety||3)) miss422.push("綜藝主持");
@@ -36502,6 +36566,42 @@ function titles162Ladder162(){
     rows.push(hasWin ? "獎：已經取得獎項。" : "獎：尚未取得獎項。");
     rows.push(miss422.length ? ("擔正組合：尚未齊全，欠" + miss422.join("、") + "。") : "擔正組合：電影、電視、唱片、綜藝、廣告五方面都已站穩。");
     rows.push(spineDone422 ? "主線：已走完整條主線。" : "主線：尚未走完整條主線。");
+    /* v474：距離可自查——以下各行全部讀 snapshot（判定同源），數字寫入句子交代口徑。 */
+    const snap474 = res.snapshot || {};
+    try{
+      const iw474 = snap474.idWindow474;
+      if(iw474){
+        const hi474 = (Math.round((Number(iw474.hi)||0) * 10) / 10).toString();
+        rows.push("人氣身份：聲望現為 " + iw474.fame + "（須達 " + iw474.fameMin + "）；信用下限看實際信用 " + iw474.credit + "（須達 " + iw474.lo + "），上限看對照信用 " + iw474.counterCredit + "（上限 " + hi474 + "）；負面印記 " + iw474.neg + " 項，最多容許 " + iw474.negMax + " 項。");
+      }
+    }catch(_e474a){}
+    try{
+      const ex474 = snap474.exposure392 || {};
+      const em474 = snap474.exposureMin474 || {};
+      rows.push("曝光：自選廣告與綜藝共 " + (ex474.count|0) + " 宗，橫跨 " + (ex474.months|0) + " 個月（靠曝光入格須達 " + (em474.count==null?6:em474.count) + " 宗並橫跨 " + (em474.months==null?3:em474.months) + " 個月，且未有電影或電視擔正）。");
+    }catch(_e474b){}
+    try{
+      const lead474 = Number(snap474.creditLead474);
+      const leadMin474 = (snap474.creditLeadMin474==null?30:snap474.creditLeadMin474);
+      if(Number.isFinite(lead474)){
+        rows.push(lead474 >= 0
+          ? ("信用領先：信用較聲望領先 " + lead474 + " 點（實力派一格須領先 " + leadMin474 + " 點）。")
+          : ("信用領先：信用較聲望落後 " + Math.abs(lead474) + " 點（實力派一格須領先 " + leadMin474 + " 點）。"));
+      }
+    }catch(_e474c){}
+    try{
+      const bs474 = snap474.bestShare474;
+      if(bs474 && bs474.den > 0){
+        rows.push("專長佔比：" + bs474.label + " " + bs474.num + "／" + bs474.den + " 部（" + Math.round(bs474.pct * 100) + "%，" + bs474.basis + "），為現時最高的一項；專長一格須達五成。");
+      } else {
+        rows.push("專長佔比：尚未有作品可計算佔比；專長一格須達五成。");
+      }
+    }catch(_e474d){}
+    try{
+      const du474 = snap474.duties392 || {};
+      const ds474 = snap474.dutiesStrong474 || {};
+      rows.push("幕後職務：已完成 " + (du474.total|0) + " 宗、" + ((du474.kinds||[]).length) + " 種職務、" + ((du474.productions||[]).length) + " 個製作；強幕後須達 " + (ds474.duties==null?4:ds474.duties) + " 宗、" + (ds474.kinds==null?2:ds474.kinds) + " 種職務及 " + (ds474.productions==null?3:ds474.productions) + " 個製作。");
+    }catch(_e474e){}
     return { career: res.career, name: name, rows: rows };
   }catch(_e){ return null; }
 }
@@ -39176,6 +39276,16 @@ function awards62Standing(ceremony, year){
     const p = awards62ScoreParts(cat, ceremony, year);
     if(p.base > bestBase){ bestBase = p.base; bestCat = cat; bestParts = p; }
   });
+  /* v474：計分桶顯示欄位（同計分同源 awards62YearWorks／awards62YearOf，只加欄位）——
+     worksCount474 為兩年窗桶內作品數，thisYearWorks474 為其中本年作品數。 */
+  let worksCount474 = 0, thisYearWorks474 = 0;
+  try{
+    const works474 = (typeof awards62YearWorks==="function") ? awards62YearWorks(ceremony, year) : [];
+    worksCount474 = (works474 || []).length;
+    thisYearWorks474 = (year != null && typeof awards62YearOf==="function")
+      ? (works474 || []).filter(w=> w && awards62YearOf(w.h) === year).length
+      : worksCount474;
+  }catch(_e474i){}
   return {
     tier: tier,
     wraps: wraps,
@@ -39188,7 +39298,9 @@ function awards62Standing(ceremony, year){
     bestParts: bestParts,
     repTitle: awards62RepWork(ceremony, year),
     gapWorks: Math.max(0, wrapMin - wraps),
-    gapWin: Math.max(0, AWARDS62_WIN_LINE - bestBase)
+    gapWin: Math.max(0, AWARDS62_WIN_LINE - bestBase),
+    worksCount474: worksCount474,
+    thisYearWorks474: thisYearWorks474
   };
 }
 function awards62GateLineHtml(pack){
@@ -39225,13 +39337,58 @@ function renderAwardsPane62(){
   if(!el) return;
   const esc = (typeof esc59 === "function") ? esc59 : function(s){ return String(s == null ? "" : s); };
   const log = (typeof ensureAwardsLog === "function") ? ensureAwardsLog() : [];
+  /* v474：下一屆湊桶（歷史列表之前）——入圍計數與計分桶分開交代，兩者同源 awards62Standing；
+     入圍計數為近兩年窗，計分桶須湊滿 3 部並有本年作品才發揮專攻優勢，兩數不可混為一談。 */
+  let nextHtml474 = "";
+  try{
+    if(typeof awardsCeremonies==="function" && typeof awards62Standing==="function" && typeof calendarSeason==="function"){
+      const seasons474 = ["春", "夏", "秋", "冬"];
+      const ci474 = seasons474.indexOf(calendarSeason());
+      const today474 = (typeof S!=="undefined" && S) ? (Number(S.dayIndex)||0) : 0;
+      const cands474 = (awardsCeremonies() || []).filter(c=> c && c.id && seasons474.indexOf(c.season) >= 0)
+        .map(c=> ({ cer:c, d:(seasons474.indexOf(c.season) - ci474 + 4) % 4 }))
+        .sort((a,b)=> a.d - b.d);
+      let pick474 = null;
+      for(const cand474 of cands474){
+        let y474;
+        if(cand474.d === 0){
+          y474 = (typeof awardsEditionYear==="function") ? awardsEditionYear(cand474.cer) : ((typeof awardsCalendarYear==="function") ? awardsCalendarYear() : 0);
+          const flag474 = (typeof awardsGetFlag==="function") ? awardsGetFlag(y474, cand474.cer.id) : "";
+          if(flag474 === "done" || flag474 === "skipped" || flag474 === "invited" || flag474 === "pending") continue;
+        } else {
+          let future474 = today474;
+          for(let step474 = 1; step474 <= 400; step474++){
+            const dt474 = new Date(START.y, START.m-1, START.d + today474 + step474);
+            const m474 = dt474.getMonth()+1;
+            const s474 = (m474>=3 && m474<=5) ? "春" : (m474>=6 && m474<=8) ? "夏" : (m474>=9 && m474<=11) ? "秋" : "冬";
+            if(s474 === cand474.cer.season){ future474 = today474 + step474; break; }
+          }
+          y474 = (typeof awardsEditionYear==="function") ? awardsEditionYear(cand474.cer, future474) : ((typeof awardsCalendarYear==="function") ? awardsCalendarYear(future474) : 0);
+        }
+        pick474 = { cer:cand474.cer, year:y474, d:cand474.d };
+        break;
+      }
+      if(pick474){
+        const st474 = awards62Standing(pick474.cer, pick474.year) || {};
+        const stub474 = (typeof awardsStubCeremony==="function") ? awardsStubCeremony(pick474.cer.id) : null;
+        const name474 = (typeof awardsCopyLine==="function") ? awardsCopyLine((stub474 && stub474.displayName) || pick474.cer.displayName, "頒獎禮") : (pick474.cer.displayName || "頒獎禮");
+        const med474 = (typeof AWARDS62_MEDIUM_LABEL!=="undefined" && AWARDS62_MEDIUM_LABEL[pick474.cer.medium]) || "同類";
+        const wc474 = (st474.worksCount474!=null) ? st474.worksCount474 : ((st474.bestParts && st474.bestParts.worksCount!=null) ? st474.bestParts.worksCount : 0);
+        const ty474 = (st474.thisYearWorks474!=null) ? st474.thisYearWorks474 : null;
+        nextHtml474 = '<div class="awd62-item"><div class="awd62-head"><span class="awd62-name">下一屆湊桶</span></div>'
+          + '<div class="awd62-fellows">下一屆「' + esc(name474) + '」入圍計數（近兩年）：' + (st474.wraps|0) + '／' + (st474.wrapMin|0) + ' 部' + esc(med474) + '作品。</div>'
+          + '<div class="awd62-fellows">計分桶：' + (wc474|0) + '／3 部' + (ty474==null ? "" : ("，其中本年 " + (ty474|0) + " 部")) + '；湊滿 3 部並有本年作品，專攻優勢才會發揮。</div>'
+          + '</div>';
+      }
+    }
+  }catch(_e474j){ nextHtml474 = ""; }
   if(!log.length){
     el.innerHTML = '<div class="awd62-empty">未有頒獎紀錄。每年四季各有一場典禮：廣告賞、金碟夜、影藝獎、台慶。作品入圍時會收到請柬；入圍與得獎的結果會記錄在這一頁，並寫明憑哪一部作品。'
     + '<div class="empty156-frames cols2" aria-hidden="true"><div class="empty156-frame">☆<span class="f156-lab">廣告賞</span><span class="f156-sub">春季</span></div><div class="empty156-frame">☆<span class="f156-lab">金碟夜</span><span class="f156-sub">夏季</span></div><div class="empty156-frame">☆<span class="f156-lab">影藝獎</span><span class="f156-sub">秋季</span></div><div class="empty156-frame">☆<span class="f156-lab">台慶</span><span class="f156-sub">冬季</span></div></div>'
-    + '</div>'; /* v462 UI61：同上方「入圍與得獎會記錄」講法統一 */
+    + '</div>' + nextHtml474; /* v462 UI61：同上方「入圍與得獎會記錄」講法統一 */
     return;
   }
-  el.innerHTML = log.map(e=>{
+  el.innerHTML = nextHtml474 + log.map(e=>{
     const cer = (typeof awardsCeremonyById === "function") ? awardsCeremonyById(e.ceremonyId) : null;
     const name = e.displayName || (cer && cer.displayName) || (AWARDS62_MEDIUM_LABEL[e.medium] ? (AWARDS62_MEDIUM_LABEL[e.medium] + "頒獎禮") : "頒獎夜");
     const cats = Array.isArray(e.categories) ? e.categories : [];
@@ -49212,6 +49369,17 @@ function intel381Available(){
     return true;
   }catch(_e){ return false; }
 }
+/* v474：情報站鎖定態（顯示用，同開閘同源）——未開閘／本月已用時入口保留並交代原因，
+   不再隱藏行動；判定與收費不變。 */
+function intel381Lock474(){
+  try{
+    const fav474 = (typeof intel381LukFav==="function") ? intel381LukFav() : 0;
+    if(fav474 < 25) return { locked:true, cost:"好感未達", short:"須達陸柏言好感 25（現 "+fav474+"）。", toast:"須達陸柏言好感 25（現 "+fav474+"），達標後才可購買補位消息。" };
+    const s474 = (typeof intel381Slot==="function") ? intel381Slot() : null;
+    if(s474 && typeof intel381MonthKey==="function" && s474.mk===intel381MonthKey()) return { locked:true, cost:"本月已用", short:"本月名額已用，下月再來。", toast:"本月補位名額已用，下月再來。" };
+    return { locked:false, cost:"", short:"", toast:"" };
+  }catch(_e){ return { locked:false, cost:"", short:"", toast:"" }; }
+}
 function intel381PickGig(){
   try{
     const order=(typeof GIG_TIER_ORDER229!=="undefined"&&Array.isArray(GIG_TIER_ORDER229))?GIG_TIER_ORDER229:["臨記","初級","中級","高級","稀有"];
@@ -49553,7 +49721,12 @@ function duty422ProgressText(){
     let tail="";
     if(kinds>=2&&prods>=2) tail="幕後履歷已成形，製作單位開始以幕後身份記住你。";
     else tail="集齊兩種職務與兩個製作，行內會開始以幕後身份找你。";
-    return "幕後履歷：已完成 "+(d.total|0)+" 宗 · "+kinds+" 種職務 · "+prods+" 個製作。"+tail;
+    const strong474 = (typeof ENDING95_T!=="undefined" && ENDING95_T) ? ENDING95_T : {};
+    const sD474 = (strong474.e3StrongDuties==null?4:strong474.e3StrongDuties), sK474 = (strong474.e3StrongKinds==null?2:strong474.e3StrongKinds), sP474 = (strong474.e3StrongProductions==null?3:strong474.e3StrongProductions);
+    const strongTail474 = ((d.total|0)>=sD474 && kinds>=sK474 && prods>=sP474)
+      ? "已達強幕後門檻（"+sD474+" 宗、"+sK474+" 種職務、"+sP474+" 個製作）。"
+      : "強幕後須達 "+sD474+" 宗、"+sK474+" 種職務及 "+sP474+" 個製作。";
+    return "幕後履歷：已完成 "+(d.total|0)+" 宗 · "+kinds+" 種職務 · "+prods+" 個製作。"+tail+strongTail474;
   }catch(_e){ return ""; }
 }
 function stamina422Lessons(){ try{ return Number(S&&S.trainCount&&S.trainCount.train_stamina)||0; }catch(_e){ return 0; } }
@@ -49564,7 +49737,7 @@ function stamina422AudNote(g){
   try{
     const n=stamina422Lessons();
     if(n<=0||!stamina422IsActionGig(g)) return "";
-    return "武師班底子（"+n+" 堂）令你在動作試鏡中站位與拳腳更穩。";
+    return "武師班已練 "+n+" 堂：堂數是結局身份條件（5 堂成形），試鏡只看體能數值，不會因堂數而更穩。"; /* v474：明示口徑，數值不變 */
   }catch(_e){ return ""; }
 }
 
@@ -50636,7 +50809,7 @@ function openLoc(id, opts){
     try{
       const moneyM = cost105.match(/\$\s?[\d,]+/);
       const dayM = cost105.match(/(\+\s?1\s?日|耗時\s?1\s?日|用去\s?1\s?日|耗一日)/); /* v440 UI41：耗時字串同屬日數成本，唔再跌入 flavor 變「不耗日」自相矛盾 */
-      const known105 = ["免費","無","不耗日","已聽過","今日已滿","未開放","—","-","沽清","買下","禮物／現金","幫手","庫存空","今日已送","生效中","1991 年開放","本季已用"]; /* v459 UI58：醫院生效中紙章、試鏡帶停用狀態字原樣保留 */
+      const known105 = ["免費","無","不耗日","已聽過","今日已滿","未開放","—","-","沽清","買下","禮物／現金","幫手","庫存空","今日已送","生效中","1991 年開放","本季已用","好感未達","本月已用"]; /* v459 UI58：醫院生效中紙章、試鏡帶停用狀態字原樣保留；v474 情報站鎖定狀態字同樣保留 */
       if(dayM) time464 = "耗時 1 日";
       if(moneyM){
         fee464 = "收費 " + moneyM[0].replace(/\s/g,""); /* v461 UI60：金額費用一律標「收費」，讀成整卡收費而非掣 */
@@ -50984,6 +51157,12 @@ function openLoc(id, opts){
           if(typeof tape383OpenPicker==="function") tape383OpenPicker(L);
           return;
         }
+        /* v474：情報站鎖定攔截——先交代原因，不彈確認框；點擊時重讀鎖定態，避免舊卡面誤判。 */
+        if(def.id==="act_cha_intel381"){
+          const lockNow474 = (typeof intel381Lock474==="function") ? intel381Lock474() : null;
+          if(lockNow474 && lockNow474.locked){ toast(lockNow474.toast); return; }
+          if(def.intel381Off474){ toast("補位消息暫時未能購買。"); return; }
+        }
         if(heard){ toast("呢單情報已經聽過。"); return; }
         /* v20a236 RECONFIRM236：打聽先確認後扣茶錢／寫卡（applyMockAsk 本體唔郁；事務所打聽即加何生人情照舊）。 */
         const cost236 = (Number(def.moneyCost)||0)>0 ? (def.id==="act_cha_intel381" ? ("即時支付情報費 $"+(Number(def.moneyCost)||0)+"。") : ("即時支付茶錢 $"+(Number(def.moneyCost)||0)+"。")) : "";
@@ -51010,7 +51189,7 @@ function openLoc(id, opts){
         }
           },
           onCancel: reopen236 });
-      }, (heard || def.tape383Off) ? "act-ask act-ask-heard" : "act-priority act-ask"); /* v20a383：試鏡帶停用態同已聽過同款半透明 */
+      }, (heard || def.tape383Off || def.intel381Off474) ? "act-ask act-ask-heard" : "act-priority act-ask"); /* v20a383：試鏡帶停用態同已聽過同款半透明；v474 情報站鎖定態同款 */
     });
     /* v20a22：hub 地點補返傾談／送禮（同非 hub 共用 helper）＋通告入口。
        MOCK_ASK 係「打聽」，傾談掣係「同X傾談」，文案本身分得清，兩者並存。
@@ -53811,7 +53990,8 @@ function favor158UseChannel(gig, L){
     const ch = (typeof favor158ChannelForGig==="function") ? favor158ChannelForGig(gig) : null;
     if(!ch){ try{ toast("呢份人情用唔到喺呢張通告。"); }catch(_t){} return false; }
     if(typeof modal==="function"){
-      modal(`<h3>用人情免試鏡</h3><p>用咗「${ch.shortLabel}」呢份人情，「${gig.title||"呢張通告"}」無須試鏡，直接獲聘；何生聽朝會打嚟通知你，簽約金到時一併入帳。</p><p class="gold">呢份人情用一次就冇——用咗之後，手帳唔會再見到佢。</p>`,[
+      const w474f = (typeof e474FirstLeadWarning==="function") ? e474FirstLeadWarning(gig) : "";
+      modal(`<h3>用人情免試鏡</h3><p>用咗「${ch.shortLabel}」呢份人情，「${gig.title||"呢張通告"}」無須試鏡，直接獲聘；何生聽朝會打嚟通知你，簽約金到時一併入帳。</p><p class="gold">呢份人情用一次就冇——用咗之後，手帳唔會再見到佢。</p>${w474f?`<p class="bad">${w474f}</p>`:""}`,[
         {label:"確認使用", role:"p", on:()=>{ if(typeof favor158RedeemChannel==="function") favor158RedeemChannel(gig, L); }},
         {label:"取消", role:"g", on:()=>{ try{ if(typeof openCastingNoticeDetail==="function") openCastingNoticeDetail(gig, L); }catch(_d){} }}
       ]);
