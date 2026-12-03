@@ -9481,6 +9481,40 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 #mask.board-tall392 .modal{ height:min(93dvh,93svh,800px) !important; }
 #mask.board-tall392 .board-ctl397-btn{ padding-top:2px !important; padding-bottom:2px !important; }
 #mask.board-tall392 .modal h3{ margin-bottom:2px !important; }
+/* ===== v478 UI76 ===== */
+/* 病假頂欄狀態：紅棕字淡米底，同額度數字分開 */
+#map-dual-hud .hud-travel431.sick478{ color:#702C22 !important; background:#F5E9CC !important; padding:2px 6px !important; border-radius:3px !important; font-weight:700 !important; }
+/* 額度提示落底欄區，唔遮地名牌 */
+#app #toast.toast-quota478, #app.toast-up.keep-sheet:has(#v-map.view.on) .toast.toast-quota478, #app.toast-up:not(.keep-sheet):has(#v-map.view.on) .toast.toast-quota478{ top:auto !important; bottom:calc(162px + env(safe-area-inset-bottom, 0px)) !important; width:calc(100% - 24px) !important; } /* v478 UI76：全寬紙條置提示區上方，唔遮地名牌、唔遮主掣、無文字碎片露出 */
+/* 額度用完名牌次行改「情報活動」 */
+#v-map .map-names68.quota-locked478 .mn68-ask373::after{ content:"情報活動" !important; color:#5C4834 !important; }
+/* 地點簡介斷行：詞組唔拆、唔用 balance 逐字平衡 */
+#app #loc-sheet.sheet.locpanel118 #loc-desc{ word-break:keep-all !important; text-wrap:wrap !important; }
+/* 成本層級：耗時／非零收費先入眼，零成本退次層仍可讀 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ font-size:13.5px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-time464{ font-weight:600 !important; color:#33291F !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464.cost-free431 .ac-time464{ font-weight:500 !important; color:#544A3B !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464{ font-weight:600 !important; color:#33291F !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464.ac-free472{ font-size:13px !important; font-weight:400 !important; color:#665D50 !important; }
+/* 地點面板底欄安全距：掣下緣距視窗底至少安全區+28px */
+#app #loc-sheet.sheet.locpanel118 .btnrow{ padding:12px 12px calc(20px + env(safe-area-inset-bottom,0px)) !important; }
+/* 手帳日卡收窄：詳情標題行完整入鏡唔俾摺線切 */
+@media (max-width:767px){ #nb-days .day-row{ min-height:78px !important; } }
+/* 已過日選中框降級：細灰啡線，唔再金邊最搶眼 */
+#nb-days .day-row.is-past476.on{ box-shadow:inset 0 0 0 1px #786B57 !important; }
+/* 壓力尺三點形狀分工＋圖例 */
+.stress-scale363{ height:46px !important; min-height:46px !important; }
+.stress-scale363 .ss363-dot{ width:2px !important; height:14px !important; margin-left:-1px !important; border:none !important; border-radius:0 !important; background:#8a6a3a !important; top:11px !important; }
+.stress-scale363 .ss363-dot.end{ width:8px !important; height:8px !important; margin-left:-4px !important; border-radius:50% !important; background:#2C6260 !important; top:14px !important; }
+.stress-scale363 .ss363-peak{ width:8px !important; height:8px !important; margin-left:-4px !important; background:transparent !important; border:2px solid #a44737 !important; transform:rotate(45deg); top:14px !important; }
+.stress-scale363 .ss363-peak.low{ border-color:#2e5d3a !important; background:transparent !important; }
+.stress-scale363 .ss363-legend478{ position:absolute; right:0; top:0; font-size:var(--tx-label); line-height:1.3; font-family:var(--hand363); color:var(--ink-secondary-paper); white-space:nowrap; }
+.stress-scale363 .ss363-legend478.low478{ top:auto; bottom:0; }
+/* 獎項空態：四格縮成兩行紙標籤＋頁尾收口 */
+#awards-list .empty156-frame{ aspect-ratio:auto !important; height:52px !important; border:1px solid #C9B99C !important; background:#F7EFD9 !important; font-size:0 !important; }
+.awd-end478{ text-align:center; font-size:13px; font-weight:500; color:#665D50; margin:12px 0 10px; }
+/* 通告欄收邊：第四卡圖釘唔露碎片 */
+#mask.board-tall392 .modal{ height:min(88dvh,88svh,800px) !important; }
 /* ===== v477 UI75 完 ===== */
 
 
@@ -18584,15 +18618,15 @@ function loc96AddSheetActs(add, L){
     const today = Number(S.dayIndex)||0;
     if(h && today < h.checkupUntil){
       const left = h.checkupUntil - today;
-      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，壓力按低 ${LOC96_CFG.checkupShield} 點計算</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
-        toast(`體檢效果尚餘 ${left} 日：這段期間評估病倒風險時，壓力按低 ${LOC96_CFG.checkupShield} 點計算。`);
+      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
+        toast(`體檢效果尚餘 ${left} 日：這段期間評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算。`);
       }, "act-priority act-wide456 act-paid457 act-hosp460", "<div class=\"act-go460\">查看效果 ›</div>"); /* v460 UI59：整卡動作列，成本章只做標示 */
     } else {
-      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，壓力按低 ${LOC96_CFG.checkupShield} 點計算</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
+      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         /* v20a105 UI105 S-25：付費服務撳落去先確認，唔再一撳即扣（同其他付費／耗日動作睇齊） */
         modal(`<h3>身體檢查</h3>
-          <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，壓力按低 ${LOC96_CFG.checkupShield} 點計算。</p>
+          <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算。</p>
           <p class="sub">現有存款 $${(Number(S.money)||0).toLocaleString()}。確認後才會扣錢，不耗日。</p>`,
           [ { label:`確認付款 $${LOC96_CFG.checkupFee}`, role:"p", on:()=>{ buyCheckup105(); } },
             { label:"不用了", role:"g", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } } ],
@@ -18619,7 +18653,7 @@ function loc96AddSheetActs(add, L){
       modal(`<h3>仁康醫院</h3>
         <p><b>治療</b>：壓力爆煲病倒那朝，遊戲會問你去不去醫院——付 $${LOC96_CFG.treatFee} 吊針吃藥，明日便好轉，省回整個病程的日子。沒有病的時候不能買，不用專程來。</p>
         <p><b>探病</b>：你病倒時，與你最熟的那位會來探你（沒有熟人便由珍姐送糖水）——不用在這裡等，病倒時自然會發生。</p>
-        <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，壓力按低 ${LOC96_CFG.checkupShield} 點計算。點擊「身體檢查」時會先確認，才扣錢。</p>`,
+        <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算。點擊「身體檢查」時會先確認，才扣錢。</p>`,
         [{ label:"明白", role:"p", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } }],
         { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
     }, "act-wide456 act-lookup457 act-hosp460", "<div class=\"act-go460\">查閱服務 ›</div>"); /* v460 UI59：整卡動作列，「不耗日」只做標示；v457 UI56：查閱列同付費操作分層 */
@@ -21321,6 +21355,7 @@ function toast(m, opts){
   }
   t.classList.toggle("has-stamp", stampWanted);
   t.classList.toggle("has-sub", !!sub);
+  t.classList.toggle("toast-quota478", !!opts.quota478); /* v478 UI76：額度提示專屬位置 */
   t.style.display="";
   t.classList.add("on");
   t.setAttribute("aria-hidden","false");
@@ -23470,7 +23505,7 @@ function castingNoticeDetailHtml(g){
   /* v20a108 UI108 S-33：簽約金數字行升上摘要區（獲聘後即收；v20a115 更正：簽約金只喺公佈獲聘嗰刻入帳，見 aud91PresentOne「公佈嗰刻即付」，接通告嗰刻唔入帳）；違約金只喺有數嗰陣先出。 */
   /* v425 UI27：簽約金主金額同「獲聘後即收」分層（主金額列／附註列），同片酬主金額同基線。 */
   const signFee108=(()=>{ try{ const ex=gigPayExact(g); return (ex!=null && ex>0) ? (`<span class="cn-money-main425">約 $${Math.round(ex*0.3).toLocaleString()}</span>`) : `<span class="cn-money-main425">合約額三成</span>`; }catch(_e){ return `<span class="cn-money-main425">合約額三成</span>`; } })();
-  const breachRow108=(()=>{ try{ return (typeof gigBreachFee==="function" && gigBreachFee(g)!=null) ? `<div class="cn-sum-row cn-breach468"><span class="k">違約金</span><span class="v"><span class="cn-money-main425">${breachStr}</span><span class="cn-money-note425">逾期未完成拍攝時扣除</span></span></div>` /* v468 UI67：違約金全寬一行，金額同條件唔再塞窄欄 */ : ""; }catch(_e){ return ""; } })(); /* v463 UI62：「拍攝」nowrap 組，窄欄折行唔拆詞 */
+  const breachRow108=(()=>{ try{ return (typeof gigBreachFee==="function" && gigBreachFee(g)!=null) ? `<div class="cn-sum-row cn-breach468"><span class="k">違約金</span><span class="v"><span class="cn-money-main425">${breachStr}</span><span class="cn-money-note425">逾期未完成拍攝時從現金扣除</span></span></div>` /* v468 UI67：違約金全寬一行，金額同條件唔再塞窄欄 */ : ""; }catch(_e){ return ""; } })(); /* v463 UI62：「拍攝」nowrap 組，窄欄折行唔拆詞 */
   /* v20a117 S-30 DEDUP117：condParts（詳細區「條件」表）隨詳細區刪除——同摘要區
      要求格（reqGridHtml，現／要對照）同一組數，只係冇現值，純重複。 */
   /* v20a252 CAST252：簡介按 §6.2——臨記通告顯示 blurb（散工簡介），其餘顯示 synopsis。 */
@@ -25808,7 +25843,8 @@ function planScrollHint418(){
     const more420 = (nb.scrollHeight - nb.scrollTop - nb.clientHeight > 24);
     /* v471 UI70：提示只在目標真的在下方且未完整入鏡時出現；週日、活動與當日詳情分開判斷，唔再用整頁溢出推斷內容。 */
     const sun434 = document.querySelectorAll("#nb-days .day-row")[6];
-    const sunHidden434 = sun434 ? (sun434.getBoundingClientRect().top >= nbRect.bottom - 8) : false;
+    const sunRect478 = sun434 ? sun434.getBoundingClientRect() : null;
+    const sunHidden434 = sunRect478 ? (sunRect478.bottom > nbRect.bottom - 4) : false; /* v478 UI76：週日卡半切都算未完整入鏡，提示要交代 */
     const selDay468 = "週" + ((typeof weekdayName==="function") ? weekdayName(planSelDay) : "");
     const detail471 = document.querySelector("#nb-right .act-item, #act-list .act-item, #act-list .act-empty, #nb-right .act-empty");
     const below471 = el => !!el && el.getBoundingClientRect().bottom > nbRect.bottom - 4;
@@ -25990,7 +26026,7 @@ function renderNotebook(){
       modeEl.hidden = false;
       if(editable){
         modeEl.className = "nb-plan-mode edit";
-        modeEl.textContent = selLocked ? ((typeof unlockedDayIndexes==="function" && unlockedDayIndexes(planDraft).length) ? `${planDraft.map((p434,i434)=>dayPlanLocked(p434)?`週${weekdayName(i434)}`:null).filter(Boolean).join("、")}檔期已定，只可查閱；其餘日子可編輯。` : "本週日期均已定，只可查閱行程。") : "選擇日期編輯行程，完成後按「確定本週行程」生效。"; /* v426 UI28：指示跟選中日鎖定狀態走；v434 UI35：列明所有已定日子（唔止選中嗰日），「其餘日子可編輯」先準確 */
+        modeEl.textContent = selLocked ? ((typeof unlockedDayIndexes==="function" && unlockedDayIndexes(planDraft).length) ? `${planDraft.map((p434,i434)=>dayPlanLocked(p434)?`週${weekdayName(i434)}`:null).filter(Boolean).join("、")}檔期已定，只可查閱；其餘日子可編輯。` : "本週日期均已定，只可查閱行程。") : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}已過，只供查閱。選擇今天或之後的可編輯日期，即可更改行程。` : "選擇日期編輯行程，完成後按「確定本週行程」生效。"); /* v478 UI76：已過日選中上方先交代限制，唔再寫編輯同已過籤矛盾 */
       } else if(typeof nbShowingPrevWeek37==="function" && nbShowingPrevWeek37()){
         modeEl.className = "nb-plan-mode readonly";
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
@@ -28372,9 +28408,10 @@ function stressScale363(pv){
         + `<span class="ss363-lab${low417?" low":""}" style="left:${Math.max(10, Math.min(90, clamp(pv.peak)))}%">高峰 ${pv.peak}</span>`;
     sc.innerHTML = `<span class="ss363-track"></span>`
       + `<span class="ss363-dot" style="left:${clamp(pv.start)}%"></span>`
-      + `<span class="ss363-dot end" style="left:${clamp(pv.end)}%"></span>`
-      + `<span class="ss363-peak${low417?" low":""}" style="left:${clamp(pv.peak)}%"></span>`
-      + lab417; /* v417：現時／高峰接近時合併標籤，唔再疊埋 */
+      + ((Number(pv.end)||0)===(Number(pv.start)||0) ? "" : `<span class="ss363-dot end" style="left:${clamp(pv.end)}%"></span>`)
+      + (((Number(pv.peak)||0)===(Number(pv.start)||0) || (Number(pv.peak)||0)===(Number(pv.end)||0)) ? "" : `<span class="ss363-peak${low417?" low":""}" style="left:${clamp(pv.peak)}%"></span>`)
+      + lab417
+      + `<span class="ss363-legend478${Math.max(Number(pv.start)||0,Number(pv.end)||0,Number(pv.peak)||0)>62?" low478":""}">線現時・圓週末・菱形高峰</span>`; /* v478 UI76：三點形狀分工＋同值合用一個標記，圖例放標籤行右端首屏可見，高值時落軌道下避標籤 */
   }catch(_e){}
 }
 function stressScaleHide363(){
@@ -28470,7 +28507,7 @@ function paintBar(){
     travelBit135 = ""; /* v440 UI41：出行次數只留頂欄 #hud-travel431 一處，頁底唔再重複報數 */
   }catch(_e135){}
   const planLine = `今日：<b>${planName135}</b>${travelBit135 ? " · " + travelBit135 : ""}`;
-  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const r431=travel114Remain(); ht431.textContent = r431>0 ? `今日還可到訪 ${r431} 處` : "今日到訪額度已用完"; } }catch(_ht431){}
+  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const sick478=(typeof conseq61IsSickToday==="function" && conseq61IsSickToday()); const r431=travel114Remain(); ht431.textContent = sick478 ? "病假｜今日不可到訪" : (r431>0 ? `今日還可到訪 ${r431} 處` : "今日到訪額度已用完"); ht431.classList.toggle("sick478", sick478); } }catch(_ht431){} /* v478 UI76：病假日頂欄直接顯示到訪限制，唔再報可到訪處數 */
   let stressHint="";
   if(stVal>=90) stressHint=" · <span class='bad'>壓力爆表</span>";
   else if(stVal>=52) stressHint=" · <span class='bad'>壓力偏高</span>";
@@ -28507,7 +28544,7 @@ function paintBar(){
         }
         /* v433 UI34：週界未確認行程就返地圖嗰陣，地圖要留明確下一步——出「確認本週行程」掣返可編輯手帳，唔好剩返手帳拉柄俾玩家猜 */
         if(!startToday && S && S.homeEditable){
-          startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，返回手帳確認後才開始本週">返回手帳確認行程</button>`; /* v468 UI67：掣名講明去向同動作，唔同今日安排混淆 */
+          startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，返回手帳確認後才開始本週">確認本週行程</button>`; /* v478 UI76：主掣只講動作，同右下常駐「手帳」入口分工 */
         }
       }catch(_st){}
       /* v20a108 UI108 S-36：等試鏡消息入口由事業頁搬埋上地圖底部卡——有等緊嘅先顯示。 */
@@ -28840,6 +28877,7 @@ function drawMap(){
   if(!box) return;
   /* v20a114 TRAVEL114：額度用完嗰陣，釘同底欄地點掣加鎖定視覺（drawMap 每次渲染都刷新）。 */
   const travelLocked114 = (typeof travel114Remain==="function") ? travel114Remain() <= 0 : false;
+  try{ const nm478=document.querySelector(".map-names68"); if(nm478) nm478.classList.toggle("quota-locked478", travelLocked114); }catch(_q478){} /* v478 UI76：額度用完名牌次行改「情報活動」，唔再似現在可執行 */
   if(img){
     const well = img.parentElement;
     const h = (well && well.clientHeight) || img.clientHeight || 0;
@@ -39468,7 +39506,7 @@ function renderAwardsPane62(){
   if(!log.length){
     el.innerHTML = '<div class="awd62-empty">未有頒獎紀錄。作品入圍時會收到請柬；入圍與得獎結果會在此記錄，並寫明憑作。' /* v476 UI74：四場典禮由下方四卡交代，唔重複列舉 */
     + '<div class="empty156-frames cols2" aria-hidden="true"><div class="empty156-frame">☆<span class="f156-lab">廣告賞</span><span class="f156-sub">春季</span></div><div class="empty156-frame">☆<span class="f156-lab">金碟夜</span><span class="f156-sub">夏季</span></div><div class="empty156-frame">☆<span class="f156-lab">影藝獎</span><span class="f156-sub">秋季</span></div><div class="empty156-frame">☆<span class="f156-lab">台慶</span><span class="f156-sub">冬季</span></div></div>'
-    + '</div>' + nextHtml474; /* v462 UI61：同上方「入圍與得獎會記錄」講法統一 */
+    + '</div>' + nextHtml474 + '<div class="awd-end478">本頁完</div>'; /* v478 UI76：計分卡下直接收紙邊，玩家一眼知已到底 */
     return;
   }
   el.innerHTML = nextHtml474 + log.map(e=>{
@@ -50714,7 +50752,7 @@ function openLoc(id, opts){
      被擋嘅入場唔擲巧遇；成功入場嗰次就算觸發咗巧遇都照計。額度用完嗰陣 toast 講明原因
      然後 return，唔開 sheet、唔擲巧遇、唔扣數；玩家留喺原地，唔 kick 返地圖。 */
   if(typeof travel114TrySpend==="function" && !travel114TrySpend(opts, id)){
-    toast("今日到訪額度已用完，明日再去。"); /* v476 UI74：用詞同頂欄統一，短句唔拆行唔遮地名牌 */
+    toast("今日到訪額度已用完，明日再去。", {quota478:true}); /* v478 UI76：額度提示落底欄區，唔遮地名牌 */
     return;
   }
   if(typeof travel114IsFree==="function" && !travel114IsFree(opts, id)){ try{ saveQ(); }catch(_e){} }
@@ -51324,7 +51362,7 @@ function openLoc(id, opts){
     const already=!!(S.enrolled && S.enrolled[tr.courseId]) || trained;
     const nTrain = (S.trainCount && S.trainCount[tr.courseId]) || 0;
     const label = already ? enrolledCourseCta(tr.courseId) : `<span class="keep458">${tr.name}</span>`; /* v464 UI63：訓練名整組不斷行，斜線後唔再獨行 */
-    const trainHint = already ? (`已報名 · ${LEVELS75_NAMES[levels75Level(S, tr.courseId)]} · 已練 ${nTrain} 次 · 可再練`) : "按此即報名，之後可<span class=\"keep458\">在此練習</span>" /* v476 UI74：按卡即報名講明，1 日花喺報名唔使估 */; /* v457 UI56：短句唔再孤字換行；v458 UI57：練習詞組不拆 */
+    const trainHint = already ? (`已報名 · ${LEVELS75_NAMES[levels75Level(S, tr.courseId)]} · 已練 ${nTrain} 次 · 可再練`) : "報名後可<span class=\"keep458\">在此練習</span>" /* v476 UI74：按卡即報名講明，1 日花喺報名唔使估 */; /* v457 UI56：短句唔再孤字換行；v458 UI57：練習詞組不拆 */
     add(label, trainHint, dayCostLabel(true), ()=>doEnroll(L), "act-priority");
   }
   if(L.type==="film" || L.type==="tv" || L.type==="music" || L.type==="ad")

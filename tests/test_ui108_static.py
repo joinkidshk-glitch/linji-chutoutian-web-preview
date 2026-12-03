@@ -114,7 +114,7 @@ b = body_of('function castingNoticeDetailHtml', 15000)
 ok('S-33 摘要有簽約金行', '簽約金</span><span class="v">${signFee108}</span>' in b)
 ok('S-33 簽約金寫「獲聘後即收」（v20a115：舊寫法「接通告後即收」同機制唔啱——簽約金只喺 aud91PresentOne 公佈獲聘嗰刻入帳，見「簽約金＝合約額三成，公佈嗰刻即付」；doAudition 接通告嗰刻唔入帳）', '獲聘後即收' in b and '（接通告後即收）' not in b)
 ok('S-33 違約金有數先出', 'gigBreachFee(g)!=null' in b)
-ok('S-33 違約金行只喺條件 helper 入面（模板改用 ${breachRow108}）', '${breachRow108}' in b and html.count('<div class="cn-sum-row cn-breach468"><span class="k">違約金</span><span class="v"><span class="cn-money-main425">${breachStr}</span><span class="cn-money-note425">逾期未完成拍攝時扣除</span></span></div>') == 1)
+ok('S-33 違約金行只喺條件 helper 入面（模板改用 ${breachRow108}）', '${breachRow108}' in b and html.count('<div class="cn-sum-row cn-breach468"><span class="k">違約金</span><span class="v"><span class="cn-money-main425">${breachStr}</span><span class="cn-money-note425">逾期未完成拍攝時從現金扣除</span></span></div>') == 1)
 _i_sign = b.find('${signFee108}</span>')
 _i_breach = b.find('${breachRow108}', _i_sign)
 # v20a117 S-30 DEDUP117：詳細區成段刪除，「顯示詳細」掣已移除——舊斷言
