@@ -112,7 +112,7 @@ function findBtn(btns, sub){ return (btns || []).find(b => String(b.label || '')
 (function(){
   reset();
   const btns = dayEndContinueButtons(true, goRunSchedule);
-  ok('d ended has only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['回家開始新一週']));
+  ok('d ended has only 回家結算', JSON.stringify(labels(btns)) === JSON.stringify(['回家編排新一週行程']));
   ok('d ended goes home via goRunSchedule', btns[0].on === goRunSchedule);
 })();
 

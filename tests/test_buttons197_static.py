@@ -72,7 +72,7 @@ ok('B5：地點 sheet「返回地圖」改全寬',
 ok('B5：手帳頁頂吊牌高改 44px（保留頁頂右位置＋吊牌形）',
    '#home-tab-exit #home-back-map-tabs{ flex:0 0 auto; width:102px !important; min-height:44px; height:44px;' in src)
 ok('B5：日結 modal 嗰粒已經係全寬（唔郁）',
-   'label:"回家開始新一週"' in src)
+   'label:"回家編排新一週行程"' in src)
 
 # --- B6：地圖「過一日」開 sheet 唔走位 ---
 ok('B6：舊 v18a compact HUD 拎走（top:42px／max-width:280px／細字／收起 help 行）',

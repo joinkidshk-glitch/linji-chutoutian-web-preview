@@ -119,7 +119,7 @@ function lastModal(){ return modalCalls[modalCalls.length - 1]; }
 (function(){
   reset(); PLAN_NOW = 'rest';
   presentRestSleepDayEnd({ title:'休息', notes:[], ended:true, summary:{} });
-  press(lastModal(), '回家開始新一週');
+  press(lastModal(), '回家編排新一週行程');
   ok('E ended goes home directly', homeCalls === 1 && modalCalls.length === 1 && schedCalls === 0);
 })();
 

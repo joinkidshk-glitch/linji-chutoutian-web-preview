@@ -41,7 +41,7 @@ ok('forced branch names the work (v404：開始拍攝／開始工作 on goRunSch
 ok('map branch unchanged (v20a4 comment + 返回地圖 on goRunSchedule)',
    'v20a4' in fn and 'label:"返回地圖", role:"p", on: (typeof goRunSchedule==="function") ? goRunSchedule' in fn)
 ok('ended branch unchanged (回家結算 on goRunSchedule)',
-   'btns.push({label:"回家開始新一週", role:"p", on:goRunSchedule});' in fn)
+   'btns.push({label:"回家編排新一週行程", role:"p", on:goRunSchedule});' in fn)
 
 # ---- 3：加速降級做細連結 ----
 ok('no big accel button any more', 'label:"加速本週剩餘"' not in fn)

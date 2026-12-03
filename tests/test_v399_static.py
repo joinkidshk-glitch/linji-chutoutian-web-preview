@@ -66,7 +66,7 @@ ok("v399 試鏡卡標題加「・等消息」，唔再令人誤解為已出結�
    "<h3>試鏡完畢・等消息 ${gig.title}</h3>" in src
    and "<h3>試鏡完畢 ${gig.title}</h3>" not in src)
 ok("v399 試鏡卡仍係同一隻掣＋同一條 cont 路（唔改流程）",
-   '{label: ended?"回家開始新一週":"繼續", role:"p", on:cont}' in _aud
+   '{label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}' in _aud
    and "{onDismiss: cont, keepScene397:true, scenePaper401:true}" in _aud)  # v401 UI401-1：只加紙卡 opt，掣＋cont 路唔郁
 
 # ---- (3) 教學聚光燈圈埋鄰居 ----

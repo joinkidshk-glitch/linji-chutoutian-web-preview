@@ -94,7 +94,7 @@ ok('LADDER live 唯讀呼叫 resolveEnding410(S)（唔傳 opts）',
 ok('LADDER 唔傳 opts／唔掂 E6 入口', 'opts.quit' not in blk and 'resolveEnding410(S, ' not in blk)
 ok('LADDER 格名經 ENDING410_CAREER_NAMES', 'ENDING410_CAREER_NAMES[res.career]' in blk)
 ok('LADDER 早期 E0 誠實顯示「浮沉未定」', '浮沉未定' in blk)
-ok('LADDER 開頭講明係「而家行到邊格」，唔係結局預告', '唔係結局預告' in blk)
+ok('LADDER 開頭講明係「而家行到邊格」，唔係結局預告', '並非結局預告' in blk)
 _rows_ok = False
 if 'const rows = []; ' in blk or 'const rows = [];' in blk:
     _rs = blk.index('const rows = [];')
@@ -102,7 +102,7 @@ if 'const rows = []; ' in blk or 'const rows = [];' in blk:
     _rows_ok = '仲差' not in blk[_rs:_re] and blk.count('仲差') == 1
 ok('LADDER 數字行唔出（梯三行程式碼入面冇「仲差」；「仲差」只出現喺區塊頭註解講禁令嗰句）', _rows_ok)
 ok('LADDER 質性三行：獎／擔正組合／主線脊骨',
-   '獎：已經取得獎項。' in blk and '擔正組合：尚未齊全，欠' in blk and '主線：尚未走完整條主線。' in blk)
+   'row475("獎"' in blk and '尚未齊全，欠' in blk and '尚未走完整條主線。' in blk)
 ok('LADDER gaps95 句子唔逐字照搬（回望口吻註解有交代）',
    '唔逐字照搬' in blk and '頒獎禮嗰幾晚' in blk)
 
