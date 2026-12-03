@@ -9510,11 +9510,38 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 .stress-scale363 .ss363-peak.low{ border-color:#2e5d3a !important; background:transparent !important; }
 .stress-scale363 .ss363-legend478{ position:absolute; right:0; top:0; font-size:var(--tx-label); line-height:1.3; font-family:var(--hand363); color:var(--ink-secondary-paper); white-space:nowrap; }
 .stress-scale363 .ss363-legend478.low478{ top:auto; bottom:0; }
+/* v479 UI77：成本行同列對齊、巧遇紀錄降級、已過籤分工、詳情紙條完整入鏡、壓力尺避漸層、快進提示對比、獎項數字層級 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ flex-wrap:nowrap !important; justify-content:space-between !important; gap:6px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464::before{ content:"" !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .enc446{ font-weight:400 !important; font-size:13px !important; line-height:1.45 !important; white-space:pre-line !important; }
+#nb-days .day-row .nb-past477{ display:block !important; width:max-content !important; margin:1px 0 0 !important; }
+#nb-days .day-row.is-past476{ opacity:.78 !important; }
+#nb-days .day-row .plan-hint{ word-break:keep-all !important; }
+.home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row{ min-height:52px !important; }
+.home:has(#btn-confirm-plan.is-locked) #home-pane-plan #nb-days .day-row:nth-child(7){ min-height:34px !important; }
+.stress-scale363{ height:56px !important; min-height:56px !important; margin-bottom:18px !important; }
+.stress-scale363 .ss363-legend478{ text-align:right !important; line-height:1.35 !important; }
+.modal-note202{ font-size:.875rem !important; color:#665744 !important; line-height:1.45 !important; }
+.awd479-line{ font-weight:500 !important; }
+.awd479-num{ font-size:1.18em !important; font-weight:800 !important; color:#33291F !important; white-space:nowrap !important; }
+.awd479-met{ display:inline-block !important; margin-left:6px !important; padding:0 6px !important; background:#e4efdc !important; color:#2e5d3a !important; border:1px solid #9db98a !important; border-radius:2px !important; font-size:.85em !important; font-weight:700 !important; white-space:nowrap !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ width:100% !important; box-sizing:border-box !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .enc446::first-line{ font-weight:700 !important; font-size:12px !important; color:#6b4e2e !important; }
+#notebook[data-editing418="0"] #nb-days .day-row{ min-height:52px !important; }
+#notebook[data-editing418="0"] #nb-days .day-row:nth-child(7){ min-height:34px !important; }
+#home-pane-plan #stress-scale363{ margin-top:2px !important; }
+#home-pane-plan .nb-plan-mode{ line-height:1.25 !important; }
+#mask.board-tall392 .modal{ height:min(94dvh,94svh,800px) !important; }
+#mask.board-tall392:not(.tut-on):not(.casting-sheet-on) #modal-inner{ flex:1 1 auto !important; min-height:0 !important; }
+#mask.board-tall392 .gig-teaser{ padding-top:4px !important; padding-bottom:4px !important; }
+#mask.board-tall392 .gig-board-list{ gap:6px !important; }
+#mask.board-tall392 .modal{ height:min(94dvh,94svh,800px) !important; }
 /* 獎項空態：四格縮成兩行紙標籤＋頁尾收口 */
 #awards-list .empty156-frame{ aspect-ratio:auto !important; height:52px !important; border:1px solid #C9B99C !important; background:#F7EFD9 !important; font-size:0 !important; }
 .awd-end478{ text-align:center; font-size:13px; font-weight:500; color:#665D50; margin:12px 0 10px; }
 /* 通告欄收邊：第四卡圖釘唔露碎片 */
 #mask.board-tall392 .modal{ height:min(88dvh,88svh,800px) !important; }
+#mask.board-tall392 .modal{ height:min(94dvh,94svh,800px) !important; } /* v479 UI77：列表視口撐高，第三卡露出更多 */
 /* ===== v477 UI75 完 ===== */
 
 
@@ -20921,7 +20948,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。原有進度將永久失去，不能復原。</p>`,[
+          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將永久失去，無法復原。</p>`,[
             {label:"取消", role:"g", on:()=>openSaveSlotsModal("manage")},
             {label:"覆蓋存檔", role:"d", on:doSave}
           ]);
@@ -20972,7 +20999,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。原有進度將永久失去，不能復原。</p>`,[
+          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將永久失去，無法復原。</p>`,[
             {label:"取消", role:"g", on:()=>openSaveSlotsModal("save")},
             {label:"覆蓋存檔", role:"d", on:doSave}
           ]);
@@ -21001,7 +21028,7 @@ function openSaveSlotsModal(mode){
           startNewFresh();
         };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot} 開新局？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>原有進度將永久失去，不能復原。</p>`,[
+          modal(`<h3>覆蓋存檔位 ${slot} 開新局？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>原有進度將永久失去，無法復原。</p>`,[
             {label:"取消", role:"g", on:()=>openSaveSlotsModal("new")},
             {label:"覆蓋開新局", role:"d", on:go}
           ]);
@@ -23068,8 +23095,8 @@ function gigSchedSummary424(g, hideDdl446){
     const verb=(typeof gigScheduleVerb==="function")?gigScheduleVerb(g):"拍攝";
     let daysN=null;
     try{ daysN=effectiveShootDays(g); }catch(_e){}
-    if(daysN!=null) parts.push(`完成${verb}約${daysN}日`);
-    try{ const hint424=(typeof gigCastingWeekdayHint==="function")?gigCastingWeekdayHint(g):""; const lab=hint424?(hint424+verb):shootWeekdayLabel(effectiveShootWeekdays(g), g); if(lab) parts.push(lab); }catch(_e){} /* v424 UI26：連續日用「逢週一至五」短寫，窄欄唔逐字折 */
+    if(daysN!=null) parts.push(`${verb}約需 ${daysN} 日`);
+    try{ const hint424=(typeof gigCastingWeekdayHint==="function")?gigCastingWeekdayHint(g):""; const lab=hint424?(`${hint424.replace(/^逢/,"")}可${verb}`):shootWeekdayLabel(effectiveShootWeekdays(g), g); if(lab) parts.push(lab); }catch(_e){} /* v424 UI26：連續日用「逢週一至五」短寫，窄欄唔逐字折 */
     try{ const at=gigApplyDeadlineText(g); if(at) parts.push(at); }catch(_e){}
     try{ const ddl=effectiveShootDeadlineDays(g, effectiveShootDays(g)); if(ddl && !hideDdl446) parts.push(`獲聘後${ddl}日內完成`); }catch(_e){} /* v446 UI47：「聘後」改「獲聘後」較自然；全板同一期限時改板頭共用註記，卡面唔重複 */
     /* v425 UI26評級修復：檔期逐段一行，完整詞組唔拆（「拍攝約4日」唔再斷「日」） */
@@ -23966,7 +23993,7 @@ const PLAN_ITEMS = {
     { id:"home_chore", icon:"🧹", name:"收拾房間", hint:"執屋 · 小減壓" },
   ],
   browse: [
-    { id:"scout_all", icon:"🗺️", name:"到處逛逛", hint:"全日自由行動 · 大地圖任選" },
+    { id:"scout_all", icon:"🗺️", name:"到處逛逛", hint:"自由行動 · 大地圖任選" },
   ],
 };
 
@@ -24174,8 +24201,8 @@ function shootWeekdayLabel(weekdays, gig){
   const names = sorted436.map(d=>weekdayName(d));
   /* v436 UI37：連續日子用「週一至五」短寫，詳情卡唔再逐字列日子撐高版面 */
   const consec436 = sorted436.length>2 && sorted436.every((d,ix436)=> ix436===0 || d===sorted436[ix436-1]+1);
-  if(consec436) return `逢週${names[0]}至${names[names.length-1]}${verb}`;
-  return "逢週"+names.join("、")+verb;
+  if(consec436) return `週${names[0]}至${names[names.length-1]}可${verb}`;
+  return "週"+names.join("、")+"可"+verb;
 }
 function effectiveShootDeadlineDays(gig, days){
   if(gig && typeof gig.shootDeadlineDays==="number" && gig.shootDeadlineDays>0){
@@ -25966,7 +25993,7 @@ function renderNotebook(){
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
     ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` /* v437 UI38：鎖定狀態去重——日格短標籤「檔期已定 · 不可改」已交代，標題唔再重複「只可查閱」 */
-    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}已過，只供查閱｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}（唯讀）｜目前安排：${curName424}`)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
+    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}（唯讀）｜目前安排：${curName424}`)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
   try{ const _past477 = (nbMon105 + planSelDay < S.dayIndex); const _ct477=document.getElementById("cat-tabs"); if(_ct477) _ct477.style.setProperty("display", _past477 ? "none" : "", "important"); if(list) list.style.setProperty("display", _past477 ? "none" : "", "important"); }catch(_p477){} /* v477 UI75：已過日子只供查閱，收起分類掣同活動清單 */
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -28411,7 +28438,7 @@ function stressScale363(pv){
       + ((Number(pv.end)||0)===(Number(pv.start)||0) ? "" : `<span class="ss363-dot end" style="left:${clamp(pv.end)}%"></span>`)
       + (((Number(pv.peak)||0)===(Number(pv.start)||0) || (Number(pv.peak)||0)===(Number(pv.end)||0)) ? "" : `<span class="ss363-peak${low417?" low":""}" style="left:${clamp(pv.peak)}%"></span>`)
       + lab417
-      + `<span class="ss363-legend478${Math.max(Number(pv.start)||0,Number(pv.end)||0,Number(pv.peak)||0)>62?" low478":""}">線現時・圓週末・菱形高峰</span>`; /* v478 UI76：三點形狀分工＋同值合用一個標記，圖例放標籤行右端首屏可見，高值時落軌道下避標籤 */
+      + `<span class="ss363-legend478${Math.max(Number(pv.start)||0,Number(pv.end)||0,Number(pv.peak)||0)>62?" low478":""}">線現時・圓週末<br>菱形高峰</span>`; /* v478 UI76：三點形狀分工＋同值合用一個標記，圖例放標籤行右端首屏可見，高值時落軌道下避標籤 */
   }catch(_e){}
 }
 function stressScaleHide363(){
@@ -28544,7 +28571,7 @@ function paintBar(){
         }
         /* v433 UI34：週界未確認行程就返地圖嗰陣，地圖要留明確下一步——出「確認本週行程」掣返可編輯手帳，唔好剩返手帳拉柄俾玩家猜 */
         if(!startToday && S && S.homeEditable){
-          startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，返回手帳確認後才開始本週">確認本週行程</button>`; /* v478 UI76：主掣只講動作，同右下常駐「手帳」入口分工 */
+          startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，返回手帳確認後才開始本週">前往手帳確認本週行程</button>`; /* v478 UI76：主掣只講動作，同右下常駐「手帳」入口分工 */
         }
       }catch(_st){}
       /* v20a108 UI108 S-36：等試鏡消息入口由事業頁搬埋上地圖底部卡——有等緊嘅先顯示。 */
@@ -39496,17 +39523,17 @@ function renderAwardsPane62(){
         const med474 = (typeof AWARDS62_MEDIUM_LABEL!=="undefined" && AWARDS62_MEDIUM_LABEL[pick474.cer.medium]) || "同類";
         const wc474 = (st474.worksCount474!=null) ? st474.worksCount474 : ((st474.bestParts && st474.bestParts.worksCount!=null) ? st474.bestParts.worksCount : 0);
         const ty474 = (st474.thisYearWorks474!=null) ? st474.thisYearWorks474 : null;
-        nextHtml474 = '<div class="awd62-item"><div class="awd62-head"><span class="awd62-name">下一屆入圍與計分</span></div>'
-          + '<div class="awd62-fellows">下一屆「' + esc(name474) + '」：近兩年入圍 ' + (st474.wraps|0) + '／' + (st474.wrapMin|0) + ' 部' + esc(med474) + '作品（入圍數／門檻）。</div>'
-          + '<div class="awd62-fellows">計分作品：' + (wc474|0) + '／3 部' + (ty474==null ? "" : ("；本年作品：" + (ty474|0) + " 部")) + '。計分取最佳 3 部，同分時本年作品優先。</div>'
+        nextHtml474 = '<div class="awd62-item"><div class="awd62-head"><span class="awd62-name">下一屆入圍門檻進度</span></div>'
+          + '<div class="awd62-fellows awd479-line">入圍門檻｜下一屆「' + esc(name474) + '」近兩年入圍作品：<span class="awd479-num">' + (st474.wraps|0) + '／' + (st474.wrapMin|0) + '</span> 部' + esc(med474) + '作品' + (((st474.wrapMin|0)>0 && (st474.wraps|0)>=(st474.wrapMin|0)) ? '<span class="awd479-met">已達門檻</span>' : '') + '。</div>'
+          + '<div class="awd62-fellows awd479-line">計分作品｜<span class="awd479-num">' + (wc474|0) + '／3</span> 部' + (ty474==null ? "" : ("；本年作品：" + (ty474|0) + " 部")) + '。每屆計最佳 3 部，同分時本年作品優先。</div>'
           + '</div>'; /* v476 UI74：湊桶／計分桶／專攻改白話，兩層分開講 */
       }
     }
   }catch(_e474j){ nextHtml474 = ""; }
   if(!log.length){
-    el.innerHTML = '<div class="awd62-empty">未有頒獎紀錄。作品入圍時會收到請柬；入圍與得獎結果會在此記錄，並寫明憑作。' /* v476 UI74：四場典禮由下方四卡交代，唔重複列舉 */
+    el.innerHTML = '<div class="awd62-empty">頒獎紀錄只列已公布的入圍及得獎結果。作品入圍時會收到請柬，並在此寫明憑作。' /* v476 UI74：四場典禮由下方四卡交代，唔重複列舉 */
     + '<div class="empty156-frames cols2" aria-hidden="true"><div class="empty156-frame">☆<span class="f156-lab">廣告賞</span><span class="f156-sub">春季</span></div><div class="empty156-frame">☆<span class="f156-lab">金碟夜</span><span class="f156-sub">夏季</span></div><div class="empty156-frame">☆<span class="f156-lab">影藝獎</span><span class="f156-sub">秋季</span></div><div class="empty156-frame">☆<span class="f156-lab">台慶</span><span class="f156-sub">冬季</span></div></div>'
-    + '</div>' + nextHtml474 + '<div class="awd-end478">本頁完</div>'; /* v478 UI76：計分卡下直接收紙邊，玩家一眼知已到底 */
+    + '</div>' + nextHtml474 + '<div class="awd-end478">' + (nextHtml474 ? '以上為本屆門檻進度' : '本頁完') + '</div>'; /* v478 UI76：計分卡下直接收紙邊，玩家一眼知已到底 */
     return;
   }
   el.innerHTML = nextHtml474 + log.map(e=>{
@@ -49082,7 +49109,7 @@ function rom183WhoLine183(L, npcId){ /* B3：地點板在場行——今日喺�
         const d = (typeof rom176WomanDef==="function") ? rom176WomanDef(k) : null;
         if(!d) continue;
         const npc = (typeof NPCS!=="undefined") ? NPCS[d.npcId] : null;
-        return "巧遇紀錄：今日已遇見"+d.name+(npc && npc.role ? "（"+npc.role+"）" : "")+"，明日可再次遇見"; /* v457 UI56：只留一筆紀錄含職銜，唔再同負責人名牌並列誤聯繫 */ /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者；v443：職銜另起一行，已遇見標明係紀錄；v449 UI49：紀錄寫明遇見邊位 */
+        return "今日巧遇\n已遇見"+d.name+(npc && npc.role ? "（"+npc.role+"）" : "")+"；明日可再遇見。"; /* v457 UI56：只留一筆紀錄含職銜，唔再同負責人名牌並列誤聯繫 */ /* v431 UI33：同地點負責人名牌分開，唔再誤讀肖像係在場者；v443：職銜另起一行，已遇見標明係紀錄；v449 UI49：紀錄寫明遇見邊位 */
       }
     }
   }catch(_e){}
@@ -50871,7 +50898,7 @@ function openLoc(id, opts){
   /* v446 UI47：巧遇紀錄加深色底襯，同窗框牆線分開、唔同 NPC 名牌爭視線；紀錄原文不變 */
   try{
     const whoEl446=document.getElementById("loc-who");
-    const recAt446=who.indexOf("巧遇紀錄：");
+    const recAt446=who.indexOf("今日巧遇");
     const esc446=(s)=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     if(recAt446>=0){
       const recEnd446=who.indexOf("\n", recAt446);

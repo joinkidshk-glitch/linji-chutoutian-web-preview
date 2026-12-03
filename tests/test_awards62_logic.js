@@ -273,7 +273,7 @@ ok('獎項頁：新記錄出得獎＋代表作', /得獎/.test(paneHtml) && /《
 ok('獎項頁：舊記錄（冇新欄位）照顯示唔崩', /電影頒獎禮/.test(paneHtml) && /觀禮/.test(paneHtml));
 S.awardsLog = [];
 renderAwardsPane62();
-ok('獎項頁：空記錄有引導文案', /未有頒獎紀錄/.test(document._els['awards-list'].innerHTML));
+ok('獎項頁：空記錄有引導文案', /頒獎紀錄只列已公布/.test(document._els['awards-list'].innerHTML));
 
 /* ================= (8) buildAwardResultPack 端到端 ================= */
 Math.random = function(){ return 0.5; };
