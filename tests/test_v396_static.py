@@ -59,8 +59,8 @@ ok("v396 board392ExpDaily 存在：預期日薪＝片酬×成功率÷日數",
    and "(Number(p)||0) * pay / Math.max(1, Number(d)||1)" in src)
 ok("v396 通告欄 lead 出計法（一行）",
    "預期日薪 ＝ 片酬 × 成功率 ÷ 日數" in src)
-ok("v396 通告欄篩選總數行出「顯示 X／總數」",
-   "篩選後 ${readyF392.length+lockedF392.length} 張（全部 ${shown.length} 張）" in src)
+ok("v396 通告欄篩選總數行出「顯示 X／總數」（v471：主數字與全部數分層）",
+   '<span class="bc-main471">篩選後 ${readyF392.length+lockedF392.length} 張</span> <span class="bc-sub471">（全部 ${shown.length} 張）</span>' in src)
 ok("v396 通告欄類別 pill 先出媒介（coarse396）再出 genre",
    "const coarse396 = gigTypeCoarse(g);" in src
    and "const genrePills396" in src)

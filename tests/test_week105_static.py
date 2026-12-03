@@ -50,7 +50,7 @@ ok("WEEK105" in src, "WEEK105 標記在位")
 
 # --- S-12：週界旗寫入／清旗／補呈現 ---
 sw = fn_body("settleWeek")
-ok("weekBoundary105" in sw and "html: settleBlock + flavorHtml" in sw,
+ok("weekBoundary105" in sw and "html: settleBlock.replace" in sw,
    "settleWeek 扣完錢寫週界旗（存結算 html）")
 ok(sw.count("apply({money:-paid})") == 1, "settleWeek 扣生活費仍然只得一處")
 eh = fn_body("enterHome")
