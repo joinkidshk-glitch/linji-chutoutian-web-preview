@@ -153,7 +153,7 @@ ok('N9 人脈 sub 句寫明到常出沒地點碰到才可傾談', '到對方常�
 ok('N10 intro 入場帶 travelFree:true', 'openLoc(locId, {travelFree:true});' in html)
 ok('N10 TRAVEL114_DAILY_CAP 仲係 2', 'const TRAVEL114_DAILY_CAP = 2;' in html)
 ok('N10 額度閘本身唔郁（被擋 toast 逐字）',
-   'toast("今日出行額度用完——今日已經去了 2 個地方，明日再去。")' in html)
+   'toast("今日到訪額度已用完，明日再去。")' in html)
 
 print('---')
 print('FAILURES: %d' % len(fails) if fails else 'ALL PASS')
