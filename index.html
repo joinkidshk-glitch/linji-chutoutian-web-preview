@@ -9176,6 +9176,52 @@ body:has(.awd-sheet) #map-labels, body:has(.awd-sheet) .map-names68, body:has(.a
 .board-state425 .board-media-tag425, .board-state425 .board-state-seg425{ white-space:nowrap; }
 /* ===== v469 UI68 完 ===== */
 
+/* ===== v470 UI69 ===== */
+/* 通告板：板頭分層（總數主、狀態次、操作文字化）＋頁底收口貼近尾卡 */
+.board-sum392 .bc-seg417:last-child{ font-weight:600; color:#6b5636; }
+.board-head392 .board-ctl397-btn{ font-size:13px !important; padding:6px 10px !important; }
+.board-clear425{ font-weight:600 !important; color:#6b5636 !important; }
+.board-end447{ margin-bottom:10px !important; }
+#mask.board-tall392 .gig-board-list{ padding-bottom:40px !important; }
+.gig-teaser .gt-title{ text-wrap:balance; }
+.board-menu397 .board-menu-group397{ margin-top:6px; }
+/* 人情：徽章移出頁籤右上角唔遮字、頁籤列唔出捲軸條、債卡文字分層 */
+.favor-badge369{ top:-10px !important; right:-12px !important; }
+.board-sum392 .bc-seg417:first-child{ font-size:15px; font-weight:800; }
+body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.on) .map-districts97{ display:none !important; }
+#modal-btns button.g{ font-weight:600; }
+#loc-acts .act.act-priority{ min-height:96px; }
+#home-tabs{ scrollbar-width:none; }
+#home-tabs::-webkit-scrollbar{ display:none; }
+.favor389-seg{ flex:0 0 auto; }
+.board-end447{ padding-bottom:6px !important; }
+.board-sum392 .bc-seg417:first-child{ font-size:16px !important; }
+.board-clear425{ font-weight:500 !important; color:#8a6f4d !important; }
+.board-sort392{ padding-top:8px !important; padding-bottom:8px !important; }
+#modal-btns button.g{ border-width:1px !important; }
+.debt-fuzzy{ font-weight:500 !important; }
+#loc-acts{ padding-bottom:10px !important; margin-bottom:0 !important; }
+#loc-sheet .btnrow, #app .sheet .btnrow{ background:#f5eddc !important; margin-top:0 !important; padding:4px 12px 12px !important; }
+#loc-sheet .acts{ background:#f5eddc !important; }
+.debt-row .debt-who{ font-weight:700; font-size:.82rem; }
+.debt-row .debt-title{ font-weight:800; }
+.season-card .collect-line{ font-weight:500; color:#3a2c1c; }
+/* 試鏡確認：取消掣降權，主掣先入眼（焦點框保留） */
+#app #mask.audition-confirm426 #modal-btns button.g{ font-weight:600 !important; }
+/* 詳情續讀提示：全寬紙面漸層底，唔再浮壓正文 */
+.cn-scroll-hint468{ width:fit-content; margin:6px 8px 0 auto; box-sizing:border-box; background:rgba(245,235,210,.94); border:1px solid #d8c49a; border-radius:999px; padding:4px 14px; text-align:center; box-shadow:0 1px 4px rgba(60,40,20,.15); }
+.debt-origin{ background:transparent !important; }
+.result-line{ margin:5px 0 !important; }
+.modal p.gold{ margin-top:10px !important; }
+/* 天台背景再放大下移，上方樓景收窄，人物不變 */
+.story-play .sp-bg-layer.bg_154_rooftop.has-photo{ background-size:auto 260% !important; background-position:58% 86% !important; }
+/* 地點面板：返回掣入全寬紙面頁腳，行動列底距收窄 */
+#app #loc-sheet.sheet .btnrow{ width:100%; box-sizing:border-box; padding-left:12px !important; padding-right:12px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ padding-bottom:14px !important; }
+/* 行程頁底印章唔貼畫面下緣 */
+#nb-actions{ padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px)); }
+/* ===== v470 UI69 完 ===== */
+
 
 </style>
 </head>
@@ -9670,7 +9716,7 @@ const LOCS = [
      16.7%，唔入 CLUSTER 7.5% fan-out 圈；屋企 (20,44) 深水埗一帶，離 tvb_kowloon (37,45) 17.0%。
      兩個新點同其餘 15 個一樣，係地圖可入地點。 */
   { id:"clothing_shop", name:"花園街成衣店", area:"旺角", type:"shop", region:"kln", x:78, y:7, emoji:"✨",
-    desc:"花園街成衣店：鐵架掛滿衣服，帆布篷下有各式平價款式。新人可先選平價衣服，再逐步添置較高價的款式。" }, /* v469 UI68：稱呼同地點名統一「成衣店」，說明改書面語 */
+    desc:"鐵架掛滿衣服，帆布篷下有各式平價款式。新人可先選平價衣服，再逐步添置較高價的款式。" }, /* v470 UI69：說明唔再重複店名 */
   { id:"home", name:"阿偉屋企", area:"深水埗", type:"home", region:"kln", x:13, y:8, emoji:"🏠",
     desc:"深水埗唐樓，阿偉的家。回來不計出行額度；裡面是行程手帳，可以睡覺、換衫。" },
 ];
@@ -17437,7 +17483,7 @@ function ending78Gate(){
 function endingSummaryHtml410(){
   const rec = (typeof S!=="undefined" && S && S.ending410) || null;
   if(!rec) return "<h3>三年埋單</h3><p>未埋單——去到 1992 年冬、台慶之後那一晚，才是埋單的時候。</p>";
-  const favorLine = "已清人情 " + (rec.settled|0) + " 筆 · 別人欠你的人情 " + (rec.creditsHeld|0) + " 筆"
+  const favorLine = "你已還清的人情 " + (rec.settled|0) + " 筆 · 別人欠你的人情 " + (rec.creditsHeld|0) + " 筆" /* v470 UI69：講明方向，唔再同下一行口徑混淆 */
     + ((rec.exodusNames && rec.exodusNames.length) ? " · 絕響 " + rec.exodusNames.length + " 筆" : "");
   /* v20a259 R4：結局頁人情分佈——故事債權／茶餐廳幫手／已兌現分開計（live 讀 S.mockCredits；
      絕響唔入三組，絕響數喺 favorLine／goneLine 已經有；三組全空唔出呢行）。 */
@@ -17464,7 +17510,7 @@ function endingSummaryHtml410(){
     : (rec.romanceKind==="almost" ? "有一段，差一步" : "一個人埋單，不代表一個人收尾");
   /* v468 UI67：去留句唔再欄名接選項值；E7 提早收場年份跟收場年+1；E6 轉行講明轉行謀生 */
   const exoYear468 = (rec.career==="E7" && rec.earlyEnd && rec.earlyEnd.year) ? ((rec.earlyEnd.year|0)+1) : 1993;
-  const exoLine = rec.exodus==="leave" ? "啟德上機，遠走他鄉" : (rec.exodus==="stay" ? ("扎根<span class=\"keep452\">香港</span>，" + exoYear468 + " 年" + ((rec.career==="E6" && rec.careerVariant==="job") ? "轉行謀生" : "繼續開工")) : "尚未表態");
+  const exoLine = rec.exodus==="leave" ? "你登上啟德的飛機，遠走他鄉" : (rec.exodus==="stay" ? ("你留在<span class=\"keep452\">香港</span>，" + exoYear468 + " 年" + ((rec.career==="E6" && rec.careerVariant==="job") ? "轉行謀生" : "繼續開工")) : "去留還未表態"); /* v470 UI69：去留改完整自然句，唔再欄名接結果 */
   const rumor = ENDING410_ADJ_RUMOR[rec.career] || "";
   /* v20a61 CONSEQ61-1：E7 提早埋單標題跟返收場原因，唔扮三年埋單 */
   const head410 = (rec.career==="E7")
@@ -17479,7 +17525,7 @@ function endingSummaryHtml410(){
     + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("筆 · ", "筆<br>").replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
     + favorBreak
     + "<p class=\"e375-grp\">感情上，" + endingEsc410(romLine) + "。</p>"
-    + "<p>去留方面，" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + (goneLine.indexOf("同行的人暫時全都留在香港")>=0 ? "，同行的人也都留在香港。" : "。") + "</p>"
+    + "<p>" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + (goneLine.indexOf("同行的人暫時全都留在香港")>=0 ? "，同行的人也都留在香港。" : "。") + "</p>" /* v470 UI69：刪「去留方面」欄名，句本身交代去留 */
     + (goneLine.indexOf("同行的人暫時全都留在香港")>=0 ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年：</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(g).replace("天王與巨星", "<span class=\"keep452\">天王與巨星</span>").replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
@@ -20179,7 +20225,7 @@ function dayResHead454(title, dayLineStr){
   const known454 = (parts[0]==="昨日結算" || parts[0]==="已完成");
   const main454 = known454 ? parts[0] : "昨日結算";
   const date454 = known454 ? parts.slice(1).join(" · ") : String(dayLineStr||"");
-  return `<h3 class="dayres-head454"><span class="dayres-main454">${main454}</span><span class="dayres-act454">${title}</span></h3>${date454?`<p class="dayres-date374">結算日 · ${date454}</p>`:""}`;
+  return `<h3 class="dayres-head454"><span class="dayres-main454">${main454}</span><span class="dayres-act454">${title}</span></h3>${date454?`<p class="dayres-date374">${date454}</p>`:""}`; /* v470 UI69：標題已有「結算」，日期行唔再重複標籤 */
 }
 
 function fresh(){
@@ -23440,7 +23486,7 @@ function openCastingNoticeDetail(g, L){
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
         title:"報名試鏡", auditionConfirm426:true,
-        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p class="confirm464-cost">耗時：<span class="nowrap426">1 日</span></p><p>試鏡安排在 <span class="nowrap426">${dateLabel464(0)}</span> 全日；提交後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>。請等候試鏡消息。取消後日期不變，畫面會返回通告詳情。</p>`, /* v469 UI68：取消句講明返回嘅係畫面；主掣改「確認報名」 */
+        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p class="confirm464-cost">耗時：<span class="nowrap426">1 日</span></p><p>試鏡安排在 <span class="nowrap426">${dateLabel464(0)}</span> 全日，該日原定行程會改為試鏡；提交後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡消息。</p><p>取消後日期不變，畫面會返回通告詳情。</p>`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷 */
         confirmLabel:"確認報名", cancelLabel:"取消",
         onCancel:()=>openCastingNoticeDetail(g, L),
         onDismiss:()=>openCastingNoticeDetail(g, L)
@@ -26413,7 +26459,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
     const rem = countRemainingAutoDays();
     if(rem>0){
       btns.push({
-        label:`先執行今日，再加速其後（共 ${rem+1} 日）`, /* v468 UI67：加速先行今日，掣名講明次序 */
+        label:`執行今日，再快進其後 ${rem} 日`, /* v470 UI69：其後日數直接寫明，唔使再推算包唔包今日 */
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
@@ -28026,7 +28072,7 @@ function paintFavorBadge369(){
     if(!b) return;
     let n369 = 0;
     try{ n369 = (S.mockCredits||[]).filter(c=>c && typeof creditRedeemable369==="function" && creditRedeemable369(c)).length; }catch(_n){}
-    if(n369 > 0){ b.textContent = "可兌現 " + n369 + " 筆"; if(b.hidden) b.hidden = false; } /* v469 UI68：徽章寫明筆數，可對返邊張卡 */
+    if(n369 > 0){ b.textContent = "可兌現債權 " + n369 + " 筆"; if(b.hidden) b.hidden = false; } /* v470 UI69：標明係債權，同逾期債分開 */
     else if(!b.hidden){ b.hidden = true; }
   }catch(_e){}
 }
@@ -35189,7 +35235,8 @@ function renderDebtPane(){
   const pressure=favorPressure();
   const clearedSeason = ensureSeasonDebtClearedBag();
   const cards=SEASON_COLLECT.filter(c=>c.season===season && !(c && c.id && clearedSeason[c.id]));
-  const banner=`<p class="season-banner season-banner469"><span class="season-mark">${journalText(season)}季</span> · 人情壓力：${journalText(pressure.label)}</p>`; /* v469 UI68：季節＋壓力併一條細字列，說明移去卡列之後 */
+  const pressurePhrase470 = pressure.label==="輕" ? "人情暫時寬鬆" : (pressure.label==="緊" ? "人情催得緊" : "人情催得好緊");
+  const banner=`<p class="season-banner season-banner469"><span class="season-mark">${journalText(season)}季</span> · ${pressurePhrase470}</p>`; /* v470 UI69：壓力標籤改自然講法，唔似內部狀態值 */
   const introHtml469=`<p class="pane-intro">這頁記錄誰欠阿偉、阿偉欠誰：阿偉欠人的要還（有些會到期，到期前會有幫忙通告給他清）；別人欠他的是債權，留待日後使用。</p>`
     /* v20a105 統籌裁決（S-24 × ENC79 護欄衝突）：事務所板按 S-24 刪結局配方句（劇透＋塞版），
        但「信任通去邊」嘅指向按審計修法原文搬嚟人情頁定性承載——講方向唔講數字門檻，
@@ -50363,7 +50410,7 @@ function openLoc(id, opts){
         if(/請/.test(flav105)) fee464 = "請客費用 $0"; /* v466 UI65：請客已喺描述交代，收費欄唔重複 */
         cost105 = "不耗日";
       }
-      if(String(title||"")==="買衫" || String(title||"")==="買禮物") fee464 = "瀏覽不收費"; /* v466 UI65：售價已由描述交代；玩家已在店內場景，唔再寫「入店」 */
+      if(String(title||"")==="選購衣服" || String(title||"")==="買禮物") fee464 = "瀏覽不收費"; /* v470 UI69：跟行動名同步 */
       if(String(title||"")==="醫院服務一覽") fee464 = "查閱不收費"; /* v466 UI65：查閱入口唔包裝成付費服務 */
       if(cost105==="禮物／現金"){ fee464 = "禮物或現金"; state464 = ""; } /* v465 UI64：付款方式只入收費欄，唔再同狀態字重複 */
     }catch(_e105){}
@@ -50756,7 +50803,7 @@ function openLoc(id, opts){
   }catch(_gs){}
   /* v20a265 COSTUME265：服裝店買衫掣（買賣流程行 openClothingShop265，抄 openGiftShop；入店計 1 次出行）。 */
   try{
-    if(L.id==="clothing_shop") add("買衫", "查看款式及售價","免費", ()=>openClothingShop265(L), "act-priority"); /* v464 UI63：刪卡內重複店名，成本列寫選購時顯示售價 */
+    if(L.id==="clothing_shop") add("選購衣服", "查看款式及售價","免費", ()=>openClothingShop265(L), "act-priority"); /* v470 UI69：行動名改書面語 */
   }catch(_cs265){}
   /* v20a96 LOC96：醫院專屬服務（身體檢查）；禮品店除買禮物外冇其他服務掣 */
   try{ if(typeof loc96AddSheetActs==="function") loc96AddSheetActs(add, L); }catch(_l96s){}
@@ -53301,7 +53348,7 @@ function aud91PresentOne(rec, next){
     const signPay = Math.round(pay*0.3); /* 簽約金＝合約額三成，公佈嗰刻即付 */
     if(signPay>0) notes.push(...apply({money: signPay}).filter(x=>String(x).indexOf("現金")<0 && String(x).indexOf("+$")<0)); /* v469 UI68：現金 delta 唔再同簽約金行＋支票三重報數 */
     /* 聲望／人氣跟返 v37 規則：唔係簽約嗰刻入帳，存入 shoot record，殺青日先落帳 */
-    notes.push(`<span class="good">簽約金 $${signPay.toLocaleString()} 已入帳（合約 $${pay.toLocaleString()} 的三成）。</span>餘額 $${(pay-signPay).toLocaleString()} 與${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.fame)||"幕前聲望"} +${rec.fame}、${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.popularity)||"人氣"} +${rec.pop}，殺青當日結算。`); /* v469 UI68：殺青時間只講一次；已入帳金額先綠字，待結算部分用正文色分層 */
+    notes.push(`<span class="good">簽約金 $${signPay.toLocaleString()} 已入帳（合約 $${pay.toLocaleString()} 的三成）。</span><span class="nowrap426">合約餘款 $${(pay-signPay).toLocaleString()}</span>。<br>${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.fame)||"幕前聲望"} +${rec.fame}、${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.popularity)||"人氣"} +${rec.pop}，殺青當日結算。`); /* v470 UI69：金錢一行、聲望人氣一行，餘額標籤金額不拆行 */
     if(rec.payNote) notes.push(`<span class="var-note">${rec.payNote}</span>`);
     aud91LogPush({ day:S.dayIndex|0, title:rec.title, ok:true, signPay:signPay, balance:pay-signPay });
     /* v20a101 CHK101：支票 HTML 先喺 try 內砌好，砌唔到就空字串，唔好炸斷公佈鏈 */

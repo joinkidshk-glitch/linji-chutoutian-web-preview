@@ -171,7 +171,7 @@ const L91 = { id: 'tvb_longmen', name: '星河電視台' };
   Math.random = realRandom;
   const body = __modals.map(m => m.body).join('\n');
   ok('C 到期公佈（呈現有行・continuation 有行・pending 清空）', presented === true && cont === true && (S.pendingAud || []).length === 0);
-  ok('D 公佈對話講明簽約金＋餘額', body.indexOf('簽約金') >= 0 && body.indexOf('餘額') >= 0);
+  ok('D 公佈對話講明簽約金＋餘額', body.indexOf('簽約金') >= 0 && body.indexOf('合約餘款') >= 0);
   ok('D 簽約金 270 已入帳', S.money === 5270);
   const shoot = (S.shoots || [])[0];
   ok('D shoot 已排（signedPaid=270・hiredAtDay=公佈日）', !!shoot && shoot.signedPaid === 270 && shoot.hiredAtDay === rec.revealDay);
