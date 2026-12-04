@@ -5719,6 +5719,19 @@ body.day-res-open .day-row{
 .nb481-nowrap{ white-space:nowrap; } /* v481 UI79：關鍵詞組整組不拆行 */
 #nb-actions #btn-confirm-plan.is-locked{ display:none !important; } /* v481 UI79：鎖定態收起頁尾印章，狀態由模式句＋已安排籤交代，唔再三重複 */
 #nb-actions:has(#btn-confirm-plan.is-locked){ padding-top:0 !important; padding-bottom:0 !important; border-top:0 !important; background:transparent !important; min-height:0 !important; } /* v481 UI79：印章收起後底欄唔留空帶 */
+.cn-summary .cn-sec424{ margin-top:10px !important; padding-top:8px !important; } /* v482 UI80：詳情分節留返呼吸位，唔再貼住上一節卡底 */
+.cn-summary .cn-sec424:first-of-type{ margin-top:0 !important; padding-top:0 !important; } /* v482 UI80：首節唔加頂距 */
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-pills{ margin-left:0 !important; justify-content:flex-start !important; } /* v482 UI80：類型行同片名左對齊，唔再右縮留空 */
+.cn-scroll-hint468{ padding-top:12px !important; } /* v482 UI80：續讀提示同紙面底邊拉開，唔再擁擠 */
+#mask.casting-sheet-on #modal-btns{ margin-top:6px !important; } /* v482 UI80：詳情行動區同提示拉開一線 */
+.ending375-sheet h3{ position:sticky !important; top:0 !important; z-index:2 !important; background:#f7efdb !important; padding:6px 0 5px !important; border-bottom:1px solid #C9BDAB !important; } /* v482 UI80：結局頁捲動時整頁標題常駐，唔再似人情彈窗 */
+.dayres-still374.bust374{ width:min(58%,230px) !important; margin-left:auto !important; margin-right:auto !important; }
+.map-me363.me363-below482 .me363-tag{ top:auto !important; bottom:-18px !important; } /* v482 UI80：病假半身圖框收窄置中，唔再橫框留大片空白 */
+.dayres-still374.bust374 img{ width:100% !important; } /* v482 UI80：半身圖填滿收窄後相框 */
+#mask.day-res #modal-inner{ padding-bottom:22px !important; scroll-padding-bottom:22px !important; } /* v482 UI80：日結底說明同畫面下緣留返空隙，唔再貼邊 */
+#mask.day-res .modal-note202{ color:#43301c !important; } /* v482 UI80：日結快進說明加深墨色，唔再淡到難讀 */
+.nb-plan-mode{ padding:4px 2px !important; } /* v482 UI80：唯讀狀態句同紙面橫線拉開，字腳唔再俾線掠過 */
+.journal-scroll{ padding-bottom:18px !important; } /* v482 UI80：手帳捲動頁尾留空，續讀提示唔壓正文 */
 .t70-cell span{ color:#6b5636; }
 .guide68-note{ color:#6b5636; }
 #v-home .home-summary .good, #v-home .nb-live-stress .good{ color:#19684d !important; }
@@ -17856,7 +17869,7 @@ const ENDING410_ADJ_RUMOR = {
   ID: "聽講你嗰陣肯沉住氣磨多兩年戲，而家可能唔止後生嗰輩識你。",
   CR: "聽講你嗰陣肯接嗰啲賣埠大製作，而家可能連阿媽嗰輩都識你個名。",
   E2: "聽講你嗰陣轉去幕後，啲獎可能有一半係你叫出嚟嘅。",
-  E3: "聽講你嗰陣肯企出嚟爭男配角，今屆嗰個名可能就係你。",
+  E3: "聽講你嗰陣肯企出嚟爭男配角，今屆嗰個提名可能就係你。",
   E4: "你嗰陣留返一兩份人情冇用盡，出事嗰陣先有人拉你一把。", /* v475 UI73：回顧語意，唔再似勸告 */
   E5: "聽講你嗰陣如果冇咁講義氣，而家可能已經上台領獎。",
   E6: "聽講你嗰陣冇收山，而家頒獎禮嗰晚可能有你份企上台。",
@@ -17923,7 +17936,7 @@ function endingSummaryHtml410(){
     : "三年埋單・手帳總結";
   const careerName439 = ENDING410_CAREER_NAMES[rec.career] || rec.career; const titleHasCareer439 = (rec.title||"").indexOf(careerName439) >= 0;
   return "<div class=\"ending375-sheet\"><h3>" + head410 + "</h3>"
-    + "<div class=\"ending410-title-card ending375-tag\"><p class=\"sub\">你的稱號</p><p class=\"ending410-title\">" + endingEsc410(rec.title || "") + "</p>"
+    + "<div class=\"ending410-title-card ending375-tag\"><p class=\"sub\">" + (rec.career==="E6" ? "生涯結局" : "你的稱號") + "</p><p class=\"ending410-title\">" + endingEsc410(rec.title || "") + "</p>"
     + (titleHasCareer439 ? "" : "<p>事業結局：<b class=\"ending375-stamp\">" + endingEsc410(careerName439) + "</b>")
     + ((()=>{ const v370 = rec.careerVariant || ""; const m370 = (rec.career==="E3" || titleHasCareer439) ? "" : (v370==="rescued" ? "沉唔死" : (v370==="sunk" ? "真沉" : (v370==="job" ? "轉行" : (v370==="leave" ? "遠走" : (/^(review\d+|bankrupt)$/.test(v370) ? "" : v370))))); return m370 ? "（" + endingEsc410(m370) + "）" : ""; })()) + "</p></div>"
     + "<p><span class=\"keep452\">幕前聲望 <b>" + (rec.fame|0) + "</b></span><span class=\"keep452\"> · 業內信用 <b>" + (rec.credit|0) + "</b></span></p>" /* v462 UI61：合計另起一行，分隔點唔懸行尾、數字唔溢出 */
@@ -25858,7 +25871,7 @@ function planScrollHint418(){
       try{ const fd441=document.body.querySelector(".nb-fade440"); if(fd441){ const r441=nb.getBoundingClientRect(); fd441.style.left=r441.left+"px"; fd441.style.right="auto"; fd441.style.width=r441.width+"px"; fd441.style.bottom=Math.max(0, window.innerHeight-r441.bottom)+"px"; } }catch(_e441){} /* v441 UI42：淡出層貼手帳底緣，唔再貼 viewport 底遮印章 */
       if(!nb.dataset.fade440){ nb.dataset.fade440="1"; window.addEventListener("scroll", function(){ planScrollHint418(); document.body.dataset.scrolling442="1"; clearTimeout(window.__fade442t); window.__fade442t=setTimeout(function(){ document.body.dataset.scrolling442="0"; }, 800); }, {passive:true}); } /* v442 UI43：淡出只喺捲動中顯示，靜止 800ms 後淡走，靜圖唔再橫切剪報 */
     }
-    try{ [["debt-list","debt-hint471"],["people-list","people-hint471"]].forEach(pair471=>{ const list471=document.getElementById(pair471[0]); const hint471=document.getElementById(pair471[1]); if(!list471 || !hint471) return; const upd471=()=>{ const scrollable471 = list471.offsetParent!==null && list471.scrollHeight > list471.clientHeight + 12; hint471.hidden = !scrollable471; hint471.style.visibility = (list471.scrollHeight - list471.scrollTop - list471.clientHeight > 12) ? "visible" : "hidden"; }; if(!list471.dataset.hint471){ list471.dataset.hint471="1"; list471.addEventListener("scroll", upd471, {passive:true}); } upd471(); }); }catch(_jh471b){} /* v471 UI70：人情提示唔受行程頁早退影響，入頁即計 */
+    try{ [["debt-list","debt-hint471"],["people-list","people-hint471"]].forEach(pair471=>{ const list471=document.getElementById(pair471[0]); const hint471=document.getElementById(pair471[1]); if(!list471 || !hint471) return; const upd471=()=>{ const scrollable471 = list471.offsetParent!==null && list471.scrollHeight > list471.clientHeight + 12; hint471.hidden = !scrollable471; hint471.style.visibility = (list471.scrollHeight - list471.scrollTop - list471.clientHeight > 12) ? "visible" : "hidden"; }; if(!list471.dataset.hint471){ list471.dataset.hint471="1"; list471.addEventListener("scroll", upd471, {passive:true}); } upd471(); try{ if(typeof fold408Align==="function"){ fold408Align(list471); setTimeout(()=>{ try{ fold408Align(list471); }catch(_f482){} }, 350); } }catch(_fa482){} /* v482 UI80：入人情頁即對齊折位，底邊落完整一行之後 */ }); }catch(_jh471b){} /* v471 UI70：人情提示唔受行程頁早退影響，入頁即計 */
     if(!nb || !hint) return;
     if(!nb.dataset.hint418){
       nb.dataset.hint418="1";
@@ -26006,8 +26019,8 @@ function renderNotebook(){
      v424 UI26：標題升做編輯摘要——「正在編輯 週X｜目前安排：全名」，同成本行「最近變更」分開 */
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
-    ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` /* v437 UI38：鎖定狀態去重——日格短標籤「檔期已定 · 不可改」已交代，標題唔再重複「只可查閱」 */
-    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}`)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
+    ? `週${weekdayName(planSelDay)}｜目前安排` /* v482 UI80：鎖定態詳情卡已顯示活動全名，標題列唔再重複 */ /* v437 UI38：鎖定狀態去重——日格短標籤「檔期已定 · 不可改」已交代，標題唔再重複「只可查閱」 */
+    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}｜目前安排` /* v482 UI80：唯讀態詳情卡已顯示活動全名，標題列唔再重複 */)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
   try{ const _past477 = (nbMon105 + planSelDay < S.dayIndex); const _ct477=document.getElementById("cat-tabs"); if(_ct477) _ct477.style.setProperty("display", _past477 ? "none" : "", "important"); if(list) list.style.setProperty("display", _past477 ? "none" : "", "important"); }catch(_p477){} /* v477 UI75：已過日子只供查閱，收起分類掣同活動清單 */
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -26890,7 +26903,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label: `快進會逐日執行行程，期間跳過地圖操作；遇上殺青或試鏡會停下。`, role:"note"}); /* v464 UI63：推進範圍寫入掣面同緊貼說明，唔再只靠淡字 */
+      btns.push({label: `快進期間跳過地圖操作；遇上殺青或試鏡會停下。`, role:"note"}); /* v464 UI63：推進範圍寫入掣面同緊貼說明，唔再只靠淡字 */
     }
   }catch(_e){}
   return btns;
@@ -28095,7 +28108,7 @@ function mapMe363(box, pinPos){
     const p = pinPos[id];
     if(!p) return; /* v20a407：地圖得一層，pinPos 必有 atLoc／home；冇就唔落標記。 */
     const me = document.createElement("div");
-    me.className = "map-me363" + (p.x<20 ? " me363-left471" : (p.x>80 ? " me363-right471" : "")); me.setAttribute("aria-hidden","true"); /* v471 UI70：靠邊地點位置籤貼邊，唔俾裝訂線壓字 */
+    me.className = "map-me363" + (p.x<20 ? " me363-left471" : (p.x>80 ? " me363-right471" : "")) + (p.y<10 ? " me363-below482" : ""); /* v482 UI80：靠頂地點位置籤改放圖釘下方，唔俾地圖頂邊裁切 */ me.setAttribute("aria-hidden","true"); /* v471 UI70：靠邊地點位置籤貼邊，唔俾裝訂線壓字 */
     me.style.left = p.x + "%"; me.style.top = p.y + "%";
     /* v391 item 2：喺屋企嗰陣唔出「我喺呢度」tag——「阿偉屋企」標籤本身已經講明，
        兩個標示並存易混淆；其他地點保留 tag。 */
@@ -28500,7 +28513,7 @@ function paintFavorBadge369(){
     if(!b) return;
     let n369 = 0;
     try{ n369 = (S.mockCredits||[]).filter(c=>c && typeof creditRedeemable369==="function" && creditRedeemable369(c)).length; }catch(_n){}
-    if(n369 > 0){ b.textContent = "可兌現債權 " + n369 + " 筆"; if(b.hidden) b.hidden = false; } /* v470 UI69：標明係債權，同逾期債分開 */
+    if(n369 > 0){ b.textContent = "可用人情 " + n369 + " 筆"; if(b.hidden) b.hidden = false; } /* v470 UI69：標明係債權，同逾期債分開 */
     else if(!b.hidden){ b.hidden = true; }
   }catch(_e){}
 }
@@ -28606,7 +28619,7 @@ function paintBar(){
         if(S && S.homeEditable && Array.isArray(S.weekPlan) && S.weekPlan.length===7){
           const ti481 = weekdayIdx(S.dayIndex);
           const rest481 = [];
-          for(let i481=ti481+1;i481<7;i481++){ const id481=S.weekPlan[i481]; if(id481) rest481.push("週"+weekdayName(i481)+planLabel(id481)); }
+          for(let i481=ti481+1;i481<7;i481++){ const id481=S.weekPlan[i481]; if(id481) rest481.push(`<span class="nb481-nowrap">週${weekdayName(i481)}${planLabel(id481)}</span>`) /* v482 UI80：每日安排整組不拆行，唔再「街頭表／演」斷詞 */; }
           if(rest481.length) weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c">確認後照此執行：${rest481.join("・")}</span>`; /* v481 UI79：講明確認後果＋深墨色，唔再似可操作項目 */
         }
       }catch(_w481){}
@@ -29495,7 +29508,7 @@ function modal(html, buttons, opts){
   }catch(_e){}
   // Prevent focus/layout from scrolling map-wrap under the phone frame
   restoreMapScroll();
-  try{ const _al403=()=>{ try{ awd403FoldAndHint(); }catch(_e){} try{ fold408Align(document.getElementById("modal-inner")); }catch(_e){} try{ const nb408=document.querySelector("#modal-inner .notice_sheet_body"); if(nb408) fold408Align(nb408); }catch(_e){} try{ align403ScrollEdges(document.getElementById("modal-inner")); }catch(_e){} try{ const nb=document.querySelector("#modal-inner .notice_sheet_body"); if(nb) align403ScrollEdges(nb); }catch(_e){} try{ const pl411=document.getElementById("progress-list"); if(pl411){ fold408Align(pl411); align403ScrollEdges(pl411); } }catch(_e411){} }; requestAnimationFrame(_al403); setTimeout(_al403, 250); setTimeout(_al403, 700); setTimeout(_al403, 1200); setTimeout(_al403, 2000); try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(_al403); }catch(_ef){} }catch(_e403){}
+  try{ const _al403=()=>{ try{ awd403FoldAndHint(); }catch(_e){} try{ fold408Align(document.getElementById("modal-inner")); }catch(_e){} try{ const nb408=document.querySelector("#modal-inner .notice_sheet_body"); if(nb408) fold408Align(nb408); }catch(_e){} try{ align403ScrollEdges(document.getElementById("modal-inner")); }catch(_e){} try{ const nb=document.querySelector("#modal-inner .notice_sheet_body"); if(nb) align403ScrollEdges(nb); }catch(_e){} try{ const pl411=document.getElementById("progress-list"); if(pl411){ fold408Align(pl411); align403ScrollEdges(pl411); } ["debt-list","people-list","ledger-list","stats389-list","inv-list"].forEach(id482=>{ const el482=document.getElementById(id482); if(el482){ fold408Align(el482); align403ScrollEdges(el482); } }); /* v482 UI80：手帳捲動頁底邊落完整一行之後，續讀提示唔再截半行字 */ }catch(_e411){} }; requestAnimationFrame(_al403); setTimeout(_al403, 250); setTimeout(_al403, 700); setTimeout(_al403, 1200); setTimeout(_al403, 2000); try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(_al403); }catch(_ef){} }catch(_e403){}
 }
 function closeModal(){
   /* v20a122 AUD91FIX H1 保底：任何關 modal 嘅路都清晨報旗，免卡死吞鏈。 */
@@ -35771,7 +35784,7 @@ function renderDebtPane(){
   let overdueNote404 = "";
   try{
     if(urgent419.length){
-      overdueNote404 = `<p class="debt-overdue404" role="note">有 ${urgent419.length} 筆人情已逾期：逾期後仍可償還；若一直未還，這筆人情會作廢，債主對你的好感也會受損。詳情見下方債卡，請盡快處理。</p>`; /* v469 UI68：講明逾期仍可還，唔同「去還」掣矛盾 */
+      overdueNote404 = `<p class="debt-overdue404" role="note">你有 ${urgent419.length} 筆欠下的人情已逾期：逾期後仍可償還；若一直未還，這筆人情會作廢，債主對你的好感也會受損。詳情見下方債卡，請盡快處理。</p>`; /* v469 UI68：講明逾期仍可還，唔同「去還」掣矛盾 */
     }
   }catch(_e404){}
   box.innerHTML=overdueNote404+banner+urgentHtml419+famCardsHtml+choice47Html+cardHtml+creditHtml+debtHtml+totalHtml474+introHtml469+emptyHtml; /* v469 UI68：逾期提示→季節壓力列→連續債卡→說明，季節列唔再插喺債卡之間；v474 總帳喺說明之前 */
@@ -51576,7 +51589,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3"><span class="keep471">今次入場已計入額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">額度用完仍可使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
+    +'<span class="lp118-l3"><span class="keep471">今次入場已計入額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">用完仍可在此地使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -54301,8 +54314,8 @@ function doAudition(gig, L){
     <p>你按要求演了一輪，評判點頭記下你的名字，最後說了一句「返去等消息啦」——這一行不興即場拍板，劇組要開完會才定人選。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
-    <p class="gold"><b>${aud91WaitPhrase(rec.wait)}。</b>何生一收到消息就會打來通知你；真正獲聘時，才簽約收簽約金，之後才排拍攝日開工。</p>
-    <p class="var-note">成功率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響）。等候期間可照常生活，亦可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職，毋須空等；手帳「事業」頁可查看正在等候的通告。</p>
+    <p class="gold"><b>${aud91WaitPhrase(rec.wait)}。</b>何生一收到消息就會打來通知你；真正獲聘時，才簽約收簽約金，之後才排拍攝日<span class="nb481-nowrap">開工</span>。</p>
+    <p class="var-note">獲聘機率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響）。</p><p class="var-note">等候期間可照常生活，亦可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職，毋須空等；手帳「事業」頁可查看正在等候的通告。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}
@@ -54543,7 +54556,7 @@ function ledgerStatsParts(){
 }
 function ledgerStatsHtml(){
   const p = ledgerStatsParts();
-  return `<div class="ledger-head"><h3>記數簿</h3><p class="ledger-sub472">能力與狀態</p></div>
+  return `<div class="ledger-head"><h3>記數簿</h3><p class="ledger-sub472">七圍與壓力一覽</p></div>
     <div class="stats-grid">${p.grid}</div>
     <!-- v453 UI52：存款只喺頁首便箋顯示一次，記數簿唔再重複；橫條加 0 至量尺上限刻度 -->
     <p class="ledger-enroll">能力滿格為 100；壓力以現值／上限表示。</p><div class="enroll477"><p class="enroll477-h">課程報名</p><p class="ledger-enroll">${p.enrollLine.indexOf("目前未報讀")===0 ? p.enrollLine : "已報名：" + p.enrollLine}</p></div>`;
@@ -55385,7 +55398,7 @@ function presentAudFailSettlement(opts){
     const ctx=[];
     if(gigTitle){
       let line=gigTitle;
-      if(chancePct!=null && !Number.isNaN(chancePct)) line+=` · 成功率約 ${chancePct}%`;
+      if(chancePct!=null && !Number.isNaN(chancePct)) line+=` · 獲聘機率約 ${chancePct}%`;
       ctx.push(`<p class="tut-line tut-ctx">${line}</p>`);
     }
     // Keep event note under tut body for continuity, still cream card (no line overlay)
