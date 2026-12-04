@@ -455,7 +455,7 @@ html.reduce-motion *::after, body.reduce-motion *::after{
    modal y=149→-67、h3 y=-53（v134 review 壞例逐 px 吻合，qa146/probe146_scroll.py 喺 pristine 重現到；v142 喺 S-30 A1
    亦證實同一機制，嗰邊用防禦性歸零 scrollTop；呢度結構性改 fixed，同 v142 互補唔衝突）。fixed 令 mask 高永遠＝visual
    viewport，唔跟 #app scrollTop，modal 底永遠貼 viewport 底減 10px padding，標題一定見到。橫向繼續跟 #app 框（390px 置中），唔做 full-viewport 闊，免 desktop 走樣；≥480px 上下貼齊 #app 框（body padding 14px），≥900px 跟 468px 框＋desktop-rail 偏移（rail 喺 #app 之前，#app 中心＝viewport 中心＋(rail 闊＋22px gap)/2）。align-items:flex-end 唔郁，全部 modal 繼續行 bottom-sheet。 */
-.mask{position:fixed;top:0;bottom:0;left:50%;width:min(390px,100%);transform:translateX(-50%);background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:10px}
+.mask{position:fixed;top:0;bottom:0;left:50%;width:min(390px,100%);transform:translateX(-50%);background:rgba(27,20,15,.68);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:10px}
 @media(min-width:480px){.mask{top:14px;bottom:14px}}
 @media(min-width:900px){.mask{width:min(468px,100%);top:18px;bottom:18px;left:calc(50% + (min(220px,22vw) + 22px)/2)}}
 .mask.on{display:flex}
@@ -5732,6 +5732,31 @@ body.day-res-open .day-row{
 #mask.day-res .modal-note202{ color:#43301c !important; } /* v482 UI80：日結快進說明加深墨色，唔再淡到難讀 */
 .nb-plan-mode{ padding:4px 2px !important; } /* v482 UI80：唯讀狀態句同紙面橫線拉開，字腳唔再俾線掠過 */
 .journal-scroll{ padding-bottom:18px !important; } /* v482 UI80：手帳捲動頁尾留空，續讀提示唔壓正文 */
+/* ===== v483 UI81：跌屏屏簇修復（GPT 具體方案對照） ===== */
+/* 地點面板：劇情籤獨立一行，兩張劇情卡層級一致，唔再分隔點懸空 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-story .act-txt118 .n::before{ content:"劇情"; display:block; margin-bottom:2px; font-size:12px; font-weight:700; color:#8a5a1e; }
+/* 地點面板：成本列兩項間隔拉開至 12px、字級微降，耗時同收費一眼分開 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ gap:12px !important; font-size:12.5px !important; }
+/* 地點面板：捲動區底邊留白收口，固定列虛線分界清楚，唔再半截卡頂邊貼住固定列 */
+#loc-sheet.sheet .acts, #app #loc-sheet.sheet .acts{ padding-bottom:16px !important; scroll-padding-bottom:16px; }
+/* 通告詳情：違約金同金額區以分隔線分開，估算範圍已併入片酬欄 */
+.cn-summary .cn-contract401 .cn-breach468{ border-top:1px solid rgba(150,118,62,.4) !important; padding-top:6px !important; margin-top:4px !important; }
+/* 手帳：備忘紙旋轉同陰影預留空間，數值底行唔再貼住分頁 */
+#v-home .memo141-row{ margin-bottom:12px !important; }
+#v-home .memo141{ padding-bottom:12px !important; }
+/* 結局：內容同操作掣之間唔再撐大段空白（focus 框保留） */
+#mask #modal-inner:has(.ending375-sheet) .ending375-sheet{ min-height:0 !important; } /* v483：壓過 v473 min-height，內容同掣唔再隔大段空白 */
+#mask .modal #modal-inner:has(.ending375-sheet, .ending410-scene){ padding-bottom:4px; scroll-padding-bottom:4px; }
+#mask:has(.ending375-sheet) #modal-btns{ margin-top:4px !important; }
+/* 設定：列內距加闊、未推出行對比加深 */
+.settings-row{ padding:10px 14px !important; gap:14px !important; }
+.settings-row.settings-soon454 .lab, .settings-row.settings-soon453 .lab{ color:#2B231A !important; font-weight:600 !important; }
+.settings-row.settings-soon454 .hint, .settings-row.settings-soon453 .hint{ color:#5E503D !important; }
+/* 地圖：行程文案同確認掣拉開距離 */
+#v-map #map-confirm-plan433{ margin-top:14px !important; }
+/* 確認卡：底部留白加深，卡底唔再貼住螢幕下緣 */
+.mask{ padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
+/* ===== v483 UI81 完 ===== */
 .t70-cell span{ color:#6b5636; }
 .guide68-note{ color:#6b5636; }
 #v-home .home-summary .good, #v-home .nb-live-stress .good{ color:#19684d !important; }
@@ -8333,7 +8358,7 @@ body.day-res-open .day-row{
 .notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-issuer-line428{ order:2; flex:0 1 auto; }
 .notice_sheet_frame.cn-paper30v2 .notice_header_orange .cn-pills{ order:3; margin-left:auto; }
 /* (7) 合約區：估算範圍獨立全寬行，三欄主金額同基線；條款字重降一級。 */
-.cn-summary .cn-contract401 .cn-money-range429{ grid-column:1 / -1; font-size:var(--tx-label); font-weight:600; color:var(--ink-secondary-paper); line-height:1.35; font-variant-numeric:tabular-nums; }
+.cn-summary .cn-contract401 .cn-money-range429{ display:block; margin-top:2px; font-size:var(--tx-label); font-weight:600; color:var(--ink-secondary-paper); line-height:1.35; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .cn-summary .cn-contract401 .cn-money-basis426{ font-weight:500; }
 /* (8) 檔期掃讀：標籤降次要色、數值加粗，行距略放。 */
 .cn-summary .cn-sched425{ gap:5px 12px; }
@@ -10034,7 +10059,7 @@ const LOCS = [
   { id:"film_lion", name:"獅子山製片", area:"沙田", type:"film", region:"nt", x:56, y:19, emoji:"🦁",
     desc:"沙田外景組與動作片重鎮。" },
   { id:"rec_hk", name:"香江唱片", area:"旺角", type:"music", region:"kln", x:40, y:40, emoji:"🎵",
-    desc:"旺角民生唱片行樓上，新人試音多。" },
+    desc:"位於旺角民生唱片行樓上，不少新人在此試音。" },
   { id:"tvb_longmen", name:"星河電視台", area:"九龍塘", type:"tv", region:"kln", x:23, y:34, emoji:"📺", lab:"lab-up lab-left",
     desc:"九龍塘廠房，處境劇與綜藝多。" },
   { id:"tvb_kowloon", name:"九龍電視台", area:"紅磡", type:"tv", region:"kln", x:42, y:30, emoji:"📺", lab:"lab-down lab-left",
@@ -15239,6 +15264,7 @@ const StoryPlay = (()=>{
       const prev = [];
       if(Number(st.craft)>0) prev.push("業內信用將會提升");
       if(Number(st.wealth)>0) prev.push("金錢將會增加");
+      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`${nm483}對你的好感將會提升`:"對方對你的好感將會提升"); } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
       if(prev.length) bits.push(esc(prev.join("、")) + "。");
     }catch(_e){}
     if(n && n.id==="N17") bits.push("去留決定一旦落定，不可更改。");
@@ -17859,7 +17885,7 @@ function endingInserts410(rec, favor){
 }
 const ENDING410_ADJ_RUMOR = {
   E1: "聽講你嗰陣唔使咁搏命，而家可能安安穩穩喺幕後叫人埋位。",
-  SS: "聽講你嗰陣攞到嗰個獎，天王嗰張櫈可能已經寫咗你個名。",
+  SS: "聽講你嗰陣入圍嗰個獎，天王嗰張櫈可能已經寫咗你個名。",
   FK: "聽講你嗰陣肯轉去電視嗰邊，而家可能唔止影壇識你。",
   TK: "聽講你嗰陣接咗嗰套大製作電影，而家可能連戲院都排你啲戲。",
   SK: "聽講你嗰陣肯演多兩套戲，而家可能唔止歌迷識你。",
@@ -17868,11 +17894,11 @@ const ENDING410_ADJ_RUMOR = {
   AK: "聽講你嗰陣唔使捱咁多下真打，而家可能企得冇咁前，啲骨都冇咁痛。",
   ID: "聽講你嗰陣肯沉住氣磨多兩年戲，而家可能唔止後生嗰輩識你。",
   CR: "聽講你嗰陣肯接嗰啲賣埠大製作，而家可能連阿媽嗰輩都識你個名。",
-  E2: "聽講你嗰陣轉去幕後，啲獎可能有一半係你叫出嚟嘅。",
-  E3: "聽講你嗰陣肯企出嚟爭男配角，今屆嗰個提名可能就係你。",
+  E2: "聽講你嗰陣轉咗做幕後，今屆啲提名，話唔定有一半都係你幫手爭返嚟嘅。",
+  E3: "聽講你嗰陣肯企出嚟爭個角色，今屆話唔定你會入圍最佳男配角。",
   E4: "你嗰陣留返一兩份人情冇用盡，出事嗰陣先有人拉你一把。", /* v475 UI73：回顧語意，唔再似勸告 */
-  E5: "聽講你嗰陣如果冇咁講義氣，而家可能已經上台領獎。",
-  E6: "聽講你嗰陣冇收山，而家頒獎禮嗰晚可能有你份企上台。",
+  E5: "聽講你嗰陣如果冇咁講義氣，而家今屆提名可能已經有你份。",
+  E6: "聽講你嗰陣冇收山，而家今屆頒獎禮可能有你份入圍企上台。",
   E0: "聽講你嗰陣肯企出嚟爭一次，成件事可能係另一種講法。",
   E7: "聽講你嗰陣捱得住、搏得起，而家可能仲喺片場等緊你嗰場戲。"
 };
@@ -18614,13 +18640,13 @@ function hosp96TreatGate(id){
     const doResolve = ()=>{ try{ conseq61ResolveSickDay(id); }catch(_e){} };
     if(!afford){
       modal(`<h3>病假安排</h3>
-        <p>你發高燒。醫生指示休息 ${rem420} 日（包括今日）；病假期間的行程取消，<span class="keep471">復工後照常</span>。</p>
+        <p>你發高燒。醫生指示休息 ${rem420} 日（包括今日）；病假期間暫停一般到訪，行程取消，<span class="keep471">仍可在此選擇求醫</span>，復工後照常。</p>
         <p class="sub">仁康醫院急症室吊針服藥收費 $${fee}，明日即可復工；你現有 $${(Number(S.money)||0).toLocaleString()}，不足支付。只能留在家中休養，休息足 ${rem420} 日。</p>`,
         [{ label:"留在家中休養", role:"p", on:doResolve }], { onDismiss:doResolve, scenePaper401:true }); /* v20a401 UI401-1：醫院唔夠錢版診症紙＋場景 dim */
       return true;
     }
     modal(`<h3>病假安排</h3>
-      <p>你發高燒，病假由今日起計；病假期間的行程取消，<span class="keep471">復工後照常</span>。</p>`,
+      <p>你發高燒，病假由今日起計；病假期間暫停一般到訪，行程取消，<span class="keep471">仍可在此選擇求醫</span>，復工後照常。</p>`,
       [
         { label:`去醫院檢查`, html:`<span class="sick-btn441">去醫院檢查<small>病假 1 日 · 收費 $${fee}</small><small>${typeof dateLabel464==="function"?dateLabel464(1):"明日"}復工</small></span>`, role:"g", cls:"sick-choice464", on:()=>{
           /* v20a236 RECONFIRM236：治療先確認後扣 $600＋改寫病程（首個選擇 modal 本身係抉擇屏，呢度係確認一步）。 */
@@ -18671,15 +18697,15 @@ function loc96AddSheetActs(add, L){
     const today = Number(S.dayIndex)||0;
     if(h && today < h.checkupUntil){
       const left = h.checkupUntil - today;
-      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
-        toast(`體檢效果尚餘 ${left} 日：這段期間評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算。`);
+      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，按比目前壓力值低 ${LOC96_CFG.checkupShield} 點計算</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
+        toast(`體檢效果尚餘 ${left} 日：這段期間評估病倒風險時，按比目前壓力值低 ${LOC96_CFG.checkupShield} 點計算。`);
       }, "act-priority act-wide456 act-paid457 act-hosp460", "<div class=\"act-go460\">查看效果 ›</div>"); /* v460 UI59：整卡動作列，成本章只做標示 */
     } else {
-      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
+      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">評估病倒風險時，按比目前壓力值低 ${LOC96_CFG.checkupShield} 點計算</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         /* v20a105 UI105 S-25：付費服務撳落去先確認，唔再一撳即扣（同其他付費／耗日動作睇齊） */
         modal(`<h3>身體檢查</h3>
-          <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算。</p>
+          <p>驗血、照肺、量血壓，一套做齊要 <b class="gold">$${LOC96_CFG.checkupFee}</b>。效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，按比目前壓力值低 ${LOC96_CFG.checkupShield} 點計算。</p>
           <p class="sub">現有存款 $${(Number(S.money)||0).toLocaleString()}。確認後才會扣錢，不耗日。</p>`,
           [ { label:`確認付款 $${LOC96_CFG.checkupFee}`, role:"p", on:()=>{ buyCheckup105(); } },
             { label:"不用了", role:"g", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } } ],
@@ -18706,7 +18732,7 @@ function loc96AddSheetActs(add, L){
       modal(`<h3>仁康醫院</h3>
         <p><b>治療</b>：壓力爆煲病倒那朝，遊戲會問你去不去醫院——付 $${LOC96_CFG.treatFee} 吊針吃藥，明日便好轉，省回整個病程的日子。沒有病的時候不能買，不用專程來。</p>
         <p><b>探病</b>：你病倒時，與你最熟的那位會來探你（沒有熟人便由珍姐送糖水）——不用在這裡等，病倒時自然會發生。</p>
-        <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，以低 ${LOC96_CFG.checkupShield} 點的壓力值計算。點擊「身體檢查」時會先確認，才扣錢。</p>`,
+        <p><b>身體檢查</b>：$${LOC96_CFG.checkupFee} 一次，效果維持 ${LOC96_CFG.checkupDays} 日；這段期間評估病倒風險時，按比目前壓力值低 ${LOC96_CFG.checkupShield} 點計算。點擊「身體檢查」時會先確認，才扣錢。</p>`,
         [{ label:"明白", role:"p", on:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } }],
         { onDismiss:()=>{ try{ openLoc("hospital", {travelFree:true}); }catch(_e){} } });
     }, "act-wide456 act-lookup457 act-hosp460", "<div class=\"act-go460\">查閱服務 ›</div>"); /* v460 UI59：整卡動作列，「不耗日」只做標示；v457 UI56：查閱列同付費操作分層 */
@@ -20974,7 +21000,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將永久失去，無法復原。</p>`,[
+          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將被永久刪除，無法復原。</p>`,[
             {label:"取消", role:"g", on:()=>openSaveSlotsModal("manage")},
             {label:"覆蓋存檔", role:"d", on:doSave}
           ]);
@@ -21025,7 +21051,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將永久失去，無法復原。</p>`,[
+          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將被永久刪除，無法復原。</p>`,[
             {label:"取消", role:"g", on:()=>openSaveSlotsModal("save")},
             {label:"覆蓋存檔", role:"d", on:doSave}
           ]);
@@ -21054,7 +21080,7 @@ function openSaveSlotsModal(mode){
           startNewFresh();
         };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot} 開新局？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>原有進度將永久失去，無法復原。</p>`,[
+          modal(`<h3>覆蓋存檔位 ${slot} 開新局？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>原有進度將被永久刪除，無法復原。</p>`,[
             {label:"取消", role:"g", on:()=>openSaveSlotsModal("new")},
             {label:"覆蓋開新局", role:"d", on:go}
           ]);
@@ -21142,12 +21168,12 @@ function openSettingsModal(){
           <button type="button" class="set-speed-btn${speed==="instant"?" on":""}" data-v="instant">即時顯示</button>
         </div>
         <input type="hidden" id="set-speed" value="${speed}"></div>
-      <div class="settings-row"><div><div class="lab">減少動態</div><div class="hint">只略過過場動畫，其他動態不受影響</div><!-- v462 UI61：唔再同狀態「已關閉」撞字 --></div>
+      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">其他動態效果維持不變</div><!-- v462 UI61：唔再同狀態「已關閉」撞字 --></div>
         <label class="set-toggle453"><input type="checkbox" id="set-motion" ${p.reduceMotion?"checked":""}/> <span class="set-state453">${p.reduceMotion?"已開啟":"已關閉"}</span></label></div>
       <div class="settings-row"><div><div class="lab">家庭友善內容</div><div class="hint">隱藏／替換抽煙、醉酒等描寫</div></div>
         <label class="set-toggle453"><input type="checkbox" id="set-family" ${familyOn?"checked":""}/> <span class="set-state453">${familyOn?"已開啟":"已關閉"}</span></label></div>
       <div class="settings-row"><div><div class="lab">開局教學</div></div>
-        <button type="button" id="set-replay-tut" aria-label="重看開局教學">重看教學</button></div>
+        <button type="button" id="set-replay-tut" aria-label="重看開局教學">重看</button></div>
       <div class="settings-row settings-soon454"><div><div class="lab">音效／音樂</div></div>
         <span class="hint">尚未推出</span></div>
     </div>`,[
@@ -23705,10 +23731,9 @@ function castingNoticeDetailHtml(g){
       ${stateSub?`<p class="cn-board-sub">${stateSub}</p>`:""}
       <div class="cn-lab cn-sec424">片酬與合約</div>
       <div class="cn-contract401">
-      <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}</span></div>
+      <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}${payRange429}</span></div>
       <div class="cn-sum-row"><span class="k">簽約金</span><span class="v">${signFee108}</span></div>
       ${breachRow108}
-      ${payRange429}
       <div class="cn-money-basis426">簽約金佔片酬三成，獲聘後即收；<span class="nowrap426">餘額殺青後收取</span>。片酬按目前條件估算，獲聘後以合約為準。</div>
       </div>
       <div class="cn-lab cn-sec424 cn-sec425">角色與要求${starsRoleRow30v2}</div>
@@ -23984,7 +24009,7 @@ function openCastingNoticeDetail(g, L){
   try{
     const nb468=document.querySelector("#modal-inner .notice_sheet_body");
     if(nb468){
-      const hint468=document.createElement("div"); hint468.className="cn-scroll-hint468"; hint468.textContent="向上滑動查看其餘內容 ▾"; /* v481 UI79：提示講明仲有其餘內容，唔再似頁尾 */ nb468.after(hint468); /* v471 UI70：提示入固定槽位，唔再浮壓檔期正文 */
+      const hint468=document.createElement("div"); hint468.className="cn-scroll-hint468"; hint468.textContent="下方尚有內容 ▾"; /* v481 UI79：提示講明仲有其餘內容，唔再似頁尾 */ nb468.after(hint468); /* v471 UI70：提示入固定槽位，唔再浮壓檔期正文 */
       const upd468=()=>{ const scrollable468 = nb468.scrollHeight > nb468.clientHeight + 4; const more468 = scrollable468 && nb468.scrollTop + nb468.clientHeight < nb468.scrollHeight - 4; hint468.hidden = !scrollable468; hint468.style.visibility = more468 ? "visible" : "hidden"; };
       nb468.addEventListener("scroll", upd468, {passive:true}); setTimeout(upd468, 120); setTimeout(upd468, 600);
       const align472=()=>{ try{ if(nb468.scrollTop>2) return; const br472=nb468.getBoundingClientRect(); let best472=null; nb468.querySelectorAll("div,p,li,tr").forEach(el472=>{ const r472=el472.getBoundingClientRect(); if(r472.top<br472.bottom-2 && r472.bottom>br472.bottom+2 && r472.height>8 && r472.height<80){ if(!best472 || r472.height<best472.height) best472=r472; } }); if(best472){ const shrink472=br472.bottom-best472.top; if(shrink472>2 && shrink472<best472.height) nb468.style.maxHeight=(nb468.clientHeight-shrink472)+"px"; } }catch(_a472){} }; /* v472 UI71：詳情初始底邊落完整一行之後，唔再露下一行字頂 */
@@ -28561,7 +28586,7 @@ function paintBar(){
     travelBit135 = ""; /* v440 UI41：出行次數只留頂欄 #hud-travel431 一處，頁底唔再重複報數 */
   }catch(_e135){}
   const planLine = `今日：<b>${planName135}</b>${travelBit135 ? " · " + travelBit135 : ""}`;
-  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const sick478=(typeof conseq61IsSickToday==="function" && conseq61IsSickToday()); const r431=travel114Remain(); ht431.textContent = sick478 ? "病假｜今日不可到訪" : (r431>0 ? `今日還可到訪 ${r431} 處` : "今日到訪額度已用完"); ht431.classList.toggle("sick478", sick478); } }catch(_ht431){} /* v478 UI76：病假日頂欄直接顯示到訪限制，唔再報可到訪處數 */
+  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const sick478=(typeof conseq61IsSickToday==="function" && conseq61IsSickToday()); const r431=travel114Remain(); ht431.textContent = sick478 ? "病假｜暫停一般到訪" : (r431>0 ? `今日還可到訪 ${r431} 處` : "今日到訪額度已用完"); ht431.classList.toggle("sick478", sick478); } }catch(_ht431){} /* v478 UI76：病假日頂欄直接顯示到訪限制，唔再報可到訪處數 */
   let stressHint="";
   if(stVal>=90) stressHint=" · <span class='bad'>壓力爆表</span>";
   else if(stVal>=52) stressHint=" · <span class='bad'>壓力偏高</span>";
@@ -51589,7 +51614,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3"><span class="keep471">今次入場已計入額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">用完仍可在此地使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
+    +'<span class="lp118-l3"><span class="keep471">今次入場已計入額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">到訪額度用完後，仍可在此使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -54315,7 +54340,7 @@ function doAudition(gig, L){
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
     <p class="gold"><b>${aud91WaitPhrase(rec.wait)}。</b>何生一收到消息就會打來通知你；真正獲聘時，才簽約收簽約金，之後才排拍攝日<span class="nb481-nowrap">開工</span>。</p>
-    <p class="var-note">獲聘機率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響）。</p><p class="var-note">等候期間可照常生活，亦可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職，毋須空等；手帳「事業」頁可查看正在等候的通告。</p>
+    <p class="var-note">估計獲聘機率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響，結果以公佈為準）。</p><p class="var-note">等候期間可照常生活，亦可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職，毋須空等；手帳「事業」頁可查看正在等候的通告。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}
