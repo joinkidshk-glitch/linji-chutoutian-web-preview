@@ -18,7 +18,7 @@ ok('媒介分組拉開', '.board-media-group437{ gap:8px;' in src)
 ok('均可報名指涉', '均可報名' in src)
 ok('提示降重', '.plan-scroll-hint418{ color:#6b4e2e; font-size:12px; font-weight:650;' in src)
 ok('提示入鏡收起（v471：目標未在下方即收起）', 'below471(detail471)' in src and 'hint.hidden = !hintText471' in src)
-ok('自由行動日分別', '本週尚餘自由行動日 ' in src and '可外出）' in src)
+ok('自由行動日分別', '本週尚餘自由行動 ' in src and '可外出）' in src)
 ok('活動卡收緊', '#home-pane-plan .act-item{ padding:7px 10px; }' in src)
 
 print('FAILURES: ' + ' | '.join(fails) if fails else 'ALL PASS')
