@@ -5752,6 +5752,7 @@ body.day-res-open .day-row{
 #mask:has(.ending375-sheet) #modal-btns button{ padding-inline:18px !important; } /* v484 UI82：結局三掣字同邊界拉開，唔再擠 */ #mask .modal:has(.ending375-sheet) #modal-inner{ padding-bottom:4px !important; scroll-padding-bottom:4px !important; } /* v485 UI83：總結頁尾段同三掣拉近 */
 /* 設定：列內距加闊、未推出行對比加深 */
 .settings-row{ padding:10px 14px !important; gap:14px !important; }
+.settings-row.settings-soon454 .hint{ margin-right:6px !important; } /* v487 UI85：未推出列右側文字同其他列掣位邊距睇齊 */
 .settings-row.settings-soon454 .lab, .settings-row.settings-soon453 .lab{ color:#2B231A !important; font-weight:600 !important; }
 .settings-row.settings-soon454 .hint, .settings-row.settings-soon453 .hint{ color:#5E503D !important; }
 /* 地圖：行程文案同確認掣拉開距離 */
@@ -9451,6 +9452,7 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 /* 通告詳情：資格狀態去框用勾號；續讀提示常規字重 */
 .notice_sheet_frame.cn-paper30v2 .notice_tag_recruiting.elig473{ background:transparent !important; border:0 !important; box-shadow:none !important; color:#25624C !important; font-weight:600 !important; padding-left:0 !important; }
 .cn-scroll-hint468{ font-weight:400 !important; }
+.cn-scroll-hint468{ width:fit-content !important; margin:-13px 10px 0 auto !important; padding:3px 12px !important; background:#F5EBD2 !important; border:1px solid #C9B99C !important; border-radius:999px !important; box-shadow:0 1px 4px rgba(60,40,20,.18) !important; position:relative !important; z-index:3 !important; } /* v487 UI85：續讀提示改貼住紙卡底邊右側嘅小籤，唔再全寬似掣、唔再夾喺虛線同卡框之間似頁尾 */
 /* 手帳行程：捲動區底緣淡出遮罩（未捲到底先顯示），提示同虛線留距 */
 #notebook:not(.nb-end420){ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),rgba(0,0,0,.35)) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 16px),rgba(0,0,0,.35)) !important; }
 #home-pane-plan #plan-scroll-hint418{ margin-top:12px !important; }
@@ -9468,7 +9470,8 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3 .keep471{ white-space:normal !important; word-break:normal !important; overflow-wrap:anywhere !important; min-width:0 !important; }
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3 .lp118-first486{ font-weight:700 !important; color:#39291F !important; } /* v486 UI84：額度卡首句加重，入場即讀到場內不扣額度 */
 /* ===== v486 UI84：手帳外出主掣＋次導航統一 ===== */
-.nb-go-map486{ display:block; width:calc(100% - 24px); min-height:48px; margin:8px 12px 4px; padding:10px 12px; background:#513820; color:#FFF7E6; border:1px solid #513820; border-radius:4px; font-size:16px; line-height:22px; font-weight:700; cursor:pointer; position:sticky; bottom:10px; z-index:6; box-shadow:0 2px 8px rgba(60,40,20,.35); } /* v486 UI84：外出主掣黏底，首屏完整可見，唔再半截俾漸層截去 */
+.nb-go-map486{ display:block; flex:1 1 100% !important; min-height:48px; margin:0; padding:10px 12px; background:#513820; color:#FFF7E6; border:1px solid #513820; border-radius:4px; font-size:16px; line-height:22px; font-weight:700; cursor:pointer; position:static; box-shadow:0 2px 8px rgba(60,40,20,.35); } /* v487 UI85：外出主掣喺底欄列全寬首行，完整可見，唔遮卡、唔俾頁底裁 */
+#home265-row:has(.nb-go-map486){ flex-wrap:wrap !important; }
 #btn-sleep265.sleep486-sub{ background:#fbf3df !important; color:#3a2e22 !important; border:1px solid #b99b62 !important; font-weight:500 !important; box-shadow:none !important; }
 #home-subtabs .hsub-group[data-hsubgroup="plan"]{ display:flex; gap:6px; padding:4px 12px; align-items:stretch; }
 #home-subtabs .hsub-group[data-hsubgroup="plan"] #htab-wardrobe{ order:1; }
@@ -9568,6 +9571,13 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ font-size:13.5px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-time464{ font-weight:600 !important; color:#33291F !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464.cost-free431 .ac-time464{ font-weight:500 !important; color:#544A3B !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ gap:6px 16px !important; } /* v487 UI85：耗時同收費拉開，唔再連成一串 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464::before{ content:"· " !important; color:#8a7a5f; font-weight:600; } /* v487 UI85：兩項成本之間加分隔點，掃讀分得開 */
+#mask.scene398:has(.settings-row){ background:rgba(23,20,15,.52) !important; } /* v487 UI85：設定遮罩減暗，背景地圖同頂欄仍可辨認，面板照樣聚焦 */
+.b01-scene108{ height:168px; } /* v487 UI85：開場場景收矮，入門卡唔再壓住後方行程一大截 */
+@media (max-height:760px){ .b01-scene108{ height:128px; } }
+#mask:has(.b01-scene108) #modal-btns{ flex-direction:row !important; } /* v487 UI85：開場卡兩掣並排，卡高再收，後方行程露出更多 */
+#mask:has(.b01-scene108) #modal-btns button{ flex:1 1 0 !important; min-height:52px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464{ font-weight:600 !important; color:#33291F !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464.ac-free472{ font-size:13px !important; font-weight:400 !important; color:#665D50 !important; }
 /* 地點面板底欄安全距：掣下緣距視窗底至少安全區+28px */
@@ -10102,7 +10112,7 @@ const LOCS = [
   { id:"ad_central", name:"中環廣告", area:"中環", type:"ad", region:"island", x:40, y:63, emoji:"💼", lab:"lab-down lab-left",
     desc:"中環甲級寫字樓，大品牌提案。" },
   { id:"ad_adm", name:"金鐘創意", area:"金鐘", type:"ad", region:"island", x:17, y:89, emoji:"✨", lab:"lab-up",
-    desc:"金鐘新晉創意社，電視短片與平面。" },
+    desc:"金鐘新晉創意社，承接電視短片及平面廣告製作。" },
   { id:"rec_wanchai", name:"灣仔唱片", area:"灣仔", type:"music", region:"island", x:56, y:83, emoji:"💿",
     desc:"灣仔錄音室林立，歌手通告多。" },
   { id:"rec_star", name:"天星音樂", area:"銅鑼灣", type:"music", region:"island", x:70, y:81, emoji:"⭐",
@@ -17921,7 +17931,7 @@ const ENDING410_ADJ_RUMOR = {
   GH: "聽講你嗰陣如果接做嗰套戲嘅男主角，話唔定有機會獲得提名，唔止大騷支咪係你嘅。", /* v484 UI82：傳聞講明提名 */
   CK: "聽講你嗰陣如果唔使下下逗人笑，今屆可能有人肯畀套正劇你擔正，提名都有你份。",
   AK: "聽講你嗰陣如果唔使捱咁多下真打，今屆提名可能冇你份，啲骨都冇咁痛。",
-  ID: "聽講你嗰陣如果肯沉住氣磨多兩年戲，今屆提名可能唔止後生嗰輩識你。",
+  ID: "聽講你嗰陣如果肯沉住氣磨多兩年戲，今屆提名名單入面可能會有你份，識你嘅亦唔止後生嗰輩。",
   CR: "聽講你嗰陣如果肯接嗰啲賣埠大製作，話唔定提名都有你份，連阿媽嗰輩都識你個名。", /* v484 UI82：傳聞講明提名 */
   E2: "聽講你嗰陣如果轉咗做幕後，今屆啲提名，話唔定有一半都係你幫手爭返嚟嘅。",
   E3: "聽講你嗰陣如果肯企出嚟爭個角色，今屆話唔定你會入圍最佳男配角。",
@@ -17980,7 +17990,7 @@ function endingSummaryHtml410(){
      lan／xu／yip／so 四條線全部誤寫周采兒（第二輪評估 W5 兩輪重現）。六條線全映射。 */
   const romName371 = { hiu:"林曉晴", choi:"周采兒", lan:"藍若曦", xu:"徐寶珊", yip:"葉敏芝", so:"蘇芷茵" }[rec.romanceLine] || "";
   const romLine = rec.romanceKind==="commit" ? ("同" + romName371 + "行到埋一齊")
-    : (rec.romanceKind==="almost" ? "有一段，差一步" : "一個人埋單，不代表一個人收尾");
+    : (rec.romanceKind==="almost" ? "有一段，差一步" : "你未與任何人走在一起。一個人埋單，不代表一個人收尾"); /* v487 UI85：感情狀態先講明，再接埋單句，唔使玩家自己推斷 */
   /* v468 UI67：去留句唔再欄名接選項值；E7 提早收場年份跟收場年+1；E6 轉行講明轉行謀生 */
   const exoYear468 = (rec.career==="E7" && rec.earlyEnd && rec.earlyEnd.year) ? ((rec.earlyEnd.year|0)+1) : 1993;
   const exoLine = rec.exodus==="leave" ? "你登上啟德的飛機，遠走他鄉" : (rec.exodus==="stay" ? ("你留在<span class=\"keep452\">香港</span>，<span class=\"keep452\">" + exoYear468 + " 年</span>" + ((rec.career==="E6" && rec.careerVariant==="job") ? "轉行謀生" : "繼續開工")) : "去留還未表態"); /* v470 UI69：去留改完整自然句，唔再欄名接結果 */
@@ -17999,10 +18009,10 @@ function endingSummaryHtml410(){
     + ((!(rec.exodusNames && rec.exodusNames.length)) ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
     + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("筆 · ", "筆<br>").replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
     + favorBreak
-    + "<p class=\"e375-grp\">感情上，" + endingEsc410(romLine) + "。</p>"
+    + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年：</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")).replace("天王與巨星", "<span class=\"keep452\">天王與巨星</span>") /* v476 UI74：舊存檔回望句同步現行稱號講法 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
-    + (rumor ? "<p class=\"sub\">茶餐廳那邊有人說：「" + endingEsc410(rumor) + "」<span class=\"keep452\">聽聽就算</span>，不必當真。</p>" : "") /* v469 UI68：句號留引號內，唔再引號外加逗號 */
+    + (rumor ? "<p class=\"e375-grp\"><b>茶餐廳傳聞</b><br>「" + endingEsc410(rumor) + "」<br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v487 UI85：傳聞獨立成段連來源標示，唔再同結局收束感落差 */
     + (rec.career==="E7"
       ? "<p class=\"sub\">這次收場不是你選的，是數字和荷包選的。下次不要等何生出聲才著急。</p>"
       : "") + "</div>"; /* v469 UI68：「結局已記入手帳」同「回顧手帳」掣重複，刪收口句；E7 保留回望句 */
@@ -18923,7 +18933,7 @@ const TEXTFIX57_EXACT = {
 };
 const TEXTFIX57_PHRASES = [["事態","劇情"],["聲量","聲望"],["周刊","週刊"]];
 
-const TEXTFIX55_STAR_LOOKS = {"mak_zhendong": "麥震東穿著戲服站在片場邊等候埋位，手臂包著紗布。", "lok_gasing": "駱家聲一身西裝站在廠景走廊與一班人談話，整班人圍著他。", "pang_siuki": "彭少祺站在廣告樓大堂與客戶握手，一身剪裁貼身的深色西裝。", "chung_choning": "鍾楚凝抱著一疊歌紙走過唱片公司梯間，還哼著歌。", "gu_mingfai": "顧明輝站在海港台門外向一班歌迷揮手，笑得十分溫文。", "so_jiyan": "蘇芷茵站在灣仔唱片樓門口等車，戴著頂帽子，側面也認得出來。", "luk_baakyin": "陸柏言站在片場燈光最亮的位置，整組人等他開口才敢動。", "liu_bingxing": "廖炳星坐在茶餐廳卡位與人談著大計，花恤衫老遠也認得出來。", "ngai_wingnaam": "魏詠男站在電視台門口食煙，一身舊西裝，還是當年那種派頭。", "yip_manji": "葉敏芝剛剛卸妝走出錄音室，還未開聲，已經引得整班人回頭望。"};
+const TEXTFIX55_STAR_LOOKS = {"mak_zhendong": "麥震東穿著戲服站在片場邊等候埋位，手臂包著紗布。", "lok_gasing": "駱家聲一身西裝站在廠景走廊與一班人談話，整班人圍著他。", "pang_siuki": "彭少祺站在大堂與客戶握手，一身剪裁貼身的深色西裝。", "chung_choning": "鍾楚凝抱著一疊歌紙走過梯間，還哼著歌。", "gu_mingfai": "顧明輝站在門外向一班歌迷揮手，笑得十分溫文。", "so_jiyan": "蘇芷茵站在門口等車，戴著頂帽子，側面也認得出來。", "luk_baakyin": "陸柏言站在片場燈光最亮的位置，整組人等他開口才敢動。", "liu_bingxing": "廖炳星坐在茶餐廳卡位與人談著大計，花恤衫老遠也認得出來。", "ngai_wingnaam": "魏詠男站在電視台門口食煙，一身舊西裝，還是當年那種派頭。", "yip_manji": "葉敏芝剛剛卸妝走出錄音室，還未開聲，已經引得整班人回頭望。"};
 /* v20a243 RW-6：TEXTFIX55_GIG_EXACT／GIG_SUB／GIG_PHRASES／POLICY_KW／ERA_KW 已刪（舊通告庫專用；新庫 241 張 0 命中，見 RW6_CHECKLIST.md）。體力→體能要求表已刪（RW-7：無呼叫者）。 */
 const TEXTFIX55_SKIP_KEYS = {qa:1, meta:1, edits:1, conditionSchema:1, coverage:1, models:1, skip:1, source:1, version:1, locale:1, openConditions:1, openConditionsNote:1, rule:1, finish_reasons:1, stubCompat:1};
 
@@ -21197,7 +21207,7 @@ function openSettingsModal(){
       <!-- v20a105 UI105 S-48：BGM／音效／音量三行「未推出」死掣成組收起，改一行灰字過渡。
            銜接位：本函數（設定 modal 渲染，settings-list 頂部）——BGM 包上線嗰陣喺呢行位置
            換返真掣（set-bgm／set-sfx／音量），prefs 欄位 bgmMuted／sfxMuted 本包冇郁。 -->
-      <div class="settings-row settings-speed454"><div><div class="lab">對白速度</div><div class="hint">控制劇情對白逐字顯示的速度</div></div>
+      <div class="settings-row settings-speed454"><div><div class="lab">對白速度</div><div class="hint">調整劇情對白的顯示速度</div></div>
         <!-- v20a128 A6：系統 <select> 改紙掣式四格選擇（慢／中／快／即出）；值存喺隱藏
              欄位 #set-speed，關閉嗰陣照舊讀佢（下面 on 唔使郁）。 -->
         <div class="set-speed128" role="group" aria-label="對白速度">
@@ -21207,7 +21217,7 @@ function openSettingsModal(){
           <button type="button" class="set-speed-btn${speed==="instant"?" on":""}" data-v="instant">即時顯示</button>
         </div>
         <input type="hidden" id="set-speed" value="${speed}"></div>
-      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">其他動態效果維持不變</div><!-- v462 UI61：唔再同狀態「已關閉」撞字 --></div>
+      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">只略過過場動畫，不影響其他動態效果</div><!-- v462 UI61：唔再同狀態「已關閉」撞字 --></div>
         <label class="set-toggle453"><input type="checkbox" id="set-motion" ${p.reduceMotion?"checked":""}/> <span class="set-state453">${p.reduceMotion?"已開啟":"已關閉"}</span></label></div>
       <div class="settings-row"><div><div class="lab">家庭友善內容</div><div class="hint">隱藏／替換抽煙、醉酒等描寫</div></div>
         <label class="set-toggle453"><input type="checkbox" id="set-family" ${familyOn?"checked":""}/> <span class="set-state453">${familyOn?"已開啟":"已關閉"}</span></label></div>
@@ -23635,7 +23645,7 @@ function castingNoticeDetailHtml(g){
   /* 注意：呢度在 starHtml 起出之前執行，故星星由 stars.n 即場砌，唔讀 starHtml（避 TDZ）。 */
   const starsGlyph30v2 = Array.from({length:5},(_,i)=> i<stars.n ? "★" : "☆").join("");
   /* v424 UI26：角色職位入「角色與要求」、難易度入「報名與試鏡」（原合併行拆開，class 保留） */
-  const starsRoleRow30v2 = roleLabel30v2 ? `<div class="cn-stars-role30v2"><span class="cn-role30v2"><span class="v">${roleLabel30v2}</span></span></div>` : ""; /* v426 UI28：分段標題已有「角色」，刪重複標籤「角色職位」 */
+  const starsRoleRow30v2 = roleLabel30v2 ? `<div class="cn-stars-role30v2"><span class="cn-role30v2"><span class="v">${String(roleLabel30v2).replace("替身雜務","替身兼雜務")}</span></span></div>` : ""; /* v487 UI85：「替身兼雜務」講明兩樣都做，唔再疊字要玩家猜；v426 UI28：分段標題已有「角色」，刪重複標籤「角色職位」 */
   const difficultyRow424 = `<div class="cn-stars-role30v2"><span class="cn-lab-inline">難易度</span><span class="cn-stars" role="img" aria-label="難易度 ${stars.n} 星">${starsGlyph30v2}</span></div>`;
   const reqGridHtml = (()=>{
     const cells=[];
@@ -26138,11 +26148,13 @@ function renderNotebook(){
     /* v486 UI84：今日自由行動時，今日安排卡內直接出外出主掣，玩家睇完安排即刻出發，唔使返頁首搵出口 */
     try{
       const todaySel486b = (nbMon105 + planSelDay === S.dayIndex);
+      const oldGb487=document.querySelector(".nb-go-map486"); if(oldGb487) oldGb487.remove(); /* v487 UI85：主掣移出捲動區，重繪先清舊掣 */
       if(!editable && todaySel486b && typeof isMapDay==="function" && isMapDay(planDraft[planSelDay])){
         const gb486=document.createElement("button");
         gb486.type="button"; gb486.className="nb-go-map486"; gb486.textContent="外出前往地圖";
         gb486.onclick=()=>{ try{ book70ExitHome(); }catch(_g486){} };
-        list.appendChild(gb486);
+        const row487=document.getElementById("home265-row");
+        if(row487) row487.insertBefore(gb486, row487.firstChild); else list.appendChild(gb486); /* v487 UI85：主掣入底欄列全寬排首行，永遠完整可見，唔遮今日卡、唔俾頁底裁 */
       }
     }catch(_gb486){}
   }
@@ -36145,7 +36157,8 @@ function syncHomeTabExit(tab){
   const exit = document.getElementById("home-tab-exit");
   const btn = document.getElementById("home-back-map-tabs");
   if(!exit || !btn) return;
-  exit.hidden = false;
+  /* v487 UI85：今日卡已有「外出前往地圖」主掣（同目的地）嗰陣，頁首吊牌收起，一屏只留一個地圖入口 */
+  try{ const gp487=document.querySelector(".nb-go-map486"); exit.hidden = !!(gp487 && gp487.offsetParent!==null); }catch(_gp487){ exit.hidden = false; }
   btn.textContent = "返回地圖";
   btn.setAttribute("data-mode", "map");
 }
@@ -50281,7 +50294,7 @@ const STAR_SIGHTINGS = [
     locHint:"片場後巷", rumorTeaser:"有傳他準備轉型做幕後，又或者會接拍高難度武打戲。",
     resultToast:"已遠觀魏詠男。" },
   { starId:"yip_manji", displayName:"葉敏芝", locs:["rec_hk"],
-    distanceLook:"葉敏芝穿著針織衫配短裙，在唱片公司舞蹈房鏡前練舞。",
+    distanceLook:"葉敏芝穿著針織衫配短裙，在舞蹈房鏡前練舞。",
     distanceLine:"她在鏡前專心練舞，競爭壓力極大，你只能在遠處觀望，不要打擾。",
     locHint:"唱片公司舞蹈房", rumorTeaser:"聽聞這批新人為了爭上位，暗地裡爭奪公司資源，爭得十分厲害。",
     resultToast:"已遠觀葉敏芝。" },
@@ -50297,49 +50310,49 @@ const STAR_SIGHTINGS = [
     locHint:"星河電視台", rumorTeaser:"",
     resultToast:"已遠觀駱家聲。" },
   { starId:"pang_siuki", displayName:"彭少祺", locs:["ad_central"],
-    distanceLook:"彭少祺站在廣告樓大堂與客戶握手，一身剪裁貼身的深色西裝。",
+    distanceLook:"彭少祺站在大堂與客戶握手，一身剪裁貼身的深色西裝。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"中環廣告", rumorTeaser:"",
     resultToast:"已遠觀彭少祺。" },
   { starId:"chung_choning", displayName:"鍾楚凝", locs:["rec_star"],
-    distanceLook:"鍾楚凝抱著一疊歌紙走過唱片公司梯間，還哼著歌。",
+    distanceLook:"鍾楚凝抱著一疊歌紙走過梯間，還哼著歌。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"天星音樂", rumorTeaser:"",
     resultToast:"已遠觀鍾楚凝。" },
   { starId:"gu_mingfai", displayName:"顧明輝", locs:["tvb_harbour"],
-    distanceLook:"顧明輝站在海港台門外向一班歌迷揮手，笑得十分溫文。",
+    distanceLook:"顧明輝站在門外向一班歌迷揮手，笑得十分溫文。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"海港台", rumorTeaser:"",
     resultToast:"已遠觀顧明輝。" },
   { starId:"so_jiyan", displayName:"蘇芷茵", locs:["rec_wanchai"],
-    distanceLook:"蘇芷茵站在灣仔唱片樓門口等車，戴著頂帽子，側面也認得出來。",
+    distanceLook:"蘇芷茵站在門口等車，戴著頂帽子，側面也認得出來。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"灣仔唱片", rumorTeaser:"",
     resultToast:"已遠觀蘇芷茵。" },
   /* v20a290 Q2：五位新星遠觀行（locs＝主場；齊／程前例係 ENC79_DISTANCE_EXTRA 一句，
      五位直接入 SIGHTINGS 全行，順便餵 phase3InlineMock）。 */
   { starId:"lan_ruoxi", displayName:"藍若曦", locs:["film_cotton"],
-    distanceLook:"藍若曦抱著一疊通告牌站在紅棉影業片場邊，逐張逐張派，派到邊個都記得個名。",
+    distanceLook:"藍若曦抱著一疊通告牌站在片場邊，逐張逐張派，派到邊個都記得個名。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"紅棉片場", rumorTeaser:"",
     resultToast:"已遠觀藍若曦。" },
   { starId:"kong_siying", displayName:"江詩盈", locs:["film_harbour"],
-    distanceLook:"江詩盈站在維港電影後巷睇劇本，睇到入神，連收工嘅人都行光晒都唔覺。",
+    distanceLook:"江詩盈站在後巷睇劇本，睇到入神，連收工嘅人都行光晒都唔覺。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"維港電影", rumorTeaser:"",
     resultToast:"已遠觀江詩盈。" },
   { starId:"shum_yingsuet", displayName:"沈映雪", locs:["rec_wanchai"],
-    distanceLook:"沈映雪抱著一疊歌紙走過灣仔唱片梯間，行到邊哼到邊，歌聲由梯間傳出嚟。",
+    distanceLook:"沈映雪抱著一疊歌紙走過梯間，行到邊哼到邊，歌聲由梯間傳出嚟。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"灣仔唱片", rumorTeaser:"",
     resultToast:"已遠觀沈映雪。" },
   { starId:"wu_meilam", displayName:"胡美琳", locs:["film_lion"],
-    distanceLook:"胡美琳由助手陪住行過獅子山製片廠走廊，一身剪裁貼身嘅戲服，行到邊都有人望住。",
+    distanceLook:"胡美琳由助手陪住行過製片廠走廊，一身剪裁貼身嘅戲服，行到邊都有人望住。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"獅子山製片", rumorTeaser:"",
     resultToast:"已遠觀胡美琳。" },
   { starId:"hon_sauting", displayName:"韓秀婷", locs:["rec_star"],
-    distanceLook:"韓秀婷喺天星音樂練舞室門口拉筋，音樂聲由門縫漏出嚟，成班dancer跟住佢嘅拍子練。",
+    distanceLook:"韓秀婷喺練舞室門口拉筋，音樂聲由門縫漏出嚟，成班dancer跟住佢嘅拍子練。",
     distanceLine:"只能遠望，時機未到，不要走近。",
     locHint:"天星音樂", rumorTeaser:"",
     resultToast:"已遠觀韓秀婷。" },
@@ -52886,7 +52899,7 @@ function presentRestSleepDayEnd(opts){
   /* v20a392 UI392 ①：同 afterDayModal——點擊外面只收起休息卡，唔推進日期；週結照去結算。底部細字刪走。 */
   const dismissFn = ended ? goSchedule : null;
   const dateLine396 = dayResDateLine396("結算") || fmtDate();
-  modal(ended ? `${dayResHead454(title, dateLine396)}${dayEndNextLine202(ended)}${body}${gold}` : `${dayResHead454(title, dateLine396)}${body}${gold}${dayEndNextLine202(ended)}`, btns, {onDismiss: dismissFn, keepScene397:true}); /* v486 UI84：週結限制句升到標題正下方 */
+  modal(`${dayResHead454(title, dateLine396)}${body}${gold}${dayEndNextLine202(ended)}`, btns, {onDismiss: dismissFn, keepScene397:true}); /* v487 UI85：週結限制句排喺昨日結算之後、掣之前，閱讀次序唔再跳接，標題下亦唔再雙線相疊 */
   try{ const m=document.getElementById("mask"); if(m) m.classList.add("day-res"); }catch(_e){}
   armRestSleepFxInModal();
   saveQ();
@@ -54403,11 +54416,11 @@ function doAudition(gig, L){
   /* v20a399 UI399-2：試鏡等消息卡用 scene 模式（同休息／訓練／病倒卡同一套 scene398
      場景／地圖背底，唔再黑背底 bottom-sheet）；標題加「・等消息」，唔再令人誤解為已出結果。 */
   modal(`<h3>試鏡完畢・等消息 ${gig.title}</h3>
-    <p>你按要求演了一輪，評判點頭記下你的名字，最後說了一句「返去等消息啦」——這一行不興即場拍板，劇組要開完會才定人選。</p>
+    <p>試鏡完畢，返去等消息啦——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
-    <p>${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。</p><p class="var-note wait484">何生收到消息便會通知你。正式獲聘後，才簽約收取簽約金；之後按拍攝日期<span class="nb481-nowrap">開工</span>。</p>
-    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%（成數受表現／壓力／信用影響，結果以公佈為準）。</p><p class="var-note wait484">等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職。手帳「事業」頁可查看<span class="nb481-nowrap">等候中的通告。</span></p>
+    <p class="var-note wait484">等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
+    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。成數受表現／壓力／信用影響。</p><p class="var-note wait484">評判已記下你的名字，劇組開完會才定人選。正式獲聘後才簽約收取簽約金，之後按拍攝日期開工。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}
@@ -55576,7 +55589,7 @@ function showB01HomeModal(){
         let c1done=false;
         try{ c1done = typeof StoryOC!=="undefined" && StoryOC.isDone("N1"); }catch(_e){}
         if(c1done) return [];
-        return [{label:"去"+c1Where+"（會用預設行程）", role:"g", on:()=>{
+        return [{label:"去"+c1Where+"（預設行程）", role:"g", on:()=>{ /* v487 UI85：次掣標籤收短，唔再兩行撐高入門卡 */
           S.flags.pendingStoryNudge=false;
           try{
             /* 開局主線喺何生事務所。手帳未確定就先靜默提交預設行程（唔燒週程）。 */
