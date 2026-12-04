@@ -150,7 +150,7 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan[1] = 'scout_all';
   ok('b map next line says 到處逛逛＋返地圖自由行',
     dayEndNextLine202(false) === '<p class="dayend-next202 dayend-next447">今日安排：到處逛逛（返回地圖自由行動）</p>');
-  ok('b ended: next line names home settlement (v447)', dayEndNextLine202(true) === '<p class="dayend-next202 dayend-next447">今日須先編排新一週行程，才可出發。</p>');
+  ok('b ended: next line names home settlement (v447)', dayEndNextLine202(true) === '<p class="dayend-next202 dayend-next447">未排好新一週行程之前，今日不能出發。</p>');
 })();
 
 /* ---- (c) storyResultDestLine202：slot peek（唔消費）＋今日 framing ---- */

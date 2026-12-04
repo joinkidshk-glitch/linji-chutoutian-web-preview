@@ -1,3 +1,4 @@
+# v488 resync: index.html net +13 lines (UI86); pins remapped via difflib, content verified pure drift; see qa488/resync488.py.
 # v487b resync: index.html net +13 lines (UI85); pins remapped via difflib, content verified pure drift; see qa487/resync487.py.
 # v484 resync: index.html net +7 lines (UI484); pins remapped via difflib, content verified pure drift; see qa484/resync484.py.
 # v483 resync: index.html net +24 lines (UI483 CSS); pins remapped via difflib, content verified pure drift; see qa483/resync483.py.
@@ -293,7 +294,7 @@ ck("drawMap 計 travelLocked114（travel114Remain() <= 0）",
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重算，內容逐字核實純漂移；呼叫點總數不變。
 # v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘，插入點舊 L26375 之後）；其後錨點各 +34，之前唔郁；逐行核實 openLoc( 內容相同，純漂移。
 # v375 resync：index.html 淨 +116 行（UI375 CSS 層＠舊 L6501 +115＋作品卡殺青印行 +1）；COUNT／FREE／DEF／WRAPPER 按 git hunk 段移位（＜16233 者 +115、＞16233 者 +116），54 處錨點逐行核實含 openLoc(，純漂移；openLoc( 呼叫點總數不變。
-COUNT_LINES = {19887, 23934, 24039, 26715, 28106, 29195, 29198, 29229, 35918, 36617, 50903, 54608, 54818, 54986, 55007}
+COUNT_LINES = {19900, 23947, 24052, 26728, 28119, 29208, 29211, 29242, 35931, 36630, 50916, 54621, 54831, 54999, 55020}
 # v476 UI74 resync：index.html 行號漂移，COUNT／FREE／DEF／WRAPPER 按 openLoc( 掃描重寫，呼叫點分類不變，純漂移。
 # v20a361 resync：index.html 淨 +93 行（P1 平衡修復：合約信用／結局次序／負標籤預警／頒獎 q 表）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v20a358 resync：index.html 淨 −441 行（soft 層鄧麗萍清理：WF5 −59＠舊 L7466／DengLine IIFE −296＠舊 L9305／呼叫點散刪）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
@@ -302,10 +303,10 @@ COUNT_LINES = {19887, 23934, 24039, 26715, 28106, 29195, 29198, 29229, 35918, 36
 # 免費清單（帶旗，唔計）：40 處（舊 38 加 v265 買衫 modal 關閉／dismiss 新 2 處）（舊 35 加 v159 約會返程新 3 處；舊 34 減 v196 D4 刪走 leaveStory 嗰行 28386；舊 27 減 2 條改行 back176 守衛，加 ROM176 新 8 處＋v183 C9 intro 1 處）
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重算，內容逐字核實純漂移；呼叫點總數不變。
 # v436 UI37 resync：index.html 淨 +7 行；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
-FREE_LINES = {10395, 10396, 11997, 18750, 18751, 18763, 18764, 18775, 18776, 18871, 31760, 33214, 33215, 33305, 35689, 35722, 48448, 48577, 48674, 48882, 48926, 48932, 48999, 49001, 49004, 49031, 49842, 49863, 50719, 50801, 50865, 50866, 51228, 51258, 51295, 51453, 51458, 52622, 53738, 54360, 54483, 54484, 54521, 54522, 54551, 55601}
+FREE_LINES = {10408, 10409, 12010, 18763, 18764, 18776, 18777, 18788, 18789, 18884, 31773, 33227, 33228, 33318, 35702, 35735, 48461, 48590, 48687, 48895, 48939, 48945, 49012, 49014, 49017, 49044, 49855, 49876, 50732, 50814, 50878, 50879, 51241, 51271, 51308, 51466, 51471, 52635, 53751, 54373, 54496, 54497, 54534, 54535, 54564, 55614}
 FREE_FLAGS = ("travelFree:true", "encDone:true", "forceRestore:true", "wf4Done:true")
-DEF_LINE = 50902
-WRAPPER_LINE = 36616
+DEF_LINE = 50915
+WRAPPER_LINE = 36629
 # v241b resync：index.html 淨 −6 行（刪四個內嵌 fallback 表：NPC_LINES_CORE／EVENTS_ZH_HK／STORY_BEATS_PHASE1／TUTORIAL_ZH_HK；UI 201 對逐句重寫行數不變）；COUNT／FREE／DEF／WRAPPER 按 difflib 對位映射重寫，47 處錨點內容逐行相同（3 處錨點行內 toast／reason 字串隨 RW-5 改寫：41196→41190、41218→41212「唔使再播」→「不必再播」，43980→43974「送唔成」→「送不成」）；openLoc( 呼叫點總數 53 不變；DEF 40922→40916、WRAPPER 28930→28926。
 # v20a241 resync：index.html 淨 −859 行（刪 WF4 覆寫表全數＋WF2 hiu/choi/xu 15 條；見 qa241/resync241.js）；COUNT／FREE／DEF／WRAPPER 按映射重寫（中段 −646、WF4 塊之後 −859；DEF 40916→40057、WRAPPER 28926→28067），47 處錨點內容逐行相同，純漂移；openLoc( 呼叫點總數 53 不變。
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表：表 139→8 行、函數 21→6 行、CONTRA98 ＋3 行、載入呼叫 8→7 行；刪除區間舊 L6597–6735／7559–7579／15085–15092）；COUNT／FREE／DEF／WRAPPER 按段 shift 重算（＜6597 唔郁、6736–7558 −131、7580–14912 −146、14919–15084 −143、≥15093 −144），47 處錨點內容逐行相同，純漂移；openLoc( 呼叫點總數 53 不變；DEF 40057→39913、WRAPPER 28067→27923。

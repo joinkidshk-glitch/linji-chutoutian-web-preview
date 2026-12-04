@@ -1,3 +1,4 @@
+# v488 resync: index.html net +13 lines (UI86); pins remapped via difflib, content verified pure drift; see qa488/resync488.py.
 # v487b resync: index.html net +13 lines (UI85); pins remapped via difflib, content verified pure drift; see qa487/resync487.py.
 # v484 resync: index.html net +7 lines (UI484); pins remapped via difflib, content verified pure drift; see qa484/resync484.py.
 # v483 resync: index.html net +24 lines (UI483 CSS); pins remapped via difflib, content verified pure drift; see qa483/resync483.py.
@@ -207,13 +208,13 @@ for fn in ('rom176TryIntercept', 'rom176PlayEncounter', 'rom176DoGiveStarGift', 
 # v20a206 C2 resync：index.html 淨 +3 行（WF4 覆寫表頭註解＋3，插入點舊 L41319 之後）；其後釘行各 +3（54372→54375、54740→54743、55879→55882、55973→55976）；qa206/resync206c2.py difflib 對位核實純漂移。
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；6 個釘行按 difflib 映射重寫，內容逐字核實純漂移；L6152／L31760 等名唔郁。
 # v20a207 rebase 上 main 8cecf7f（v206）resync：v206 +25（N1 +22／N2 +3，插入點 ~41177／41319 之後）＋v207 +34；/tmp/verify207.py 73 錨點對位零 mismatch，純漂移。
-ok('釘：NPCS lan 條目 L6152', line(10163).startswith('  lan:{ id:"lan", name:"藍若曦"'))
+ok('釘：NPCS lan 條目 L6152', line(10176).startswith('  lan:{ id:"lan", name:"藍若曦"'))
 ok('釘：載入點 L31781（GIFT_REACT 賦值同行呼叫注入）',
-   'GIFT_REACT = giftReact' in line(19300) and 'rom176ApplyGiftOverrides()' in line(19300))
-ok('釘：ROM176 block 起點 L55718', line(48683).startswith('/* ===== v20a176 ROM176'))
-ok('釘：rom176ApplyGiftOverrides 定義 L56086', line(49042).startswith('function rom176ApplyGiftOverrides()'))
-ok('釘：addLocTalkGiftActs L57156', line(50756).startswith('function addLocTalkGiftActs(add, L, npcId)'))
-ok('釘：openLoc rom176 攔截 L57250', 'rom176TryIntercept(id)' in line(50948))
+   'GIFT_REACT = giftReact' in line(19313) and 'rom176ApplyGiftOverrides()' in line(19313))
+ok('釘：ROM176 block 起點 L55718', line(48696).startswith('/* ===== v20a176 ROM176'))
+ok('釘：rom176ApplyGiftOverrides 定義 L56086', line(49055).startswith('function rom176ApplyGiftOverrides()'))
+ok('釘：addLocTalkGiftActs L57156', line(50769).startswith('function addLocTalkGiftActs(add, L, npcId)'))
+ok('釘：openLoc rom176 攔截 L57250', 'rom176TryIntercept(id)' in line(50961))
 # v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫（31951 唔郁、55302→55442、55670→55810、56763→56903、56857→56997），核實純漂移。# v20a191 rebase 上 main b3db32f resync：v189 淨 +34 行＋v191 淨 +47 行，6 個釘行按段 +2／+9／+47 重算（6070→6072、31622→31631、53417→53464、53785→53832、54924→54971、55018→55065），difflib 對位核實純漂移。
 # v20a216 resync：釘行按 difflib 映射重寫（6322→6360、31951→31989、55442→55705、55810→56073、56903→57166、56997→57260；L6152／L31760 名唔郁），qa216/resync216.py 核實純漂移。
 # v20a217 resync：標籤遷移 ＋3 行（插入點舊 L45520 之後），釘行各 ＋3（55705→55708、56073→56076、57166→57169、57260→57263）。

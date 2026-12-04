@@ -2267,7 +2267,7 @@ body.day-res-open #mask.day-res{
   /* v20a396 UI396 ③：漸變本身一直被 #mask.on 嘅 background !important 蓋住（實駕量度：
      日結卡背景一直係 rgba(0,0,0,.72)，所謂「淺遮罩」從未生效）；呢度補返 !important，
      等日結卡／40 號確認卡真係用到淺漸變（頂 .18／底 .58），唔係得個名。 */
-  background:linear-gradient(180deg, rgba(0,0,0,.10) 0, rgba(0,0,0,.10) 48px, rgba(0,0,0,.42) 48px) !important;
+  background:linear-gradient(180deg, rgba(0,0,0,.16) 0, rgba(0,0,0,.16) 48px, rgba(0,0,0,.56) 48px) !important; /* v488 UI86：地圖背景再壓暗，結算卡焦點唔被背景資訊干擾；頂欄 z60 仍可讀 */
 }
 /* v20a197 B6：sheet 開嗰陣唔再將 .map-hint 改做 compact HUD——舊 v18a 規則
    （top:42px＋max-width:280px＋細字＋收起 help／story 行）係「過一日」掣走位
@@ -5752,7 +5752,7 @@ body.day-res-open .day-row{
 #mask:has(.ending375-sheet) #modal-btns button{ padding-inline:18px !important; } /* v484 UI82：結局三掣字同邊界拉開，唔再擠 */ #mask .modal:has(.ending375-sheet) #modal-inner{ padding-bottom:4px !important; scroll-padding-bottom:4px !important; } /* v485 UI83：總結頁尾段同三掣拉近 */
 /* 設定：列內距加闊、未推出行對比加深 */
 .settings-row{ padding:10px 14px !important; gap:14px !important; }
-.settings-row.settings-soon454 .hint{ margin-right:6px !important; } /* v487 UI85：未推出列右側文字同其他列掣位邊距睇齊 */
+.settings-row.settings-soon454 .hint{ margin-right:0 !important; } /* v487 UI85：未推出列右側文字同其他列掣位邊距睇齊 */
 .settings-row.settings-soon454 .lab, .settings-row.settings-soon453 .lab{ color:#2B231A !important; font-weight:600 !important; }
 .settings-row.settings-soon454 .hint, .settings-row.settings-soon453 .hint{ color:#5E503D !important; }
 /* 地圖：行程文案同確認掣拉開距離 */
@@ -9192,7 +9192,7 @@ body[data-more440="1"] .nb-fade440{ opacity:1 !important; }
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 196px) !important; }
 .ending452-hint{ background:transparent !important; border:none !important; box-shadow:none !important; color:#7a5c33 !important; }
 .ending375-sheet p{ word-break:keep-all; }
-.settings-row.settings-soon454{ padding-left:10px !important; padding-right:10px !important; }
+.settings-row.settings-soon454{ padding-left:14px !important; padding-right:14px !important; } /* v488 UI86：未推出列左右邊距同其他設定列睇齊 */
 /* ===== v468 UI67 完 ===== */
 /* ===== v469 UI68 ===== */
 /* 巧遇系統確認：唔出講者名牌 */
@@ -9490,6 +9490,19 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #mask.slot486-on{ background:rgba(0,0,0,.84) !important; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
 .slot-check486{ display:flex; align-items:center; gap:8px; min-height:44px; margin:10px 0 2px; font-size:15px; line-height:20px; color:#383126; cursor:pointer; }
 .slot-check486 input{ width:20px; height:20px; flex:0 0 auto; }
+/* v488 UI86 */
+.ending375-sheet .e375-grp{ margin-top:12px !important; padding-top:8px !important; }
+.ending375-sheet p{ margin-bottom:0 !important; }
+.e375-sub488{ margin:2px 0 0 !important; }
+.slot-hint488{ font-size:13px; color:#5E503D; margin:2px 0 0 !important; }
+#mask.slot486-on #modal-btns{ padding-bottom:10px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ scroll-snap-type:y proximity; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act{ scroll-snap-align:start; }
+#mask.on.paper-on{ background:rgba(24,15,6,.80) !important; }
+#mask.paper-on #modal-btns{ margin-top:8px !important; padding-top:0 !important; }
+#mask.paper-on .modal{ padding-bottom:10px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .enc460-enc{ background:transparent !important; border:0 !important; padding:0 !important; } /* v488 UI86：巧遇籤去卡框，唔再似可按卡片 */
+
 .slot-behind486{ opacity:.55; pointer-events:none; margin-bottom:10px; }
 .slot-behind486 .slot-row.is-target486{ outline:2px solid #8A342B; outline-offset:1px; }
 #app #loc-sheet.sheet.locpanel118 #loc-desc{ word-break:normal !important; overflow-wrap:anywhere !important; } /* v475：場景導語容許折行，唔越出深色底板 */ /* v475：窄盒容許折行，句尾唔俾負責人遮 */
@@ -10102,13 +10115,13 @@ const LOCS = [
   { id:"tvb_longmen", name:"星河電視台", area:"九龍塘", type:"tv", region:"kln", x:23, y:34, emoji:"📺", lab:"lab-up lab-left",
     desc:"九龍塘廠房，處境劇與綜藝多。" },
   { id:"tvb_kowloon", name:"九龍電視台", area:"紅磡", type:"tv", region:"kln", x:42, y:30, emoji:"📺", lab:"lab-down lab-left",
-    desc:"位於紅磡碼頭旁，主要製作新聞及單元劇。" },
+    desc:"紅磡碼頭旁的電視台廠房。" /* v488 UI86：簡介收短，唔再孤字拆行 */ },
   { id:"tvb_harbour", name:"海港廣播", area:"清水灣", type:"tv", region:"kln", x:51, y:37, emoji:"📡", lab:"lab-down lab-left",
     desc:"清水灣舊台址氣場強，劇組出入頻密。這裡除了電視廠，還有海港電台的錄音室，歌手做訪問、宣傳新歌都來這裡。" },
   { id:"film_cotton", name:"紅棉影業", area:"尖沙咀", type:"film", region:"kln", x:70, y:17, emoji:"🎬",
     desc:"尖沙咀商廈裡面的院線片公司。" },
   { id:"film_harbour", name:"維港電影", area:"西環", type:"film", region:"island", x:10, y:81, emoji:"🎥",
-    desc:"西環貨倉改建，喜歡藝術與寫實題材。" },
+    desc:"西環貨倉改建，偏好藝術寫實題材。" /* v488 UI86：簡介收短，句號唔再孤行 */ },
   { id:"ad_central", name:"中環廣告", area:"中環", type:"ad", region:"island", x:40, y:63, emoji:"💼", lab:"lab-down lab-left",
     desc:"中環甲級寫字樓，大品牌提案。" },
   { id:"ad_adm", name:"金鐘創意", area:"金鐘", type:"ad", region:"island", x:17, y:89, emoji:"✨", lab:"lab-up",
@@ -17669,10 +17682,10 @@ function endingCareerScene410(rec){
         + "<p>「我保你，保到呢度。」何生說，「唔係你冇本事，係個荷包唔等你。呢行有幾多人，唔係輸喺唔夠叻，係輸喺未紅之前，先冇咗糧。」他塞了兩封介紹信給你：一份去家人那邊的公司，一份去茶餐廳連鎖做經理。不體面，但是出路。</p>"
         + "<p>你走出事務所時，樓下有一組人拍著外景。你站著看了一陣——那些位置，你站過；那些燈，你捱過。未紅先收，四個字不好聽，但你那段日子，沒有白過。</p>";
       if(v==="review1991") return "<p>第二年年尾，事務所會議室。何生拿著你兩年的記數簿，翻了很久，才開口：「阿偉，唔係一年，係兩年喇。」</p>"
-        + "<p>聲望與信用合計，離公司肯留人的那條線，還差一截。這行不是沒有等過你——兩年，多少張通告、多少場戲，機會來過，你沒有抓緊。何生沒有罵你，只是嘆氣：「有啲人，係要遲啲先開竅——但公司，唔可以陪你等到嗰陣。」</p>"
+        + "<p>聲望與信用合計，離公司肯留人的那條線，還差一截。這行不是沒有等過你。兩年來，多少張通告、多少場戲，機會來過，你沒有抓緊。何生沒有罵你，只是嘆氣：「有啲人，係要遲啲先開竅。但公司，唔可以陪你等到嗰陣。」</p>"
         + "<p>你收拾東西時，牆上還貼著今年賀歲片那張海報。你的名字，沒有在上面。未紅先收，不是誰判你死刑，是時間與數字，一起說了句：到此為止。</p>";
       if(v==="review1992") return "<p>第三年年尾，事務所會議室。何生拿著你三年的記數簿，翻到最後一頁，才開口：「阿偉，三年喇。」</p>"
-        + "<p>聲望與信用合計，離公司肯留人的那條線，還差一截。這行不是沒有等過你——三年，多少張通告、多少場戲，機會來過，你沒有抓緊。何生沒有罵你，只是嘆氣：「有啲人，係要遲啲先開竅——但公司，唔可以陪你等到嗰陣。」</p>"
+        + "<p>聲望與信用合計，離公司肯留人的那條線，還差一截。這行不是沒有等過你。三年來，多少張通告、多少場戲，機會來過，你沒有抓緊。何生沒有罵你，只是嘆氣：「有啲人，係要遲啲先開竅。但公司，唔可以陪你等到嗰陣。」</p>"
         + "<p>你收拾東西時，牆上還貼著今年賀歲片那張海報。你的名字，沒有在上面。未紅先收，不是誰判你死刑，是時間與數字，一起說了句：到此為止。</p>";
       return "<p>第一年年尾，事務所做評核。何生叫你進房，攤開那本記數簿：聲望與信用合計，離公司肯留人的那條線，還差一截。</p>"
         + "<p>「你唔係冇嚟開工，」何生說，「係開嚟開去，都未開出一條路。呢行好現實：畀咗成年你，冇起色，就要換第二個嚟試。」他語氣不差，甚至有點可惜——但合約就是合約，年尾不續，就是不續。</p>"
@@ -17980,7 +17993,7 @@ function endingSummaryHtml410(){
         else if(c.status!=="絕響") story++;
       });
       if(!story && !cafe && !red) return "";
-      const parts439=[]; if(story) parts439.push("故事債權 " + story + " 份"); if(cafe) parts439.push("茶餐廳幫手 " + cafe + " 份"); if(red) parts439.push("已兌現 " + red + " 份"); return "<p>人情債權分佈：" + parts439.join(" · ") + "</p>";
+      const parts439=[]; if(story) parts439.push(story + " 筆是劇情裡欠下的人情"); if(cafe) parts439.push(cafe + " 筆是茶餐廳幫手的人情"); if(red) parts439.push(red + " 筆已經兌現"); return "<p class=\"e375-sub488\">來歷：" + parts439.join("；") + "。</p>"; /* v488 UI86：人情來歷講人話，唔再用債權分佈報表口吻 */
     }catch(_e){ return ""; }
   })();
   const goneLine = (rec.exodusNames && rec.exodusNames.length)
@@ -21014,7 +21027,7 @@ function slotOverwrite486(slot, info, title, bodyText, dangerLabel, onOk, onCanc
   /* v486 UI84：不可逆覆蓋加核對列——勾選後危險掣先啟用，開卡手勢唔會直達提交；遮罩加深＋模糊安定焦點 */
   const sum486 = info && info.summary ? `原有存檔 · 第 ${info.summary.week} 週 · $${Number(info.summary.money).toLocaleString()} · 聲望 ${info.summary.stage}` : slotLabel(slot, info && info.summary, false);
   const clean486 = ()=>{ try{ document.getElementById("mask").classList.remove("slot486-on"); }catch(_c486){} };
-  modal(`${behindHtml||""}<h3>${title}</h3><p class="sub">${sum486}</p><p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label>`,[
+  modal(`${behindHtml||""}<h3>${title}</h3><p class="sub">${sum486}</p><p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label><p class="slot-hint488">勾選核對後，「${dangerLabel}」掣先會啟用。</p>`,[
     {label:"取消", role:"g", on:()=>{ clean486(); onCancel(); }},
     {label:dangerLabel, role:"d", on:()=>{ clean486(); onOk(); }}
   ]);
@@ -25277,7 +25290,7 @@ function settleWeek(){
   const equation = `收入 $${earned.toLocaleString()} − 生活費 $${living.toLocaleString()} ＝ 結餘 ${balTxt}`;
   /* P0-5（v20a11）：存款唔夠畀足生活費嗰陣，要喺卡面講明只扣到幾多、餘額唔追，
      唔好等玩家自己發現存款同等式對唔返。v20a393：餘額改記欠，卡面寫明累欠總數。 */
-  const shortNote = paid<living ? `<div class="settle-sub">存款不足以支付生活費。本次實扣 $${paid.toLocaleString()}，未付的 $${(living-paid).toLocaleString()} 記欠（累欠 $${(Number(S.moneyArrears)||0).toLocaleString()}）。${(S.fame>=50 && !(S.flags&&S.flags.mid)) ? "獎金於結算後入帳。" : ""}主線照常推進。</div>` : ""; /* v484 UI82：記欠說明拆短句，金額同源 */
+  const shortNote = paid<living ? `<div class="settle-sub">結算時存款不足以支付生活費。本次實扣 $${paid.toLocaleString()}，未付的 $${(living-paid).toLocaleString()} 記欠（累欠 $${(Number(S.moneyArrears)||0).toLocaleString()}）。${(S.fame>=50 && !(S.flags&&S.flags.mid)) ? "獎金於結算後入帳。" : ""}主線照常推進。</div>` : ""; /* v484 UI82：記欠說明拆短句，金額同源 */
   /* 主數字＝本週淨結餘；收入／生活費只做 settle-block 次行；旁白另欄 */
   const arrearsNote392 = (Number(S.moneyArrears)||0) > 0 ? `<div class="settle-sub settle-row484"><span>累欠生活費</span><span>$${(Number(S.moneyArrears)||0).toLocaleString()}</span></div>` : ""; /* v484 UI82：明細標籤左、金額右 */
   const settleBlock=`<div class="settle-block"><div class="settle-net ${balCls}"><span class="settle-net-label">本週淨結餘</span>${balTxt}</div><div class="settle-sub">${equation}</div><div class="settle-sub settle-row484"><span>通告收入</span><span>$${earned.toLocaleString()}</span></div><div class="settle-sub settle-row484"><span>生活費（實扣 $${paid.toLocaleString()}）</span><span>−$${living.toLocaleString()}</span></div><div class="settle-sub settle-row484"><span>結算後現款</span><span>$__CASH471__</span></div>${arrearsNote392}${shortNote}</div>`;
@@ -26936,7 +26949,7 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日須先編排新一週行程，才可出發。")}</p>`; /* v486 UI84：限制句直接講下一步同原因，唔再用「尚未編排」狀態句等玩家推斷 */
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("未排好新一週行程之前，今日不能出發。")}</p>`; /* v486 UI84：限制句直接講下一步同原因，唔再用「尚未編排」狀態句等玩家推斷 */
   const d = nextDayLabel202();
   const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
@@ -42379,7 +42392,7 @@ function renderMorningPaperHtml(edition){
      實駕修正：無相嗰陣填充字唔浮動（浮左格會壓窄兩欄正文），全闊放喺正文＋資料格下面。 */
   const dekLen216 = String(e.dek||"").replace(/\s+/g,"").length;
   const fillerP1216 = (!e.worldId && !headImg && dekLen216 < 80)
-    ? `<p class="np214-filler" aria-hidden="true"><span class="np214-idx-h456">娛樂版看點</span><b>樂壇</b>　由金碟夜、唱片銷量及專輯榜動向，到歌壇新人、典禮掌聲、紅地毯、晚禮服與歌迷歡呼。</p>` : ""; /* v456 UI55：欄頭＋短句，唔再讀成關鍵詞 */
+    ? `<p class="np214-filler" aria-hidden="true"><span class="np214-idx-h456">娛樂版看點</span><b>樂壇</b>　金碟夜將至，唱片銷量榜動向受注目。</p>` : ""; /* v456 UI55：欄頭＋短句，唔再讀成關鍵詞 */
   /* 短訊放第二版（buildNewspaperEdition 已排好：最多 3 則＋overflow「同日還有 N 則」＋花邊）。
      summary 則（同日還有 N 則）行簡化版式；有圖嘅短訊出黑白小圖。 */
   /* v20a216 R2：第一則短訊已升格做第二版大標題＋副題（下低 lead），唔喺短訊列重複一次；
@@ -51694,7 +51707,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3"><span class="keep471 lp118-first486">場內行動不扣額度。</span><span class="keep471">'+(spent ? '今次入場已計入額度。' : '今次入場未扣除額度。')+'</span><span class="keep471">'+(remain>0 ? '到訪額度用完後，仍可使用此處的服務。' : '仍可使用此處的服務。')+'</span></span>'; /* v486 UI84：入場後最想確認嘅「場內不扣額度」升首句，入場收據跟本次扣額實況，用完態唔重複前綴 */
+    +'<span class="lp118-l3"><span class="keep471 lp118-first486">場內行動不扣額度。</span><span class="keep471">'+(spent ? '今次入場已扣額度，上面是扣完後的餘額。' : '今次入場未扣除額度。')+'</span><span class="keep471">'+(remain>0 ? '額度用完後，仍可使用此處的服務。' : '仍可使用此處的服務。')+'</span></span>'; /* v486 UI84：入場後最想確認嘅「場內不扣額度」升首句，入場收據跟本次扣額實況，用完態唔重複前綴 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -54121,7 +54134,7 @@ function aud91PresentOne(rec, next){
     saveQ();
     return;
   }
-  modal(`<h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打來：「嗰邊有回音喇——今次冇你份，唔使等喇。」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
+  modal(`<h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打來：「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label:"繼續", role:"p", on:cont}
   ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話落選卡實物紙卡＋場景 dim */
   saveQ();

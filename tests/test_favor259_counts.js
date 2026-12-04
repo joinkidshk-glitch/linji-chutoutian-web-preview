@@ -173,7 +173,7 @@ const LEDGER_SRC = ['favorCreditCountsAsHeld','ensureFavorLedger','favorLedgerNo
    R4：結局頁分佈行（靜態核實——endingSummaryHtml410 含分佈行）
    ================================================================ */
 (function(){
-  ok('R4 結局頁：人情債權分佈行在位', html.indexOf('人情債權分佈：')>=0 && html.indexOf('故事債權')>=0);
+  ok('R4 結局頁：人情債權分佈行在位', html.indexOf('來歷：')>=0 && html.indexOf('劇情裡欠下的人情')>=0); /* v488 UI86：來歷改人話 */
   ok('R4 結局頁：分佈行三組齊', html.indexOf('茶餐廳幫手')>=0 && html.indexOf('已兌現')>=0);
   ok('R4 守衛：exodus_writeoff／wf3_harvest_expired 拒絕集在位', html.indexOf('"exodus_writeoff"')>=0 && html.indexOf('"wf3_harvest_expired"')>=0);
 })();
