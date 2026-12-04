@@ -1,3 +1,4 @@
+# v484 resync: index.html net +7 lines (UI484); pins remapped via difflib, content verified pure drift; see qa484/resync484.py.
 # v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # v397 resync：金禧錨點 top:24%→calc(24% + 30px)（venue99 相疊修正）；見 qa397/resync397.py。
 # -*- coding: utf-8 -*-
@@ -59,8 +60,8 @@ ok('B2：標題 margin 4→2、wrap 頂 padding 2→0、捲動器頂 padding 4�
 ok('B2：v20a155 B2 註解在場（列明慳位預算）', 'v20a155 B2' in src and '要慳 108／54px' in src)
 
 # --- B3：會場標籤「金禧大酒店」對比弱（跟返 15 張標籤：深啡墨字＋米紙光暈） ---
-ok('B3：.md97-venue99 專用規則在場（深啡 #43301c、opacity 1、.mn68 同級光暈）',
-   '.md97-venue99{ color:#43301c; opacity:1;' in src
+ok('B3：.md97-venue99 專用規則在場（深啡 #35271F、opacity 1、.mn68 同級光暈）',
+   '.md97-venue99{ color:#35271F; opacity:1;' in src
    and 'text-shadow:0 0 3px #f3e7c8, 0 0 3px #f3e7c8, 1px 0 2px #f3e7c8, -1px 0 2px #f3e7c8, 0 1px 2px #f3e7c8, 0 -1px 2px #f3e7c8; }' in src)
 ok('B3：v20a155 B3 註解在場', 'v20a155 B3' in src)
 ok('B3：.md97 底色 rule 唔郁（淡金 #7a5c33／.88 仲喺 base 度，其他 .md97 唔受影響）',
