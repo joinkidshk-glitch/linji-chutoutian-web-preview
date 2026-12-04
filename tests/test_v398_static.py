@@ -116,7 +116,7 @@ ok("v398 板頭去報表工具列（透明貼紙底、冇框冇漸變，sticky �
    and "background:var(--paper); border:0;" in src)  # --panel 係深啡 #3A3530，用佢會留返條深色報表帶；紙底先啱
 ok("v398 列表成功率加「約」（詳情計法行註明用精確值）",
    "約 ${Math.round(chance(g)*100)}%" in src
-   and "成功率用精確值" in src)
+   and "獲聘機率用精確值" in src)
 ok("v398 高版 modal 捲動區底 26px 淡出＋列表底墊",  # v399：底漸隱已刪（第 6 張 chips 行橫跨摺位，漸隱洗字）；底墊保留
    "#mask.board-tall392 #modal-inner{" not in src
    and ".gig-board-list{ padding-bottom:26px; }" in src)

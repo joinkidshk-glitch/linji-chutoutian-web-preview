@@ -9510,6 +9510,12 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 .stress-scale363 .ss363-peak.low{ border-color:#2e5d3a !important; background:transparent !important; }
 .stress-scale363 .ss363-legend478{ position:absolute; right:0; top:0; font-size:var(--tx-label); line-height:1.3; font-family:var(--hand363); color:var(--ink-secondary-paper); white-space:nowrap; }
 .stress-scale363 .ss363-legend478.low478{ top:auto; bottom:0; }
+/* v480 UI78：通告板卡距收緊，第四卡標題連標籤完整露出 */
+#mask.board-tall392 .gig-teaser{ padding:6px 12px !important; }
+#mask.board-tall392 .gig-board-list{ gap:6px !important; }
+#mask.board-tall392 .gig-teaser .gt-band424{ margin-top:2px !important; }
+#mask.board-tall392 .gig-teaser .gt-row{ margin:0 !important; }
+#mask.board-tall392 .gig-teaser .gt-title{ margin:0 0 1px !important; }
 /* v479 UI77：成本行同列對齊、巧遇紀錄降級、已過籤分工、詳情紙條完整入鏡、壓力尺避漸層、快進提示對比、獎項數字層級 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464{ flex-wrap:nowrap !important; justify-content:space-between !important; gap:6px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost464 .ac-fee464::before{ content:"" !important; }
@@ -18588,13 +18594,13 @@ function hosp96TreatGate(id){
     const doResolve = ()=>{ try{ conseq61ResolveSickDay(id); }catch(_e){} };
     if(!afford){
       modal(`<h3>病假安排</h3>
-        <p>你發高燒。醫生指示休息 ${rem420} 日（包括今日）；病假期間原定行程取消。</p>
+        <p>你發高燒。醫生指示休息 ${rem420} 日（包括今日）；病假期間的行程取消，<span class="keep471">復工後照常</span>。</p>
         <p class="sub">仁康醫院急症室吊針服藥收費 $${fee}，明日即可復工；你現有 $${(Number(S.money)||0).toLocaleString()}，不足支付。只能留在家中休養，休息足 ${rem420} 日。</p>`,
         [{ label:"留在家中休養", role:"p", on:doResolve }], { onDismiss:doResolve, scenePaper401:true }); /* v20a401 UI401-1：醫院唔夠錢版診症紙＋場景 dim */
       return true;
     }
     modal(`<h3>病假安排</h3>
-      <p>你發高燒，病假由今日起計，原定行程取消。</p>`,
+      <p>你發高燒，病假由今日起計；病假期間的行程取消，<span class="keep471">復工後照常</span>。</p>`,
       [
         { label:`去醫院檢查`, html:`<span class="sick-btn441">去醫院檢查<small>病假 1 日 · 收費 $${fee}</small><small>${typeof dateLabel464==="function"?dateLabel464(1):"明日"}復工</small></span>`, role:"g", cls:"sick-choice464", on:()=>{
           /* v20a236 RECONFIRM236：治療先確認後扣 $600＋改寫病程（首個選擇 modal 本身係抉擇屏，呢度係確認一步）。 */
@@ -22743,7 +22749,7 @@ function gigCardHtml(g, opts){
   /* v20a34 引導包 P0-1：鎖定卡直接寫埋欠幾多（差額計法喺 gigGapLine34，同詳情頁同一套） */
   const rate = !gate.ok
     ? `<span class="sp-lock-ico" aria-hidden="true"></span> 試鏡報名未開放 · 條件未合${(()=>{ try{ const gl=(typeof gigGapBoardLine37==="function")?gigGapBoardLine37(g):((typeof gigGapLine34==="function")?gigGapLine34(g):""); return gl?`<br><span class="req-gap">${gl}</span>`:""; }catch(_e){ return ""; } })()}`
-    : `可報名試鏡 · 成功率 <b class="gold">${p}%</b>`;
+    : `可報名試鏡 · 獲聘機率 <b class="gold">${p}%</b>`;
   const rk=gigTierKey(g);
   /* v20a94 PRESS94「臨」徽章：臨記級通告（同見報門檻共用 press94RoleClass）印章＋級別字改「臨」；
      tier 數據本身唔郁（篩選／排序／門檻照舊跟 tier）。急件印章優先。
@@ -23148,7 +23154,7 @@ function gigBoardTeaserHtml(g, opts){
     const sched424 = gigSchedSummary424(g, !!(opts && opts.hideDdl446));
     let supp424 = "";
     if(boardState==="ready"){
-      try{ if(typeof chance==="function") supp424 = `成功率約 ${Math.round(chance(g)*100)}%（已計入預期日薪）`; }catch(_e){} /* v20a398 UI398-4：成功率加「約」 */
+      try{ if(typeof chance==="function") supp424 = `獲聘機率約 ${Math.round(chance(g)*100)}%（已計入預期日薪）`; }catch(_e){} /* v20a398 UI398-4：成功率加「約」 */
     }
     metaLine392 = `<div class="gt-band424">`
       + `<div class="gt-col424">${payCol424}</div>`
@@ -23621,12 +23627,12 @@ function castingNoticeDetailHtml(g){
     try{
       if(boardState!=="ready" || typeof chance!=="function") return "";
       const p378 = Math.round(chance(g)*100);
-      return `<div class="cn-chance378"><span class="cn-chance378-lab">試鏡成功率</span><strong class="cn-chance378-val">約 ${p378}%</strong></div>`; /* v426 UI28：簽約金口徑由合約紙承載，試鏡段唔重複 */
+      return `<div class="cn-chance378"><span class="cn-chance378-lab">試鏡獲聘機率</span><strong class="cn-chance378-val">約 ${p378}%</strong></div>`; /* v426 UI28：簽約金口徑由合約紙承載，試鏡段唔重複 */
     }catch(_e){ return ""; }
   })();
   /* v425 UI26評級修復：預期日薪數值＋精確算式合併一處（原通用公式行同 sheet 外常駐算式重複講同一數，
      合併後算式入試鏡段捲動區，唔再常駐底部擠壓首屏；精確值同取整規則保留） */
-  const expRow424 = (()=>{ try{ if(boardState!=="ready" || typeof board392ExpDaily!=="function") return ""; const e424=board392ExpDaily(g); if(e424==null || !(e424>0)) return ""; let calc425=""; try{ const c425=(typeof boardExpCalc397==="function")?boardExpCalc397(g):null; if(c425) calc425=`<p class="board-calc397"><span class="calc412-formula">片酬 $${c425.pay} × 成功率 ${parseFloat((c425.chance*100).toFixed(2))}% ÷ ${c425.days} 日＝$${c425.raw.toFixed(1)}，四捨五入（成功率用精確值）</span></p>`; }catch(_c425){} if(!calc425) calc425=`<p class="cn-formula424">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</p>`; return `<div class="cn-sum-row"><span class="k">預期日薪</span><span class="v">$${Math.round(e424)}／日</span></div>${calc425}`; }catch(_e){ return ""; } })();
+  const expRow424 = (()=>{ try{ if(boardState!=="ready" || typeof board392ExpDaily!=="function") return ""; const e424=board392ExpDaily(g); if(e424==null || !(e424>0)) return ""; let calc425=""; try{ const c425=(typeof boardExpCalc397==="function")?boardExpCalc397(g):null; if(c425) calc425=`<p class="board-calc397"><span class="calc412-formula">片酬 $${c425.pay} × 獲聘機率 ${parseFloat((c425.chance*100).toFixed(2))}% ÷ ${c425.days} 日＝$${c425.raw.toFixed(1)}，四捨五入（獲聘機率用精確值）</span></p>`; }catch(_c425){} if(!calc425) calc425=`<p class="cn-formula424">預期日薪 ＝ 片酬 × 獲聘機率 ÷ 日數</p>`; return `<div class="cn-sum-row"><span class="k">預期日薪</span><span class="v">$${Math.round(e424)}／日</span></div>${calc425}`; }catch(_e){ return ""; } })();
   /* v20a383 TAPE383：詳情頁自費試鏡截止日行（GPT 規格：通告卡顯示同一截止日期） */
   const tape383DetailRow383 = (()=>{
     try{
@@ -25993,7 +25999,7 @@ function renderNotebook(){
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
     ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` /* v437 UI38：鎖定狀態去重——日格短標籤「檔期已定 · 不可改」已交代，標題唔再重複「只可查閱」 */
-    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}（唯讀）｜目前安排：${curName424}`)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
+    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}`)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
   try{ const _past477 = (nbMon105 + planSelDay < S.dayIndex); const _ct477=document.getElementById("cat-tabs"); if(_ct477) _ct477.style.setProperty("display", _past477 ? "none" : "", "important"); if(list) list.style.setProperty("display", _past477 ? "none" : "", "important"); }catch(_p477){} /* v477 UI75：已過日子只供查閱，收起分類掣同活動清單 */
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -26059,7 +26065,7 @@ function renderNotebook(){
         modeEl.textContent = "唯讀手帳 · 這版是上週已執行的行程；新一週行程在回家結算時編排";
       } else {
         modeEl.className = "nb-plan-mode readonly";
-        modeEl.textContent = "結算後可再編排下週行程。"; /* v440 UI41：已定狀態由底部印章交代，狀態句只講下一步 */ /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步）；v435 UI36：收短至一行，慳返高度俾週日格露出一角 */
+        modeEl.textContent = "本週行程只供查閱，結算後可再編排下週行程。"; /* v440 UI41：已定狀態由底部印章交代，狀態句只講下一步 */ /* v434 UI35：鎖定訊息整合到頂部一句（狀態＋下一步）；v435 UI36：收短至一行，慳返高度俾週日格露出一角 */
       }
     }
   }catch(_mode){}
@@ -26379,10 +26385,10 @@ function stressImpactLine34(s, label){
   /* v20a128 A4 N12／S-19：傳入嘅 s 一律係本週高峰（pv.peak），唔係而家壓力。
      句首標籤預設「而家壓力」，高峰調用要傳 "高峰壓力"，唔好令「而家 0」同「而家壓力 16」兩個數打架。 */
   const who = label || "現在壓力";
-  if(im.stress>=90) return `${who} ${im.stress}，已經爆煲邊緣：打工（街頭表演／咖啡店駐場）收入只剩下約 ${pct(im.income)}，試鏡成功率亦跌到約 ${pct(im.audition)}。不要硬頂，先排多日休息回氣。`;
-  if(im.stress>=70) return `${who} ${im.stress}，偏高：打工（街頭表演／咖啡店駐場）收入只剩下約 ${pct(im.income)}，試鏡成功率亦跌到約 ${pct(im.audition)}。`;
-  if(im.stress>=52) return `${who} ${im.stress}，未到打折線：去到 70 才開始扣打工收入與試鏡成功率。現在排多日休息，還來得及。`;
-  return `${who} ${im.stress}，屬健康範圍：70 以下不會扣打工收入與試鏡成功率，照衝也可以。`;
+  if(im.stress>=90) return `${who} ${im.stress}，已經爆煲邊緣：打工（街頭表演／咖啡店駐場）收入只剩下約 ${pct(im.income)}，試鏡獲聘機率亦跌到約 ${pct(im.audition)}。不要硬頂，先排多日休息回氣。`;
+  if(im.stress>=70) return `${who} ${im.stress}，偏高：打工（街頭表演／咖啡店駐場）收入只剩下約 ${pct(im.income)}，試鏡獲聘機率亦跌到約 ${pct(im.audition)}。`;
+  if(im.stress>=52) return `${who} ${im.stress}，未到打折線：去到 70 才開始扣打工收入與試鏡獲聘機率。現在排多日休息，還來得及。`;
+  return `${who} ${im.stress}，屬健康範圍：70 以下不會扣打工收入與試鏡獲聘機率，照衝也可以。`;
 }
 function showStressPreviewModal(pv, go){
   const risk = pv.peak>=90 ? `<p class="warn">本週壓力高峰約 ${pv.peak}（易爆表，試鏡易飛）——建議加休息。</p>`
@@ -26876,7 +26882,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label: `快進期間會跳過地圖操作，遇上殺青或試鏡會停下。`, role:"note"}); /* v464 UI63：推進範圍寫入掣面同緊貼說明，唔再只靠淡字 */
+      btns.push({label: `快進會逐日執行行程，期間跳過地圖操作；遇上殺青或試鏡會停下。`, role:"note"}); /* v464 UI63：推進範圍寫入掣面同緊貼說明，唔再只靠淡字 */
     }
   }catch(_e){}
   return btns;
@@ -27303,7 +27309,7 @@ else if(typeof TRAIN75_SPEC !== "undefined" && TRAIN75_SPEC[id]){ notes=train75A
         /* 試鏡辛勞（壓力／演技）本身同成敗無關，照舊當日入帳；
            成敗效果先跟新制：成功嗰份冇額外、落選嗰份預roll 定死、公佈嗰刻先入帳 */
         notes=apply({stress:7+R(0,4), acting:R(0,1)});
-        notes.push(`成功率約 ${Math.round(p*100)}%`);
+        notes.push(`獲聘機率約 ${Math.round(p*100)}%`);
         try{ notes.push(`<span class="var-note">${chanceVarianceNote(gig)}</span>`); }catch(_e){}
         const days91 = shootSpanFor(gig);
         let rec91;
@@ -28571,7 +28577,7 @@ function paintBar(){
         }
         /* v433 UI34：週界未確認行程就返地圖嗰陣，地圖要留明確下一步——出「確認本週行程」掣返可編輯手帳，唔好剩返手帳拉柄俾玩家猜 */
         if(!startToday && S && S.homeEditable){
-          startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，返回手帳確認後才開始本週">前往手帳確認本週行程</button>`; /* v478 UI76：主掣只講動作，同右下常駐「手帳」入口分工 */
+          startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，按此返回手帳確認後才開始本週">確認本週行程</button>`; /* v478 UI76：主掣只講動作，同右下常駐「手帳」入口分工 */
         }
       }catch(_st){}
       /* v20a108 UI108 S-36：等試鏡消息入口由事業頁搬埋上地圖底部卡——有等緊嘅先顯示。 */
@@ -39531,9 +39537,9 @@ function renderAwardsPane62(){
     }
   }catch(_e474j){ nextHtml474 = ""; }
   if(!log.length){
-    el.innerHTML = '<div class="awd62-empty">頒獎紀錄只列已公布的入圍及得獎結果。作品入圍時會收到請柬，並在此寫明憑作。' /* v476 UI74：四場典禮由下方四卡交代，唔重複列舉 */
+    el.innerHTML = '<div class="awd62-empty">頒獎紀錄只列已公布的入圍及得獎結果。入圍時會收到請柬，入圍作品會在此列明。手帳暫未有可查閱的紀錄。' /* v476 UI74：四場典禮由下方四卡交代，唔重複列舉 */
     + '<div class="empty156-frames cols2" aria-hidden="true"><div class="empty156-frame">☆<span class="f156-lab">廣告賞</span><span class="f156-sub">春季</span></div><div class="empty156-frame">☆<span class="f156-lab">金碟夜</span><span class="f156-sub">夏季</span></div><div class="empty156-frame">☆<span class="f156-lab">影藝獎</span><span class="f156-sub">秋季</span></div><div class="empty156-frame">☆<span class="f156-lab">台慶</span><span class="f156-sub">冬季</span></div></div>'
-    + '</div>' + nextHtml474 + '<div class="awd-end478">' + (nextHtml474 ? '以上為本屆門檻進度' : '本頁完') + '</div>'; /* v478 UI76：計分卡下直接收紙邊，玩家一眼知已到底 */
+    + '</div>' + nextHtml474 + '<div class="awd-end478">' + (nextHtml474 ? '以上為下一屆門檻進度' : '本頁完') + '</div>'; /* v478 UI76：計分卡下直接收紙邊，玩家一眼知已到底 */
     return;
   }
   el.innerHTML = nextHtml474 + log.map(e=>{
@@ -51552,7 +51558,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3"><span class="keep471">入場已扣 1 次到訪額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">額度用完仍可使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
+    +'<span class="lp118-l3"><span class="keep471">今次入場已計入額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">額度用完仍可使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。

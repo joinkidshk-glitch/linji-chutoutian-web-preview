@@ -41,7 +41,7 @@ ok('B1 CSS：沿用作品牆色水（虛線金 rgba(185,138,47,.6)／米紙 rgba
 
 # --- B1：獎項空狀態（四格典禮框） ---
 awd_empty = seg_between('頒獎紀錄只列已公布', 'nextHtml474', src)
-ok('B1 獎項：空狀態原文一字唔郁', '頒獎紀錄只列已公布的入圍及得獎結果。作品入圍時會收到請柬' in src)
+ok('B1 獎項：空狀態原文一字唔郁', '頒獎紀錄只列已公布的入圍及得獎結果。入圍時會收到請柬' in src)
 ok('B1 獎項：四格典禮框（廣告賞春／金碟夜夏／影藝獎秋／台慶冬）',
    'empty156-frames cols2' in awd_empty
    and '廣告賞' in awd_empty and '春季' in awd_empty
@@ -49,7 +49,7 @@ ok('B1 獎項：四格典禮框（廣告賞春／金碟夜夏／影藝獎秋／�
    and '影藝獎' in awd_empty and '秋季' in awd_empty
    and '台慶' in awd_empty and '冬季' in awd_empty
    and awd_empty.count('<div class="empty156-frame">') == 4)
-ok('B1 獎項：空狀態只交代一次記錄位置（v467 刪重複引導句）', '並在此寫明憑作。' in awd_empty and '入圍或得獎後，紀錄會顯示在上面的格子。' not in awd_empty)
+ok('B1 獎項：空狀態只交代一次記錄位置（v467 刪重複引導句）', '入圍作品會在此列明。' in awd_empty and '入圍或得獎後，紀錄會顯示在上面的格子。' not in awd_empty)
 awd_full = seg_between('el.innerHTML = log.map', 'function awards62SeasonHints', src)
 ok('B1 獎項：有內容嗰陣唔出佔位框（log.map 段冇 empty156）', 'empty156' not in awd_full)
 
