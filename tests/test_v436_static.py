@@ -23,7 +23,7 @@ ok('篩選板頭瘦身（解除篩選入狀態行、媒介純文字）',
    'background:transparent; border:0; box-shadow:none; white-space:nowrap; } /* v436 UI37' in src
    and '均可報名' in src)
 ok('外出日文案（已排／未排）',
-   '本週尚餘自由行動 ' in src and '本週外出機會剩' not in src)
+   '本週尚餘 ' in src and '本週外出機會剩' not in src)
 ok('詳情紅印純狀態（符合試鏡資格）',
    '符合試鏡資格' in src and '✓ 條件已達標' in src and '✓ 條件已達標，可報名試鏡' not in src)
 ok('日格統一線描圖示（唔再用影片貼紙）',

@@ -8519,7 +8519,7 @@ body[data-more440="1"] .nb-fade440{ display:block; }
 #app .pin.has-tip .mn68{ border-color:#e8c96a; } #app .pin:not(.here):not(.has-tip):not(.has-action) .mn68{ background:rgba(245,237,220,.8); }
 #app .hud-out{ font-size:12.5px; }
 #app .hud-out b{ font-size:15px; }
-#app #loc-sheet.sheet.locpanel118 #loc-acts{ padding-bottom:16px !important; scroll-padding-bottom:18px; flex:0 1 auto !important; margin-top:auto; scroll-snap-type:y proximity; } /* v485 UI83：面板底留白收窄，內容重心唔再偏上 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ padding-bottom:40px !important; scroll-padding-bottom:42px; flex:0 1 auto !important; margin-top:auto; scroll-snap-type:y proximity; } /* v486 UI84：尾段捲到底完整離開底部狀態欄，唔再半截俾固定欄壓住（v485 收窄留白令尾段貼欄） */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ scroll-snap-align:start; } .loc-scroll-hint430{ bottom:88px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ border:0 !important; border-bottom:1px dashed rgba(107,83,64,.35) !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; padding:10px 2px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act:last-child{ border-bottom:0 !important; }
@@ -8578,7 +8578,7 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #mask .modal:has(.ending410-title-card) #modal-btns button.g{ flex:1 1 40%; }
 /* ===== v442 UI43 追加：用戶實機截圖——地點面板票件化＋標題屏海報化 ===== */
 #app #loc-sheet.sheet.locpanel118::before{ height:170px; }
-#app #loc-sheet.sheet.locpanel118 #loc-acts{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-content:start; max-height:44dvh; padding:12px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-content:start; max-height:50dvh; padding:10px 12px !important; } #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ padding:7px 12px !important; } /* v486 UI84：卡距收窄令尾段標題首屏完整露出，唔再半截貼底部狀態欄 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .ux68-ghead{ display:none !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ grid-column:span 1; min-width:0; overflow:hidden; display:flex !important; flex-direction:column !important; align-items:flex-start !important; gap:2px !important; min-height:64px !important; padding:10px 12px !important; background:#fff8e8 !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; box-shadow:0 1px 3px rgba(60,40,10,.18) !important; text-align:left; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act:first-of-type{ grid-column:1 / -1; }
@@ -9466,6 +9466,29 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3{ order:4 !important; margin-top:2px !important; padding:4px 9px !important; background:#f5eddc !important; border:1px solid #d8c9a8 !important; border-radius:4px !important; max-width:calc(100% - 8px) !important; font-size:12px !important; line-height:1.45 !important; color:#4B3A28 !important; flex-direction:column !important; align-items:flex-start !important; gap:0 !important; } /* v475：兩句直排，唔俾負責人遮尾 */
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner .locpanel118-quota .lp118-l3{ max-width:calc(100% - 186px) !important; } /* v476 UI74：窄欄加寬 10px，三短句逐句一行唔留孤字 */
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3 .keep471{ white-space:normal !important; word-break:normal !important; overflow-wrap:anywhere !important; min-width:0 !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3 .lp118-first486{ font-weight:700 !important; color:#39291F !important; } /* v486 UI84：額度卡首句加重，入場即讀到場內不扣額度 */
+/* ===== v486 UI84：手帳外出主掣＋次導航統一 ===== */
+.nb-go-map486{ display:block; width:calc(100% - 24px); min-height:48px; margin:8px 12px 4px; padding:10px 12px; background:#513820; color:#FFF7E6; border:1px solid #513820; border-radius:4px; font-size:16px; line-height:22px; font-weight:700; cursor:pointer; position:sticky; bottom:10px; z-index:6; box-shadow:0 2px 8px rgba(60,40,20,.35); } /* v486 UI84：外出主掣黏底，首屏完整可見，唔再半截俾漸層截去 */
+#btn-sleep265.sleep486-sub{ background:#fbf3df !important; color:#3a2e22 !important; border:1px solid #b99b62 !important; font-weight:500 !important; box-shadow:none !important; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"]{ display:flex; gap:6px; padding:4px 12px; align-items:stretch; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] #htab-wardrobe{ order:1; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] #prog389-badge{ order:2; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] #htab-plan{ order:3; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab.hsub, #home-subtabs .hsub-group[data-hsubgroup="plan"] .prog389-badge{ flex:1 1 0; min-height:52px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:#fbf3df !important; border:1px solid #b99b62 !important; border-radius:3px !important; box-shadow:none !important; color:#3a2e22 !important; font-size:15px; line-height:20px; font-weight:400; text-decoration:none !important; padding:4px; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab.hsub.on{ font-weight:700; box-shadow:inset 0 -2px 0 #8A342B !important; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] .home-tab.hsub.on::after{ content:none !important; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] .prog486-t{ font-size:15px; line-height:20px; font-weight:400; }
+#home-subtabs .hsub-group[data-hsubgroup="plan"] .prog486-s{ font-size:12px; line-height:16px; color:#5f4a2e; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464 .ac-commit486{ margin-right:auto; }
+body:has(#mask.on .reconfirm236) .today-stk363{ visibility:hidden; } /* v486 UI84：確認卡開啟時收起摘要貼紙，底層紙面唔再有亮邊掠過文字 */
+body:has(#mask.on .reconfirm236) #v-map .map-hint{ background:#f5e7c6 !important; } /* v486 UI84：確認卡開啟時摘要改純紙底，紙紋亮帶唔再掠過文字區 */
+body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：手帳底部漸隱只屬手帳畫面（元素掛 body），地圖／劇情畫面唔再洩漏成亮帶 */
+#mask:has(.reconfirm236){ background:rgba(12,8,4,.82) !important; } /* v486 UI84：抉擇確認遮罩加深，焦點落卡面（焦點環保留） */
+#mask.slot486-on{ background:rgba(0,0,0,.84) !important; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.slot-check486{ display:flex; align-items:center; gap:8px; min-height:44px; margin:10px 0 2px; font-size:15px; line-height:20px; color:#383126; cursor:pointer; }
+.slot-check486 input{ width:20px; height:20px; flex:0 0 auto; }
+.slot-behind486{ opacity:.55; pointer-events:none; margin-bottom:10px; }
+.slot-behind486 .slot-row.is-target486{ outline:2px solid #8A342B; outline-offset:1px; }
 #app #loc-sheet.sheet.locpanel118 #loc-desc{ word-break:normal !important; overflow-wrap:anywhere !important; } /* v475：場景導語容許折行，唔越出深色底板 */ /* v475：窄盒容許折行，句尾唔俾負責人遮 */
 /* 劇情卡加「劇情」紙籤，同巧遇紀錄分開，唔再誤讀係同一巧遇 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act.act-story .act-txt118 .n::before{ content:"劇情 · "; font-size:12px; font-weight:700; color:#8a5a1e; }
@@ -10069,7 +10092,7 @@ const LOCS = [
   { id:"tvb_longmen", name:"星河電視台", area:"九龍塘", type:"tv", region:"kln", x:23, y:34, emoji:"📺", lab:"lab-up lab-left",
     desc:"九龍塘廠房，處境劇與綜藝多。" },
   { id:"tvb_kowloon", name:"九龍電視台", area:"紅磡", type:"tv", region:"kln", x:42, y:30, emoji:"📺", lab:"lab-down lab-left",
-    desc:"紅磡碼頭邊，新聞與單元劇為主。" },
+    desc:"位於紅磡碼頭旁，主要製作新聞及單元劇。" },
   { id:"tvb_harbour", name:"海港廣播", area:"清水灣", type:"tv", region:"kln", x:51, y:37, emoji:"📡", lab:"lab-down lab-left",
     desc:"清水灣舊台址氣場強，劇組出入頻密。這裡除了電視廠，還有海港電台的錄音室，歌手做訪問、宣傳新歌都來這裡。" },
   { id:"film_cotton", name:"紅棉影業", area:"尖沙咀", type:"film", region:"kln", x:70, y:17, emoji:"🎬",
@@ -15270,7 +15293,7 @@ const StoryPlay = (()=>{
       const prev = [];
       if(Number(st.craft)>0) prev.push("業內信用將會提升");
       if(Number(st.wealth)>0) prev.push("金錢將會增加");
-      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`${nm483}對你的好感將會提升`:"對方對你的好感將會提升"); } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
+      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`${nm483}對你的好感度將會上升`:"對方對你的好感度將會上升"); } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
       if(prev.length) bits.push(esc(prev.join("、")) + "。");
     }catch(_e){}
     if(n && n.id==="N17") bits.push("去留決定一旦落定，不可更改。");
@@ -17905,7 +17928,7 @@ const ENDING410_ADJ_RUMOR = {
   E4: "聽講你嗰陣如果冇留返嗰一兩份人情，出事嗰陣未必有人拉你一把，今屆提名都未必有你份。", /* v475 UI73：回顧語意，唔再似勸告；v484 UI82：傳聞講明提名 */
   E5: "聽講你嗰陣如果冇咁講義氣，今屆提名可能已經有你份。", /* v484 UI82：去「而家」疊字 */
   E6: "聽講你嗰陣如果冇收山，今屆頒獎禮嘅提名可能有你份。", /* v484 UI82：去「而家」疊字 */
-  E0: "聽講你嗰陣如果肯企出嚟爭一次，今屆提名可能有你份，成件事可能係另一種講法。",
+  E0: "聽講你嗰陣如果肯企出嚟爭一次，今屆提名可能有你份。",
   E7: "聽講你嗰陣如果捱得住、搏得起，今屆提名可能有你份，而家可能仲喺片場等緊你嗰場戲。"
 };
 /* ===== v20a78 LOCK78：結局鎖定 =====
@@ -20679,7 +20702,7 @@ function dayResHead454(title, dayLineStr){
   const known454 = (parts[0]==="昨日結算" || parts[0]==="已完成");
   const main454 = known454 ? parts[0] : "昨日結算";
   const date454 = known454 ? parts.slice(1).join(" · ") : String(dayLineStr||"");
-  return `<h3 class="dayres-head454"><span class="dayres-main454">${main454}</span><span class="dayres-act454">${title}</span></h3>${date454?`<p class="dayres-date374">${date454}</p>`:""}`; /* v470 UI69：標題已有「結算」，日期行唔再重複標籤 */
+  return `<h3 class="dayres-head454"><span class="dayres-main454">${main454}</span><span class="dayres-act454">${title}${date454?` · ${date454}`:""}</span></h3>`; /* v486 UI84：活動同結算日同列，昨日資料歸一段，唔再三行分開讀 */
 }
 
 function fresh(){
@@ -20977,7 +21000,24 @@ function load(){
   const p=loadPrefs();
   return loadFromSlot(p.activeSlot||1) || loadFromSlot(1);
 }
+function slotOverwrite486(slot, info, title, bodyText, dangerLabel, onOk, onCancel, behindHtml){
+  /* v486 UI84：不可逆覆蓋加核對列——勾選後危險掣先啟用，開卡手勢唔會直達提交；遮罩加深＋模糊安定焦點 */
+  const sum486 = info && info.summary ? `原有存檔 · 第 ${info.summary.week} 週 · $${Number(info.summary.money).toLocaleString()} · 聲望 ${info.summary.stage}` : slotLabel(slot, info && info.summary, false);
+  const clean486 = ()=>{ try{ document.getElementById("mask").classList.remove("slot486-on"); }catch(_c486){} };
+  modal(`${behindHtml||""}<h3>${title}</h3><p class="sub">${sum486}</p><p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label>`,[
+    {label:"取消", role:"g", on:()=>{ clean486(); onCancel(); }},
+    {label:dangerLabel, role:"d", on:()=>{ clean486(); onOk(); }}
+  ]);
+  try{
+    document.getElementById("mask").classList.add("slot486-on");
+    const chk486=document.getElementById("slot-check486");
+    const dBtn486=document.querySelector("#modal-btns button.d");
+    if(dBtn486){ dBtn486.disabled=true; dBtn486.setAttribute("aria-disabled","true"); }
+    if(chk486 && dBtn486) chk486.addEventListener("change", ()=>{ dBtn486.disabled=!chk486.checked; dBtn486.setAttribute("aria-disabled", chk486.checked?"false":"true"); });
+  }catch(_w486){}
+}
 function openSaveSlotsModal(mode){
+  try{ document.getElementById("mask").classList.remove("slot486-on"); }catch(_m486){}
   /* mode: save | load | new | manage（v404 存檔管理：共用槽位清單＋新遊戲） */
   mode = mode||"load";
   if(mode==="manage"){
@@ -21007,10 +21047,8 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將被永久刪除，無法復原。</p>`,[
-            {label:"取消", role:"g", on:()=>openSaveSlotsModal("manage")},
-            {label:"覆蓋存檔", role:"d", on:doSave}
-          ]);
+          const behind486 = `<div class="slot-behind486" aria-hidden="true"><h3>存檔管理</h3><div class="slot-list">${slots404.map(s486=>`<div class="slot-row slot-manage404 ${s486.empty?"is-empty":""} ${(s486.slot|0)===(slot|0)?"is-target486":""}"><span class="slot-title">存檔位 ${s486.slot}</span><span class="slot-meta">${s486.empty?"空白":`第 ${s486.summary.week} 週 · 存款 $${Number(s486.summary.money).toLocaleString()} · 幕前聲望 ${s486.summary.stage}`}</span></div>`).join("")}</div></div>`;
+          slotOverwrite486(slot, info, `覆蓋存檔位 ${slot}？`, "目前的遊戲進度將取代原有存檔，原有進度無法復原。", "覆蓋存檔", doSave, ()=>openSaveSlotsModal("manage"), behind486); /* v486 UI84：確認疊喺存檔管理列表上，來源連貫，目標列描邊 */
         } else doSave();
       }));
       box404.querySelectorAll("[data-slot-load404]").forEach(b=>b.addEventListener("click", ()=>{
@@ -21058,10 +21096,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot}？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>目前進度將覆蓋此存檔位。<br>原有進度將被永久刪除，無法復原。</p>`,[
-            {label:"取消", role:"g", on:()=>openSaveSlotsModal("save")},
-            {label:"覆蓋存檔", role:"d", on:doSave}
-          ]);
+          slotOverwrite486(slot, info, `覆蓋存檔位 ${slot}？`, "目前的遊戲進度將取代原有存檔，原有進度無法復原。", "覆蓋存檔", doSave, ()=>openSaveSlotsModal("save"));
         } else doSave();
         return;
       }
@@ -21087,10 +21122,7 @@ function openSaveSlotsModal(mode){
           startNewFresh();
         };
         if(!info.empty){
-          modal(`<h3>覆蓋存檔位 ${slot} 開新局？</h3><p class="sub">${slotLabel(slot, info.summary, false)}</p><p>原有進度將被永久刪除，無法復原。</p>`,[
-            {label:"取消", role:"g", on:()=>openSaveSlotsModal("new")},
-            {label:"覆蓋開新局", role:"d", on:go}
-          ]);
+          slotOverwrite486(slot, info, `覆蓋存檔位 ${slot} 並開新局？`, "新一局將取代原有存檔，原有進度無法復原。", "覆蓋並開新局", go, ()=>openSaveSlotsModal("new"));
         } else go();
       }
     });
@@ -24604,7 +24636,7 @@ function nbMapTotal400(){
     const todayIdx476 = ((typeof S!=="undefined" && S && Number.isFinite(S.dayIndex)) ? ((S.dayIndex%7)+7)%7 : 0);
     const n423 = planDraft.filter((x,i)=> i>=todayIdx476 && isMapDay(x)).length;
     const inclToday481 = isMapDay(planDraft[todayIdx476]); /* v481 UI79：尚餘日數包唔包今日直接講明，唔使對照週格猜 */
-    return "本週尚餘自由行動 " + n423 + " 日（" + (inclToday481 ? "包括今日，" : "") + "可外出）"; /* v476 UI74：只計未過日子，已過週一唔再冒充尚餘 */
+    return n423>0 ? ("本週尚餘 " + n423 + " 日自由行動" + (inclToday481 ? "（包括今日）" : "")) : "本週已無剩餘自由行動日"; /* v486 UI84：週程摘要只交代日數，今日可否外出交今日安排卡講，唔再兩處重複 */
   }catch(_e){ return ""; }
 }
 function nbRangeWithTotal400(){
@@ -25635,7 +25667,7 @@ function afterDayModal(resultHtml, title, L, ended, summary, opts){
      玩家由地圖「開始今日行程」掣明確開始新一日。週結（ended）例外：dismiss 照去屋企結算
      （嗰步唔推進日期，係下週編排嘅入口）。底部「點擊外面＝⋯」細字一併刪走。 */
   const dismissFn = ended ? go : null;
-  modal(`${dayResHead454(title, dayLine396)}${dropHtml}${fx102Html}${resultHtml}${extra}${liveHint}${dayEndNextLine202(ended)}`, btns, {onDismiss: dismissFn, keepScene397:true, scenePaper401: !!opts.scenePaper401}); /* v20a401 UI401-1：病假日結（46d）經 opts 傳入先掛實物紙卡；其他日結卡唔傳，唔郁；v454 UI53：標題層級重排 */
+  modal(ended ? `${dayResHead454(title, dayLine396)}${dayEndNextLine202(ended)}${dropHtml}${fx102Html}${resultHtml}${extra}${liveHint}` : `${dayResHead454(title, dayLine396)}${dropHtml}${fx102Html}${resultHtml}${extra}${liveHint}${dayEndNextLine202(ended)}`, btns, {onDismiss: dismissFn, keepScene397:true, scenePaper401: !!opts.scenePaper401}); /* v486 UI84：週結限制句升到標題正下方，未捲動已見下一步 */ /* v20a401 UI401-1：病假日結（46d）經 opts 傳入先掛實物紙卡；其他日結卡唔傳，唔郁；v454 UI53：標題層級重排 */
   try{ armActFx102(); }catch(_fx102e){} /* v20a102 FX102 */
   try{ const m=document.getElementById("mask"); if(m) m.classList.add("day-res"); }catch(_e){}
   saveQ();
@@ -26052,7 +26084,7 @@ function renderNotebook(){
   const curName424 = (()=>{ try{ return planMeta(planDraft[planSelDay]).name || ""; }catch(_e){ return ""; } })();
   document.getElementById("nb-right-title").textContent = selLocked
     ? `週${weekdayName(planSelDay)}｜目前安排` /* v482 UI80：鎖定態詳情卡已顯示活動全名，標題列唔再重複 */ /* v437 UI38：鎖定狀態去重——日格短標籤「檔期已定 · 不可改」已交代，標題唔再重複「只可查閱」 */
-    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : `行程 · 週${weekdayName(planSelDay)}｜目前安排` /* v482 UI80：唯讀態詳情卡已顯示活動全名，標題列唔再重複 */)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
+    : ((nbMon105 + planSelDay < S.dayIndex) ? `週${weekdayName(planSelDay)}｜目前安排：${curName424}` : (editable ? `正在編輯 · 週${weekdayName(planSelDay)}｜目前安排：${curName424}` : ((nbMon105 + planSelDay === S.dayIndex) ? `今日安排 · 週${weekdayName(planSelDay)}` : `行程 · 週${weekdayName(planSelDay)}｜目前安排`) /* v486 UI84：今日卡標題直接講今日安排 */)); /* v477 UI75：已過日子選中只供查閱，唔再寫編輯同已過籤矛盾 */
   try{ const _past477 = (nbMon105 + planSelDay < S.dayIndex); const _ct477=document.getElementById("cat-tabs"); if(_ct477) _ct477.style.setProperty("display", _past477 ? "none" : "", "important"); if(list) list.style.setProperty("display", _past477 ? "none" : "", "important"); }catch(_p477){} /* v477 UI75：已過日子只供查閱，收起分類掣同活動清單 */
   let items = planCat==="work" ? workItems() : (PLAN_ITEMS[planCat]||[]);
   if(planCat==="train"){
@@ -26079,7 +26111,8 @@ function renderNotebook(){
       b.disabled=!editable || selLocked || !!it.locked || String(it.id).startsWith("shoot:");
       try{ b.setAttribute("aria-label", `為週${weekdayName(planSelDay)}選擇：${it.name}`); }catch(_a){}
       /* v20a414 UI18：已排入當日嘅活動加「已安排」籤，選中狀態一眼可辨 */
-      const selTag414 = (planDraft[planSelDay]===it.id && !String(it.id).startsWith("shoot:")) ? `<span class="sel-tag414">${editable ? "已選・待確定" : "已安排"}</span>` : ""; /* v468 UI67：編輯中未確定，唔寫「已安排」誤導 */
+      const todaySel486 = (nbMon105 + planSelDay === S.dayIndex);
+      const selTag414 = (planDraft[planSelDay]===it.id && !String(it.id).startsWith("shoot:")) ? `<span class="sel-tag414">${editable ? "已選・待確定" : ((todaySel486 && typeof isMapDay==="function" && isMapDay(it.id)) ? "今日可外出" : "已安排")}</span>` : ""; /* v486 UI84：今日自由行動卡直接講今日可外出，唔再寫已安排等玩家推斷 */
       b.dataset.act424 = String(it.id); /* v424 UI26：重繪後還原焦點用 */
       b.innerHTML=`<span class="ai">${iconHtml112(it.icon)}</span><span><div class="at">${it.name}${selTag414}</div><div class="ah">${it.hint||""}</div></span>`;
       b.onclick=()=>{
@@ -26102,6 +26135,16 @@ function renderNotebook(){
       };
       list.appendChild(b);
     });
+    /* v486 UI84：今日自由行動時，今日安排卡內直接出外出主掣，玩家睇完安排即刻出發，唔使返頁首搵出口 */
+    try{
+      const todaySel486b = (nbMon105 + planSelDay === S.dayIndex);
+      if(!editable && todaySel486b && typeof isMapDay==="function" && isMapDay(planDraft[planSelDay])){
+        const gb486=document.createElement("button");
+        gb486.type="button"; gb486.className="nb-go-map486"; gb486.textContent="外出前往地圖";
+        gb486.onclick=()=>{ try{ book70ExitHome(); }catch(_g486){} };
+        list.appendChild(gb486);
+      }
+    }catch(_gb486){}
   }
   /* v20a8：計劃器 vs 唯讀手帳——模式標＋確定鍵狀態永遠清楚，唔再「似可按但無反應」 */
   try{
@@ -26163,6 +26206,14 @@ function renderNotebook(){
       }
     }catch(_e){ hbm.style.display = "none"; hbm.textContent = "返回地圖"; hbm.setAttribute("data-mode", "map"); }
   }
+  /* v486 UI84：今日可外出時睡覺降為次掣，外出主掣喺今日安排卡內，兩者主次分明 */
+  try{
+    const sl486=document.getElementById("btn-sleep265");
+    if(sl486){
+      const go486 = (!editable && typeof todayPlanId==="function" && typeof isMapDay==="function" && isMapDay(todayPlanId()));
+      sl486.classList.toggle("sleep486-sub", !!go486);
+    }
+  }catch(_sl486){}
   /* v20a397 UI397-5 33b：回顧預設唯讀，收起編輯工具——分類篩選（編輯用）＋留話簿；
      結局鎖定嗰陣連「開始今日行程」都收起（已結局唔准離開手帳）。 */
   try{
@@ -26873,7 +26924,7 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日" + (td447 ? " · " + td447 : "") + "：新一週行程尚未編排")}</p>`; /* v481 UI79：日期行交代新週狀態，結算同主掣唔再隔住大段空白 */ /* v468 UI67：完結由印章講，呢行只講下一步 */
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日須先編排新一週行程，才可出發。")}</p>`; /* v486 UI84：限制句直接講下一步同原因，唔再用「尚未編排」狀態句等玩家推斷 */
   const d = nextDayLabel202();
   const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
@@ -28593,7 +28644,7 @@ function paintBar(){
     travelBit135 = ""; /* v440 UI41：出行次數只留頂欄 #hud-travel431 一處，頁底唔再重複報數 */
   }catch(_e135){}
   const planLine = `今日：<b>${planName135}</b>${travelBit135 ? " · " + travelBit135 : ""}`;
-  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const sick478=(typeof conseq61IsSickToday==="function" && conseq61IsSickToday()); const r431=travel114Remain(); ht431.textContent = sick478 ? "病假｜暫停一般到訪" : (r431>0 ? `今日還可到訪 ${r431} 處` : "今日到訪額度已用完"); ht431.classList.toggle("sick478", sick478); } }catch(_ht431){} /* v478 UI76：病假日頂欄直接顯示到訪限制，唔再報可到訪處數 */
+  try{ const ht431=document.getElementById("hud-travel431"); if(ht431){ const sick478=(typeof conseq61IsSickToday==="function" && conseq61IsSickToday()); const r431=travel114Remain(); const needPlan486 = !!(S && (S.homeEditable || (typeof nbShowingPrevWeek37==="function" && nbShowingPrevWeek37())) && typeof weekdayIdx==="function" && weekdayIdx(S.dayIndex)===0); /* v486 UI84：日結卡未關閉時 homeEditable 未置位，以計劃週戳判斷新一週未編排 */ const softPending486 = (typeof todayHasSoftSchedule==="function" && todayHasSoftSchedule()); ht431.textContent = sick478 ? "病假｜暫停一般到訪" : (needPlan486 ? "須先編排行程" : (softPending486 ? "開始行程後可到訪" : (r431>0 ? `今日還可到訪 ${r431} 處` : "今日到訪額度已用完"))); /* v486 UI84：未開始行程頂欄唔報額度，同頁底次序句一致 */ ht431.classList.toggle("sick478", sick478); } }catch(_ht431){} /* v478 UI76：病假日頂欄直接顯示到訪限制，唔再報可到訪處數 */
   let stressHint="";
   if(stVal>=90) stressHint=" · <span class='bad'>壓力爆表</span>";
   else if(stVal>=52) stressHint=" · <span class='bad'>壓力偏高</span>";
@@ -28652,7 +28703,13 @@ function paintBar(){
           const ti481 = weekdayIdx(S.dayIndex);
           const rest481 = [];
           for(let i481=ti481+1;i481<7;i481++){ const id481=S.weekPlan[i481]; if(id481) rest481.push(`<span class="nb481-nowrap">週${weekdayName(i481)}${planLabel(id481)}</span>`) /* v482 UI80：每日安排整組不拆行，唔再「街頭表／演」斷詞 */; }
-          if(rest481.length) weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c">確認後照此執行：${rest481.map((s481,i481)=> i481? s481.replace('nb481-nowrap">','nb481-nowrap">・') : s481).join("")}</span>`; /* v485 UI83：分隔點跟下一項走，唔留行尾 */ /* v481 UI79：講明確認後果＋深墨色，唔再似可操作項目 */
+          if(rest481.length){
+            const todayId481 = S.weekPlan[ti481];
+            const mapish481 = (typeof isMapDay==="function") ? isMapDay(todayId481) : false;
+            const rem481 = (typeof travel114Remain==="function") ? travel114Remain() : 0;
+            const cons481 = mapish481 ? (rem481>0 ? `確認後，今日仍可到訪 ${rem481} 處` : "確認後，今日到訪額度已用完") : "確認後，今日行程即時執行";
+            weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c"><b>${cons481}</b></span><span class="map-hint-aud108" style="color:#3a2c1c">其後：${rest481.map((s481,i481)=> i481? s481.replace('nb481-nowrap">','nb481-nowrap">・') : s481).join("")}</span>`; /* v486 UI84：確認後果（今日是否仍可外出）先行，預覽其後，唔再要玩家猜確認會否結束今日 */
+          }
         }
       }catch(_w481){}
       /* v20a135 MAP135：灰色規則行、劇情卡、地點篩選掣已拎走；出行已併入 planLine（上）。 */
@@ -36044,7 +36101,10 @@ function syncProg389Badge(){
     if(next && next.label) txt = "進度 · " + next.label + (open ? "可播" : "");
     else if(rows.length) txt = "進度 · 全幕完成";
   }catch(_e){}
-  b.textContent = txt + " ›"; /* v433 UI34：尾加「›」講明係開啟進度抽屜嘅掣，同分頁（本週安排／衣櫃）分開讀 */
+  try{
+    const st486 = txt.replace(/^進度\s*·\s*/, "");
+    b.innerHTML = `<span class="prog486-t">進度</span>` + (st486 && st486!=="進度" ? `<span class="prog486-s">${st486}</span>` : ""); /* v486 UI84：進度籤同其他次導航同一語法，狀態做第二行細字 */
+  }catch(_pb486){ b.textContent = txt; }
   try{ b.setAttribute("aria-label", "查看主線進度"); }catch(_a433){}
 }
 function openProgressDrawer389(){
@@ -51050,7 +51110,7 @@ function openLoc(id, opts){
       if(cost105==="禮物／現金"){ fee464 = "禮物或現金"; state464 = ""; } /* v465 UI64：付款方式只入收費欄，唔再同狀態字重複 */
     }catch(_e105){}
     const free472 = /收費 \$0|不收費|不另收費/.test(fee464); /* v472 UI71：零收費退次層，耗時先入眼 */
-    const costHtml464 = `<span class="ac-c464 ac-time464">${time464}</span>${fee464?`<span class="ac-c464 ac-fee464${free472?" ac-free472":""}">${fee464}</span>`:""}${state464?`<span class="ac-state464">${state464}</span>`:""}`; /* v476 UI74：無收費欄唔出空籤 */
+    const costHtml464 = (String(cls||"").indexOf("act-commit460")>=0) ? `<span class="ac-c464 ac-commit486">赴約${time464} · ${fee464}</span>` : `<span class="ac-c464 ac-time464">${time464}</span>${fee464?`<span class="ac-c464 ac-fee464${free472?" ac-free472":""}">${fee464}</span>`:""}${state464?`<span class="ac-state464">${state464}</span>`:""}`; /* v486 UI84：赴約成本一句左齊貼入口，唔再兩端分離要玩家自己拼 */
     const b=document.createElement("button"); b.type="button"; b.className="act"+(cls?" "+cls:""); /* v20a171 C2：鎖住態（費用欄「庫存空」／「今日已送」，只由 giftGateBadge 出）加 act-locked171——掣身變灰一眼分到；只做視覺區分，disabled／點擊／toast 唔郁 */ if(cost105==="庫存空"||cost105==="今日已送") b.className+=" act-locked171";
     const title465 = (String(title).length>9 && String(title).indexOf("／")>0) ? String(title).replace("／", "／<br>") : ((String(title).length>9 && String(title).indexOf(" / ")>0) ? String(title).replace(" / ", "／<br>") : title); /* v465 UI64：長卡題喺「／」後斷行；v466 半寬斜線同樣處理（還人情 / 送禮） */
     b.innerHTML=`${locpanel118ActIcon(title, cls)}<div class="act-txt118"><div class="n">${title465}</div>${hint105?`<div class="h">${hint105}</div>`:""}${extraHtml||""}</div><div class="cost cost464${time464==="不耗天數"?" cost-free431":""}">${costHtml464}</div>`;
@@ -51621,7 +51681,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3"><span class="keep471">今次入場已計入額度。</span><span class="keep471">場內行動不扣額度。</span><span class="keep471">到訪額度用完後，</span><span class="keep471">仍可在此使用服務。</span></span>'; /* v476 UI74：三句短句逐句一行，窄欄唔留孤字行 */
+    +'<span class="lp118-l3"><span class="keep471 lp118-first486">場內行動不扣額度。</span><span class="keep471">'+(spent ? '今次入場已計入額度。' : '今次入場未扣除額度。')+'</span><span class="keep471">'+(remain>0 ? '到訪額度用完後，仍可使用此處的服務。' : '仍可使用此處的服務。')+'</span></span>'; /* v486 UI84：入場後最想確認嘅「場內不扣額度」升首句，入場收據跟本次扣額實況，用完態唔重複前綴 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -52826,7 +52886,7 @@ function presentRestSleepDayEnd(opts){
   /* v20a392 UI392 ①：同 afterDayModal——點擊外面只收起休息卡，唔推進日期；週結照去結算。底部細字刪走。 */
   const dismissFn = ended ? goSchedule : null;
   const dateLine396 = dayResDateLine396("結算") || fmtDate();
-  modal(`${dayResHead454(title, dateLine396)}${body}${gold}${dayEndNextLine202(ended)}`, btns, {onDismiss: dismissFn, keepScene397:true}); /* v454 UI53：標題層級重排 */
+  modal(ended ? `${dayResHead454(title, dateLine396)}${dayEndNextLine202(ended)}${body}${gold}` : `${dayResHead454(title, dateLine396)}${body}${gold}${dayEndNextLine202(ended)}`, btns, {onDismiss: dismissFn, keepScene397:true}); /* v486 UI84：週結限制句升到標題正下方 */
   try{ const m=document.getElementById("mask"); if(m) m.classList.add("day-res"); }catch(_e){}
   armRestSleepFxInModal();
   saveQ();
