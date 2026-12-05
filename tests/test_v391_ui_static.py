@@ -54,7 +54,7 @@ ok("v391 區塊冇改確定掣背景", "reconfirm236" not in blk.split("#modal-b
    if "#modal-btns{" in blk else True)
 
 # --- (2) 地圖標籤層：避讓＋拉柄 in-flow＋玩家標記金框 ---
-ok("deCollide 近距 8px 都推", "oy>-8" in src and "ox>-8" in src)
+ok("deCollide 近距 14px 都推（v490 加大標籤間距）", "oy>-14" in src and "ox>-14" in src)
 ok("deCollide 三輪覆核鏈在位", "_settleLeft391 = 3" in src)
 ok("手帳拉柄改 in-flow（position:static）", ".book389-handle{\n  position:static" in blk)
 ok("玩家標記金框 #c9a227", ".map-me363{ border-color:#c9a227" in blk)

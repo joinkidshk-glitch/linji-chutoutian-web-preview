@@ -7038,7 +7038,7 @@ body.day-res-open .day-row{
    規則：深底容器一律用紙卡承載文字，禁透明底黑字；「確定」掣（金漸變＋深棕字）唔郁。 */
 
 /* --- (1) reconfirm236：story-play 全屏深底 modal 入面收做置中紙卡 --- */
-#app #mask.story-play-on:has(.reconfirm236){ align-items:center !important; justify-content:center !important; background:rgba(10,7,5,.72) !important; } /* v485 UI83：確認框背景再壓暗，購買確認成視覺焦點 */
+#app #mask.story-play-on:has(.reconfirm236){ align-items:center !important; justify-content:center !important; background:rgba(10,7,5,.60) !important; } /* v490 UI88：確認遮罩略放寬，頂欄現金仍可核對，卡面仍係焦點 */
 #app #mask.story-play-on:has(.reconfirm236) .modal{
   height:auto !important; width:min(360px,calc(100% - 32px)) !important; max-height:min(78dvh,720px) !important;
   background:#F2EBD8 !important; border:1px solid #c9a86a !important; border-radius:16px !important;
@@ -9486,7 +9486,7 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 body:has(#mask.on .reconfirm236) .today-stk363{ visibility:hidden; } /* v486 UI84：確認卡開啟時收起摘要貼紙，底層紙面唔再有亮邊掠過文字 */
 body:has(#mask.on .reconfirm236) #v-map .map-hint{ background:#f5e7c6 !important; } /* v486 UI84：確認卡開啟時摘要改純紙底，紙紋亮帶唔再掠過文字區 */
 body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：手帳底部漸隱只屬手帳畫面（元素掛 body），地圖／劇情畫面唔再洩漏成亮帶 */
-#mask:has(.reconfirm236){ background:rgba(12,8,4,.82) !important; } /* v486 UI84：抉擇確認遮罩加深，焦點落卡面（焦點環保留） */
+#mask:has(.reconfirm236){ background:rgba(12,8,4,.70) !important; } /* v486 UI84：抉擇確認遮罩加深，焦點落卡面（焦點環保留） */
 #mask.slot486-on{ background:rgba(0,0,0,.84) !important; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
 .slot-check486{ display:flex; align-items:center; gap:8px; min-height:44px; margin:10px 0 2px; font-size:15px; line-height:20px; color:#383126; cursor:pointer; }
 .slot-check486 input{ width:20px; height:20px; flex:0 0 auto; }
@@ -9502,6 +9502,15 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #mask.paper-on #modal-btns{ margin-top:8px !important; padding-top:0 !important; }
 #mask.paper-on .modal{ padding-bottom:10px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-who .enc460-enc{ background:transparent !important; border:0 !important; padding:0 !important; } /* v488 UI86：巧遇籤去卡框，唔再似可按卡片 */
+/* v490 UI88 */
+#mask.settle490 .modal{ margin:0 10px !important; width:calc(100% - 20px) !important; } /* 劇情結算紙面左右留邊，邊框完整入鏡 */
+#mask.day-res .modal #modal-inner{ flex:0 1 auto !important; } /* 日結卡跟內容收高，「今日安排」同主掣唔再隔大段空白 */
+#mask.day-res #modal-btns{ margin-top:6px !important; }
+#mask:has(.ending375-sheet) #modal-btns{ margin-top:16px !important; padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important; } /* 結局掣同紙底拉開，焦點框唔貼邊框 */
+#home-pane-stats389 .stats-grid .stat.stat-stress .l, #home-pane-ledger .stats-grid .stat.stat-stress .l{ color:#8F352B !important; font-weight:800; } /* 壓力標籤用代價色，唔似停用狀態 */
+#mask.slot486-on #modal-btns button.d:disabled{ opacity:.75 !important; } /* 覆蓋掣停用時名稱仍可讀，啟用後對比再分明 */
+.paper-sheet .np214-body2 p.np214-cat490{ text-align:left !important; } /* 獎項行唔用兩端對齊拉散字距 */
+.set-state453{ white-space:nowrap; } /* v490 UI88：開關狀態唔拆行 */
 /* v489 UI87 */
 .ending375-sheet .e375-grp{ margin-top:22px !important; padding-top:2px !important; } /* 分隔線上下留白睇齊，段落轉接唔再上緊下鬆 */
 #mask.board-tall392 .board-scroll-hint472{ border-top:1px solid #C9B99C !important; padding-top:6px !important; margin-top:6px !important; } /* 清單與底欄之間有明確分隔線，半露卡唔再似被裁切 */
@@ -10123,7 +10132,7 @@ const LOCS = [
   { id:"tvb_longmen", name:"星河電視台", area:"九龍塘", type:"tv", region:"kln", x:23, y:34, emoji:"📺", lab:"lab-up lab-left",
     desc:"九龍塘廠房，處境劇與綜藝多。" },
   { id:"tvb_kowloon", name:"九龍電視台", area:"紅磡", type:"tv", region:"kln", x:42, y:30, emoji:"📺", lab:"lab-down lab-left",
-    desc:"紅磡碼頭旁的電視台廠房。" /* v488 UI86：簡介收短，唔再孤字拆行 */ },
+    desc:"紅磡碼頭旁的電視台。" /* v488 UI86：簡介收短，唔再孤字拆行 */ },
   { id:"tvb_harbour", name:"海港廣播", area:"清水灣", type:"tv", region:"kln", x:51, y:37, emoji:"📡", lab:"lab-down lab-left",
     desc:"清水灣舊台址氣場強，劇組出入頻密。這裡除了電視廠，還有海港電台的錄音室，歌手做訪問、宣傳新歌都來這裡。" },
   { id:"film_cotton", name:"紅棉影業", area:"尖沙咀", type:"film", region:"kln", x:70, y:17, emoji:"🎬",
@@ -10439,7 +10448,7 @@ function renderWardrobe265(){
   const w = costume265EnsureWardrobe();
   const owned = (w && w.owned) || [];
   const eq = costume265EquippedDef();
-  const eqName = eq ? eq.name : "階段造型（跟級數）";
+  const eqName = eq ? eq.name : "階段造型（跟演員級數）";
   const eqBonus = eq ? costume265BonusText(eq) : "";
   const rows = (COSTUME265||[]).map(c=>{
     const has = owned.indexOf(c.id)>=0;
@@ -10453,7 +10462,7 @@ function renderWardrobe265(){
   }).join("");
   box.innerHTML = `<h3 class="wardrobe265-h">衣櫃</h3>`
     + `<p class="sub">現正穿着：<b>${eqName}</b>${eqBonus?("（"+eqBonus+"）"):""}</p>`
-    + `<p class="sub ward-intro417">換衫即時完成，不耗日、不另計到訪、不另收費；加成只在試鏡時計算，不會寫入能力值。未購入的衣服可到花園街成衣店購買。</p>` /* v464 UI63：成本三義寫明，唔用含糊「免費」 */
+    + `<p class="sub ward-intro417">換衫即時完成，不耗日、不扣到訪額度、不另收費。未購入的衣服可到花園街成衣店購買；加成只在試鏡時計算，不會寫入能力值。</p>` /* v464 UI63：成本三義寫明，唔用含糊「免費」 */
     + rows;
   box.querySelectorAll("[data-equip265]").forEach(b=>{
     b.addEventListener("click", ()=>{
@@ -15452,7 +15461,7 @@ const StoryPlay = (()=>{
         const unode = (typeof StoryOC!=="undefined" && StoryOC.findNodeRaw) ? StoryOC.findNodeRaw(u0.id) : null;
         face = (typeof storyFaceLine==="function") ? storyFaceLine(unode || {}, u0) : (u0.title || "");
       }catch(_e){ face = u0.title || ""; }
-      const line = face ? ("下一節劇情已開放："+face+"。按「下一節」即時播放。") : "下一節劇情已開放，按「下一節」即時播放。"; /* v468 UI67：同掣去向一致 */
+      const line = face ? ("下一節劇情已開放："+String(face).replace(/。$/,"")+"。按「下一節」即時播放。") : "下一節劇情已開放，按「下一節」即時播放。"; /* v490 UI88：face 已帶句號時唔重複 */ /* v468 UI67：同掣去向一致 */
       nextHtml = `<div class="sp-next-step">${esc(line)}</div>`;
       try{
         S.flags = S.flags||{};
@@ -15544,7 +15553,7 @@ const StoryPlay = (()=>{
       }});
     };
     /* v20a202 B1：去向行放 <h3> 之後（第一屏見）；slot 只 peek，消費留返「關閉」／dismiss。 */
-    modal(`<h3>劇情結算</h3>${storyResultDestLine202()}${body}`, (btns||[]).map(wrapBtn), {
+    modal(`<h3>劇情結算</h3>${storyResultDestLine202()}${body}`, (btns||[]).map(wrapBtn), { settle490:true,
       onDismiss:()=>{
         try{ document.getElementById("mask").classList.remove("story-play-on"); }catch(_e){}
         try{ if(typeof setStoryPlayLock==="function") setStoryPlayLock(false); }catch(_e){}
@@ -17807,7 +17816,7 @@ function endingInserts410(rec, favor){
     const debts = (favor && favor.openDebts) || [];
     if(debts.length){
       const big = debts.slice().sort((a,b)=>(Number(b.amount)||0)-(Number(a.amount)||0))[0];
-      out.push("人情簿上，你還欠" + (big.creditor||"人") + "一筆《" + (big.title||"人情") + "》未清——結局還結局，筆數還在，日後慢慢還。");
+      out.push("人情簿上，你還欠" + (big.creditor||"人") + "一筆《" + (big.title||"人情") + "》——結局還結局，筆數還在，日後慢慢還。");
     } else if(favor && favor.heldList && favor.heldList.length){
       const c0 = favor.heldList[0];
       out.push("人情簿上，" + (c0.debtor||"有人") + "欠你一份《" + (c0.title||"人情") + "》未收——這份，是你日後的本錢。");
@@ -21035,7 +21044,7 @@ function slotOverwrite486(slot, info, title, bodyText, dangerLabel, onOk, onCanc
   /* v486 UI84：不可逆覆蓋加核對列——勾選後危險掣先啟用，開卡手勢唔會直達提交；遮罩加深＋模糊安定焦點 */
   const sum486 = info && info.summary ? `原有存檔 · 第 ${info.summary.week} 週 · $${Number(info.summary.money).toLocaleString()} · 聲望 ${info.summary.stage}` : slotLabel(slot, info && info.summary, false);
   const clean486 = ()=>{ try{ document.getElementById("mask").classList.remove("slot486-on"); }catch(_c486){} };
-  modal(`${behindHtml||""}<h3>${title}</h3><p class="sub">${sum486}</p><p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label><p class="slot-hint488">勾選核對後，「${dangerLabel}」掣先會啟用。</p>`,[
+  modal(`${behindHtml||""}<h3>${title}</h3><p class="sub">${sum486}</p><p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label><p class="slot-hint488">勾選核對後，即可選擇「${dangerLabel}」。</p>`,[
     {label:"取消", role:"g", on:()=>{ clean486(); onCancel(); }},
     {label:dangerLabel, role:"d", on:()=>{ clean486(); onOk(); }}
   ]);
@@ -21238,7 +21247,7 @@ function openSettingsModal(){
           <button type="button" class="set-speed-btn${speed==="instant"?" on":""}" data-v="instant">即時顯示</button>
         </div>
         <input type="hidden" id="set-speed" value="${speed}"></div>
-      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">只略過過場動畫，不影響其他動態效果</div><!-- v462 UI61：唔再同狀態「已關閉」撞字 --></div>
+      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">開啟後略過過場動畫，其他動態效果照常顯示</div><!-- v462 UI61：唔再同狀態「已關閉」撞字 --></div>
         <label class="set-toggle453"><input type="checkbox" id="set-motion" ${p.reduceMotion?"checked":""}/> <span class="set-state453">${p.reduceMotion?"已開啟":"已關閉"}</span></label></div>
       <div class="settings-row"><div><div class="lab">家庭友善內容</div><div class="hint">隱藏／替換抽煙、醉酒等描寫</div></div>
         <label class="set-toggle453"><input type="checkbox" id="set-family" ${familyOn?"checked":""}/> <span class="set-state453">${familyOn?"已開啟":"已關閉"}</span></label></div>
@@ -21708,7 +21717,7 @@ function dayResLedger397(html){
       const n = Math.abs(r.v);
       return r.nm + " " + sign + (r.dollar?"$":"") + (Number.isInteger(n) ? String(n) : String(n));
     };
-    const cells447 = merged.map(r=>{ const gain452 = (r.nm==="壓力") ? (r.v<0) : (r.v>0); const kind452 = gain452 ? "dl452-gain" : "dl452-cost"; const nm452 = (r.nm==="壓力") ? "壓力" : r.nm; const tag454 = (r.nm==="壓力" && r.v!==0) ? `<span class="dl454-tag ${kind452}">${r.v>0?"代價":"減壓"}</span>` : ""; const sign452 = r.v<0 ? "−" : "+"; const val452 = sign452 + (r.dollar?"$":"") + String(Math.abs(r.v)); return `<span class="dl447"><span class="dl447-n">${nm452}</span> <span class="dl447-v ${kind452}">${val452}</span>${tag454}</span>`; }).join(""); /* v472 UI71：代價／減壓小標落數值之後，唔再隔開「壓力」同數值 */
+    const cells447 = merged.map(r=>{ const gain452 = (r.nm==="壓力") ? (r.v<0) : (r.v>0); const kind452 = gain452 ? "dl452-gain" : "dl452-cost"; const nm452 = (r.nm==="壓力") ? "壓力" : r.nm; const tag454 = (r.nm==="壓力" && r.v<0) ? `<span class="dl454-tag ${kind452}">減壓</span>` : ""; /* v490 UI88：壓力上升只以紅色正數交代，唔再加「代價」籤 */ const sign452 = r.v<0 ? "−" : "+"; const val452 = sign452 + (r.dollar?"$":"") + String(Math.abs(r.v)); return `<span class="dl447"><span class="dl447-n">${nm452}</span>${tag454} <span class="dl447-v ${kind452}">${val452}</span></span>`; }).join(""); /* v472 UI71：代價／減壓小標落數值之後，唔再隔開「壓力」同數值 */
     const ledger = `<p class="dayres-ledger397 dayres-ledger447">${cells447}</p>`;
     let first = true;
     const out = s.replace(/<div class="result-line res-stat374[^"]*"><span class="res-stat-n374">([\s\S]*?)<\/span><span class="res-stat-v374[^"]*">([\s\S]*?)<\/span><\/div>/g, (whole, nmRaw, valRaw)=>{
@@ -24102,7 +24111,7 @@ const PLAN_CATS = [
 const PLAN_ITEMS = {
   work: [], // filled dynamically from S.booked
   perform: [
-    { id:"street", icon:"🎤", name:"街頭表演", hint:"碼頭／行人專用區賣藝" },
+    { id:"street", icon:"🎤", name:"街頭表演", hint:"碼頭行人專用區賣藝" },
     { id:"cafe_gig", icon:"☕", name:"咖啡店駐場小表演", hint:"小費＋曝光" },
     /* v20a393：補班夜班——糊口工保底（$185／班，每週上限 2 班；滿額嗰陣 render loop 即場鎖掣，
        resolvePlannedDay 再硬截一次）。唔畀 fame／credit／導演 rel／演藝通告計數。 */
@@ -28270,12 +28279,12 @@ function deCollideLabels363(){
       const me363z = document.querySelector(".map-me363");
       if(me363z && me363z.offsetParent!==null){
         const rz = me363z.getBoundingClientRect();
-        zone391 = { left:rz.left-4, right:rz.right+4, top:rz.top-4, bottom:rz.bottom+4 };
+        zone391 = { left:rz.left-8, right:rz.right+8, top:rz.top-8, bottom:rz.bottom+8 }; /* v490 UI88：標記緩衝加大，位置籤唔貼地名 */
         const tz = me363z.querySelector(".me363-tag");
         if(tz && tz.offsetParent!==null){
           const rt = tz.getBoundingClientRect();
-          zone391 = { left:Math.min(zone391.left, rt.left-4), right:Math.max(zone391.right, rt.right+4),
-                      top:Math.min(zone391.top, rt.top-4), bottom:Math.max(zone391.bottom, rt.bottom+4) };
+          zone391 = { left:Math.min(zone391.left, rt.left-8), right:Math.max(zone391.right, rt.right+8),
+                      top:Math.min(zone391.top, rt.top-8), bottom:Math.max(zone391.bottom, rt.bottom+8) };
         }
       }
     }catch(_e391z){}
@@ -28294,18 +28303,26 @@ function deCollideLabels363(){
           const a = it.r;
           const ox = Math.min(a.right,zone391.right)-Math.max(a.left,zone391.left);
           const oy = Math.min(a.bottom,zone391.bottom)-Math.max(a.top,zone391.top);
-          if(ox>-8 && oy>-8){
+          if(ox>-12 && oy>-12){
             /* v20a402 UI402-4：cur 要用 offsetTop（佈局實測 px）——標籤 inline top
                係 calc()（例：calc(16% - 52px)），parseFloat 得 NaN→0，令邊界檢查誤判：
                應向上推嗰陣以為會出頂、反轉向下推，落點錯、tag 照撞標籤（844 禮品店實測
                仲疊 2.5px）。offsetTop 同 style.top 都係相對 offsetParent，px 運算一致。 */
             const cur = (typeof it.el.offsetTop==="number" ? it.el.offsetTop : 0) || 0;
             const h391 = it.el.offsetHeight || 18;
-            const dUp391 = (a.bottom - zone391.top) + 8;
-            const dDn391 = (zone391.bottom - a.top) + 8;
+            const dUp391 = (a.bottom - zone391.top) + 12;
+            const dDn391 = (zone391.bottom - a.top) + 12;
             let dir391 = (dUp391 <= dDn391) ? -1 : 1;
             let d391 = (dir391===-1) ? dUp391 : dDn391;
-            if(dir391===-1 && (cur - d391) < 0) { dir391 = 1; d391 = dDn391; }
+            if(dir391===-1 && (cur - d391) < 0) { /* v490 UI88：向上推唔到（貼頂標籤）改橫推離開標記區，唔好反轉向下推入標記 */
+              const curL490 = (typeof it.el.offsetLeft==="number" ? it.el.offsetLeft : 0) || 0;
+              const aC490 = (a.left + a.right) / 2, zC490 = (zone391.left + zone391.right) / 2;
+              const dL490 = (aC490 < zC490) ? -((a.right - zone391.left) + 8) : ((zone391.right - a.left) + 8);
+              it.el.style.left = (curL490 + dL490) + "px";
+              it.r = it.el.getBoundingClientRect();
+              moved391 = true;
+              return;
+            }
             else if(dir391===1 && (cur + d391 + h391) > stageH391) { dir391 = -1; d391 = dUp391; }
             if(d391 > 0){
               it.el.style.top = (cur + dir391 * d391) + "px";
@@ -28328,13 +28345,21 @@ function deCollideLabels363(){
           const a=items[i].r, b=items[j].r;
           const ox = Math.min(a.right,b.right)-Math.max(a.left,b.left);
           const oy = Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
-          if(ox>-8 && oy>-8){ /* v391 item 2：近距（8px 內）都推，唔只重疊先推；推下面嗰個 */
+          if(ox>-14 && oy>-14 && ox<oy){ /* v490 UI88：左右並排標籤（水平重疊細過垂直）改橫推右邊嗰個，唔好淨係上下推 */
+            const rt490 = (b.left >= a.left) ? items[j] : items[i];
+            const curL490 = (typeof rt490.el.offsetLeft==="number" ? rt490.el.offsetLeft : 0) || 0;
+            rt490.el.style.left = (curL490 + ox + 14) + "px";
+            rt490.r = rt490.el.getBoundingClientRect();
+            moved = true;
+            continue;
+          }
+          if(ox>-14 && oy>-14){ /* v391 item 2：近距（8px 內）都推，唔只重疊先推；推下面嗰個 */
             const aC391 = (a.top + a.bottom) / 2, bC391 = (b.top + b.bottom) / 2;
             const lo391 = (bC391 >= aC391) ? items[j] : items[i];
             const hi391 = (lo391===items[j]) ? items[i] : items[j];
             /* v391 修正：精確推距——下面標籤頂要過上面標籤底 +8px 先清；
                舊式 oy+8 喺標籤頂本身高過上面標籤頂嗰陣計少咗。 */
-            const d391 = (hi391.r.bottom + 8) - lo391.r.top;
+            const d391 = (hi391.r.bottom + 14) - lo391.r.top;
             if(d391 <= 0) continue;
             /* v391 修正（verify2only 實測）：推下面嗰個落去會撞入玩家標記區嗰陣，
                改推上面嗰個上去（要唔出舞台頂、唔撞入標記區先得）；否則照推下面嗰個。 */
@@ -29617,6 +29642,7 @@ function modal(html, buttons, opts){
   /* v20a47：opts.paperSheet → #mask.paper-on（報紙實物化情境 class，純呈現；closeModal 清除） */
   maskEl.classList.toggle("paper-on", !!opts.paperSheet);
   maskEl.classList.toggle("audition-confirm426", !!opts.auditionConfirm426); /* v426 UI28：試鏡確認回條；closeModal 清除 */
+  maskEl.classList.toggle("settle490", !!opts.settle490); /* v490 UI88：劇情結算紙面左右留邊，邊框完整入鏡；closeModal 清除 */
   maskEl.classList.add("on");
   document.getElementById("app").classList.add("mask-up");
   try{ hideMapLabelsUnderModal402(); }catch(_e402){} /* v20a402 UI402-1a：卡片避讓地名標籤 */
@@ -29643,6 +29669,7 @@ function closeModal(){
   try{ document.getElementById("mask").classList.remove("scene398"); }catch(_e){} /* v20a398 UI398-5 */
   try{ document.getElementById("mask").classList.remove("scene-paper401"); }catch(_e){} /* v20a401 UI401-1 */
   try{ document.getElementById("mask").classList.remove("audition-confirm426"); }catch(_e){} /* v426 UI28 */
+  try{ document.getElementById("mask").classList.remove("settle490"); }catch(_e){} /* v490 UI88 */
   try{ restoreMapLabels402(); }catch(_e402){} /* v20a402 UI402-1a：還原卡片避讓標籤 */
   /* v19z3：清 story-play-on + 清空 #modal-inner，避免劇情結算 HTML／mask 殘留 */
   try{ document.getElementById("mask").classList.remove("story-play-on"); }catch(_e){}
@@ -36165,7 +36192,7 @@ function renderStats389Pane(){
     const p = ledgerStatsParts();
     box.innerHTML = `<div class="stats389-card"><h3>阿偉資料卡</h3><div class="stats-grid">${p.grid}` /* v467 UI66：聲望／信用只留頁首便箋，資料卡不重複 */
       + `</div>` /* v453：存款只留頁首便箋一處，資料卡不重複 */
-      + `<p style="font-size:var(--tx-secondary);color:var(--ink-secondary-paper)">幕前聲望是演出累積的名聲；人氣是觀眾緣，兩者分開計算。能力滿格為 100；壓力以現值／上限表示。</p><div class="enroll477"><p class="enroll477-h">課程報名</p><p style="font-size:var(--tx-secondary);color:var(--ink-secondary-paper)">${p.enrollLine.indexOf("目前未報讀")===0 ? p.enrollLine : "已報名：" + p.enrollLine}</p></div></div>`; /* v476 UI74：短句唔留孤字行、已報名唔重複；v472 UI71 壓力讀法講明 */
+      + `<p style="font-size:var(--tx-secondary);color:var(--ink-secondary-paper)">幕前聲望是演出累積的名聲；人氣是觀眾緣，兩者分開計算。七圍滿格為 100；人氣不屬七圍，另行計算；壓力以現值／上限表示。</p><div class="enroll477"><p class="enroll477-h">課程報名</p><p style="font-size:var(--tx-secondary);color:var(--ink-secondary-paper)">${p.enrollLine.indexOf("目前未報讀")===0 ? p.enrollLine : "已報名：" + p.enrollLine}</p></div></div>`; /* v476 UI74：短句唔留孤字行、已報名唔重複；v472 UI71 壓力讀法講明 */
   }catch(_e){ box.innerHTML = `<p class="sub">資料暫時讀唔到。</p>`; }
 }
 
@@ -38994,7 +39021,7 @@ function renderAwardResultHtml(pack){
     const weakBit62 = c.weakHint62 ? `<p class="psr-weak62">${esc214(c.weakHint62)}</p>` : "";
     /* v20a147 D2：入圍落選結果卡加一句安慰行（何生鼓勵，唔重複 weakHint 嘅「差啲咩」診斷，唔話佢贏咗）。 */
     const comfortBit147 = (c.outcome === "nominated" && ci === lastNomIdx147) ? `<p class="psr-comfort147 np214-quote">何生：「差少少啫，唔緊要，下年再嚟過。」</p>` : "";
-    return `<p><b>${badge} · ${esc214(c.label||"")}</b>——${esc214(c.line||"")}</p>${repBit62}${weakBit62}${comfortBit147}`;
+    return `<p class="np214-cat490"><b>${badge} · ${esc214(c.label||"")}</b>——${esc214(c.line||"")}</p>${repBit62}${weakBit62}${comfortBit147}`;
   }).join("");
   /* v20a149 B2：餘韻行——有得主寫實內容（awardWinner149／win149），冇得主寫玩家奪獎行；
      唔再留 stub 句「典禮後仍有人提起」齋噏（v211 B2 意圖）。第二版係樣本 v11 嗰頁「銷量榜」：
@@ -39620,9 +39647,9 @@ function awards62GateLineHtml(pack){
   const med = AWARDS62_MEDIUM_LABEL[pack.medium] || "同類";
   if(st.tier === "nominee"){
     /* v453 UI52：代表作已喺請柬中段交代，門檻段只講門檻新資訊，唔再重述作品名。 */
-    let s = "本屆入圍門檻：該年有 " + st.wraps + " 部" + med + "作品。"; /* v469 UI68：入圍狀態只由憑作行交代，門檻段只講門檻數字 */
+    let s = "本屆入圍門檻：今年有 " + st.wraps + " 部" + med + "作品。"; /* v469 UI68：入圍狀態只由憑作行交代，門檻段只講門檻數字 */
     if(st.gapWin > 0.15) s += "距離獲獎門檻還差一截——結果卡會告訴你尚欠什麼。";
-    else if(st.gapWin > 0) s += "整體表現接近獲獎門檻。"; /* v454 UI53：門檻兩句併一句，唔令人誤以為只差某項數值 */
+    else if(st.gapWin > 0) s += "評審認為你的表現接近獲獎門檻。"; /* v454 UI53：門檻兩句併一句，唔令人誤以為只差某項數值 */
     else s += "今年是獲獎門檻的大熱。";
     return '<p class="psr-gate62 ok">' + s + "</p>";
   }
@@ -49276,7 +49303,7 @@ function rom183WhoLine183(L, npcId){ /* B3：地點板在場行——今日喺�
       }
     }
   }catch(_e){}
-  return npcId ? ("巧遇："+NPCS[npcId].name+"\n"+NPCS[npcId].role) : ""; /* v443 UI44：職銜另起一行，唔再括號／分隔點孤字斷行 */
+  return npcId ? ("巧遇紀錄："+NPCS[npcId].name+"\n"+NPCS[npcId].role) : ""; /* v443 UI44：職銜另起一行，唔再括號／分隔點孤字斷行 */
 }
 function rom183ApplyLineOverrides(){ /* C1：pack greet[0] 改粵語（runtime 覆寫，唔直改 pack JSON）；N6：教學加巧遇句 */
   try{
@@ -51068,9 +51095,9 @@ function openLoc(id, opts){
       const rec446=recEnd446>=0 ? who.slice(recAt446,recEnd446) : who.slice(recAt446);
       const rest446=recEnd446>=0 ? who.slice(recEnd446) : "";
       whoEl446.innerHTML=esc446(who.slice(0,recAt446))+'<span class="enc446">'+esc446(rec446)+'</span>'+esc446(rest446);
-    } else if(who.indexOf("巧遇：")>=0){
+    } else if(who.indexOf("巧遇紀錄：")>=0){
       /* v460 UI59：巧遇行成深色籤，同下方淡紙遠觀籤各自有封閉邊界，唔使讀人名先分到 */
-      const encAt460=who.indexOf("巧遇：");
+      const encAt460=who.indexOf("巧遇紀錄：");
       const nl460=who.indexOf("\n", encAt460);
       let encEnd460=who.length;
       if(nl460>=0){
@@ -51715,7 +51742,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
   let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 處' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3"><span class="keep471 lp118-first486">場內行動不扣額度。</span><span class="keep471">'+(spent ? '今次入場已扣額度，上面是扣完後的餘額。' : '今次入場未扣除額度。')+'</span><span class="keep471">'+(remain>0 ? '額度用完後，仍可使用此處的服務。' : '仍可使用此處的服務。')+'</span></span>'; /* v486 UI84：入場後最想確認嘅「場內不扣額度」升首句，入場收據跟本次扣額實況，用完態唔重複前綴 */
+    +'<span class="lp118-l3"><span class="keep471 lp118-first486">場內行動不扣額度。</span><span class="keep471">'+(spent ? (remain>0 ? '' : '今次入場已扣額度。') : '今次入場未扣除額度。')+'</span><span class="keep471">'+(remain>0 ? '' : '仍可使用此處的服務。')+'</span></span>'; /* v486 UI84：入場後最想確認嘅「場內不扣額度」升首句，入場收據跟本次扣額實況，用完態唔重複前綴 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
@@ -54081,7 +54108,7 @@ function aud91PresentOne(rec, next){
     const signPay = Math.round(pay*0.3); /* 簽約金＝合約額三成，公佈嗰刻即付 */
     if(signPay>0) notes.push(...apply({money: signPay}).filter(x=>String(x).indexOf("現金")<0 && String(x).indexOf("+$")<0)); /* v469 UI68：現金 delta 唔再同簽約金行＋支票三重報數 */
     /* 聲望／人氣跟返 v37 規則：唔係簽約嗰刻入帳，存入 shoot record，殺青日先落帳 */
-    notes.push(`<span class="good">簽約金 $${signPay.toLocaleString()} 已入帳（合約 $${pay.toLocaleString()} 的三成）。</span><span class="nowrap426">合約餘款 $${(pay-signPay).toLocaleString()}</span>。<br>${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.fame)||"幕前聲望"} +${rec.fame}、${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.popularity)||"人氣"} +${rec.pop}，殺青當日結算。`); /* v470 UI69：金錢一行、聲望人氣一行，餘額標籤金額不拆行 */
+    notes.push(`<span class="good">簽約金 $${signPay.toLocaleString()} 已入帳（合約 $${pay.toLocaleString()} 的三成）。</span><span class="nowrap426">合約餘款 $${(pay-signPay).toLocaleString()}</span>（殺青當日結算）。<br>${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.fame)||"幕前聲望"} +${rec.fame}、${(typeof STAT_LABEL!=="undefined" && STAT_LABEL && STAT_LABEL.popularity)||"人氣"} +${rec.pop}，殺青當日結算。`); /* v470 UI69：金錢一行、聲望人氣一行，餘額標籤金額不拆行 */
     if(rec.payNote) notes.push(`<span class="var-note">${rec.payNote}</span>`);
     aud91LogPush({ day:S.dayIndex|0, title:rec.title, ok:true, signPay:signPay, balance:pay-signPay });
     /* v20a101 CHK101：支票 HTML 先喺 try 內砌好，砌唔到就空字串，唔好炸斷公佈鏈 */
@@ -54109,8 +54136,8 @@ function aud91PresentOne(rec, next){
       modal(`<h3>獲聘！ ${rec.title}</h3>
         <p>${(rec.via==="favor158" && rec.favorLabel) ? ("何生打來：「"+rec.favorLabel+"嗰邊應承咗，直接用你，唔使試鏡。」") : "何生打來：「嗰邊開完會——用你。」"}</p>
         ${(typeof dayResLedger397==="function" ? dayResLedger397(formatResultNotes(notes)) : formatResultNotes(notes))}
+        <p class="sub">未標明結算時間的變動（包括壓力）已即時計入。</p>
         <p class="signed-note472">${defer392 ? "已簽約——拍攝日留待下週再排，可在手帳查看行程。" : "已簽約——拍攝日已排入行程，可在手帳查看。"}</p>
-        <p class="sub">未標明結算時間的變動已即時計入。</p>
         ${chk101SignHtml}
         <p style="font-size:.75rem;color:var(--muted)">${(typeof fmtDateWeek471==="function" ? fmtDateWeek471() : fmtDate())}</p>`,[
         {label:"知道了", role:"p", on:go}
@@ -54685,7 +54712,7 @@ function ledgerStatsHtml(){
   return `<div class="ledger-head"><h3>記數簿</h3><p class="ledger-sub472">七圍與壓力一覽</p></div>
     <div class="stats-grid">${p.grid}</div>
     <!-- v453 UI52：存款只喺頁首便箋顯示一次，記數簿唔再重複；橫條加 0 至量尺上限刻度 -->
-    <p class="ledger-enroll">幕前聲望是演出累積的名聲；人氣是觀眾緣，兩者分開計算。能力滿格為 100；壓力以現值／上限表示。</p><div class="enroll477"><p class="enroll477-h">課程報名</p><p class="ledger-enroll">${p.enrollLine.indexOf("目前未報讀")===0 ? p.enrollLine : "已報名：" + p.enrollLine}</p></div>`;
+    <p class="ledger-enroll">幕前聲望是演出累積的名聲；人氣是觀眾緣，兩者分開計算。七圍滿格為 100；人氣不屬七圍，另行計算；壓力以現值／上限表示。</p><div class="enroll477"><p class="enroll477-h">課程報名</p><p class="ledger-enroll">${p.enrollLine.indexOf("目前未報讀")===0 ? p.enrollLine : "已報名：" + p.enrollLine}</p></div>`;
 }
 function renderLedgerPane(){
   const box = document.getElementById("ledger-list");

@@ -54,7 +54,7 @@ const MAP = api.GIG_ISSUER_FIGURE_MAP30V2;
 
 /* ---- (1) 額度 pill ---- */
 let h = api.locpanel118QuotaHtml(1, 1, true);
-ok('pill 入場後：規則句交代已用去一次（v467 自然句）', h.indexOf('今次入場已扣額度，上面是扣完後的餘額。') >= 0);
+ok('pill 入場後：規則句只講場內不扣額度（v490 收短，餘額由 pill 交代）', h.indexOf('場內行動不扣額度。') >= 0 && h.indexOf('今次入場已扣額度') < 0);
 ok('pill 入場後：還可去 1 處', h.indexOf('今日還可到訪 1 處') >= 0);
 ok('pill 入場後：唔再重複交代扣額（v429）', h.indexOf('已扣除') < 0);
 ok('pill 點數：2 粒點、1 粒已用', (h.match(/lp118-dot[ "]/g) || []).length === 2 && (h.match(/lp118-dot used/g) || []).length === 1);
