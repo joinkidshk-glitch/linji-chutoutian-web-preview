@@ -9439,7 +9439,7 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 .ending410-title-card .sub{ margin:0 0 8px !important; font-size:13px !important; }
 .ending410-title{ margin:0 !important; font-size:1.6rem !important; }
 #modal-inner:has(.ending375-sheet) .ending375-sheet{ display:flex !important; flex-direction:column !important; min-height:calc(100% - 4px) !important; }
-#modal-inner:has(.ending375-sheet) .ending375-sheet > p:last-child{ margin-top:auto !important; padding-top:24px !important; }
+#modal-inner:has(.ending375-sheet) .ending375-sheet > p:last-child{ margin-top:22px !important; padding-top:2px !important; } /* v489 UI87：尾段同其他段一樣分隔線上下留白睇齊，唔再上貼下鬆 */
 #mask:has(.ending375-sheet) #modal-btns button{ min-height:56px !important; }
 /* 日結帳目：單一項目全寬帳目列，唔留半幅空框 */
 #mask.day-res .dayres-ledger447:has(> .dl447:only-child){ grid-template-columns:1fr !important; }
@@ -9502,6 +9502,14 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #mask.paper-on #modal-btns{ margin-top:8px !important; padding-top:0 !important; }
 #mask.paper-on .modal{ padding-bottom:10px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-who .enc460-enc{ background:transparent !important; border:0 !important; padding:0 !important; } /* v488 UI86：巧遇籤去卡框，唔再似可按卡片 */
+/* v489 UI87 */
+.ending375-sheet .e375-grp{ margin-top:22px !important; padding-top:2px !important; } /* 分隔線上下留白睇齊，段落轉接唔再上緊下鬆 */
+#mask.board-tall392 .board-scroll-hint472{ border-top:1px solid #C9B99C !important; padding-top:6px !important; margin-top:6px !important; } /* 清單與底欄之間有明確分隔線，半露卡唔再似被裁切 */
+#mask.board-tall392 .gig-teaser{ margin-bottom:8px !important; padding-bottom:10px !important; } /* 卡距統一，機率句同詳情掣離紙底留返呼吸位 */
+#v-map .map-names68.quota-locked478 .mn68:not(.mn68-here){ filter:saturate(.45) !important; opacity:.8 !important; } /* 額度用完地點籤退色，唔再似可即刻入場；現址籤保持高亮 */
+#v-map .md97-venue99{ background:#f5e9cd !important; color:#392719 !important; } /* 會場籤紙底不透明，文字對比同其他地點籤睇齊 */
+#app #toast.toast-quota478{ padding-left:22px !important; } .dl454-tag{ margin-left:5px !important; } /* 額度提示首字離開左邊虛線，唔再貼住裝飾線；代價籤同數值留返間隔 */
+#mask.board-tall392 #modal-btns{ padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important; } /* 通告欄底掣離面板底邊留返紙面，唔貼邊 */
 
 .slot-behind486{ opacity:.55; pointer-events:none; margin-bottom:10px; }
 .slot-behind486 .slot-row.is-target486{ outline:2px solid #8A342B; outline-offset:1px; }
@@ -15444,7 +15452,7 @@ const StoryPlay = (()=>{
         const unode = (typeof StoryOC!=="undefined" && StoryOC.findNodeRaw) ? StoryOC.findNodeRaw(u0.id) : null;
         face = (typeof storyFaceLine==="function") ? storyFaceLine(unode || {}, u0) : (u0.title || "");
       }catch(_e){ face = u0.title || ""; }
-      const line = face ? ("下一節劇情已開放：「"+face+"」，按「下一節」即時播放。") : "下一節劇情已開放，按「下一節」即時播放。"; /* v468 UI67：同掣去向一致 */
+      const line = face ? ("下一節劇情已開放："+face+"。按「下一節」即時播放。") : "下一節劇情已開放，按「下一節」即時播放。"; /* v468 UI67：同掣去向一致 */
       nextHtml = `<div class="sp-next-step">${esc(line)}</div>`;
       try{
         S.flags = S.flags||{};
@@ -17257,7 +17265,7 @@ function end95BuildGaps(ctx){
   const lines = [];
   /* v20a361 P1-B：負標籤交代（W4 B1：neg≥2 跌格但 gaps95 空白，玩家唔知點解）。
      E1/SS 上限係 1 個；有 2 個或以上要講明係邊瓣擋住。 */
-  if((ctx.negTags | 0) >= 2) lines.push("你身上有 " + (ctx.negTags | 0) + " 項負面紀錄；天王與巨星兩個稱號，最多只容得下一項負面紀錄。"); /* v468 UI67：門檻句講明上限係一項，唔使猜「第二個」指乜 */
+  if((ctx.negTags | 0) >= 2) lines.push("你身上有 " + (ctx.negTags | 0) + " 項負面紀錄。天王與巨星兩個稱號最多只容許一項負面紀錄，所以這兩個稱號已經無緣。"); /* v489 UI87：先講現有項數，再講稱號上限同後果，數字關係唔使推斷 */
   if(!ctx.hasWin) lines.push("獎，你未曾拿過——頒獎禮那幾晚，你依然坐在台下。");
   /* v422：擔正組合逐項列明尚欠邊一項（電影／電視／唱片／綜藝主持／廣告），
      玩家要看得出差獎、擔正組合定主線邊一項，不靠猜。 */
@@ -17937,7 +17945,7 @@ function endingInserts410(rec, favor){
 }
 const ENDING410_ADJ_RUMOR = {
   E1: "聽講你嗰陣如果冇咁搏命，今屆提名可能冇你份，而家亦未必企到天王嗰個位。", /* v484 UI82：反事實加「如果冇」，唔再讀成當年唔應搏命 */
-  SS: "聽講你嗰陣如果入圍今屆提名，天王嗰張榜可能已經寫咗你個名。",
+  SS: "聽講你嗰陣如果入圍提名，天王嗰張榜可能已經寫咗你個名。", /* v489 UI87：去「嗰陣／今屆」時間衝突，傳聞條件一句讀得順 */
   FK: "聽講你嗰陣如果肯轉去電視嗰邊，今屆提名可能唔止影壇有你份。",
   TK: "聽講你嗰陣如果接咗嗰套大製作電影，今屆提名可能連影壇都有你份。",
   SK: "聽講你嗰陣如果肯演多兩套戲，話唔定有機會得到提名，歌迷都會識你。", /* v484 UI82：傳聞講明提名（假設語氣，唔宣稱已提名） */
@@ -54102,7 +54110,7 @@ function aud91PresentOne(rec, next){
         <p>${(rec.via==="favor158" && rec.favorLabel) ? ("何生打來：「"+rec.favorLabel+"嗰邊應承咗，直接用你，唔使試鏡。」") : "何生打來：「嗰邊開完會——用你。」"}</p>
         ${(typeof dayResLedger397==="function" ? dayResLedger397(formatResultNotes(notes)) : formatResultNotes(notes))}
         <p class="signed-note472">${defer392 ? "已簽約——拍攝日留待下週再排，可在手帳查看行程。" : "已簽約——拍攝日已排入行程，可在手帳查看。"}</p>
-        <p class="sub">以上變動已即時計入。</p>
+        <p class="sub">未標明結算時間的變動已即時計入。</p>
         ${chk101SignHtml}
         <p style="font-size:.75rem;color:var(--muted)">${(typeof fmtDateWeek471==="function" ? fmtDateWeek471() : fmtDate())}</p>`,[
         {label:"知道了", role:"p", on:go}
