@@ -61,7 +61,7 @@ let out = renderMorningPaperHtml(baseEd({ clipLabel:'電視城臨記班底添新
 ok('dup prefix kicker suppressed', clipCount(out)===0);
 // v20a214 NP214：報紙面寫全名（渲染時換名）——以下三個斷言跟住改口徑：
 //   阿偉→陳偉翔；「何生事務所」係機構名唔改，淨係阿偉換名。
-ok('headline still rendered', out.includes('電視城臨記班底添新血 陳偉翔獲青睞'));
+ok('headline still rendered', out.replace(/<[^>]+>/g,'').includes('電視城臨記班底添新血 陳偉翔獲青睞')); /* v491 UI89：標題詞組包 nobreak span，斷言先除標籤再比對文字 */
 ok('dek still rendered', out.includes('何生事務所新簽臨記陳偉翔'));
 ok('fame line still rendered', out.includes('聲望 +1'));
 
