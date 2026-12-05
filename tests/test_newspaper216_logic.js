@@ -112,7 +112,7 @@ out = renderMorningPaperHtml(ed216({ headline: '《錄音室拍板》錄音完�
   dek: '唱片《錄音室拍板》錄製完成，唱片公司趕工出貨，趕及檔期推出。',
   clipLabel: '樂壇速遞・MV直擊', workTitle: '錄音室拍板', medium: 'music',
   shorts: [{ paperName: '花邊短訊', headline: '陸柏言紅磡開唱', dek: '歌迷排隊。', source: 'side' }] }));
-ok('R1c 15-char repro headline at 30px', out.slice(0, out.indexOf('data-np214-page="2"')).indexOf('class="np214-headline2"') >= 0);
+ok('R1c 15-char repro headline at 22px (11-char first segment forced one line)', out.slice(0, out.indexOf('data-np214-page="2"')).indexOf('class="np214-headline4"') >= 0);
 ok('R1c repro book title nobreak+red', out.indexOf('<span class="np214-nobreak red">《錄音室拍板》</span>') >= 0);
 out = renderMorningPaperHtml(ed216({ headline: '陸柏言紅磡開唱未公佈，黃牛票價高企', dek: '唱片趕工出貨。' }));
 ok('R1d 17-char headline drops to 26px', out.indexOf('class="np214-headline3"') >= 0);

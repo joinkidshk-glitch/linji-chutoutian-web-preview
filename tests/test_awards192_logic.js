@@ -133,7 +133,7 @@ const gateTv = awards62GateLineHtml(gatePack('tv'));
 ok('N2：電視版閘句逐字不變', gateTv.indexOf('嗰年未做過主角／配角級作品，入圍唔到演員獎') >= 0);
 const gateNom = awards62GateLineHtml({ medium: 'music',
   standing62: { tier: 'nominee', wraps: 2, wrapMin: 2, dualOk: true, gapWorks: 0, gapWin: 0, repTitle: '大碟' } });
-ok('N2：nominee 分支唔受影響（音樂入圍門檻行照出；v453 門檻段唔重述代表作）', /本屆入圍門檻：今年最少要有 \d+ 部唱片作品，你今年有 2 部/.test(gateNom) && !/《大碟》/.test(gateNom));
+ok('N2：nominee 分支唔受影響（音樂入圍門檻行照出；v453 門檻段唔重述代表作）', /本屆入圍門檻：今年最少要有 \d+ 部唱片作品。你今年有 2 部/.test(gateNom) && !/《大碟》/.test(gateNom));
 
 /* ---- C3＋C4：結果卡／請柬呈現層 ---- */
 eval(extractConst('EMOJI_ICON112').replace('const EMOJI_ICON112 =', 'var EMOJI_ICON112 ='));
@@ -160,7 +160,7 @@ function resPack(cats, outcome){
 const dualWon = renderAwardResultHtml(resPack([CAT_SUP, CAT_LEAD], 'won'));
 ok('C3：雙格 won——結果卡第一行＝舞台 focus（男配角先）',
   dualWon.indexOf('最佳男配角') < dualWon.indexOf('最佳男主角'));
-ok('N3：雙格 won——兩張類別卡齊晒', count(dualWon, '最佳男主角') === 1 && count(dualWon, '最佳男配角') === 1);
+ok('N3：雙格 won——兩張類別卡齊晒', count(dualWon, '得獎 · 最佳男主角') === 1 && count(dualWon, '得獎 · 最佳男配角') === 1); /* v493 UI91：第二版版眉重複 focus 類別名，卡數以卡題計 */
 ok('N3：雙格 won——同屆提名行仍然只出一次', count(dualWon, '同屆提名') === 1);
 /* 反向 pack 次序：男主角先 → focus 係男主角，結果卡男主角行先（唔係死跟 id 序） */
 const dualWonRev = renderAwardResultHtml(resPack([CAT_LEAD, CAT_SUP], 'won'));
@@ -169,7 +169,7 @@ ok('C3：pack 次序反轉——結果卡跟 focus 走（男主角行先）',
 /* 單格唔變 */
 const singleWon = renderAwardResultHtml(resPack([CAT_LEAD], 'won'));
 ok('C3：單格結果卡不變（一張男主角卡）',
-  count(singleWon, '最佳男主角') === 1 && count(singleWon, '最佳男配角') === 0);
+  count(singleWon, '得獎 · 最佳男主角') === 1 && count(singleWon, '得獎 · 最佳男配角') === 0);
 
 /* ---- C4：請柬 ---- */
 function invPack(cats, tier, ceremonyId){

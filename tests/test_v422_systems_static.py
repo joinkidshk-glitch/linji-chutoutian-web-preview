@@ -24,7 +24,7 @@ ok('茶餐廳開閘線索', '達標後可購買獨家補位試鏡消息。' in h
 
 tp = seg('function tape383PickGig(type){', 'function tape383FmtDay')
 ok('試鏡帶查 req', 'v422Auditionable(g)' in tp)
-ok('試鏡帶付款前列明通告', '付款後可試鏡：' in html and '暫無符合條件通告（不收費）' in html)
+ok('試鏡帶付款前列明通告', '付款後即取得資格前往試鏡' in html and '暫無符合條件通告（不收費）' in html)
 ok('試鏡帶確認列明截止', '已按你現時條件核對，可前往試鏡' in html)
 
 ok('引薦槽三格', 'REF422_LABELS' in html and '何生引薦' in html and '幕後引薦' in html and '彭少祺引薦' in html)

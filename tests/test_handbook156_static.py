@@ -41,7 +41,7 @@ ok('B1 CSS：沿用作品牆色水（虛線金 rgba(185,138,47,.6)／米紙 rgba
 
 # --- B1：獎項空狀態（四格典禮框） ---
 awd_empty = seg_between('頒獎紀錄只列已公布', 'nextHtml474', src)
-ok('B1 獎項：空狀態原文一字唔郁', '頒獎紀錄只列已公布的入圍及得獎結果。入圍時會收到請柬' in src)
+ok('B1 獎項：空狀態先講冇紀錄', '手帳暫未有可查閱的紀錄。頒獎紀錄只列已公布的入圍及得獎結果' in src)
 ok('B1 獎項：四格典禮框（廣告賞春／金碟夜夏／影藝獎秋／台慶冬）',
    'empty156-frames cols2' in awd_empty
    and '廣告賞' in awd_empty and '春季' in awd_empty
@@ -67,10 +67,10 @@ ok('B1 剪報：有內容嗰陣唔出佔位框（rows.map 段冇 empty156）', '
 # --- B1：庫存空狀態 ---
 inv_fn = seg_between('function inv72Html(){', 'function inv72GoShop(){', src)
 ok('B1 庫存：空狀態原文＋「去廟街禮品檔」掣一字唔郁',
-   '庫存空空。去油麻地「廟街禮品」' in inv_fn and 'inv72-goshop' in inv_fn and '去廟街禮品檔' in inv_fn)
+   '庫存暫時沒有禮物。可到油麻地「廟街禮品」' in inv_fn and 'inv72-goshop' in inv_fn and '去廟街禮品檔' in inv_fn)
 ok('B1 庫存：兩行×三格禮物格（6 格）＋引導句',
    'empty156-frames cols3' in inv_fn and inv_fn.count('<div class="empty156-frame">') == 6
-   and '買咗禮物，就會擺入呢啲格。' in inv_fn)
+   and '購入的禮物會放在這些格子內。' in inv_fn)
 inv_full = seg_between('} else {', 'function inv72GoShop(){', inv_fn)
 ok('B1 庫存：有內容嗰陣唔出佔位框（else 段冇 empty156）', 'empty156' not in inv_full)
 

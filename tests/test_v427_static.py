@@ -31,7 +31,7 @@ ok('取消退次掣', '#app #mask.audition-confirm426 #modal-btns button.g{ bord
 ok('印章下緣留白', '#nb-actions:has(#btn-confirm-plan.is-locked){ padding-top:10px;' in html)
 ok('作品牆刪綠剔', '${iconHtml112("✅")} ${h.title' not in html and 'clip-stamp375' in html)
 ok('地點面板底部留白', '#loc-sheet.sheet .acts, #app #loc-sheet.sheet .acts{ padding-bottom:20px !important; }' in html)
-ok('成衣店捲動提示', '上滑查看更多服裝' in html and '#clothing-shop265-list{ padding-bottom:16px; }' in html)
+ok('成衣店捲動提示', '向上滑動查看其餘內容' in html and '#clothing-shop265-list{ padding-bottom:16px; }' in html)
 ok('標題姓名不拆行', '#app #v-start .start52 .start-intro strong{ white-space:nowrap;' in html)
 ok('頒獎空態下移', '#awards-list .awd62-empty{ margin-top:5dvh; }' in html)
 

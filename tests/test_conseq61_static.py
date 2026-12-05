@@ -1,3 +1,4 @@
+# v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # -*- coding: utf-8 -*-
 """v20a61 CONSEQ61 後果包 — 靜態鎖

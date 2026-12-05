@@ -102,7 +102,7 @@ eval(extractFn(src, 'function rom183ApplyLineOverrides(){'));
 {
   rom183ApplyLineOverrides();
   const mapStep = TUTORIAL.steps[0];
-  const countIn = (arr) => (arr.join('').match(/去他們常出沒的地方/g) || []).length;
+  const countIn = (arr) => (arr.join('').match(/前往紅星常出沒的地點/g) || []).length;
   ok('TUT_MAP：巧遇句只出一次（body 內 1 次，bodyAlt 0 次）',
      countIn(mapStep.body) === 1 && countIn(mapStep.bodyAlt) === 0);
   ok('TUT_MAP：原有兩行唔郁，巧遇句黐喺尾（body 長 3）',

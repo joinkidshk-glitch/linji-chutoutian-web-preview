@@ -128,7 +128,7 @@ function baseSave(over){
   ok('B1 人脈行文案「感情：好感 2／7」',
     rom183RelLine183('hiu') === '<div class="people-next">感情進度 2／7</div>');
   ok('B1 非女角／空 key 唔出感情行', rom183RelLine183('') === '' && rom183RelLine183(null) === '');
-  ok('B1 modal 細字「而家好感 2／7。」', rom183RelText183('hiu') === '而家好感 2／7。');
+  ok('B1 modal 細字「感情進度 2／7。」', rom183RelText183('hiu') === '感情進度 2／7。'); /* v493 UI91：同人脈頁標籤一致 */
 })();
 
 /* ---------- B2：GiftShop IIFE 最愛獨立（抽真 IIFE，唔係 stub） ---------- */
@@ -222,12 +222,12 @@ function baseSave(over){
     && NPC_LINES.colleague.greet[0].indexOf('咁啱') >= 0);
   ok('N1 greet[1] 之後唔郁', NPC_LINES.colleague.greet[1] === '第二句');
   ok('N6 教學 TUT_NPC body 加巧遇句',
-    TUTORIAL.steps[1].body[1].indexOf('撞到才可以傾談／送禮') >= 0);
+    TUTORIAL.steps[1].body[1].indexOf('遇見後才可傾談或送禮') >= 0);
   ok('N6 修正：TUT_MAP body 加第三句巧遇句（live 只行四步）',
-    TUTORIAL.steps[0].body.length === 3 && TUTORIAL.steps[0].body[2].indexOf('撞到才可以傾談／送禮') >= 0);
+    TUTORIAL.steps[0].body.length === 3 && TUTORIAL.steps[0].body[2].indexOf('遇見後才可傾談或送禮') >= 0);
   rom183ApplyLineOverrides();
   ok('N1/N6 覆寫冪等（再跑一次唔重複加句）',
-    (TUTORIAL.steps[1].body[1].split('撞到才可以傾談').length - 1) === 1
+    (TUTORIAL.steps[1].body[1].split('遇見後才可傾談').length - 1) === 1
     && TUTORIAL.steps[0].body.length === 3);
 })();
 

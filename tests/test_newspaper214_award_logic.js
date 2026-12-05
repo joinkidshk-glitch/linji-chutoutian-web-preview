@@ -137,7 +137,7 @@ ok("a3 大標題係 pack.press.headline", outNom.includes("金碟夜新人輩出
 ok("a4 副題係 pack.press.dek", outNom.includes("星河金碟夜結束。"));
 ok("a5 主文兩欄＋右直欄影視娛樂", outNom.includes("np214-body2") && outNom.includes("影視娛樂"));
 ok("a6 兩版（第一版＋第二版切換）", outNom.includes("第一版") && outNom.includes("第二版"));
-ok("a7 版尾在位", outNom.includes("第一版 · 頒獎結果") && outNom.includes("第二版 · 銷量榜"));
+ok("a7 版尾在位", outNom.includes("第一版 · 頒獎結果") && outNom.includes("第二版 · 頒獎餘韻")); /* v493 UI91：第二版版尾改頒獎餘韻 */
 ok("a8 唔再係票根式卡片（冇 psr-sheet／psr-cards／psr-press）",
   !outNom.includes("psr-sheet") && !outNom.includes("psr-cards") && !outNom.includes("psr-press"));
 ok("a9 冇 dayIndex 嗰陣日期跌返 S.dayIndex＋1（1990年6月3日 星期日）",
@@ -151,7 +151,7 @@ ok("b4 安慰行在位（何生差少少啫）", outNom.includes("差少少啫�
 ok("b5 代表作行在位（冬日暖歌賀歲合唱）", outNom.includes("冬日暖歌賀歲合唱"));
 ok("b6 weakHint 診斷在位", outNom.includes("歌藝未夠穩。"));
 ok("b7 聲望／信用行逐字保留", outNom.includes("幕前聲望 +1 · 業內信用 +2"));
-ok("b8 獎項 label 各出一次（最佳新人獎）", count(outNom, "最佳新人獎") === 1);
+ok("b8 獎項 label 卡題一次＋版眉一次（最佳新人獎）", count(outNom, "入圍 · 最佳新人獎") === 1 && count(outNom, "最佳新人獎") === 2); /* v493 UI91：第二版版眉交代獎項類別 */
 // ---- (c) v211 意圖 ----
 ok("c1 metric 第二版用真實得主數據（駱家聲憑《熱浪之夏》奪獎）",
   outNom.includes("駱家聲憑《熱浪之夏》奪獎"));
@@ -232,6 +232,6 @@ ok("e3 RW-7: current strings carry new terms, no old terms", cleanedNew.inviteDe
 // ---- (f) 報紙路徑零 🏆／零術語 ----
 ok("f1 渲染結果零 🏆", !outNom.includes("🏆") && !outWon.includes("🏆") && !outGal.includes("🏆") && !outGalOther.includes("🏆"));
 ok("f2 渲染結果零碟市／臨記席", !outNom.includes("碟市") && !outNom.includes("臨記席") && !outWon.includes("碟市"));
-ok("f3 圖說唔寫獎項 label（最佳新人獎只出一次，見 b8）", count(outNom, "最佳新人獎") === 1);
+ok("f3 圖說唔寫獎項 label（最佳新人獎只出卡題＋版眉，見 b8）", count(outNom, "最佳新人獎") === 2);
 console.log(`\n${total - fails}/${total} passed`);
 if (fails) process.exit(1);

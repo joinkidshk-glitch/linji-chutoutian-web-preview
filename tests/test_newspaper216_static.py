@@ -106,7 +106,7 @@ ok('R5_check_lint_wired', 'banned216' in html and 'r5_side_colloquial216' in htm
 ok('X01_save_key', html.count('starVolunteer_map_v19w') == 10)
 ok('X02_version', html.count('"v20a10"') == 7)
 ok('X03_softrev', 's107' in html)
-ok('X04_rotate_count_2', html.count('rotate(-2.2deg)') == 2)
+ok('X04_rotate_count_0', html.count('rotate(-2.2deg)') == 0)
 style = html.split('<style', 1)[1].split('</style>', 1)[0]
 ok('X05_style_braces_balanced', style.count('{') == style.count('}'))
 

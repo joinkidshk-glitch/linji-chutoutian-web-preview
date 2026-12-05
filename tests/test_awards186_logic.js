@@ -78,11 +78,11 @@ ok('兩類：同屆提名行只出一次', count(dual, '同屆提名') === 1);
 ok('兩類：psr-fellows63 節點只得一個', count(dual, 'psr-fellows63') === 1);
 ok('兩類：名單逐字不變（葉敏芝《渡輪燈火》、鍾楚凝《星光夜》、高俊傑《潮汐家庭》只出一次）', count(dual, LIST_TXT) === 1);
 ok('兩類：同屆提名行喺兩張類別卡之後（卡底獨立一行）',
-  dual.indexOf('同屆提名') > dual.lastIndexOf('最佳男配角') && dual.indexOf('同屆提名') > dual.indexOf('最佳男主角'));
+  dual.indexOf('同屆提名') > dual.indexOf('入圍 · 最佳男配角') && dual.indexOf('同屆提名') > dual.indexOf('入圍 · 最佳男主角')); /* v493 UI91：第二版版眉亦有類別名，卡位以「入圍 ·」卡題計 */
 ok('兩類：kicker 次序跟舞台 focus（v192 C3：pack 次序面孔先 → 男配角先、男主角後；其餘格維持 id 序）',
   dual.indexOf('最佳男配角') < dual.indexOf('最佳男主角'));
-ok('兩類：兩張類別卡齊晒（label 各一；餘韻卡同用 psr-metrics class，唔計入）',
-  count(dual, '最佳男主角') === 1 && count(dual, '最佳男配角') === 1);
+ok('兩類：兩張類別卡齊晒（卡題各一；第二版版眉重複 focus 類別名唔計入）',
+  count(dual, '入圍 · 最佳男主角') === 1 && count(dual, '入圍 · 最佳男配角') === 1);
 ok('兩類：得主標記仲喺名單入面（🏆圖標＋為得主）', /同屆提名/.test(dual) && /為得主/.test(dual));
 ok('兩類：請柬／結果卡以外內容唔郁（報紙卡＋餘韻卡＋雙軌行齊）',
   /娛樂快報/.test(dual) && /收視餘溫/.test(dual) && /幕前聲望 \+1 · 業內信用 \+2/.test(dual));
@@ -91,7 +91,7 @@ ok('兩類：請柬／結果卡以外內容唔郁（報紙卡＋餘韻卡＋雙�
 const single = renderAwardResultHtml(basePack([CAT_NEW]));
 ok('單類：同屆提名行維持一行', count(single, '同屆提名') === 1);
 ok('單類：名單逐字不變', count(single, LIST_TXT) === 1);
-ok('單類：一張類別卡', count(single, '最佳男主角') === 1 && count(single, '最佳男配角') === 0);
+ok('單類：一張類別卡', count(single, '入圍 · 最佳男主角') === 1 && count(single, '入圍 · 最佳男配角') === 0);
 
 /* ---- 冇 fellows：唔出空行 ---- */
 const noFel = renderAwardResultHtml(basePack([

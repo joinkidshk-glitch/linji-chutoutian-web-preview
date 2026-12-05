@@ -1,3 +1,4 @@
+# v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v20a183 ROM183 靜態測試：修 v176 review B1–B4＋C1–C9 接線／文案／對比度／行號釘。
 # 用法：python3 tests/test_rom183_static.py [path-to-index.html]
@@ -65,7 +66,7 @@ ppl = seg('function people72Html(){', 'function br89ArcStatusHtml')
 ok('B1 人脈頁女角行有感情進度行', 'rom183RelLine183(rk176)' in ppl and '感情進度 ' in html and '／7</div>' in seg('function rom183RelLine183', 'function rom183WhoLine183'))
 ok('B1 rel 讀 S.story.rel（唔讀 S.npcs）',
    'S.story.rel["rel_"+key]' in html or "S.story.rel['rel_'+key]" in html or 'S.story.rel' in seg('function rom183RelVal183', 'function rom183RelText183'))
-ok('B1 巧遇 modal 有好感細字', 'rom183RelText183(key)' in html and '而家好感 ' in html)
+ok('B1 巧遇 modal 有感情進度細字', 'rom183RelText183(key)' in html and '感情進度 ' in html)
 ok('B1 冇改鎖邏輯（flag_romance_locked 只喺 ROM159 鎖函數，B1 段零出現）', 'flag_romance_locked' not in ppl and html.count('flag_romance_locked') == 6)  # v20a159：Phase 1 引入鎖旗 6 處（rom159EnsureLock／GainAllowed），B1 只讀 rel 唔掂鎖
 
 # ---- B2：最愛獨立標記 ----
@@ -132,13 +133,13 @@ else:
     ok('C5 對比度 ≥4.5:1', False)
 
 # ---- C6：教學提隨機巧遇 ----
-ok('C6 教學 inline TUT_NPC 有巧遇句', '去他們常出沒的地方，有機會撞到他們，撞到才可以傾談／送禮。' in html)
+ok('C6 教學 inline TUT_NPC 有巧遇句', '前往紅星常出沒的地點，有機會遇見他們；遇見後才可傾談或送禮。' in html)
 ok('N6 runtime 覆寫補 live pack TUT_NPC', 'st.id!=="TUT_NPC"' in html and 'LINE183' in html)
 # v241b: inline TUT_MAP 已刪（JSON 做唯一來源）；live TUT_MAP 只有兩句，巧遇句由 runtime LINE183 補入
 tut_json = json.load(open(os.path.join(root, 'content', 'tutorial_zh_HK.json'), encoding='utf-8'))
 tut_map_body = next(s for s in tut_json['steps'] if s['id'] == 'TUT_MAP')['body']
 ok('N6 修正：live TUT_MAP 只有兩句，巧遇句由 runtime LINE183 補入（inline 已刪）',
-   len(tut_map_body) == 2 and '去他們常出沒的地方，有機會撞到他們，撞到才可以傾談／送禮。' in html)
+   len(tut_map_body) == 2 and '前往紅星常出沒的地點，有機會遇見他們；遇見後才可傾談或送禮。' in html)
 ok('N6 runtime 覆寫補 live pack TUT_MAP', 'st.id==="TUT_MAP"' in html and 'st.body.push(LINE183)' in html)
 
 # ---- C7：700 禮物選擇器兩欄 ----
@@ -154,7 +155,7 @@ ok('N9 人脈 sub 句寫明到常出沒地點碰到才可傾談', '到對方常�
 ok('N10 intro 入場帶 travelFree:true', 'openLoc(locId, {travelFree:true});' in html)
 ok('N10 TRAVEL114_DAILY_CAP 仲係 2', 'const TRAVEL114_DAILY_CAP = 2;' in html)
 ok('N10 額度閘本身唔郁（被擋 toast 逐字）',
-   'toast("今日到訪額度已用完，明日再去。", {quota478:true})' in html)
+   'toast("今日到訪次數已用完，明日再去。手帳與已安排行程不受影響。", {quota478:true})' in html)
 
 print('---')
 print('FAILURES: %d' % len(fails) if fails else 'ALL PASS')

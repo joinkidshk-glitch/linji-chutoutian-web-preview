@@ -58,7 +58,7 @@ chk('③ 沿用上次用 S.lastTrain400（舊檔無即隱藏）', 'S.lastTrain40
 chk('③ 補最低屬性用 helper', 'lowestStatTrain400()' in rs)
 chk('③ 壓力建議：峰值 ≥60／≥80 兩粒掣', 'peak400>=60' in rs and 'peak400>=80' in rs)
 chk('③ 壓力建議目標日＝第一個未鎖定自由日', 'freeDays400()' in rs)
-chk('③ 建議掣套用先換（唔自動換）', 'planDraft[1] = last400' in rs and 'planDraft[t400] = "rest"' in rs)
+chk('③ 建議掣套用先換（唔自動換）', 'planDraft[1] = cid' in rs and 'planDraft[t400] = "rest"' in rs)
 chk('③ 建議掣唔郁拍攝鎖位', 'dayPlanLocked(planDraft[1])' in rs and 'dayPlanLocked(planDraft[t400])' in rs)
 rn = slice_fn('renderNotebook')
 chk('③ renderNotebook 掛建議列', 'renderSuggest400(editable)' in rn)

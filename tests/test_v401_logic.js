@@ -137,7 +137,7 @@ ok("d2 奪獎行降做小標（np214-subhead401）",
 ok("d3 奪獎行全篇只出一次（小標；唔再主標＋lead 各一次）",
   count(outBoth, "駱家聲憑《熱浪之夏》奪獎") === 1);
 ok("d4 lead 唔再以奪獎行開頭，淨低觀察對象句",
-  outBoth.includes("散場報道的觀察對象，是憑《冬日暖歌賀歲合唱》入圍的陳偉翔"));
+  outBoth.includes("散場報道的觀察對象，是陳偉翔")); /* v493 UI91：有相片時圖說交代入圍作品，lead 唔再重述 */
 // ---- (e) 玩家奪獎：P2 冇相、主標本身就係玩家，唔存在圖文錯配，沿用舊主標 ----
 // （win149 係 null——winner63 係 null，因為得主就係玩家；奪獎行由 playerWinLine214 出。）
 const outWon = renderAwardResultHtml(withRewards(baseWon, { stageVolume: 3, industryCredit: 1 }));

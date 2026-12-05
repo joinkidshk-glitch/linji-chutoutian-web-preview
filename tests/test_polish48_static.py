@@ -20,7 +20,7 @@ def seg(start, end=None):
 
 # ---- (1) 斜度 ----
 paper = seg('#mask.paper-on .paper-sheet{', '/* --- (3)')
-ok('paper tilt -2.2deg', 'rotate(-2.2deg)' in paper)
+ok('paper front horizontal (v493)', 'rotate(-2.2deg)' not in paper)
 ok('old -1.1deg paper tilt gone', 'rotate(-1.1deg)' not in paper)
 clip_css = seg('#app #clippings-list .clip-card:nth-child(odd)')
 ok('clip odd tilt -1.1deg', 'rotate(-1.1deg)' in clip_css)
@@ -32,14 +32,14 @@ ok('clip card side margins', '#app #clippings-list .clip-card' in v48 and 'margi
 # ---- (2) 收紙掣黐紙（作用域只限 paper-on） ----
 _bi = v48.index('#mask.paper-on #modal-btns{') if '#mask.paper-on #modal-btns{' in v48 else -1
 btns = v48[_bi:v48.index('/* (1b)', _bi)] if _bi >= 0 else ''
-ok('btns tilt with paper', 'rotate(-2.2deg)' in btns)
+ok('btns horizontal with paper (v493)', 'rotate(-2.2deg)' not in btns)
 # v20a216 R4 規格已改：掣列唔再上移疊紙（用戶明確話係問題），負 margin 已刪，跌返 base +8px。
 ok('btns no longer pulled up overlapping (v216)', 'margin-top:-7px' not in btns)
 ok('btns above paper stacking', 'z-index:7' in btns)
 # 其他 modal 掣欄唔受影響：全域 #modal-btns base 規則 margin-top 仍係 +8px !important
 base_btns = seg('\n#modal-btns{\n', '#modal-btns button')
 ok('base btns margin untouched', 'margin-top: 8px !important' in base_btns)
-ok('btns tilt scoped to paper-on only', html.count('rotate(-2.2deg)') == 2)
+ok('no paper tilt anywhere (v493)', html.count('rotate(-2.2deg)') == 0)
 
 # ---- (3) 眉題去重接線 ----
 fn = seg('function renderMorningPaperHtml(', 'function pushNewspaperRumor(')

@@ -48,7 +48,7 @@ var shootRemain = function(sh){ return Math.max(0,(sh.totalDays||0)-(sh.doneDays
 var shootWeekdayOk = function(){ return true; };
 var toast = function(){};
 var renderNotebook = function(){};
-function fakeEl(){ return { innerHTML:"", hidden:true, textContent:"", children:[], appendChild(c){ this.children.push(c); } }; }
+function fakeEl(){ const el={ hidden:true, textContent:"", children:[], appendChild(c){ this.children.push(c); } }; Object.defineProperty(el, "innerHTML", { get(){ return this._html||""; }, set(v){ this._html=v; this.textContent=String(v).replace(/<[^>]+>/g,""); } }); return el; } /* v493：innerHTML 同步 textContent（同真 DOM 一致） */
 var suggestBox = fakeEl(), costBox = fakeEl();
 var document = {
   getElementById(id){ return id==="nb-suggest400" ? suggestBox : (id==="nb-cost400" ? costBox : null); },
@@ -159,10 +159,10 @@ function btnLabels(){ return suggestBox.children.map(b=>b.textContent); }
 S = mkS(14, { stress:10, enrolled:{ train_vocal:true }, trainCount:{ train_vocal:0 }, lastTrain400:'train_vocal' });
 planDraft = defaultWeekPlan();
 resetBoxes(); renderSuggest400(true);
-ok('7A 第 2 週訓練位自由日：兩個訓練建議掣齊',
-  btnLabels().join('|')==='沿用上次：歌藝訓練|補最低屬性：歌藝訓練' && suggestBox.hidden===false, btnLabels().join('|'));
-suggestBox.children[1].onclick();
-ok('7A 撳「補最低屬性」套用到訓練位＋記低上次', planDraft[1]==='train_vocal' && S.lastTrain400==='train_vocal', planDraft.join(','));
+ok('7A 第 2 週訓練位自由日：同一改動合併做一個建議掣',
+  btnLabels().join('|')==='週二安排歌藝訓練（沿用上次 · 加強最低屬性）' && suggestBox.hidden===false, btnLabels().join('|'));
+suggestBox.children[0].onclick();
+ok('7A 撳合併建議掣套用到訓練位＋記低上次', planDraft[1]==='train_vocal' && S.lastTrain400==='train_vocal', planDraft.join(','));
 ok('7A 撳完成本行有訓練文案', costBox.textContent.indexOf('歌藝 +1 堂')>=0 && costBox.textContent.indexOf('學費 $20')>=0, costBox.textContent);
 S = mkS(14, { stress:10, enrolled:{}, lastTrain400:undefined });
 planDraft = defaultWeekPlan();
@@ -172,7 +172,7 @@ S = mkS(14, { stress:85, enrolled:{} });
 planDraft = defaultWeekPlan();
 resetBoxes(); renderSuggest400(true);
 ok('7C 高壓 85：出換休息＋再加一日（標明星期幾）',
-  btnLabels().join('|')==='建議：壓力偏高，用週一自由日換休息|再加一日休息：週二', btnLabels().join('|'));
+  btnLabels().join('|')==='將週一改為休息（壓力偏高 · 取代自由行動）|將週二改為休息（取代自由行動）', btnLabels().join('|'));
 suggestBox.children[0].onclick();
 ok('7C 撳換休息：週一變休息，拍攝鎖位以外', planDraft[0]==='rest' && planDraft[6]==='rest', planDraft.join(','));
 ok('7C 換休息成本行：失去外出機會；得到壓力清零',
@@ -181,7 +181,7 @@ S = mkS(14, { stress:10, enrolled:{ train_vocal:true }, lastTrain400:'train_voca
   shoots:[{ id:'sh', totalDays:2, doneDays:0 }] });
 planDraft = ["scout_all","shoot:sh","scout_all","scout_all","cafe_gig","street","rest"];
 resetBoxes(); renderSuggest400(true);
-ok('7D 訓練位係拍攝鎖位 → 唔出訓練建議掣', btnLabels().indexOf('沿用上次：歌藝訓練')<0 && btnLabels().indexOf('補最低屬性：歌藝訓練')<0, btnLabels().join('|'));
+ok('7D 訓練位係拍攝鎖位 → 唔出訓練建議掣', btnLabels().indexOf('週二安排歌藝訓練')<0, btnLabels().join('|'));
 S = mkS(14, { stress:85, enrolled:{ train_vocal:true }, lastTrain400:'train_vocal' });
 planDraft = defaultWeekPlan();
 resetBoxes(); renderSuggest400(false);

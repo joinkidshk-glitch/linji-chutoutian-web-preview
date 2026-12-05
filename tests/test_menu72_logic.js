@@ -115,11 +115,11 @@ ok('拍攝簿待試鏡散工（無 gig 卡）：🎬 換手繪場記板圖（ico
 /* ---------- (3) 人脈列 ---------- */
 S = { npcs: { agent: 40 } };
 h = people72Html();
-ok('人脈：標題＋門檻說明在位', h.indexOf('人脈') >= 0 && h.indexOf('好感越高，傾談話題越多（閒談 10') >= 0);
+ok('人脈：門檻說明在位（頁內唔再重複人脈標題）', h.indexOf('好感越高，傾談話題越多（閒談 10') >= 0); /* v493 UI91 */
 ok('人脈：何生列（名＋經理人＋好感 40＋去找何生事務所）', h.indexOf('何生') >= 0 && h.indexOf('經理人') >= 0
   && h.indexOf('40／100') >= 0 && h.indexOf('data-loc="agency_ho"') >= 0 && h.indexOf('people-go') >= 0);
 ok('人脈：其他 NPC 列齊（林曉晴在列）', h.indexOf('林曉晴') >= 0 && h.indexOf('同期演員') >= 0);
-ok('人脈：解鎖提示行保留', h.indexOf('人情：再加 10') >= 0);
+ok('人脈：解鎖提示行保留', h.indexOf('下一步：再加 10') >= 0); /* v493 UI91：前綴改下一步 */
 
 /* ---------- (4) 庫存兩態 ---------- */
 S = { money: 500 };
@@ -127,7 +127,7 @@ GiftShop.inventoryList = function(){ return []; };
 h = inv72Html();
 /* v20a96 LOC96 改版：禮物店獨立後，庫存頁掣改指海傍禮品店（原斷言指香江唱片小賣） */
 ok('庫存空態：存款＋空空文案＋去小賣掣', h.indexOf('庫存') >= 0 && h.indexOf('$500') >= 0
-  && h.indexOf('庫存空空') >= 0 && h.indexOf('inv72-goshop') >= 0 && h.indexOf('去廟街禮品檔') >= 0);
+  && h.indexOf('庫存暫時沒有禮物') >= 0 && h.indexOf('inv72-goshop') >= 0 && h.indexOf('去廟街禮品檔') >= 0);
 S = { money: 1234 };
 GiftShop.inventoryList = function(){ return [{ itemId: 'a', count: 2, item: { name: '朱古力', rarity: 'rare', price: 80, emoji: '🍫' } }]; };
 h = inv72Html();

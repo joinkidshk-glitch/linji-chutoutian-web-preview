@@ -1,3 +1,4 @@
+# v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v20a95 LADDER95 靜態測試：新梯標記在位、9 格名冊齊、計數器接線（normalize 種子＋殺青鈎）、
 # E4→E3 舊相鄰分支已移除、SAVE/softRev/?v= 冇變、NOTES 在位、段內冇真藝人名。
