@@ -71,7 +71,7 @@ ok('N1：夠數嗰陣唔出 gap 句（角色閘句照出，計數唔郁）',
 const gateNom = awards62GateLineHtml({ medium: 'film',
   standing62: { tier: 'nominee', wraps: 3, wrapMin: 2, dualOk: true, gapWorks: 0, gapWin: 0, repTitle: '新春大吉' } });
 ok('N1：nominee 分支門檻段只講門檻（v453 唔重述代表作）',
-  gateNom.indexOf('本屆入圍門檻：今年有 3 部電影作品') >= 0 && gateNom.indexOf('新春大吉') < 0);
+  gateNom.indexOf('本屆入圍門檻：今年最少要有') >= 0 && gateNom.indexOf('你今年有 3 部') >= 0 && gateNom.indexOf('新春大吉') < 0);
 
 /* ---- C1：季前提示（真執行 awards62SeasonHints，stub 季度／旗標／standing） ---- */
 var START = { y: 1991 };

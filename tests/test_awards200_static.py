@@ -68,7 +68,7 @@ chk('N1：計數繼續按 wrappedDay 曆法年計入嗰屆（跨年唔計，口�
 chk('N1：gapWorks 定義唔郁（wrapMin－wraps）',
     'gapWorks: Math.max(0, wrapMin - wraps)' in src)
 chk('N1：nominee 分支「今年 N 部…爭獎」（v490 年份指明）',
-    '本屆入圍門檻：今年有 " + st.wraps' in gate_fn)
+    '本屆入圍門檻：今年最少要有 " + st.wrapMin' in gate_fn and '你今年有 " + st.wraps' in gate_fn)
 chk('N1：角色閘句「嗰年未做過主角／配角級作品」唔郁',
     '嗰年未做過主角／配角級作品，入圍唔到演員獎' in gate_fn)
 

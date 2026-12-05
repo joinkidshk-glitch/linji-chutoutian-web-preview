@@ -1,3 +1,4 @@
+# v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v20a183 ROM183 靜態測試：修 v176 review B1–B4＋C1–C9 接線／文案／對比度／行號釘。
 # 用法：python3 tests/test_rom183_static.py [path-to-index.html]
 # 反證：pristine main (6ed68f8) 冇 ROM183 標記 → 多項 FAIL。
@@ -61,7 +62,7 @@ ok('giveGift 回傳冇 costsDay:true 殘留', 'costsDay:true' not in nocomment) 
 
 # ---- B1：感情進度顯示（讀 S.story.rel，淨顯示） ----
 ppl = seg('function people72Html(){', 'function br89ArcStatusHtml')
-ok('B1 人脈頁女角行有感情進度行', 'rom183RelLine183(rk176)' in ppl and '感情：好感 ' in html and '／7</div>' in seg('function rom183RelLine183', 'function rom183WhoLine183'))
+ok('B1 人脈頁女角行有感情進度行', 'rom183RelLine183(rk176)' in ppl and '感情進度 ' in html and '／7</div>' in seg('function rom183RelLine183', 'function rom183WhoLine183'))
 ok('B1 rel 讀 S.story.rel（唔讀 S.npcs）',
    'S.story.rel["rel_"+key]' in html or "S.story.rel['rel_'+key]" in html or 'S.story.rel' in seg('function rom183RelVal183', 'function rom183RelText183'))
 ok('B1 巧遇 modal 有好感細字', 'rom183RelText183(key)' in html and '而家好感 ' in html)

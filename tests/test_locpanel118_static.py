@@ -1,3 +1,4 @@
+# v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v20a118 LOCPANEL118 靜態守門：地點面板重設計（17 地點全量，純呈現層；v265 加服裝店／屋企）。
 # 覆蓋：① HTML 元素齊（pill／負責人／名牌／名牌列）② 17 地點負責人覆蓋（15 舊＋v265 2 新）——11 間
 #       機構老闆經 GIG_ISSUER_FIGURE_MAP30V2 對照表（唔 hardcode boss 檔路徑）＋何生
@@ -121,7 +122,7 @@ quota_src = extract_fn("locpanel118QuotaHtml")
 ck("pill 唔再三重編碼（v466：圓點＋剩餘）", "已用 " not in quota_src)
 ck("pill 有「還可去 N 處」（v442）", "今日還可到訪 " in quota_src and " 處" in quota_src)
 ck("pill 唔再重複交代扣額（v429：已用數已反映）", "已扣除" not in quota_src)
-ck("pill 交代剩餘＋規則（v476 三短句）", "今日還可到訪" in quota_src and "場內行動不扣額度" in quota_src)
+ck("pill 交代剩餘＋規則（v476 三短句）", "今日還可到訪" in quota_src and "場內行動不扣到訪次數" in quota_src)
 ck("pill 讀 TRAVEL114_DAILY_CAP（唔 hardcode 2）", "TRAVEL114_DAILY_CAP" in quota_src)
 ck("pill 有兩粒點（dots loop＋used 填金）",
    "lp118-dot" in quota_src and '" used"' in quota_src)

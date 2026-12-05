@@ -1,3 +1,4 @@
+# v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
 # v416：店舖提示收去衣櫃頁首、未合要求改 span，斷言跟新寫法。
 # -*- coding: utf-8 -*-
@@ -192,7 +193,7 @@ ward_src = extract_fn("renderWardrobe265")
 ok("衣櫃區：著緊邊套／擁有／換衫（著上／除低）",
    "現正穿着" in ward_src and 'data-equip265' in ward_src and 'data-unequip265' in ward_src)
 ok("衣櫃區：未擁有寫明去向（店有售／稍後推出）",
-   "未購入的衣服可到花園街成衣店購買" in ward_src)
+   "未購入的衣服可到花園街成衣店" in ward_src and "購買" in ward_src)
 ok("換衫免費即時（costume265Equip：寫 equipped＋saveQ，冇 tickDay／冇扣錢）",
    "w.equipped = id" in extract_fn("costume265Equip")
    and "tickDay" not in extract_fn("costume265Equip")

@@ -1,3 +1,4 @@
+# v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # -*- coding: utf-8 -*-
 """v20a61 CONSEQ61 後果包 — 靜態鎖
 鎖住：CONSEQ61 主 блок 在位＋參數、全部接線點（advanceDay/settleWeek/enterHome/
