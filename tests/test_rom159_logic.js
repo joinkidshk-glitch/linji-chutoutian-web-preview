@@ -251,7 +251,7 @@ ok('E 未鎖：送禮唔擋', env.rom159GiftBlocked('choi') === null);
 resetS();
 /* v20a378（U10）：約會要先行完故事初遇節點——測試預設六線 meet 已做，「未見面」個案清走曉晴 meet。 */
 S.story.done = { R_hiu_meet:true, R_choi_meet:true, R_lan_meet:true, R_xu_meet:true, R_yip_meet:true, R_so_meet:true };
-ok('F 未見面約唔到', (() => { delete S.story.done.R_hiu_meet; const g = env.rom159DateGate('hiu', null); return !g.ok && g.reason.indexOf('見過面') >= 0; })());
+ok('F 未見面約唔到', (() => { delete S.story.done.R_hiu_meet; const g = env.rom159DateGate('hiu', null); return !g.ok && g.reason.indexOf('見面') >= 0; })());
 resetS();
 S.story.done = { R_hiu_meet:true, R_choi_meet:true, R_lan_meet:true, R_xu_meet:true, R_yip_meet:true, R_so_meet:true };
 ok('F 見過面＋有錢：開', env.rom159DateGate('hiu', null).ok === true);

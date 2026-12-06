@@ -1,3 +1,4 @@
+# v494 resync: index.html net lines (UI92); pins remapped via difflib, content verified pure drift; see qa493/resync493.py.
 # v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v430 UI32 resync：index.html 淨 +12 行（53997→54009）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa430/resync430.py。
@@ -171,8 +172,8 @@ ok("renderNotebook 尾段接線瞓覺／衣櫃＋渲染衣櫃區",
    "wireHome265();" in extract_fn("renderNotebook")
    and "renderWardrobe265();" in extract_fn("renderNotebook"))
 sleep_src = extract_fn("costume265Sleep")
-ok("costume265Sleep：在位＋確認講明「今日就咁完咗，聽朝見」",
-   "今日就咁完咗，聽朝見" in sleep_src)
+ok("costume265Sleep：在位＋確認講明「今日就此結束，明早見」",
+   "今日就此結束，明早見" in sleep_src)
 ok("瞓覺＝全日休息同一條數（壓力清零 apply({stress:-S.stress})）",
    "apply({stress:-S.stress})" in sleep_src)
 ok("瞓覺耗一日（tickDay＋writeTodayPlan rest）",

@@ -48,7 +48,7 @@ ok('D1：三個呼叫點齊（renderNotebook／setUnderlyingInert／confirmPlan 
 
 # --- B3：頒獎禮「跳過」釘死喺舞台固定位 ---
 ok('B3：跳過掣搬入 canvaswrap（480×432 固定比例，v20a207 B2，唔跟 beat 高度走）',
-   'awd62-skip">跳過揭曉</button> <!-- v447 UI48：快轉改單色細字元，唔再用橙色 emoji 搶眼 -->\' + "</div>" + glamHtml' in src)
+   'awd62-skip">跳過揭曉</button>\' + "</div>" + glamHtml' in src)
 ok('B3：跳過掣 CSS 搬去底邊（v20a207 B3：absolute bottom:8 right:8，唔再壓框角「角度」pill）',
    '.awd62-skip{position:absolute;bottom:8px;right:8px' in src)
 
@@ -148,7 +148,7 @@ ok('C6：未達標分組頭做返明顯標題（唔再係無解釋嘅空位）',
    and '.gig-locked108 summary{ display:flex; align-items:center; min-height:44px;' in src
    and 'background:#efe6cf; border-bottom:1px solid #cbb98d;' in src)
 ok('N6：開合提示由 CSS ::after 出（▸ 點開睇／▾ 點開收起），唔寫死喺字串',
-   '.gig-locked108 summary::after{ content:"  ▸ 點開睇";' in src
+   '.gig-locked108 summary::after{ content:"  ▸ 點開查看";' in src
    and '.gig-locked108[open] summary::after{ content:"  ▾ 點開收起"; }' in src
    and '——點開睇</summary>`' not in src)
 

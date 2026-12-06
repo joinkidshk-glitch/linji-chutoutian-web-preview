@@ -45,7 +45,7 @@ ok('nodes[0-4] 係 N1-N5', [n.get('id') for n in nodes[:5]] == ['N1', 'N2', 'N3'
 tail = json.dumps(nodes[5:], sort_keys=True, ensure_ascii=False)
 ok('nodes[5:] 同 v254 一致（N6F lockedHint 標題引用跟新標題；其餘同 v256）',
    hashlib.sha256(tail.encode('utf-8')).hexdigest()
-   == 'f85832c356df257fa798d7013bd1b92976ba6283cefc13b21f95c99a93013047')
+   == 'c5ba827c0731dd9042dd6b927954d05bcffffe9dbcf539b7af62f4c8c2a42d18')  # v494 UI92：N13 playerHint 書面語，sha 重算
 
 # --- 標題／setting／synopsis 按設計 ---
 ok('標題 N1-N5 按設計（v250 新短詞標題：通告板／後巷／正中央／記數簿／筆記本）',

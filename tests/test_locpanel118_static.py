@@ -1,3 +1,4 @@
+# v494 resync: index.html net lines (UI92); pins remapped via difflib, content verified pure drift; see qa493/resync493.py.
 # v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
 # v20a118 LOCPANEL118 靜態守門：地點面板重設計（17 地點全量，純呈現層；v265 加服裝店／屋企）。

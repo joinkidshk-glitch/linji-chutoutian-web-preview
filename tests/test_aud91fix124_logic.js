@@ -139,7 +139,7 @@ function makeTimers(){
   ok('B-b 旗清：結算 modal 即刻開', __modals.length === 1);
   ok('B-b 結算 modal 標題啱', __modals[0] && __modals[0].body.indexOf('回家結算 · 第 1 週') >= 0);
   ok('B-b 結算 modal 有「編排新一週行程」掣', __modals[0] && __modals[0].btns.some(b => b.label === '編排新一週行程'));
-  ok('B-b 結算 modal 有唔重扣行字', __modals[0] && __modals[0].body.indexOf('唔會重扣') >= 0);
+  ok('B-b 結算 modal 有唔重扣行字', __modals[0] && __modals[0].body.indexOf('不會重扣') >= 0);
   ok('B-b 旗清：唔再排 timer', T.queue.length === 0);
   // (d) 掣 on／onDismiss 都記 done
   _week105SettleDone124 = false;

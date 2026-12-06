@@ -153,7 +153,7 @@ ok('Pair B guard 旗清先開結算 modal',
    '回家結算' in cf and '_aud91Presenting' in cf and cf.index('_aud91Presenting') < cf.index('回家結算'))
 ok('Pair B 初次延遲維持 80ms', 'setTimeout(_presentSettlement124, 80)' in cf)
 ok('Pair B 結算 modal 內容不變（標題＋掣＋唔重扣行字）',
-   '編排新一週行程' in cf and '金額嗰陣已經入帳，唔會重扣' in cf)
+   '編排新一週行程' in cf and '金額當時已入帳，不會重扣' in cf)
 ok('Pair B 舊裸 timer 已刪（modal 直掛 setTimeout 80）',
    'setTimeout(()=>{\n        try{\n          modal(`<h3>回家結算' not in cf)
 ok('Pair B 標記在位', 'v20a124 AUD91FIX R2 Pair B' in cf)

@@ -178,7 +178,7 @@ const SPINE95_DONE = { N1:true, N2:true, N3:true, N4:true, N5:true, N6:true, N7:
   const r350 = R(mk(180));
   ok('E1 邊界：雙軌 350＋全閘 → E1', r350.career === 'E1' && r350.snapshot.dual === 350);
   const r349 = R(mk(179));
-  ok('E1 邊界：雙軌 349＋全閘 → SS，差邊瓣寫差 1', r349.career === 'SS' && r349.gaps95.some(g => /差 1 /.test(g)));
+  ok('E1 邊界：雙軌 349＋全閘 → SS，差邊瓣寫差 1', r349.career === 'SS' && r349.gaps95.some(g => /差 1\b/.test(g)));
   const rNoChain = R(arc(190, 215, {
     careerStats95: stats95({ total: 100,
       byMedium: { film: 34, tv: 26, music: 22, variety: 10, ad: 8 },
