@@ -3611,6 +3611,17 @@ body.day-res-open .day-row{
 /* 底部操作：收近主掣、提示放大 */
 #mask.day-res #modal-btns{ margin-top:10px !important; padding-top:10px; }
 #mask.day-res .modal-note202{ font-size:.84rem; color:#6b4e2e; padding:4px 4px 0; }
+#mask.day-res .modal-note202{ padding-top:10px; } /* v496 UI94：快進掣同說明之間留距，說明唔貼卡底 */
+#mask.day-res #modal-btns{ padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
+body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } /* v496 UI94：結算遮罩開住時地圖提示唔再透出同前景重複 */
+#mask.board-tall392 .gig-board-list{ gap:12px !important; padding-bottom:12px !important; } /* v496 UI94：卡距統一 12px（GPT 方案），唔再 gap＋margin 疊加 */
+#mask.board-tall392 .gig-teaser{ margin-bottom:0 !important; }
+#mask .modal:has(.gig-board-list) #modal-btns{ margin-top:0 !important; }
+#home-pane-ledger .stats-grid .stat{ min-width:0; }
+#home-pane-ledger .stats-grid .stat .barline{ box-sizing:border-box; }
+#home-pane-ledger .stats-grid .stat-stress{ grid-column:1/-1; border-top:1px solid rgba(107,83,64,.35); padding-top:9px !important; padding-right:14px !important; } /* v496 UI94：壓力緊接七圍全寬，紙線分隔 */
+#home-pane-ledger .stats-grid .stat-popularity{ border-top:1px solid rgba(107,83,64,.35); padding-top:9px !important; padding-right:14px !important; }
+#mask .modal:has(.prog71-wrap) #modal-inner{ padding-bottom:2px !important; } /* v496 UI94：星途寄語卡同關閉掣之間唔留多餘空白 */
 @media (prefers-reduced-motion: reduce){
   #mask.day-res .modal{ animation:none !important; }
 }
@@ -9500,7 +9511,7 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 .ending375-sheet .e375-grp{ margin-top:12px !important; padding-top:8px !important; }
 .ending375-sheet p{ margin-bottom:0 !important; }
 .e375-sub488{ margin:2px 0 0 !important; }
-.slot-hint488{ font-size:13px; color:#5E503D; margin:2px 0 0 !important; }
+
 #mask.slot486-on #modal-btns{ padding-bottom:10px !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts{ scroll-snap-type:y proximity; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ scroll-snap-align:start; }
@@ -10488,7 +10499,7 @@ function openClothingShop265(L){
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
   const box = document.getElementById("clothing-shop265-list");
-  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.hidden=true; hint471.textContent="向上滑動查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件服裝。"; reason471.dataset.base471="請先選擇一件服裝。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=true; reason471.textContent = more471 ? reason471.dataset.base471 + " · 向上滑動查看其餘內容" : reason471.dataset.base471; /* v493 UI91：兩則提示併一行，唔再佔兩行壓縮清單 */ }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){}
+  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.hidden=true; hint471.textContent="向上滑動查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件服裝。"; reason471.dataset.base471="請先選擇一件服裝。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=true; reason471.textContent = reason471.dataset.base471; /* v496 UI94：捲讀提示交通用槽位單一顯示，原因行唔再併捲讀句，唔重複 */ }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){}
   if(box){
     box.querySelectorAll("[data-buy265]").forEach(row=>{
       row.addEventListener("click", ()=>{
@@ -21125,7 +21136,7 @@ function slotOverwrite486(slot, info, title, bodyText, dangerLabel, onOk, onCanc
   /* v486 UI84：不可逆覆蓋加核對列——勾選後危險掣先啟用，開卡手勢唔會直達提交；遮罩加深＋模糊安定焦點 */
   const sum486 = info && info.summary ? `原有存檔 · 第 ${info.summary.week} 週 · $${Number(info.summary.money).toLocaleString()} · 幕前聲望 ${info.summary.stage}` : slotLabel(slot, info && info.summary, false);
   const clean486 = ()=>{ try{ document.getElementById("mask").classList.remove("slot486-on"); }catch(_c486){} };
-  modal(`${behindHtml||""}<h3>${title}</h3><p class="sub">${sum486}</p><p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label><p class="slot-hint488">勾選上方方格後，即可選擇「${dangerLabel}」。</p>`,[
+  modal(`${behindHtml||""}<h3>${title}</h3>${behindHtml?"":`<p class="sub">${sum486}</p>`}<p>${bodyText}</p><label class="slot-check486"><input type="checkbox" id="slot-check486"> 我已核對存檔位 ${slot}</label>`,[
     {label:"取消", role:"g", on:()=>{ clean486(); onCancel(); }},
     {label:dangerLabel, role:"d", on:()=>{ clean486(); onOk(); }}
   ]);
@@ -21168,7 +21179,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          const behind486 = `<div class="slot-behind486" aria-hidden="true"><h3>存檔管理</h3><div class="slot-list">${slots404.map(s486=>`<div class="slot-row slot-manage404 ${s486.empty?"is-empty":""} ${(s486.slot|0)===(slot|0)?"is-target486":""}"><span class="slot-title">存檔位 ${s486.slot}</span><span class="slot-meta">${s486.empty?"空白":`第 ${s486.summary.week} 週 · 存款 $${Number(s486.summary.money).toLocaleString()} · 幕前聲望 ${s486.summary.stage}`}</span></div>`).join("")}</div></div>`;
+          const behind486 = `<div class="slot-behind486" aria-hidden="true"><h3>存檔管理</h3><div class="slot-list">${slots404.filter(s486=>(s486.slot|0)===(slot|0)).map(s486=>`<div class="slot-row slot-manage404 ${s486.empty?"is-empty":""} ${(s486.slot|0)===(slot|0)?"is-target486":""}"><span class="slot-title">存檔位 ${s486.slot}</span><span class="slot-meta">${s486.empty?"空白":`第 ${s486.summary.week} 週 · 存款 $${Number(s486.summary.money).toLocaleString()} · 幕前聲望 ${s486.summary.stage}`}</span></div>`).join("")}</div></div>`;
           slotOverwrite486(slot, info, `覆蓋存檔位 ${slot}？`, "目前的遊戲進度將取代原有存檔，原有進度無法復原。", "覆蓋存檔", doSave, ()=>openSaveSlotsModal("manage"), behind486); /* v486 UI84：確認疊喺存檔管理列表上，來源連貫，目標列描邊 */
         } else doSave();
       }));
@@ -28852,13 +28863,13 @@ function paintBar(){
         if(S && S.homeEditable && Array.isArray(S.weekPlan) && S.weekPlan.length===7){
           const ti481 = weekdayIdx(S.dayIndex);
           const rest481 = [];
-          for(let i481=ti481+1;i481<7;i481++){ const id481=S.weekPlan[i481]; if(id481) rest481.push(`<span class="nb481-nowrap">週${weekdayName(i481)}${planLabel(id481)}</span>`) /* v482 UI80：每日安排整組不拆行，唔再「街頭表／演」斷詞 */; }
+          for(let i481=ti481+1;i481<7;i481++){ const id481=S.weekPlan[i481]; if(id481) rest481.push(`週${weekdayName(i481)}${planLabel(id481)}`) /* v482 UI80：每日安排整組不拆行，唔再「街頭表／演」斷詞 */; }
           if(rest481.length){
             const todayId481 = S.weekPlan[ti481];
             const mapish481 = (typeof isMapDay==="function") ? isMapDay(todayId481) : false;
             const rem481 = (typeof travel114Remain==="function") ? travel114Remain() : 0;
             const cons481 = mapish481 ? (rem481>0 ? `確認後，今日仍可到訪 ${rem481} 次` : "確認後，今日到訪額度已用完") : "確認後，今日行程即時執行";
-            weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c"><b>${cons481}</b></span><span class="map-hint-aud108" style="color:#3a2c1c">其後：${rest481.map((s481,i481)=> i481===0 ? s481 : s481.replace('>','>・')).join("") /* v494 UI92：分隔點跟住下一項，唔再孤留行尾 */}</span>`; /* v486 UI84：確認後果（今日是否仍可外出）先行，預覽其後，唔再要玩家猜確認會否結束今日 */
+            weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c">${cons481}</span><span class="map-hint-aud108" style="color:#3a2c1c">其後：${rest481.map((t481,i481)=>`<span class="nb481-nowrap">${t481}${i481<rest481.length-1?"・":""}</span>`).join("") /* v496 UI94：分隔點綁前項尾同組不拆行，唔落行首 */}</span>`; /* v486 UI84：確認後果（今日是否仍可外出）先行，預覽其後，唔再要玩家猜確認會否結束今日 */
           }
         }
       }catch(_w481){}
@@ -36655,7 +36666,7 @@ function renderProgressPane71(){
   let progTitleLine162 = "";
   try{ progTitleLine162 = '<p class="prog71-note" style="margin-top:2px">'+prog71Esc(titles162ProgressLine162())+'</p>'; }catch(_e){}
   const progAllDone492 = rows.length>0 && rows.every(r492=>r492 && r492.state==="done"); /* v492 UI90：全幕完成唔再保留解鎖說明，唔令玩家以為仲有主線未揭曉 */
-  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "主線各幕已全部完成。以下列出番外紀錄；主線各幕收在「已完成」紙條內，按下即可逐幕展開。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162];
+  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "主線各幕已全部完成。以下列出餘下紀錄；主線各幕收在「<span class='keep471'>已完成</span>」紙條內，按下即可逐幕展開。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162];
   /* v20a371 FIX371-3：主線期限欄——預告期／窗口內嘅未完成章節按截止日列出 */
   try{
     const _lst371 = (typeof season371List==="function") ? season371List() : [];
@@ -52822,12 +52833,12 @@ function doScout(L){
   try{
     const mi440=document.getElementById("modal-inner"); const bl440=document.getElementById("gig-board-list");
     if(mi440 && bl440){
-      const align452=()=>{ try{ if(mi440.scrollTop>2) return; mi440.style.maxHeight=""; const mb=mi440.getBoundingClientRect().bottom; const cards452=[...bl440.querySelectorAll(".gig-teaser")]; const cross=cards452.find(c=>{ const r=c.getBoundingClientRect(); return r.top<mb-4 && r.bottom>mb+4; }); if(!cross) return; const cr=cross.getBoundingClientRect(); const title471=cross.querySelector(".gt-title"); const tr471=title471 ? title471.getBoundingClientRect() : cr; const row481=cross.querySelector(".gt-row"); const rr481=row481 ? row481.getBoundingClientRect() : null; const band481=cross.querySelector(".gt-band424"); const br481=band481 ? band481.getBoundingClientRect() : null; const target471 = (br481 && br481.top <= mb+8 && (!rr481 || rr481.bottom <= mb+8)) ? br481.top-2 : ((rr481 && rr481.bottom <= mb+96) ? rr481.bottom+4 : ((tr471.bottom <= mb+48) ? tr471.bottom+4 : cr.top+2)); /* v481 UI79：底邊落標籤行之後、決策帶之前，唔切下一行字頂 */ const shrink471 = mb-target471; if(shrink471>2 && shrink471<cr.height+60) mi440.style.maxHeight=(mi440.clientHeight-shrink471)+"px"; /* v471 UI70：底邊落在完整標題下方或只露卡邊，唔再切第二行標題 */ }catch(_a452){} };
+      const align452=()=>{ try{ if(mi440.scrollTop>2) return; mi440.style.maxHeight=""; const mb=mi440.getBoundingClientRect().bottom; const cards452=[...bl440.querySelectorAll(".gig-teaser")]; const cross=cards452.find(c=>{ const r=c.getBoundingClientRect(); return r.top<mb-4 && r.bottom>mb+4; }); if(!cross) return; const cr=cross.getBoundingClientRect(); const title471=cross.querySelector(".gt-title"); const tr471=title471 ? title471.getBoundingClientRect() : cr; const row481=cross.querySelector(".gt-row"); const rr481=row481 ? row481.getBoundingClientRect() : null; const band481=cross.querySelector(".gt-band424"); const br481=band481 ? band481.getBoundingClientRect() : null; const target471 = (rr481 && rr481.bottom > mb-20) ? Math.min(tr471.bottom+6, rr481.top) : ((br481 && br481.top <= mb+8 && (!rr481 || rr481.bottom <= mb+8)) ? br481.top-2 : ((tr471.bottom <= mb+48) ? tr471.bottom+6 : cr.top+2)); /* v496 UI94：標籤行貼近或被底邊切開時底邊收至標題下 6px，標籤露出 0px（GPT 方案 B−T=6） */ const shrink471 = mb-target471; if(shrink471>2 && shrink471<cr.height+60) mi440.style.maxHeight=(mi440.clientHeight-shrink471)+"px"; /* v471 UI70：底邊落在完整標題下方或只露卡邊，唔再切第二行標題 */ try{ const mb2=mi440.getBoundingClientRect().bottom; const rr2=row481?row481.getBoundingClientRect():null; const br2=band481?band481.getBoundingClientRect():null; if(rr2 && rr2.top<mb2 && rr2.bottom>mb2-4){ const s2=mb2-rr2.top; if(s2>0) mi440.style.maxHeight=(mi440.clientHeight-s2)+"px"; } else if(br2 && br2.top<mb2-2 && br2.bottom>mb2+2){ const s3=mb2-(br2.top-2); if(s3>0) mi440.style.maxHeight=(mi440.clientHeight-s3)+"px"; } }catch(_a496){} /* v496 UI94：對齊後覆核標籤行／決策帶仍被切就再收，露出 0px */ }catch(_a452){} };
       /* v493 UI91：常駐捲動提示退役——下一張卡完整標題本身係捲動線索，頁尾只留返回掣（GPT 通告簇方案） */
       mi440.addEventListener("scroll", align452, {passive:true});
-      setTimeout(align452, 350); setTimeout(align452, 900); try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(align452); }catch(_f468){} /* v468 UI67：字體載入後版面定型再對齊 */
+      setTimeout(align452, 120); setTimeout(align452, 350); setTimeout(align452, 900); setTimeout(align452, 1600); setTimeout(align452, 2400); bl440.querySelectorAll("img").forEach(im496=>{ if(!im496.complete) im496.addEventListener("load", align452, {once:true}); }); /* v496 UI94：圖載入改變卡高後再對齊 */ try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(align452); }catch(_f468){} /* v468 UI67：字體載入後版面定型再對齊 */
       /* 對齊只在捲回頂部時生效，捲動途中不改高，避免版面跳動 */
-      document.querySelectorAll("[data-board-menu397]").forEach(b452=>b452.addEventListener("click", ()=>setTimeout(align452, 90)));
+      document.querySelectorAll("[data-board-menu397]").forEach(b452=>b452.addEventListener("click", ()=>{ setTimeout(align452, 90); setTimeout(align452, 420); })); /* v496 UI94：篩選展開版面定型後再對齊一次 */
       requestAnimationFrame(align452);
     }
   }catch(_e440){}
@@ -54674,7 +54685,7 @@ function openGiftShop(shopId, L){
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
   const box = document.getElementById("gift-shop-list");
-  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.hidden=true; hint471.textContent="向上滑動查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件禮物。"; reason471.dataset.base471="請先選擇一件禮物。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=true; reason471.textContent = more471 ? reason471.dataset.base471 + " · 向上滑動查看其餘內容" : reason471.dataset.base471; /* v493 UI91：兩則提示併一行，唔再佔兩行壓縮清單 */ }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){} /* v471 UI70：提示入行動區上方固定槽位，唔再排喺清單頂 */
+  try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.hidden=true; hint471.textContent="向上滑動查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件禮物。"; reason471.dataset.base471="請先選擇一件禮物。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=true; reason471.textContent = reason471.dataset.base471; /* v496 UI94：捲讀提示交通用槽位單一顯示，原因行唔再併捲讀句，唔重複 */ }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){} /* v471 UI70：提示入行動區上方固定槽位，唔再排喺清單頂 */
   if(box){
     box.querySelectorAll("[data-buy]").forEach(row=>{
       row.addEventListener("click", ()=>{
@@ -54826,7 +54837,7 @@ function showInventory(){
 
 /** v20a6：記數簿／狀態共用同一套數字 UI（手帳「記數」tab；選單「狀態」跳去同一頁，唔另開第二套／唔開「狀態」modal）。 */
 function ledgerStatsParts(){
-  const keys=["acting","stage","vocal","looks","stamina","iq","charm","popularity","stress"];
+  const keys=["acting","stage","vocal","looks","stamina","iq","charm","stress","popularity"]; /* v496 UI94：七圍→壓力→人氣，掃讀唔使越過人氣先搵壓力 */
   const grid=keys.map(k=>{
     const n=Number(S[k])||0;
     const cap=statHardMax(k);
