@@ -9764,17 +9764,9 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #home-pane-ledger{ padding-bottom:14px !important; }
 .prog71-next142{ padding:10px 12px 10px !important; }
 #mask .modal:has(.prog71-wrap) #modal-btns{ margin-top:6px !important; }
-/* v498 UI96：前景紙卡背景無字化（GPT 方案 gpt498_plan.md 簇一；保留版面輪廓，唔用全黑遮罩） */
-body:has(#mask.on .ending375-sheet) #v-map, body:has(#mask.on .ending375-sheet) #v-home, body:has(#mask.on .ending375-sheet) #loc-sheet,
-body:has(#mask.on .ending410-scene) #v-map, body:has(#mask.on .ending410-scene) #v-home, body:has(#mask.on .ending410-scene) #loc-sheet,
-body:has(#mask.day-res.on) #v-map, body:has(#mask.day-res.on) #v-home, body:has(#mask.day-res.on) #loc-sheet,
-body:has(#mask.audition-confirm426.on) #v-map, body:has(#mask.audition-confirm426.on) #v-home, body:has(#mask.audition-confirm426.on) #loc-sheet,
-body:has(#mask.tut-on.on) #v-map, body:has(#mask.tut-on.on) #v-home, body:has(#mask.tut-on.on) #loc-sheet{ color:transparent !important; text-shadow:none !important; }
-body:has(#mask.on .ending375-sheet) #v-map *, body:has(#mask.on .ending375-sheet) #v-home *, body:has(#mask.on .ending375-sheet) #loc-sheet *,
-body:has(#mask.on .ending410-scene) #v-map *, body:has(#mask.on .ending410-scene) #v-home *, body:has(#mask.on .ending410-scene) #loc-sheet *,
-body:has(#mask.day-res.on) #v-map *, body:has(#mask.day-res.on) #v-home *, body:has(#mask.day-res.on) #loc-sheet *,
-body:has(#mask.audition-confirm426.on) #v-map *, body:has(#mask.audition-confirm426.on) #v-home *, body:has(#mask.audition-confirm426.on) #loc-sheet *,
-body:has(#mask.tut-on.on) #v-map *, body:has(#mask.tut-on.on) #v-home *, body:has(#mask.tut-on.on) #loc-sheet *{ color:transparent !important; -webkit-text-fill-color:transparent !important; text-shadow:none !important; }
+/* v499 UI97：所有前景紙卡彈窗背景無字化（GPT 方案 gpt499_plan.md 簇一；保留紙邊／卡框／頁縫／地圖輪廓，唔用全黑遮罩；教學浮貼標籤係 #app 直屬，唔受影響） */
+body:has(#mask.on) #v-map, body:has(#mask.on) #v-home, body:has(#mask.on) #loc-sheet{ color:transparent !important; text-shadow:none !important; }
+body:has(#mask.on) #v-map *, body:has(#mask.on) #v-home *, body:has(#mask.on) #loc-sheet *{ color:transparent !important; -webkit-text-fill-color:transparent !important; text-shadow:none !important; }
 .tut-spotlight-target{ box-shadow:none !important; } /* v498：聚光只留教學層金圈一圈，目標本身唔再疊框 */
 /* v498 UI96：通告欄狀態只顯示一次、底欄收緊、底邊漸隱（GPT 方案簇二） */
 #mask.board-tall392 .modal:has(.board-menu429:not([hidden])) .board-state425{ display:none !important; } /* v498：面板展開時狀態只喺面板出現一次（menu 喺 head 外，:has 要掛 modal） */
@@ -9806,6 +9798,32 @@ body:has(#mask.tut-on.on) #v-map *, body:has(#mask.tut-on.on) #v-home *, body:ha
 .ending410-scene p{ font-size:.92rem !important; line-height:1.55 !important; margin:0 0 8px !important; }
 #mask .modal #modal-inner:has(.ending410-scene){ padding-bottom:12px !important; }
 #mask:has(.ending410-scene) #modal-btns{ padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
+/* v499 UI97：進度分組、巧遇卡、地點面板收緊、地圖位置註記、結局總結呼吸位（GPT 方案 gpt499_plan.md 簇二至六） */
+.prog499-group{ margin:14px 0 6px !important; font-size:.85rem !important; font-weight:800 !important; color:#6b5636 !important; }
+.prog71-wrap .prog409-done{ margin-top:10px !important; }
+.prog71-wrap .prog409-done summary{ min-height:44px !important; display:flex !important; align-items:center !important; }
+#mask .modal .enc499 .dlg-stage{ align-items:flex-start !important; min-height:184px !important; }
+#mask .modal .enc499 .dlg-side{ padding-top:10px !important; }
+#mask .modal .enc499 .dlg-name{ margin-bottom:6px !important; }
+#mask .modal .enc499 .dlg-bubble{ min-height:0 !important; }
+#mask .modal .enc499{ margin-bottom:12px !important; }
+#mask .modal .enc499-leak{ line-break:strict !important; text-wrap:pretty !important; margin-top:0 !important; }
+#mask .modal .enc499-meta{ margin-top:8px !important; }
+#mask .modal .enc499-row{ display:flex !important; gap:8px !important; align-items:baseline !important; background:#f3e8cf !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; padding:6px 10px !important; margin-top:6px !important; font-size:.82rem !important; line-height:1.45 !important; color:#2a2118 !important; }
+#mask .modal .enc499-k{ flex:0 0 64px !important; font-weight:800 !important; color:#6b5636 !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ padding-bottom:28px !important; scroll-padding-bottom:30px !important; row-gap:4px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act{ padding:8px 6px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .nm{ line-height:1.25 !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .hint{ margin-top:1px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ margin-top:2px !important; }
+#app #loc-sheet.sheet.locpanel118 .btnrow{ padding:5px 8px 6px !important; }
+.map-me363 .me363-tag{ background:rgba(248,241,222,.88) !important; box-shadow:none !important; border-radius:999px !important; padding:1px 6px !important; color:#392d20 !important; text-shadow:none !important; }
+.map-me363 .me363-tag::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#c9a227; border:1px solid #7a5a12; margin-right:4px; vertical-align:-1px; }
+#v-map .map-hint .map499-travel-hint{ display:block !important; margin-top:6px !important; font-size:.82rem !important; line-height:1.45 !important; color:#2b2118 !important; }
+#v-map .map-hint #map-end-day.map499-secondary{ width:auto !important; min-width:104px !important; margin-left:auto !important; font-size:.95rem !important; min-height:44px !important; }
+.ending375-sheet .e375-grp{ margin:0 0 7px !important; line-height:1.5 !important; }
+.ending375-sheet .e499-rumor{ margin-top:8px !important; background:#f7efdb !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; padding:6px 10px !important; }
+#mask:has(.ending375-sheet) #modal-btns{ gap:10px !important; }
 
 </style>
 </head>
@@ -18197,7 +18215,7 @@ function endingSummaryHtml410(){
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")).replace("天王與巨星", "<span class=\"keep452\">天王與巨星</span>") /* v476 UI74：舊存檔回望句同步現行稱號講法 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
-    + (rumor ? "<p class=\"e375-grp\"><b>茶餐廳傳聞</b><br>「" + endingEsc410(rumor) + "」<br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v487 UI85：傳聞獨立成段連來源標示，唔再同結局收束感落差 */
+    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br>「" + endingEsc410(rumor) + "」<br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變 */
     + (rec.career==="E7"
       ? "<p class=\"e375-grp\"><b>結算說明</b><br>這次收場不是你選的。下次不要等何生出聲才著急。</p>"
       : "") + "</div>"; /* v491 UI89：E7 結語升做獨立「結算說明」小節連觸發原因，唔再似傳聞附註；本局結束同角色去向分開講 */
@@ -18921,11 +18939,11 @@ function loc96AddSheetActs(add, L){
     const today = Number(S.dayIndex)||0;
     if(h && today < h.checkupUntil){
       const left = h.checkupUntil - today;
-      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，將目前壓力值減 ${LOC96_CFG.checkupShield} 點再計算</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
-        toast(`體檢效果尚餘 ${left} 日：這段期間計算病倒風險時，將目前壓力值減 ${LOC96_CFG.checkupShield} 點再計算。`);
+      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">判定病倒風險時，先將目前壓力減 ${LOC96_CFG.checkupShield} 點</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
+        toast(`體檢效果尚餘 ${left} 日：這段期間判定病倒風險時，先將目前壓力減 ${LOC96_CFG.checkupShield} 點。`);
       }, "act-priority act-wide456 act-paid457 act-hosp460", "<div class=\"act-go460\">查看效果 ›</div>"); /* v460 UI59：整卡動作列，成本章只做標示 */
     } else {
-      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">計算病倒風險時，將目前壓力值減 ${LOC96_CFG.checkupShield} 點再計算</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
+      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">判定病倒風險時，先將目前壓力減 ${LOC96_CFG.checkupShield} 點</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         /* v20a105 UI105 S-25：付費服務撳落去先確認，唔再一撳即扣（同其他付費／耗日動作睇齊） */
         modal(`<h3>身體檢查</h3>
@@ -21398,7 +21416,7 @@ function openSettingsModal(){
           <button type="button" class="set-speed-btn${speed==="instant"?" on":""}" data-v="instant">即時顯示</button>
         </div>
         <input type="hidden" id="set-speed" value="${speed}"></div>
-      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">開啟後略過過場動畫，其他動態效果照常</div></div>
+      <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">其他動態效果照常</div></div>
         <label class="set-toggle453"><input type="checkbox" id="set-motion" ${p.reduceMotion?"checked":""}/> <span class="set-state453">${p.reduceMotion?"已開啟":"已關閉"}</span></label></div>
       <div class="settings-row"><div><div class="lab">家庭友善內容</div><div class="hint">隱藏／替換抽煙、醉酒等描寫</div></div>
         <label class="set-toggle453"><input type="checkbox" id="set-family" ${familyOn?"checked":""}/> <span class="set-state453">${familyOn?"已開啟":"已關閉"}</span></label></div>
@@ -28909,6 +28927,7 @@ function paintBar(){
           startToday = `<button type="button" class="map-start-today" id="map-confirm-plan433" title="本週行程尚未確認，按此返回手帳確認後才開始本週">確認本週行程</button>`; /* v478 UI76：主掣只講動作，同右下常駐「手帳」入口分工 */
         }
       }catch(_st){}
+      try{ const rem499=(typeof travel114Remain==="function") ? travel114Remain() : 0; if(startToday.indexOf('id="map-end-day"')>=0 && rem499>0){ startToday = `<span class="map499-travel-hint">點選地圖上的地點可繼續探索。</span>` + startToday.replace('class="map-start-today"', 'class="map-start-today map499-secondary"'); } }catch(_e499){} /* v499 UI97：仍有到訪次數時先講可繼續探索，過一日退做次要掣 */
       /* v20a108 UI108 S-36：等試鏡消息入口由事業頁搬埋上地圖底部卡——有等緊嘅先顯示。 */
       let audLine108="";
       try{ const _n=(S.pendingAud||[]).length; if(_n>0) audLine108=`<span class="map-hint-aud108">等候 ${_n} 張試鏡回音（手帳「事業」頁看詳情）</span>`; }catch(_e){}
@@ -36730,7 +36749,7 @@ function renderProgressPane71(){
   let progTitleLine162 = "";
   try{ progTitleLine162 = '<p class="prog71-note" style="margin-top:2px">'+prog71Esc(titles162ProgressLine162())+'</p>'; }catch(_e){}
   const progAllDone492 = rows.length>0 && rows.every(r492=>r492 && r492.state==="done"); /* v492 UI90：全幕完成唔再保留解鎖說明，唔令玩家以為仲有主線未揭曉 */
-  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "主線各幕已全部完成。下方先列餘下紀錄；主線十七幕收在下方「<span class='keep471'>主線已完成</span>」紙條內，按下即可逐幕展開。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162]; /* v497 UI95：講明紙條入面係主線十七幕，同上方餘下紀錄分開計 */
+  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "下方先列<span class='keep471'>主線紙條</span>，其後是番外與<span class='keep471'>分岔紀錄</span>。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162]; /* v499 UI97：全幕完成先講分組次序，唔再用「餘下紀錄」令玩家猜首列歸屬 */
   /* v20a371 FIX371-3：主線期限欄——預告期／窗口內嘅未完成章節按截止日列出 */
   try{
     const _lst371 = (typeof season371List==="function") ? season371List() : [];
@@ -36749,6 +36768,9 @@ function renderProgressPane71(){
   { let seg198 = 0; rows.forEach((r, j)=>{ segOf198[j] = seg198; if(r && storyActIsInsert(r.id) && r.state==="locked") seg198++; }); }
   /* v20a409：已完成幕摺疊成一張紙條，第 6 幕起做主焦 */
   const done409 = rows.filter(r409=>r409 && r409.state==="done" && !storyActIsInsert(r409.id)); /* v420：主線已完成幕入摺疊（放未完成列表之後）；插入幕（N6F／番外）已完成行留原位，雙生次序不變 */
+  const doneStrip499 = done409.length ? ('<details class="prog409-done"><summary>主線已完成 '+(progAllDone492 ? (done409.length+"／17") : done409.length)+' 幕 ✓（按此展開）</summary>' + done409.map(r=>'<div class="prog71-row done"><div class="prog71-top"><span class="prog71-act">'+prog71Esc(r.label || ("第 "+r.n+" 幕"))+'</span><b>'+prog71Esc(r.title)+'</b><span class="prog71-tag ok">✓ 已完成</span></div></div>').join("") + '</details>') : ""; /* v499 UI97：全幕完成時主線紙條先行，番外／分岔其後分組 */
+  const insertDone499 = [];
+  if(progAllDone492 && doneStrip499) html.push(doneStrip499);
   let next412Marked = false; /* v20a412 N5：第一個未開放逐項行標記做「下一幕」層級 */
   rows.forEach((r, i)=>{
     if(r.state==="done" && done409.indexOf(r) >= 0){ return; }
@@ -36756,7 +36778,8 @@ function renderProgressPane71(){
        截斷連續段）要照出已完成行，唔可以跌落未開放渲染——舊版會出「未開放」＋
        前置打勾嘅矛盾畫面。 */
     if(r.state==="done"){
-      html.push('<div class="prog71-row done"><div class="prog71-top"><span class="prog71-act">'+prog71Esc(r.label || ("第 "+r.n+" 幕"))+'</span><b>'+prog71Esc(r.title)+'</b><span class="prog71-tag ok">✓ 已完成</span></div></div>');
+      const doneRow499 = '<div class="prog71-row done"><div class="prog71-top"><span class="prog71-act">'+prog71Esc(r.label || ("第 "+r.n+" 幕"))+'</span><b>'+prog71Esc(r.title)+'</b><span class="prog71-tag ok">✓ 已完成</span></div></div>';
+      if(progAllDone492){ insertDone499.push({ id:r.id, html:doneRow499 }); } else { html.push(doneRow499); } /* v499 UI97：全幕完成時插入幕完成行先收集，之後按番外／分岔分組 */
       return;
     }
     if(r.state==="open"){
@@ -36819,10 +36842,13 @@ function renderProgressPane71(){
       html.push('<div class="prog71-row far"><div class="prog71-top"><span class="prog71-act">'+farLbl198+'</span><span class="prog71-tag lock">未開放</span></div><p class="prog71-note">完成前面幕數後逐幕揭曉。</p></div>');
     }
   });
-  if(done409.length){
-    html.push('<details class="prog409-done"><summary>主線已完成 '+done409.length+' 幕 ✓（按此展開）</summary>' /* v497 UI95：摺疊掣講明只計主線，唔同上方餘下紀錄混計 */
-      + done409.map(r=>'<div class="prog71-row done"><div class="prog71-top"><span class="prog71-act">'+prog71Esc(r.label || ("第 "+r.n+" 幕"))+'</span><b>'+prog71Esc(r.title)+'</b><span class="prog71-tag ok">✓ 已完成</span></div></div>').join("")
-      + '</details>');
+  if(progAllDone492){
+    const extra499 = insertDone499.filter(x=>x.id==="N18" || x.id==="N19");
+    const branch499 = insertDone499.filter(x=>x.id!=="N18" && x.id!=="N19");
+    if(extra499.length) html.push('<p class="prog499-group">番外</p>' + extra499.map(x=>x.html).join(""));
+    if(branch499.length) html.push('<p class="prog499-group">分岔紀錄</p>' + branch499.map(x=>x.html).join("")); /* v499 UI97：第 6 幕分岔完成行有組標，唔再同番外並排要玩家猜 */
+  } else if(doneStrip499){
+    html.push(doneStrip499);
   }
   /* v20a142 A2a：進度頁尾「星途寄語」填補區塊——開局下半死位嘅有意設計（唔係佔位卡）；
      淨係加 pane 內內容，唔郁 pane 底色／外殼（v141 手帳殼進行中）。有未開嘅幕就寫
@@ -49174,7 +49200,7 @@ function rom176PlayEncounter(key, locId, metBefore183){
       if(others.length){
         const t = others[enc79Hash("rom176leaktarget:"+day+":"+key) % others.length];
         rom176GrantWhisper(t.key, "woman", def.name);
-        leakLine = "<p class=\"sub\">"+def.name+"順口提了一句：「"+t.name+"<span class=\"keep452\">近日會在"+enc79LocName(t.primary)+"出現。</span>」</p>"; /* v495 UI93：旁白書面語＋去「臨走」時序誤讀＋尾句不拆行 */
+        leakLine = "<p class=\"sub enc499-leak\">"+def.name+"順口提了一句：「"+t.name+"近日會在"+enc79LocName(t.primary)+"出現。」</p>"; /* v499 UI97：線索尾句唔再整組不拆行，避免人名後提早換行留空位 */
       }
     }
   }catch(_l){}
@@ -49194,11 +49220,11 @@ function rom176PlayEncounter(key, locId, metBefore183){
   /* 約會入口只喺 v159 已落地嗰陣先出（defensive check；v176 唔自己寫約會系統）。落地嗰陣駁返 rom159DateGate 實簽名。 */
   if(hasDate) btns.push({ label:"邀約外出", role:"p", on:()=>{ rom176SetEncounter({ kind:"woman", key:key, locId:locId }); try{ rom159OpenDatePicker(key, L); }catch(_e2){ toast("約會未開放"); } } }); /* v20a380：舊版只 call rom159DateGate 丟棄結果，掣冇反應（第五輪評估 P2-3）；改開日期選擇器（內含閘檢查＋原因 toast） */
   btns.push({ label:"行開", role:"g", on:()=>{ rom176SetEncounter(null); try{ openLoc(locId, { encDone:true }); }catch(_e){} } });
-  modal("<h3>巧遇 · "+def.name+"</h3>\n    <div class=\"dlg\"><div class=\"dlg-stage\">"
+  modal("<h3>巧遇 · "+def.name+"</h3>\n    <div class=\"dlg enc499\"><div class=\"dlg-stage\">"
     + (portrait ? "<img class=\"dlg-portrait\" src=\""+portrait+"\" alt=\""+def.name+"\"/>" : "")
     + "<div class=\"dlg-side\"><div class=\"dlg-name\">"+def.name+"</div><div class=\"dlg-bubble\">"+greet+"</div></div></div></div>\n    "
     + leakLine
-    + "<p class=\"sub\">在"+(L.name||locId)+"巧遇她。"+((typeof softSocialCostsDay==="function" && softSocialCostsDay()) ? (canGift ? "傾談與送禮各耗用一日" : "傾談耗用一日") : (canGift ? "傾談與送禮不耗用日子" : "傾談不耗用日子"))+(hasDate ? "；邀約外出會安排在選定日期" : "")+"。無論選擇哪一項，今日都不會再巧遇她。" /* v495 UI93：後果句獨立成句，唔再似只有邀約先觸發 */+rom183RelText183(key)+"</p>", /* v493 UI91：選項代價逐項對應實際掣（無送禮掣唔再提送禮），系統說明改書面語，rel 標籤同人脈頁「感情進度」一致 */
+    + "<p class=\"sub\">在"+(L.name||locId)+"巧遇她。"+((typeof softSocialCostsDay==="function" && softSocialCostsDay()) ? (canGift ? "傾談與送禮各耗用一日" : "傾談耗用一日") : (canGift ? "傾談與送禮不耗用日子" : "傾談不耗用日子"))+(hasDate ? "；邀約外出會安排在選定日期" : "")+"。</p><div class=\"enc499-meta\"><div class=\"enc499-row\"><span class=\"enc499-k\">今日後果</span><span>無論選擇哪一項，今日都不會再巧遇她。</span></div><div class=\"enc499-row\"><span class=\"enc499-k\">目前狀態</span><span>"+rom183RelText183(key)+"</span></div></div>", /* v499 UI97：後果與感情進度分列標籤，唔再同正文混排；選項代價逐項對應實際掣 */
     btns, { onDismiss:()=>{ rom176SetEncounter(null); try{ openLoc(locId, { encDone:true }); }catch(_e){} } });
 }
 
@@ -51963,8 +51989,8 @@ function locpanel118QuotaHtml(used, remain, spent){
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
-  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 次' : '今日到訪額度已用完')+'</b></span>' /* v476 UI74：用完態服務可用交 l3 第三句，牌面唔重複 */
-    +'<span class="lp118-l3">'+(remain>0 ? '<span class="keep471 lp118-first486">場內行動不扣到訪次數。</span><span class="keep471">'+(spent ? '' : '今次入場未扣除到訪次數。')+'</span>' : '<span class="keep471 lp118-first486">仍可使用此處的服務。</span><span class="keep471">場內行動不扣到訪次數。</span><span class="keep471">今次入場已扣到訪次數。</span>')+'</span>'; /* v492 UI90：「額度」講明係到訪次數，同「耗時 1 日」分開兩套計算；用完態先講仍可使用服務，唔再要玩家讀到第三句先知 */
+  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 次' : '仍可使用此處的服務')+'</b></span>' /* v499 UI97：額度用完先講可用服務，限制放次行，唔再要玩家讀完限制先知仲用到 */
+    +'<span class="lp118-l3">'+(remain>0 ? '<span class="keep471 lp118-first486">場內行動不扣到訪次數。</span><span class="keep471">'+(spent ? '' : '今次入場未扣除到訪次數。')+'</span>' : '<span class="keep471 lp118-first486">今日到訪額度已用完。</span><span class="keep471">場內行動不扣到訪次數。</span>')+'</span>'; /* v499 UI97：用完態只講額度用完＋場內不扣，刪走同額度重複嘅入場扣次句 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。
