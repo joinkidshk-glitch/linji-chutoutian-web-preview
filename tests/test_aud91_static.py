@@ -68,7 +68,7 @@ ok('拍攝簿有試鏡消息留底段', '試鏡消息（何生通知留底）' i
 
 # ---- 詳情頁：簽約金行＋時序文案 ----
 ok('詳情頁有簽約金行', '簽約金' in html and '合約額三成' in html and '餘額殺青入帳' in html)
-ok('詳情頁講等回音（唯一版本：底部 note；v20a115：摘要 var-note 嗰句「試鏡後要等劇組回音」已刪，唔好兩處重複；v425 書面語）', '需時 <b class=\\"cost-day431\\">1 日</b>；能否獲聘視乎試鏡結果。' in html and '試鏡後要等劇組回音' not in html)
+ok('詳情頁講等回音（唯一版本：底部 note；v20a115：摘要 var-note 嗰句「試鏡後要等劇組回音」已刪，唔好兩處重複；v425 書面語）', '佔用 <b class=\\"cost-day431\\">1 日行程</b>；能否獲聘視乎試鏡結果。' in html and '試鏡後要等劇組回音' not in html)
 
 # ---- 玩家面唔准系統味詞（AUD91 玩家文案段落） ----
 # v20a329：死函數已刪，seg 終點改做其後第一個函數 chungAdviceCardHeld229（chunk 只多 B7 註解＋CHUNG_ADVICE_TEXT229 常數行，文案檢查不變）。
