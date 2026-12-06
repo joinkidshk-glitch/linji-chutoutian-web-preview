@@ -9905,6 +9905,47 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
 #mask.board-tall392 .gig-board-list{ gap:8px !important; -webkit-mask-image:none !important; mask-image:none !important; }
 #mask.board-tall392 .modal #modal-inner{ scroll-snap-type:none !important; -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 12px),transparent 100%) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 12px),transparent 100%) !important; } #mask.board-tall392 .modal #modal-inner.board-end503{ -webkit-mask-image:none !important; mask-image:none !important; }
 #mask.board-tall392 #modal-btns{ border-top:1px solid #C9B99C !important; background:#f7efdb !important; }
+/* v504 UI102：地點底欄巧遇紀錄標題／正文分行，返回掣固定尺寸（GPT 方案 A） */
+#app #loc-sheet.sheet.locpanel118 .btnrow{ gap:8px !important; padding:8px 12px 12px !important; }
+#app #loc-sheet.sheet.locpanel118 .btnrow #loc-who{ flex:1 1 150px !important; min-width:0 !important; line-height:20px !important; }
+#app #loc-sheet.sheet.locpanel118 .btnrow:has(#loc-who .pres105){ flex-wrap:wrap !important; }
+#app #loc-sheet.sheet.locpanel118 .btnrow #loc-who:has(.pres105){ flex:1 1 100% !important; }
+#app #loc-sheet.sheet.locpanel118 .btnrow #loc-close{ flex:0 0 96px !important; width:96px !important; height:44px !important; min-height:44px !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .enc446{ display:block !important; font-size:12px !important; line-height:16px !important; font-weight:700 !important; color:#6b4e2e !important; }
+#app #loc-sheet.sheet.locpanel118 #loc-who .enc504-body{ display:block !important; margin-top:2px !important; line-height:20px !important; }
+/* v504 UI102：日結週結限制句與印章／主掣分距；快進說明同掣留距（GPT 方案 A） */
+#mask.day-res:has(.dayres-stamp397) .dayend-next447{ margin-top:16px !important; margin-bottom:20px !important; }
+#mask.day-res .modal-note202{ padding-top:16px !important; }
+/* v504 UI102：劇情確認遮罩減暗保場景輪廓，背景文字仍由無字化規則收起（GPT 方案 A） */
+#app #mask.story-play-on:has(.reconfirm236){ background:rgba(30,24,19,.48) !important; }
+/* v504 UI102：存檔覆蓋停用掣可讀、核對格紙本化（GPT 方案 A） */
+#mask.slot486-on #modal-btns{ gap:8px !important; }
+#mask.slot486-on #modal-btns button{ min-height:48px !important; }
+#app #mask.slot486-on #modal-btns button.d:disabled{ background:#76685D !important; color:#FFFDF7 !important; opacity:1 !important; filter:none !important; border-color:#5E5348 !important; }
+#app #mask.slot486-on #modal-btns button.d:not(:disabled){ background:#38271F !important; color:#FFFDF7 !important; opacity:1 !important; filter:none !important; }
+.slot-check486 input{ appearance:none !important; -webkit-appearance:none !important; width:24px !important; height:24px !important; background:#F7EED7 !important; border:2px solid #756B5C !important; border-radius:2px !important; position:relative !important; }
+.slot-check486 input:checked{ background:#38271F !important; border-color:#38271F !important; }
+.slot-check486 input:checked::after{ content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#FFFDF7; font-size:16px; line-height:1; }
+.slot-check486 input:focus-visible{ outline:2px solid #38271F !important; outline-offset:2px !important; }
+/* v504 UI102：詳情續讀箭嘴同向上滑動一致（GPT 方案 A） */
+.cn-scroll-hint468::before{ content:"↑" !important; margin-right:6px !important; }
+/* v504 UI102：服裝購買確認說明貼近掣列，焦點環留位不變（GPT 方案 A） */
+#mask:has(.cloth504-confirm) .reconfirm236 p.sub{ margin-bottom:0 !important; }
+#mask:has(.cloth504-confirm) #modal-btns{ margin-top:12px !important; }
+/* v504 UI102：傳聞卡擴闊欄位，折行保詞組同短尾（GPT 方案 B；CSS 量度版，唔改原文） */
+#modal-inner .ending375-sheet .e499-rumor{ box-sizing:border-box !important; width:calc(100% + 24px) !important; margin-left:-12px !important; margin-right:-12px !important; padding:10px 15px 12px !important; font-size:16px !important; line-height:25px !important; text-wrap:wrap !important; }
+#modal-inner .ending375-sheet .e499-rumor b{ font-size:16px !important; line-height:22px !important; }
+#modal-inner .ending375-sheet .e499-rumor .sub{ margin-top:6px !important; font-size:14px !important; line-height:20px !important; }
+/* v504 UI102：地圖目前位置入籤、其後行程分行、額度用完情報籤中性紙色（GPT 方案 C；未開始狀態保留原標記） */
+#app #v-map .map-names68:not(.prestart491) .mn68-here:not(.mn68-ask373){ background:#F7ECC8 !important; color:#2A1E10 !important; box-shadow:none !important; border-color:#b8ab8d !important; padding:3px 6px !important; }
+#app #v-map .map-names68:not(.prestart491) .mn68-here:not(.mn68-ask373)::after{ content:"目前位置"; display:block; font-size:11px; line-height:14px; font-weight:600; color:#51483B; margin-top:1px; }
+#v-map:has(.map-names68:not(.prestart491)) .map-me363.me363-home504 .me363-tag{ display:none !important; }
+#v-map .map-hint .week504{ display:grid !important; grid-template-columns:auto 1fr; font-size:13px !important; line-height:18px !important; }
+#v-map .map-hint .week504-row{ display:block; white-space:nowrap; }
+#app #v-map .map-names68.quota-locked478 .mn68-ask373{ background:#E8DFC8 !important; color:#3B3126 !important; box-shadow:none !important; border-color:#b8ab8d !important; }
+#app #v-map .map-names68.quota-locked478 .mn68-ask373::after{ color:#524739 !important; font-size:11px !important; line-height:14px !important; }
+/* v504 UI102：等消息機率句按語意分行（GPT 方案 C） */
+.wait504-line{ display:block; }
 </style>
 </head>
 <body>
@@ -10647,7 +10688,7 @@ function openClothingShop265(L){
         const c = costume265ById(id);
         confirmChoice236({
           choiceLabel: "購買「" + ((c&&c.name)||id) + "」",
-          consequence: "即時扣款 $" + (Number(c&&c.price)||0).toLocaleString() + "，衣物會存入衣櫃；回家後在衣櫃換上。", confirmLabel: "確認購買", /* v476 UI74：掣面講明扣款、後果書面語 */
+          consequence: "即時扣款 $" + (Number(c&&c.price)||0).toLocaleString() + "，衣物會存入衣櫃；回家後在衣櫃換上。", confirmLabel: "確認購買", cls: "cloth504-confirm", /* v476 UI74：掣面講明扣款、後果書面語；v504 UI102：購買確認專屬收距 */
           onConfirm: ()=>{
             const res = buyCostume265(id);
             if(!res.ok){ toast(res.reason||"買不到"); return; }
@@ -15577,7 +15618,7 @@ const StoryPlay = (()=>{
     const bits = [];
     try{
       const rawNote = choice.effects && choice.effects.notes ? String(choice.effects.notes) : "";
-      if(rawNote){ const clean = playerNotes({ notes:[rawNote] }).join("").replace(/確定後，/g,""); if(clean) bits.push(esc(clean)); } /* v498 UI96：確認卡本身已表確定時機，後果句唔再重複「確定後」 */
+      if(rawNote){ let clean = playerNotes({ notes:[rawNote] }).join(""); const marker504="。確定後，"; const at504=clean.indexOf(marker504); if(at504>=0 && clean.slice(0,at504).indexOf(choice.label)>=0) clean="確定後，"+clean.slice(at504+marker504.length); else clean=clean.replace(/確定後，/g,""); if(clean) bits.push(esc(clean)); } /* v504 UI102：確認前只講確定後嘅後果，唔預述已答應；其餘後果句仍唔重複「確定後」 */
     }catch(_e){}
     try{
       const st = (choice.effects && choice.effects.stats) || {};
@@ -18244,7 +18285,74 @@ function ending78Gate(){
   try{ showEndingSummary410(); }catch(_e){}
   return true;
 }
+function rumor504Layout(){
+  try{
+    const quotes504=[...document.querySelectorAll(".rumor504-quote")];
+    if(!quotes504.length) return;
+    const phrases504=["今屆影藝獎最佳導演提名","影藝獎最佳男主角提名","影藝獎最佳男配角提名","影藝獎最佳導演提名","影藝獎最佳男主角","影藝獎最佳男配角","出事嗰陣","話唔定都有你份","話唔定就冇你份","可能冇咁痛","都未必有你份","可能冇你份","可能會有你份","可能有你份","連阿媽嗰輩","識你嘅","爭角色","天王接班","都有你份喇","都有你份","有你份喇","有你份","嗰陣","啲骨","影藝獎","提名","今屆","話唔定","可能","演員","幕後","導演","出事"];
+    quotes504.forEach(q504=>{
+      const card504=q504.closest(".e499-rumor"); if(!card504) return;
+      const cs504=getComputedStyle(card504);
+      const inner504=card504.clientWidth-parseFloat(cs504.paddingLeft)-parseFloat(cs504.paddingRight);
+      if(!(inner504>80)) return;
+      const key504=Math.round(inner504)+"|"+cs504.fontSize+"|"+cs504.fontFamily;
+      if(q504.dataset.rumor504Key===key504) return;
+      const text504=q504.dataset.rumor504Text || (q504.textContent||"").trim();
+      if(!text504) return;
+      q504.dataset.rumor504Text=text504;
+      const chars504=[...text504]; const n504=chars504.length;
+      const ranges504=[]; const used504=new Array(n504).fill(false);
+      phrases504.forEach(ph504=>{ let at504=text504.indexOf(ph504); while(at504>=0){ const end504=at504+ph504.length; let free504=true; for(let i504=at504;i504<end504;i504++) if(used504[i504]) free504=false; if(free504){ ranges504.push([at504,end504]); for(let i504=at504;i504<end504;i504++) used504[i504]=true; } at504=text504.indexOf(ph504, at504+1); } });
+      const inside504=(i504)=>ranges504.some(r504=>i504>r504[0] && i504<r504[1]);
+      const starts504=new Set(ranges504.map(r504=>r504[0])); const ends504=new Set(ranges504.map(r504=>r504[1]));
+      const meas504=document.createElement("span"); meas504.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none;"; meas504.style.fontStyle=cs504.fontStyle; meas504.style.fontWeight=cs504.fontWeight; meas504.style.fontSize=cs504.fontSize; meas504.style.fontFamily=cs504.fontFamily; card504.appendChild(meas504);
+      const width504=(a504,b504)=>{ meas504.textContent=chars504.slice(a504,b504).join(""); return meas504.getBoundingClientRect().width; };
+      const nonPunct504=(a504,b504)=>chars504.slice(a504,b504).filter(ch504=>!/[\s，。；：！？、·・「」『』（）]/.test(ch504)).length;
+      const breakCost504=(j504)=>{
+        if(j504>=n504) return 0;
+        const prev504=chars504[j504-1]||""; const next504=chars504[j504]||"";
+        let c504=40;
+        if(prev504==="。" || prev504==="；") c504=0;
+        else if(prev504==="，") c504=5;
+        else if(starts504.has(j504) || ends504.has(j504)) c504=10;
+        const before504=chars504.slice(Math.max(0,j504-4),j504).join("");
+        if(/(不過|都未必|未必|話唔定|可能|就|都|仲|可)$/.test(before504)) c504+=120;
+        if(prev504==="搵" && next504==="你") c504+=80;
+        return c504;
+      };
+      const dp504=new Array(n504+1).fill(null); dp504[n504]={cost:0,next:n504};
+      for(let i504=n504-1;i504>=0;i504--){
+        let best504=null;
+        for(let j504=i504+1;j504<=n504;j504++){
+          const w504=width504(i504,j504);
+          if(w504>inner504 && j504>i504+1) break;
+          if(j504<n504){
+            if(inside504(j504)) continue;
+            if(/^[，。；：！？、」』）]/.test(chars504[j504]||"")) continue;
+            if(/^[「『（]$/.test(chars504[j504-1]||"")) continue;
+          }
+          if(!dp504[j504]) continue;
+          let c504=10000+dp504[j504].cost+breakCost504(j504);
+          if(j504===n504 && i504>0){
+            const np504=nonPunct504(i504,j504);
+            if(np504<6) c504+=6000+(6-np504)*300;
+            if(w504<inner504*0.45) c504+=6000+(inner504*0.45-w504)*12;
+          } else if(j504<n504 && w504<inner504*0.70){
+            c504+=(inner504*0.70-w504)*2;
+          }
+          if(!best504 || c504<best504.cost-0.001 || (Math.abs(c504-best504.cost)<=0.001 && j504>best504.next)) best504={cost:c504,next:j504};
+        }
+        dp504[i504]=best504 || {cost:100000,next:i504+1};
+      }
+      const lines504=[]; let at504=0; while(at504<n504){ const nx504=(dp504[at504]&&dp504[at504].next)||at504+1; lines504.push(chars504.slice(at504,nx504).join("")); at504=nx504; }
+      meas504.remove();
+      q504.innerHTML=lines504.map(l504=>l504.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")).join("<br>");
+      q504.dataset.rumor504Key=key504;
+    });
+  }catch(_r504){}
+}
 function endingSummaryHtml410(){
+  try{ setTimeout(function(){ if(typeof rumor504Layout==="function") rumor504Layout(); },0); }catch(_r504){}
   const rec = (typeof S!=="undefined" && S && S.ending410) || null;
   if(!rec) return "<h3>三年埋單</h3><p>未埋單——去到 1992 年冬、台慶之後那一晚，才是埋單的時候。</p>";
   const favorLine = "你已還清的人情 " + (rec.settled|0) + " 筆 · 別人欠你的人情 " + (rec.creditsHeld|0) + " 筆" /* v470 UI69：講明方向，唔再同下一行口徑混淆 */
@@ -18295,7 +18403,7 @@ function endingSummaryHtml410(){
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")) /* v500 UI98：稱號句自然換行，唔再整組不拆行令主語孤行 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
-    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br>「" + endingEsc410(rumor).replace(/(影藝獎最佳男主角提名|影藝獎最佳男配角提名|天王接班|都有你份喇|都有你份|有你份喇|有你份|影藝獎|提名|今屆|話唔定|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」<br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v503 UI101：關鍵詞組整組不拆行，折行唔拆「提名／有你份」 */
+    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br><span class=\"rumor504-quote\">「" + endingEsc410(rumor).replace(/(今屆影藝獎最佳導演提名|影藝獎最佳男主角提名|影藝獎最佳男配角提名|影藝獎最佳導演提名|影藝獎最佳男主角|影藝獎最佳男配角|出事嗰陣|話唔定都有你份|話唔定就冇你份|可能冇咁痛|都未必有你份|可能冇你份|可能會有你份|可能有你份|連阿媽嗰輩|識你嘅|爭角色|天王接班|都有你份喇|都有你份|有你份喇|有你份|嗰陣|啲骨|影藝獎|提名|今屆|話唔定|可能|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」</span><br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v504 UI102：傳聞折行由量度排版器保詞組同短尾 */
     + (rec.career==="E7"
       ? "<p class=\"e375-grp\"><b>結算說明</b><br>這次收場不是你選的。下次不要等何生出聲才著急。</p>"
       : "") + "</div>"; /* v491 UI89：E7 結語升做獨立「結算說明」小節連觸發原因，唔再似傳聞附註；本局結束同角色去向分開講 */
@@ -18962,13 +19070,13 @@ function hosp96TreatGate(id){
     const doResolve = ()=>{ try{ conseq61ResolveSickDay(id); }catch(_e){} };
     if(!afford){
       modal(`<h3>病假安排</h3>
-        <p>你發高燒。醫生指示休息 ${rem420} 日（包括今日）；病假期間暫停一般到訪，病假日子的行程取消，<span class="keep471">仍可在此選擇求醫</span>；復工後的行程照常進行。</p>
+        <p>你發高燒。醫生指示休息 ${rem420} 日（包括今日）；病假期間暫停一般到訪，並取消原定行程，<span class="keep471">仍可在此選擇求醫</span>；復工後的行程照常進行。</p>
         <p class="sub">仁康醫院急症室吊針服藥收費 $${fee}，明日即可復工；你現有 $${(Number(S.money)||0).toLocaleString()}，不足支付。只能留在家中休養，休息足 ${rem420} 日。</p>`,
         [{ label:"留在家中休養", role:"p", on:doResolve }], { onDismiss:doResolve, scenePaper401:true }); /* v20a401 UI401-1：醫院唔夠錢版診症紙＋場景 dim */
       return true;
     }
     modal(`<h3>病假安排</h3>
-      <p class="sick503">你發高燒，病假由今日起計。</p><p class="sick503">病假期間暫停一般到訪，病假日子的行程取消。</p><p class="sick503">你仍可選擇求醫。</p><p class="sick503">復工後的行程照常進行。</p>`,
+      <p class="sick503">你發高燒，病假由今日起計。</p><p class="sick503">病假期間暫停一般到訪，並取消原定行程。</p><p class="sick503">你仍可選擇求醫。</p><p class="sick503">復工後的行程照常進行。</p>`,
       [
         { label:`去醫院檢查`, html:`<span class="sick-btn441">去醫院檢查<small>病假 1 日 · 收費 $${fee}</small><small>${typeof dateLabel464==="function"?dateLabel464(1):"明日"}復工</small></span>`, role:"g", cls:"sick-choice464", on:()=>{
           /* v20a236 RECONFIRM236：治療先確認後扣 $600＋改寫病程（首個選擇 modal 本身係抉擇屏，呢度係確認一步）。 */
@@ -25872,7 +25980,7 @@ function confirmChoice236(opts){
   const label = String(opts.choiceLabel||"");
   const consequence = String(opts.consequence||"");
   const onConfirm = opts.onConfirm, onCancel = opts.onCancel;
-  modal(`<div class="reconfirm236"><h3>${esc236(label)}</h3>
+  modal(`<div class="reconfirm236 ${String(opts.cls||"").replace(/[^a-zA-Z0-9_-]/g,"")}"><h3>${esc236(label)}</h3>
     ${consequence?`<p class="sub">${consequence}</p>`:""}
     ${consequence?"":`<p class="sub">確定後便會即時生效。</p>`}</div>`,[ /* v417：有後果說明就唔再疊通用句 */
     {label:"取消", role:"g", cls:"confirm-back417", on:()=>{ if(typeof onCancel==="function") onCancel(); }}, /* v472 UI71：左掣用「取消」，同右掣「確定選擇」一對講明退出／提交 */
@@ -27219,7 +27327,7 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("本週行程已結束，請先編排新一週行程。")}</p>`; /* v501 UI99：講明限制只限本週同下一步，唔再似新一週都唔出得 */ /* v498 UI96：下一步由掣面交代，限制句只講影響決定嘅規則 */ /* v486 UI84：限制句直接講下一步同原因，唔再用「尚未編排」狀態句等玩家推斷 */
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("本週限制：目前不能繼續安排行程。")}</p>`; /* v504 UI102：印章已講一週完結、主掣已講下一步，限制句只講本週不可再排 */
   const d = nextDayLabel202();
   const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
@@ -27281,7 +27389,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label: (()=>{ try{ const d491 = nextDayLabel202(); return (d491 && d491.kind==="schedule" && d491.label) ? ("停下位置：未排定的自由日開始前；\n殺青／試鏡日結算後。\n已排定的行程照常進行，快進期間跳過地圖操作。") /* v502 UI100：停點先行分行，唔再四句連排 */ : "停下位置：殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; }catch(_e491){ return "停下位置：殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; } })(), role:"note"}); /* v491 UI89：快進說明講明今日已排定行程照常進行，唔使玩家猜訓練去向 */
+      btns.push({label: (()=>{ try{ const d491 = nextDayLabel202(); return (d491 && d491.kind==="schedule" && d491.label) ? ("快進何時停止\n未排定的自由日開始前；殺青／試鏡日結算後。\n已排定的行程照常進行，快進期間跳過地圖操作。") /* v504 UI102：標籤改講停止時機，唔再似地圖位置 */ : "快進何時停止\n殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; }catch(_e491){ return "快進何時停止\n殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; } })(), role:"note"}); /* v491 UI89：快進說明講明今日已排定行程照常進行，唔使玩家猜訓練去向 */
     }
   }catch(_e){}
   return btns;
@@ -28486,7 +28594,7 @@ function mapMe363(box, pinPos){
     const p = pinPos[id];
     if(!p) return; /* v20a407：地圖得一層，pinPos 必有 atLoc／home；冇就唔落標記。 */
     const me = document.createElement("div");
-    me.className = "map-me363" + (p.x<20 ? " me363-left471" : (p.x>80 ? " me363-right471" : "")) + (p.y<10 ? " me363-below482" : ""); /* v482 UI80：靠頂地點位置籤改放圖釘下方，唔俾地圖頂邊裁切 */ me.setAttribute("aria-hidden","true"); /* v471 UI70：靠邊地點位置籤貼邊，唔俾裝訂線壓字 */
+    me.className = "map-me363" + (p.x<20 ? " me363-left471" : (p.x>80 ? " me363-right471" : "")) + (p.y<10 ? " me363-below482" : "") + (id==="home" ? " me363-home504" : ""); /* v482 UI80：靠頂地點位置籤改放圖釘下方，唔俾地圖頂邊裁切；v504 UI102：屋企由地名籤第二行講明目前位置 */ me.setAttribute("aria-hidden","true"); /* v471 UI70：靠邊地點位置籤貼邊，唔俾裝訂線壓字 */
     me.style.left = p.x + "%"; me.style.top = p.y + "%";
     /* v391 item 2：喺屋企嗰陣唔出「我喺呢度」tag——「阿偉屋企」標籤本身已經講明，
        兩個標示並存易混淆；其他地點保留 tag。 */
@@ -29033,7 +29141,7 @@ function paintBar(){
             const mapish481 = (typeof isMapDay==="function") ? isMapDay(todayId481) : false;
             const rem481 = (typeof travel114Remain==="function") ? travel114Remain() : 0;
             const cons481 = mapish481 ? (rem481>0 ? "仍可點選地點探索" : "今日到訪次數已用完") : "確認後，今日行程即時執行"; /* v501 UI99：額度數字只喺頂欄出現一次，底欄講明此刻可直接點地點，唔再令人以為要先確認 */
-            weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c">${cons481}</span><span class="map-hint-aud108" style="color:#3a2c1c">其後：${rest481.map((t481,i481)=>`<span class="nb481-nowrap">${t481}${i481<rest481.length-1?"・":""}</span>`).join("") /* v496 UI94：分隔點綁前項尾同組不拆行，唔落行首 */}</span>`; /* v486 UI84：確認後果（今日是否仍可外出）先行，預覽其後，唔再要玩家猜確認會否結束今日 */
+            const rows504=[]; for(let i504=0;i504<rest481.length;i504+=2) rows504.push(rest481.slice(i504,i504+2).join("・")); weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c">${cons481}</span><span class="map-hint-aud108 week504" style="color:#3a2c1c"><span class="week504-lab">其後：</span><span class="week504-rows">${rows504.map(r504=>`<span class="week504-row">${r504}</span>`).join("")}</span></span>`; /* v504 UI102：其後行程兩項一行，分隔點只喺同行兩項之間，唔落行尾 */
           }
         }
       }catch(_w481){}
@@ -34954,7 +35062,7 @@ function grant229DeliverOne(rec, step){
         if(typeof toast==="function") toast("何生來電：即派通告"+(gig.title||"")+ (defer392 ? "，拍攝日留待下週再排。" : "，拍攝日已排進行程。"));
       }catch(_t){}
       if(typeof modal==="function"){
-        modal(`<h3>何生來電</h3><p>何生打來：「${String(rec.reason||"有張通告派畀你。")}」</p><p><b>${gig.title||""}</b> · ${gig.type||""} · ${gig.roleLabel||""}</p>${moneyLine}<p class="gold">${defer392 ? "已獲聘——拍攝日留待下週再排，回手帳看行程。" : "已獲聘——拍攝日已排進行程，回手帳看行程，再開工。"} <span class="sub">${(typeof fmtDateWeek471==="function")?fmtDateWeek471():""}</span></p>${chkHtml}`,[
+        modal(`<h3>何生來電</h3><p>來電內容：「${String(rec.reason||"有張通告派畀你。")}」</p><p><b>${gig.title||""}</b> · ${gig.type||""} · ${gig.roleLabel||""}</p>${moneyLine}<p class="gold">${defer392 ? "已獲聘——拍攝日留待下週再排，回手帳看行程。" : "已獲聘——拍攝日已排進行程，回手帳看行程，再開工。"} <span class="sub">${(typeof fmtDateWeek471==="function")?fmtDateWeek471():""}</span></p>${chkHtml}`,[
           {label:"好", role:"p", on:cont}
         ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話獲聘卡實物紙卡＋場景 dim */
       } else { cont(); }
@@ -51423,7 +51531,7 @@ function openLoc(id, opts){
       const recEnd446=who.indexOf("\n", recAt446);
       const rec446=recEnd446>=0 ? who.slice(recAt446,recEnd446) : who.slice(recAt446);
       const rest446=recEnd446>=0 ? who.slice(recEnd446) : "";
-      whoEl446.innerHTML=esc446(who.slice(0,recAt446))+'<span class="enc446">'+esc446(rec446)+'</span>'+esc446(rest446);
+      const body446=rest446.replace(/^\n/,""); whoEl446.innerHTML=esc446(who.slice(0,recAt446))+'<span class="enc446">'+esc446(rec446)+'</span>'+(body446?'<span class="enc504-body">'+esc446(body446).replace(/明日可再遇見。/g,'<span class="nb481-nowrap">明日可再遇見。</span>')+'</span>':""); /* v504 UI102：標題同正文分行，「明日可再遇見。」整組不拆行 */
     } else if(who.indexOf("巧遇紀錄：")>=0){
       /* v460 UI59：巧遇行成深色籤，同下方淡紙遠觀籤各自有封閉邊界，唔使讀人名先分到 */
       const encAt460=who.indexOf("巧遇紀錄：");
@@ -54462,7 +54570,7 @@ function aud91PresentOne(rec, next){
         ? "劇組通知：獲聘，簽約金已入帳。入手帳看行程開工，餘額殺青入帳。"
         : phase3CastCopy().successToast);
       modal(`<h3>獲聘！ ${rec.title}</h3>
-        <p>${(rec.via==="favor158" && rec.favorLabel) ? ("何生打來：「"+rec.favorLabel+"嗰邊應承咗，直接用你，唔使試鏡。」") : "何生打來：「嗰邊開完會——用你。」"}</p>
+        <p>${(rec.via==="favor158" && rec.favorLabel) ? ("來電內容：「"+rec.favorLabel+"嗰邊應承咗，直接用你，唔使試鏡。」") : "來電內容：「嗰邊開完會——用你。」"}</p>
         ${(typeof dayResLedger397==="function" ? dayResLedger397(formatResultNotes(notes)) : formatResultNotes(notes))}
         <p class="signed-note472">${defer392 ? "拍攝日期留待下週再排，可在手帳查看。" : "拍攝日已排入手帳，開拍日以手帳為準。"}<br><span class="sub">簽約日：${(typeof fmtDateWeek471==="function" ? fmtDateWeek471() : fmtDate())}</span></p>
         ${chk101SignHtml}`,[
@@ -54495,7 +54603,7 @@ function aud91PresentOne(rec, next){
     saveQ();
     return;
   }
-  modal(`<div class="phone-fail497"><h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打來：「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p></div>`,[ /* v497 UI95：落選卡專屬標記，遮罩加深＋唔出無字膠紙 */
+  modal(`<div class="phone-fail497"><h3>何生來電</h3><p><b>${rec.title}</b></p><p>來電內容：「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p></div>`,[ /* v497 UI95：落選卡專屬標記，遮罩加深＋唔出無字膠紙 */
     {label:"繼續", role:"p", on:cont}
   ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話落選卡實物紙卡＋場景 dim */
   saveQ();
@@ -54793,7 +54901,7 @@ function doAudition(gig, L){
     <p>試鏡完畢，回去等消息——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
-    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。成數受<span class="keep452">表現／壓力／信用</span>影響。</p><p class="var-note wait484 wait-sign503">正式獲聘後，簽約時領取簽約金。</p>
+    <p class="var-note wait484"><span class="wait504-line">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。</span><span class="wait504-line">成數受表現、壓力及信用影響。</span></p><p class="var-note wait484 wait-sign503">正式獲聘後，簽約時領取簽約金。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p class="wait-date503">${fmtDate()}</p>`,[
     {label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}
