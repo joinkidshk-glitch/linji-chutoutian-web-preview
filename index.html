@@ -9764,6 +9764,48 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #home-pane-ledger{ padding-bottom:14px !important; }
 .prog71-next142{ padding:10px 12px 10px !important; }
 #mask .modal:has(.prog71-wrap) #modal-btns{ margin-top:6px !important; }
+/* v498 UI96：前景紙卡背景無字化（GPT 方案 gpt498_plan.md 簇一；保留版面輪廓，唔用全黑遮罩） */
+body:has(#mask.on .ending375-sheet) #v-map, body:has(#mask.on .ending375-sheet) #v-home, body:has(#mask.on .ending375-sheet) #loc-sheet,
+body:has(#mask.on .ending410-scene) #v-map, body:has(#mask.on .ending410-scene) #v-home, body:has(#mask.on .ending410-scene) #loc-sheet,
+body:has(#mask.day-res.on) #v-map, body:has(#mask.day-res.on) #v-home, body:has(#mask.day-res.on) #loc-sheet,
+body:has(#mask.audition-confirm426.on) #v-map, body:has(#mask.audition-confirm426.on) #v-home, body:has(#mask.audition-confirm426.on) #loc-sheet,
+body:has(#mask.tut-on.on) #v-map, body:has(#mask.tut-on.on) #v-home, body:has(#mask.tut-on.on) #loc-sheet{ color:transparent !important; text-shadow:none !important; }
+body:has(#mask.on .ending375-sheet) #v-map *, body:has(#mask.on .ending375-sheet) #v-home *, body:has(#mask.on .ending375-sheet) #loc-sheet *,
+body:has(#mask.on .ending410-scene) #v-map *, body:has(#mask.on .ending410-scene) #v-home *, body:has(#mask.on .ending410-scene) #loc-sheet *,
+body:has(#mask.day-res.on) #v-map *, body:has(#mask.day-res.on) #v-home *, body:has(#mask.day-res.on) #loc-sheet *,
+body:has(#mask.audition-confirm426.on) #v-map *, body:has(#mask.audition-confirm426.on) #v-home *, body:has(#mask.audition-confirm426.on) #loc-sheet *,
+body:has(#mask.tut-on.on) #v-map *, body:has(#mask.tut-on.on) #v-home *, body:has(#mask.tut-on.on) #loc-sheet *{ color:transparent !important; -webkit-text-fill-color:transparent !important; text-shadow:none !important; }
+.tut-spotlight-target{ box-shadow:none !important; } /* v498：聚光只留教學層金圈一圈，目標本身唔再疊框 */
+/* v498 UI96：通告欄狀態只顯示一次、底欄收緊、底邊漸隱（GPT 方案簇二） */
+#mask.board-tall392 .modal:has(.board-menu429:not([hidden])) .board-state425{ display:none !important; } /* v498：面板展開時狀態只喺面板出現一次（menu 喺 head 外，:has 要掛 modal） */
+#mask.board-tall392 .board-menu429 .board-menu-group397{ line-height:1.25 !important; margin:0 !important; }
+#mask.board-tall392 .board-menu429 .board-formula424{ margin:0 !important; }
+#mask.board-tall392 .board-menu429 .board-formula424 summary{ padding:2px 0 !important; }
+#mask.board-tall392 .board-menu429 .board-chip392{ padding-top:2px !important; padding-bottom:2px !important; }
+#mask.board-tall392 .board-menu397.board-menu429{ padding:4px 10px 6px !important; gap:2px !important; margin:2px 0 4px !important; }
+#mask.board-tall392 .modal{ padding-bottom:4px !important; position:relative !important; }
+#mask.board-tall392 #modal-btns{ margin-top:0 !important; padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+#mask.board-tall392 .modal::after{ content:""; position:absolute; left:14px; right:14px; bottom:56px; height:12px; background:linear-gradient(180deg, rgba(248,241,222,0), #f8f1de); pointer-events:none; z-index:7; }
+/* v498 UI96：詳情檔期同組、續讀提示獨立列、返回掣降層 */
+.cn-summary .cn-sched425 .cn-sched-sub426, .cn-summary .cn-sched425 .cn-kv-weekly{ border-top:0 !important; padding-top:0 !important; }
+.cn-scroll-hint468{ position:static !important; width:auto !important; margin:8px 0 0 !important; padding:6px 0 0 !important; background:transparent !important; border:0 !important; border-top:1px solid #C9B99C !important; border-radius:0 !important; box-shadow:none !important; text-align:center !important; font-size:12px !important; font-weight:600 !important; color:#6b5636 !important; }
+#mask.casting-sheet-on #modal-btns button.btn_leave{ border:1px solid #79664F !important; font-weight:600 !important; box-shadow:none !important; }
+/* v498 UI96：地點額度句實底、負責人名牌留距、簡介唔遮場景標誌 */
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3{ background:#f5eddc !important; border:1px solid #c9b98a !important; color:#43301c !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3 .lp118-first486{ color:#43301c !important; font-weight:600 !important; }
+#loc-sheet .locpanel118-owner{ gap:8px !important; }
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc{ max-width:min(168px,44%) !important; }
+/* v498 UI96：覆蓋核對同掣拉近、等消息段距、地圖行程呼吸位、結局尾頁密度 */
+#mask.slot486-on #modal-inner{ flex:0 1 auto !important; padding-bottom:0 !important; }
+#mask.slot486-on #modal-btns{ margin-top:6px !important; padding-top:6px !important; }
+.slot-check486{ margin-bottom:0 !important; }
+.var-note.wait484{ margin-top:10px !important; line-height:1.6 !important; }
+#mask.scene-paper401 #modal-btns{ margin-top:10px !important; background:transparent !important; border-top:0 !important; box-shadow:none !important; }
+#v-map .map-hint-plan{ line-height:1.45 !important; }
+#v-map .map-hint-aud108{ margin-top:4px !important; }
+.ending410-scene p{ font-size:.92rem !important; line-height:1.55 !important; margin:0 0 8px !important; }
+#mask .modal #modal-inner:has(.ending410-scene){ padding-bottom:12px !important; }
+#mask:has(.ending410-scene) #modal-btns{ padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
 
 </style>
 </head>
@@ -15437,7 +15479,7 @@ const StoryPlay = (()=>{
     const bits = [];
     try{
       const rawNote = choice.effects && choice.effects.notes ? String(choice.effects.notes) : "";
-      if(rawNote){ const clean = playerNotes({ notes:[rawNote] }).join(""); if(clean) bits.push(esc(clean)); }
+      if(rawNote){ const clean = playerNotes({ notes:[rawNote] }).join("").replace(/確定後，/g,""); if(clean) bits.push(esc(clean)); } /* v498 UI96：確認卡本身已表確定時機，後果句唔再重複「確定後」 */
     }catch(_e){}
     try{
       const st = (choice.effects && choice.effects.stats) || {};
@@ -15445,7 +15487,7 @@ const StoryPlay = (()=>{
       if(Number(st.craft)>0) prev.push("業內信用將會提升");
       if(Number(st.wealth)>0) prev.push("金錢將會增加");
       Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`今次與你互動的${nm483}，對你的好感度將會上升`:"對方對你的好感度將會上升"); /* v494 UI92：後果點明對象同今次互動嘅關係 */ } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
-      if(prev.length) bits.push("確定後，" + esc(prev.join("、")) + "。"); /* v493 UI91：後果範圍講明係確定後嘅直接結果 */
+      if(prev.length) bits.push(esc(prev.join("、")) + "。"); /* v498 UI96：後果直接陳述，唔再同劇情結果各起一次「確定後」 */
     }catch(_e){}
     if(n && n.id==="N17") bits.push("去留決定一旦落定，不可更改。");
     return bits.length ? bits.join("<br>") : "此選擇將會即時生效。";
@@ -21826,7 +21868,7 @@ function dayResLedger397(html){
       const n = Math.abs(r.v);
       return r.nm + " " + sign + (r.dollar?"$":"") + (Number.isInteger(n) ? String(n) : String(n));
     };
-    const cells447 = merged.map(r=>{ const gain452 = (r.nm==="壓力") ? (r.v<0) : (r.v>0); const kind452 = gain452 ? "dl452-gain" : "dl452-cost"; const nm452 = (r.nm==="壓力") ? "壓力" : r.nm; const tag454 = (r.nm==="壓力" && r.v<0) ? `<span class="dl454-tag ${kind452}">減壓</span>` : ""; /* v490 UI88：壓力上升只以紅色正數交代，唔再加「代價」籤 */ const sign452 = r.v<0 ? "−" : "+"; const val452 = sign452 + (r.dollar?"$":"") + String(Math.abs(r.v)); return `<span class="dl447"><span class="dl447-n">${nm452}</span>${tag454} <span class="dl447-v ${kind452}">${val452}</span></span>`; }).join(""); /* v472 UI71：代價／減壓小標落數值之後，唔再隔開「壓力」同數值 */
+    const cells447 = merged.map(r=>{ const gain452 = (r.nm==="壓力") ? (r.v<0) : (r.v>0); const kind452 = gain452 ? "dl452-gain" : "dl452-cost"; const nm452 = (r.nm==="壓力") ? "壓力變化" : r.nm; /* v498 UI96：日結數值係變化量，標籤講明唔同目前值混淆 */ const tag454 = (r.nm==="壓力" && r.v<0) ? `<span class="dl454-tag ${kind452}">減壓</span>` : ""; /* v490 UI88：壓力上升只以紅色正數交代，唔再加「代價」籤 */ const sign452 = r.v<0 ? "−" : "+"; const val452 = sign452 + (r.dollar?"$":"") + String(Math.abs(r.v)); return `<span class="dl447"><span class="dl447-n">${nm452}</span>${tag454} <span class="dl447-v ${kind452}">${val452}</span></span>`; }).join(""); /* v472 UI71：代價／減壓小標落數值之後，唔再隔開「壓力」同數值 */
     const ledger = `<p class="dayres-ledger397 dayres-ledger447">${cells447}</p>`;
     let first = true;
     const out = s.replace(/<div class="result-line res-stat374[^"]*"><span class="res-stat-n374">([\s\S]*?)<\/span><span class="res-stat-v374[^"]*">([\s\S]*?)<\/span><\/div>/g, (whole, nmRaw, valRaw)=>{
@@ -24121,7 +24163,7 @@ function openCastingNoticeDetail(g, L){
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
         title:"報名試鏡", auditionConfirm426:true,
-        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p class="confirm464-cost">耗時：<span class="nowrap426">1 日</span></p><p>試鏡日期為 <span class="nowrap426">${dateLabel464(0)}</span>，佔用全日。</p><p><b>今日原定行程會改為試鏡。</b></p><p>確認報名後，日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡結果。</p><p>取消後日期不變，畫面會返回通告詳情。</p>${(()=>{ try{ const w474=(typeof e474FirstLeadWarning==="function")?e474FirstLeadWarning(g):""; return w474?`<p class="bad">${w474}</p>`:""; }catch(_e474){ return ""; } })()}`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷；v474 尾加 E4 守門條件句 */
+        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p>試鏡日期為 <span class="nowrap426">${dateLabel464(0)}</span>（今日）· 全日。</p><p><b>該日原定行程將改為試鏡。</b></p><p>確認報名後，日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡結果。</p><p>取消後日期不變，畫面會返回通告詳情。</p>${(()=>{ try{ const w474=(typeof e474FirstLeadWarning==="function")?e474FirstLeadWarning(g):""; return w474?`<p class="bad">${w474}</p>`:""; }catch(_e474){ return ""; } })()}`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷；v474 尾加 E4 守門條件句 */
         confirmLabel:"確認報名", cancelLabel:"取消",
         onCancel:()=>openCastingNoticeDetail(g, L),
         onDismiss:()=>openCastingNoticeDetail(g, L)
@@ -27078,7 +27120,7 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("未排好新一週行程之前，今日不能出發。")}</p>`; /* v486 UI84：限制句直接講下一步同原因，唔再用「尚未編排」狀態句等玩家推斷 */
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("今日不能出發。")}</p>`; /* v498 UI96：下一步由掣面交代，限制句只講影響決定嘅規則 */ /* v486 UI84：限制句直接講下一步同原因，唔再用「尚未編排」狀態句等玩家推斷 */
   const d = nextDayLabel202();
   const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
@@ -48524,9 +48566,10 @@ function enc79SheetPresence(locId){
       ? ENC105_STAND_SILHOUETTE
       : ((typeof enc79StandCandidates==="function" && enc79StandCandidates(here[0]).length) ? enc79StandCandidates(here[0])[0] : "");
     const esc105 = (s)=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const row105 = `<span class="pres105">${av105?`<img class="pres105-av" src="${esc105(av105)}" alt="" onerror="this.onerror=null;this.src='${ENC105_STAND_SILHOUETTE}'">`:""}<span class="pres105-main"><b>${esc105(name105)}</b> <span class="pres105-tag">在此處遠觀</span><br><span class="pres105-line">${esc105(line)}</span></span></span>`;
+    const line498 = (/唱片公司|錄音室/.test(line) && !/^rec_/.test(String(locId||""))) ? "遠遠看見她，未到走近的時機。" : line; /* v498 UI96：遠觀句若寫另一地點，改中性句唔同當前地點矛盾 */
+    const row105 = `<span class="pres105">${av105?`<img class="pres105-av" src="${esc105(av105)}" alt="" onerror="this.onerror=null;this.src='${ENC105_STAND_SILHOUETTE}'">`:""}<span class="pres105-main"><b>${esc105(name105)}</b> <span class="pres105-tag">背景在場</span><br><span class="pres105-line">${esc105(line498)}</span></span></span>`;
     if(!cur || cur.indexOf("暫時未見熟人")===0) el.innerHTML = row105;
-    else { const curHtml460=el.innerHTML||""; el.innerHTML = ((curHtml460.indexOf("enc446")>=0 || curHtml460.indexOf("enc460-enc")>=0) ? curHtml460 : esc105(cur)) + row105; } /* v460 UI59：保留巧遇／紀錄籤邊界，唔俾遠觀行壓平 */
+    else { const curHtml460=el.innerHTML||""; const base498 = ((curHtml460.indexOf("enc446")>=0 || curHtml460.indexOf("enc460-enc")>=0) ? curHtml460 : esc105(cur)).replace("今日未有巧遇","今日未有可觸發巧遇"); el.innerHTML = base498 + row105; } /* v498 UI96：背景在場同可觸發巧遇分開講 */ /* v460 UI59：保留巧遇／紀錄籤邊界，唔俾遠觀行壓平 */
   }catch(_e){}
 }
 /* ---------- 全屏分層對話殼 ---------- */
@@ -53018,7 +53061,7 @@ function formatRestSleepDeltas(notes){
   const arr = (notes||[]).filter(x=>x!=null && String(x).trim()!=="");
   if(!arr.length) return `<div class="result-notes rest-sleep-deltas"><span class="result-line">—</span></div>`;
   /* v374：跟 formatResultNotes 同一分類（分類器嵌喺佢入面），只換容器 class */
-  return formatResultNotes(arr).replace('class="result-notes"', 'class="result-notes rest-sleep-deltas"');
+  return (typeof dayResLedger397==="function" ? dayResLedger397(formatResultNotes(arr)) : formatResultNotes(arr)).replace('class="result-notes"', 'class="result-notes rest-sleep-deltas"'); /* v498 UI96：休息日結同其他日結一致行 ledger，壓力標「壓力變化」 */
 }
 function stopRestSleepFxInModal(){
   _restSleepFxArmed = false;
@@ -54640,11 +54683,10 @@ function doAudition(gig, L){
   /* v20a399 UI399-2：試鏡等消息卡用 scene 模式（同休息／訓練／病倒卡同一套 scene398
      場景／地圖背底，唔再黑背底 bottom-sheet）；標題加「・等消息」，唔再令人誤解為已出結果。 */
   modal(`<h3>試鏡完畢・等消息 ${gig.title}</h3>
-    <p>試鏡完畢，返去等消息啦——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。</p>
+    <p>試鏡完畢，返去等消息啦——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
-    <p class="var-note wait484">等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
-    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。成數受表現／壓力／信用影響。</p><p class="var-note wait484">評判已記下你的名字，劇組開完會才定人選。正式獲聘後才簽約收取簽約金，之後按拍攝日期開工。</p>
+    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。成數受表現／壓力／信用影響；正式獲聘後才簽約收取簽約金。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}
