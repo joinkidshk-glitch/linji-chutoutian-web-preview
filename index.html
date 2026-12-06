@@ -9739,9 +9739,31 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #mask.board-tall392 .modal{ height:min(88dvh,88svh,800px) !important; }
 #mask.board-tall392 .modal{ height:min(94dvh,94svh,800px) !important; } /* v479 UI77：列表視口撐高，第三卡露出更多 */
 /* ===== v477 UI75 完 ===== */
-
-
-
+/* v497 UI95：前景紙卡焦點（GPT 方案對照 gpt497_plan.md；遮罩加深令背景數值不可讀，唔隱藏版面） */
+#mask.tut-on{ background:rgba(0,0,0,.92) !important; }
+#mask.tut-on.tut-hole401{ background:radial-gradient(ellipse var(--tut-hole-rx,46px) var(--tut-hole-ry,46px) at var(--tut-hole-x,50%) var(--tut-hole-y,50%), rgba(0,0,0,0) 0, rgba(0,0,0,0) 88%, rgba(0,0,0,.92) 100%) !important; }
+#mask:has(.ending375-sheet), #mask:has(.ending410-scene){ background:rgba(0,0,0,.97) !important; }
+#mask:has(.ending375-sheet) #modal-btns, #mask:has(.ending410-scene) #modal-btns{ margin-top:12px !important; padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px)) !important; }
+#mask:has(.phone-fail497){ background:rgba(0,0,0,.82) !important; }
+#mask:has(.phone-fail497) .modal::before{ content:none !important; }
+#mask:has(.phone-fail497) #modal-inner{ padding-top:14px !important; }
+#mask.awd-sheet-on #modal-inner{ display:flex !important; flex-direction:column !important; padding-bottom:2px !important; }
+#mask.awd-sheet-on #modal-btns{ padding-top:2px !important; }
+#mask.awd-sheet-on .psr-dual{ margin-top:auto !important; padding-top:12px !important; }
+.awd-result396 .np214-body2 p{ text-align:left !important; text-align-last:left !important; letter-spacing:normal !important; }
+.awd-result396 .np214-body2 p.np214-lead{ font-weight:400 !important; }
+.awd-result396 .np214-body2 p.np214-lead::first-letter{ font-size:1em !important; }
+.settings-row .hint{ font-size:.85rem !important; line-height:1.45 !important; color:#4a3a1a !important; }
+#v-map::before{ left:2px !important; width:6px !important; opacity:.55 !important; }
+.map-me363 .me363-tag::after{ content:""; position:absolute; left:50%; top:100%; width:2px; height:9px; background:#8a6a3a; transform:translateX(-50%); }
+.map-me363.me363-below482 .me363-tag::after{ top:auto; bottom:100%; }
+#mask.board-tall392 .board-menu397.board-menu429{ padding:6px 10px 8px !important; gap:4px !important; margin:2px 0 6px !important; }
+#mask.board-tall392 .board-menu429 .board-menu-group397{ margin-top:0 !important; }
+#mask.board-tall392 .modal{ padding-bottom:8px !important; }
+#app #mask.board-tall392 #modal-btns button.g.board-back468{ border:1px solid #a98d4f !important; background:#f7ecc8 !important; border-radius:2px 8px 2px 2px !important; padding:6px 16px !important; color:#43301c !important; font-weight:700 !important; }
+#home-pane-ledger{ padding-bottom:14px !important; }
+.prog71-next142{ padding:10px 12px 10px !important; }
+#mask .modal:has(.prog71-wrap) #modal-btns{ margin-top:6px !important; }
 
 </style>
 </head>
@@ -27114,7 +27136,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
     const rem = countRemainingAutoDays();
     if(rem>0){
       btns.push({
-        label:`快進 ${rem+1} 日（包括今日）`, /* v470 UI69：其後日數直接寫明，唔使再推算包唔包今日 */
+        label:`快進至多 ${rem+1} 日（包括今日）`, /* v497 UI95：掣面講明係上限，唔使讀完說明先知會提早停 */
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
@@ -36666,7 +36688,7 @@ function renderProgressPane71(){
   let progTitleLine162 = "";
   try{ progTitleLine162 = '<p class="prog71-note" style="margin-top:2px">'+prog71Esc(titles162ProgressLine162())+'</p>'; }catch(_e){}
   const progAllDone492 = rows.length>0 && rows.every(r492=>r492 && r492.state==="done"); /* v492 UI90：全幕完成唔再保留解鎖說明，唔令玩家以為仲有主線未揭曉 */
-  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "主線各幕已全部完成。以下列出餘下紀錄；主線各幕收在「<span class='keep471'>已完成</span>」紙條內，按下即可逐幕展開。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162];
+  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "主線各幕已全部完成。下方先列餘下紀錄；主線十七幕收在下方「<span class='keep471'>主線已完成</span>」紙條內，按下即可逐幕展開。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162]; /* v497 UI95：講明紙條入面係主線十七幕，同上方餘下紀錄分開計 */
   /* v20a371 FIX371-3：主線期限欄——預告期／窗口內嘅未完成章節按截止日列出 */
   try{
     const _lst371 = (typeof season371List==="function") ? season371List() : [];
@@ -36756,7 +36778,7 @@ function renderProgressPane71(){
     }
   });
   if(done409.length){
-    html.push('<details class="prog409-done"><summary>已完成 '+done409.length+' 幕 ✓（按此展開）</summary>'
+    html.push('<details class="prog409-done"><summary>主線已完成 '+done409.length+' 幕 ✓（按此展開）</summary>' /* v497 UI95：摺疊掣講明只計主線，唔同上方餘下紀錄混計 */
       + done409.map(r=>'<div class="prog71-row done"><div class="prog71-top"><span class="prog71-act">'+prog71Esc(r.label || ("第 "+r.n+" 幕"))+'</span><b>'+prog71Esc(r.title)+'</b><span class="prog71-tag ok">✓ 已完成</span></div></div>').join("")
       + '</details>');
   }
@@ -54323,7 +54345,7 @@ function aud91PresentOne(rec, next){
     saveQ();
     return;
   }
-  modal(`<h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打來：「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
+  modal(`<div class="phone-fail497"><h3>何生來電</h3><p><b>${rec.title}</b></p><p>何生打來：「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p></div>`,[ /* v497 UI95：落選卡專屬標記，遮罩加深＋唔出無字膠紙 */
     {label:"繼續", role:"p", on:cont}
   ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話落選卡實物紙卡＋場景 dim */
   saveQ();
