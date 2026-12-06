@@ -64,8 +64,8 @@ h = api.locpanel118QuotaHtml(0, 2, true);
 ok('pill 未入場：還可去 2 次、0 粒已用',
    h.indexOf('今日還可到訪 2 次') >= 0 && (h.match(/lp118-dot used/g) || []).length === 0);
 h = api.locpanel118QuotaHtml(2, 0, true);
-ok('pill 用盡：還可去 0 次、2 粒已用',
-   h.indexOf('今日到訪額度已用完') >= 0 && (h.match(/lp118-dot used/g) || []).length === 2);
+ok('pill 用盡：還可去 0 次、唔出實心點（v500：免誤讀尚餘次數）',
+   h.indexOf('今日到訪額度已用完') >= 0 && (h.match(/lp118-dot/g) || []).length === 0);
 
 /* ---- (1b) 已到埗行：探訪記憶（巧遇／WF4 攔截後免費返嚟、modal 免費重開都出） ---- */
 const L_AG = { id: 'agency_ho' };

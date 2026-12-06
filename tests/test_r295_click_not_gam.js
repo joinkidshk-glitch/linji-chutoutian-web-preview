@@ -38,7 +38,7 @@ chk('planner readonly', s.indexOf('可點擊「壓力預估」看已定行程') 
 chk('day toast gone (v398: 今日資訊改由日卡常駐顯示)', s.indexOf('toast(`今日：${meta.name}`') < 0 && s.indexOf('今日：<b>${planName135}</b>') >= 0);
 chk('dismiss notes x4 gone (v392: 撳外面唔再推進日期，「點擊外面＝⋯」細字已刪）', s.indexOf('點擊外面＝回家結算') < 0 && s.indexOf('點擊外面＝返回地圖') < 0 && s.indexOf('點擊外面＝繼續跑明日行程') < 0 && s.indexOf('點擊外面＝開始今日行程') < 0);
 chk('free-day titles', (s.match(/逛完點擊這個掣返回屋企睡覺，過到下一日/g) || []).length === 2);
-chk('awards tap hint', s.indexOf('點擊畫面揭曉下一張') >= 0);
+chk('awards tap hint', s.indexOf('輕點畫面揭曉下一位') >= 0);
 chk('gig board toast', s.indexOf('請在地圖點擊有通告的地點') >= 0);
 chk('no 撳外面 left', s.indexOf('撳外面') < 0);
 

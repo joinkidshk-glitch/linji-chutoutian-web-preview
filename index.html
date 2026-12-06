@@ -9824,6 +9824,28 @@ body:has(#mask.on) #v-map *, body:has(#mask.on) #v-home *, body:has(#mask.on) #l
 .ending375-sheet .e375-grp{ margin:0 0 7px !important; line-height:1.5 !important; }
 .ending375-sheet .e499-rumor{ margin-top:8px !important; background:#f7efdb !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; padding:6px 10px !important; }
 #mask:has(.ending375-sheet) #modal-btns{ gap:10px !important; }
+/* v500 UI98：遮罩減暗保場景感（背景文字維持無字化）、頂欄框架退後、toast 唔疊彈窗（GPT 方案 gpt500_plan.md 簇一） */
+#mask:has(.ending375-sheet), #mask:has(.ending410-scene){ background:rgba(30,24,19,.68) !important; }
+#mask.tut-on{ background:rgba(30,24,19,.82) !important; }
+#mask.tut-on.tut-hole401{ background:radial-gradient(ellipse var(--tut-hole-rx,46px) var(--tut-hole-ry,46px) at var(--tut-hole-x,50%) var(--tut-hole-y,50%), rgba(0,0,0,0) 0, rgba(0,0,0,0) 88%, rgba(30,24,19,.82) 100%) !important; }
+#mask.slot486-on{ background:rgba(30,24,19,.58) !important; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+#mask.on.paper-on{ background:rgba(30,24,19,.68) !important; }
+#mask:has(.phone-fail497){ background:rgba(30,24,19,.68) !important; }
+body:has(#mask.on) .bar{ opacity:.55 !important; }
+body:has(#mask.on) .toast{ visibility:hidden !important; }
+/* v500 UI98：捲動邊界漸隱，半行殘字唔再露筆畫（GPT 方案簇二；頂部 10px 只淡卡邊，首卡標題唔受影響） */
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%) !important; mask-image:linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%) !important; }
+.gig-board-list{ -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 20px), rgba(0,0,0,.25) 100%) !important; mask-image:linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 20px), rgba(0,0,0,.25) 100%) !important; }
+#notebook{ -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 12px), rgba(0,0,0,.72) 100%) !important; mask-image:linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 12px), rgba(0,0,0,.72) 100%) !important; }
+/* v500 UI98：地點行動卡內距、地圖底欄層級、存檔核對對比、結局總結段距、頒獎拍次條降層、日結快進說明左齊 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts .act{ padding:8px 12px !important; }
+#v-map .map-hint .map499-travel-hint{ background:#f4e4c6 !important; border:1px solid #c9b98a !important; border-radius:6px !important; padding:8px 12px !important; font-size:.88rem !important; font-weight:600 !important; }
+#v-map .map-hint #map-end-day.map499-secondary{ min-width:88px !important; font-size:.85rem !important; font-weight:500 !important; background:#efe3c2 !important; border:1px solid #8c7c64 !important; box-shadow:none !important; }
+#mask.slot486-on .slot-meta, .slot-behind486 .slot-meta{ color:#43301c !important; font-weight:600 !important; }
+.ending375-sheet p.e375-grp + p{ margin-top:2px !important; }
+.ending375-sheet .e499-rumor{ padding:8px 14px !important; }
+.awd419-phase{ color:#e8dcc0 !important; letter-spacing:.12em !important; text-indent:.12em !important; font-weight:600 !important; }
+#mask.day-res .modal-note202{ text-align:left !important; }
 
 </style>
 </head>
@@ -18124,7 +18146,7 @@ function endingInserts410(rec, favor){
   return out;
 }
 const ENDING410_ADJ_RUMOR = {
-  E1: "如果你嗰陣冇咁搏命，影藝獎最佳男主角提名可能冇你份，天王接班呢個位亦唔會係你。", /* v492 UI90：傳聞講明獎項同提名類別，唔再得「今屆提名」 */
+  E1: "如果你嗰陣冇咁搏命，影藝獎最佳男主角提名可能冇你份，天王接班呢個位都唔會係你。", /* v492 UI90：傳聞講明獎項同提名類別，唔再得「今屆提名」 */
   SS: "如果你嗰陣入圍影藝獎最佳男主角，話唔定天王個位都有你份。", /* v493 UI91：「入到提名」改「入圍」 */
   FK: "如果你嗰陣肯轉去電視嗰邊拍劇，話唔定電視嗰邊嘅當家小生都有你份。", /* v492 UI90：傳聞講明電視獎項同類別 */
   TK: "如果你嗰陣接咗嗰套大製作電影，話唔定影藝獎最佳男主角提名都有你份。", /* v492 UI90：電影獎講明影藝獎最佳男主角 */
@@ -18191,7 +18213,7 @@ function endingSummaryHtml410(){
      lan／xu／yip／so 四條線全部誤寫周采兒（第二輪評估 W5 兩輪重現）。六條線全映射。 */
   const romName371 = { hiu:"林曉晴", choi:"周采兒", lan:"藍若曦", xu:"徐寶珊", yip:"葉敏芝", so:"蘇芷茵" }[rec.romanceLine] || "";
   const romLine = rec.romanceKind==="commit" ? ("與" + romName371 + "走在一起")
-    : (rec.romanceKind==="almost" ? "曾有一段，差一步" : "你未與任何人走在一起。獨自結帳，不代表獨自收尾"); /* v487 UI85：感情狀態先講明，再接埋單句，唔使玩家自己推斷 */
+    : (rec.romanceKind==="almost" ? "曾有一段，差一步" : "你未與任何人走在一起，獨自收尾"); /* v487 UI85：感情狀態先講明，再接埋單句，唔使玩家自己推斷 */
   /* v468 UI67：去留句唔再欄名接選項值；E7 提早收場年份跟收場年+1；E6 轉行講明轉行謀生 */
   const exoYear468 = (rec.career==="E7" && rec.earlyEnd && rec.earlyEnd.year) ? ((rec.earlyEnd.year|0)+1) : 1993;
   const e3Role491 = (rec.career==="E3") ? (String(rec.careerVariant||rec.title||"").indexOf("製片老闆")>=0 ? "做製片" : (String(rec.careerVariant||rec.title||"").indexOf("金牌監製")>=0 ? "擔任監製" : "擔任導演")) : ""; /* v491 UI89：E3 後記講明以幕後身分繼續開工，唔再得「繼續開工」一句 */
@@ -18207,14 +18229,14 @@ function endingSummaryHtml410(){
     + (titleHasCareer439 ? "" : "<p>事業結局：<b class=\"ending375-stamp\">" + endingEsc410(careerName439) + "</b>")
     + ((()=>{ const v370 = rec.careerVariant || ""; const m370 = (rec.career==="E3" || titleHasCareer439) ? "" : (v370==="rescued" ? "沉唔死" : (v370==="sunk" ? "真沉" : (v370==="job" ? "轉行" : (v370==="leave" ? "遠走" : (/^(review\d+|bankrupt)$/.test(v370) ? "" : v370))))); return m370 ? "（" + endingEsc410(m370) + "）" : ""; })()) + "</p></div>"
     + "<p><span class=\"keep452\">幕前聲望 <b>" + (rec.fame|0) + "</b></span><span class=\"keep452\"> · 業內信用 <b>" + (rec.credit|0) + "</b></span></p>" /* v462 UI61：合計另起一行，分隔點唔懸行尾、數字唔溢出 */
-    + (rec.career==="E7" ? "<p class=\"e375-grp\"><b>本局結束原因</b><br>" + (((rec.earlyEnd && rec.earlyEnd.kind==="review") ? "年終評核未達標（聲望與信用未過評核線），本局提早結束。" : "本局因破產而提早結束。")) + "</p>" : "") /* v493 UI91：提早結束原因貼住分數，唔再讀到頁尾先知 */
+    + (rec.career==="E7" ? "<p class=\"e375-grp\"><b>本局結束原因</b><br>" + (((rec.earlyEnd && rec.earlyEnd.kind==="review") ? ("年終評核未達標：聲望與信用合計 " + ((rec.earlyEnd.dual|0) || ((rec.fame|0)+(rec.credit|0))) + "，評核線 " + ((rec.earlyEnd.floor|0) || "—") + "，本局提早結束。") : "本局因破產而提早結束。")) + "</p>" : "") /* v493 UI91：提早結束原因貼住分數，唔再讀到頁尾先知 */
     + "<p class=\"e375-grp exo476\">" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + ((!(rec.exodusNames && rec.exodusNames.length)) ? (((rec.creditsHeld|0) > 0) ? "，欠你人情的人都留在香港。" : "。") : "。") + "</p>" /* v476 UI74：去向首段；全員留港按名單判斷合併，唔靠 HTML 字串比對 */
     + ((!(rec.exodusNames && rec.exodusNames.length)) ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
     + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("筆 · ", "筆<br>").replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
     + favorBreak
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
-    + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")).replace("天王與巨星", "<span class=\"keep452\">天王與巨星</span>") /* v476 UI74：舊存檔回望句同步現行稱號講法 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
+    + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")) /* v500 UI98：稱號句自然換行，唔再整組不拆行令主語孤行 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
     + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br>「" + endingEsc410(rumor) + "」<br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變 */
     + (rec.career==="E7"
       ? "<p class=\"e375-grp\"><b>結算說明</b><br>這次收場不是你選的。下次不要等何生出聲才著急。</p>"
@@ -25763,13 +25785,13 @@ function confirmSpendDay(actionLabel, onYes, opts){
   const next = nextPlanPreviewAfterSpend();
   let nextLine;
   if(next.weekEnds){
-    nextLine = `之後進入新一週——會<strong>回家編排新一週行程</strong>。`; /* v475 UI73：下一幕去向講明係回家排程 */
+    nextLine = `完成後進入新一週——會<strong>回家編排新一週行程</strong>。`; /* v500 UI98：同非週結句同一時序講法 */
   } else {
-    nextLine = `當日將依手帳自動執行「<b>${next.planName}</b>」。`; /* v494 UI92：唔再重複「確定後」同日期 */
+    nextLine = `完成後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，當日依手帳自動執行「<b>${next.planName}</b>」。`; /* v500 UI98：先講今日行動、後講明日安排，先後次序唔使猜 */
   }
   /* v425 UI27：opts 可覆寫標題／正文／掣名／dismiss（試鏡確認用）；預設行為不變。 */
   modal(opts.bodyHtml || `<h3>${opts.title||"確認進行"}</h3>
-    <p class="confirm464-cost">行動：<b>${actionLabel}</b>，需時 <span class="nowrap426">1 日</span>。</p><p>確定後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>。</p>
+    <p class="confirm464-cost">今日進行：<b>${actionLabel}</b>，需時 <span class="nowrap426">1 日</span>。</p>
     <p class="sub">${nextLine}</p>`,[ /* v468 UI67：確認標題統一「確認進行」，動作名喺正文粗體講明 */
     {label:opts.cancelLabel||"取消", role:"g", on: opts.onCancel||null},
     {label:opts.confirmLabel||"確定進行", role:"p", on: onYes}
@@ -27200,7 +27222,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label: (()=>{ try{ const d491 = nextDayLabel202(); return (d491 && d491.kind==="schedule" && d491.label) ? ("已排定的行程會照常進行；未排定的自由日不會被跳過，快進到該日便停下。快進會跳過地圖操作；遇上殺青或試鏡的日子，該日結算完成後便會停下。") /* v493 UI91：唔再重複點名上方已列嘅今日安排 */ : "快進期間跳過地圖操作；遇上殺青或試鏡的日子，該日結算完成後便會停下。"; }catch(_e491){ return "快進期間跳過地圖操作；遇上殺青或試鏡的日子，該日結算完成後便會停下。"; } })(), role:"note"}); /* v491 UI89：快進說明講明今日已排定行程照常進行，唔使玩家猜訓練去向 */
+      btns.push({label: (()=>{ try{ const d491 = nextDayLabel202(); return (d491 && d491.kind==="schedule" && d491.label) ? ("已排定的行程會照常進行。未排定的自由日不會被跳過：快進到該日便停下。遇上殺青或試鏡的日子，該日結算完成後便會停下。快進期間跳過地圖操作。") /* v493 UI91：唔再重複點名上方已列嘅今日安排 */ : "遇上殺青或試鏡的日子，該日結算完成後便會停下。快進期間跳過地圖操作。"; }catch(_e491){ return "遇上殺青或試鏡的日子，該日結算完成後便會停下。快進期間跳過地圖操作。"; } })(), role:"note"}); /* v491 UI89：快進說明講明今日已排定行程照常進行，唔使玩家猜訓練去向 */
     }
   }catch(_e){}
   return btns;
@@ -40507,7 +40529,7 @@ function awards62PlayCeremony(pack, doneFn){
     stage.innerHTML = '<div class="awd62-frame">'
       + '<div class="awd62-canvaswrap"><canvas class="awd62-canvas" width="720" height="' + Math.round(HS211 * 1.5) + '"></canvas>' /* v20a211 B1：backing 高跟 HS211（432→648／540→810，×1.5 transform 不變） */
       + '<img class="awd62-m5fx149" src="assets/fx/awd_confetti_m5.gif?v=20a149" alt=""/>'
-      + '<img class="awd62-m5fx149 b" src="assets/fx/awd_confetti_m5.gif?v=20a149" alt=""/>' + awd181Html + '<div class="awd62-tap">點擊畫面揭曉第一張</div><button type="button" class="awd62-skip">跳過揭曉</button>' + "</div>" + glamHtml /* v20a166 B1：glamour 層搬入 frame，absolute 對齊 canvas（唔再係 stage 全幅），左邊透明見到燕尾服；v20a181：邏輯座標 480×432（10:9，v20a207 B2），backing 720×648；v20a197 B3：跳過掣搬入 canvaswrap（480×360 固定比例，唔跟 beat 高度走）；v20a392 UI392 ⑤：快進提示一併搬入 canvaswrap 左下角，同跳過掣同一列 */
+      + '<img class="awd62-m5fx149 b" src="assets/fx/awd_confetti_m5.gif?v=20a149" alt=""/>' + awd181Html + '<div class="awd62-tap">輕點畫面揭曉第一張</div><button type="button" class="awd62-skip">跳過揭曉</button>' + "</div>" + glamHtml /* v20a166 B1：glamour 層搬入 frame，absolute 對齊 canvas（唔再係 stage 全幅），左邊透明見到燕尾服；v20a181：邏輯座標 480×432（10:9，v20a207 B2），backing 720×648；v20a197 B3：跳過掣搬入 canvaswrap（480×360 固定比例，唔跟 beat 高度走）；v20a392 UI392 ⑤：快進提示一併搬入 canvaswrap 左下角，同跳過掣同一列 */
       + cardsHtml
       + '<div class="awd419-phase" aria-hidden="true"></div>'
       + '<div class="awd62-caption"></div>'
@@ -40738,7 +40760,7 @@ function awards62PlayCeremony(pack, doneFn){
         const cur418 = Math.min(total418, Math.max(1, (Number(b.catIdx) || 0) + 1));
         if(progEl418) progEl418.innerHTML = total418 > 1 ? ("獎項進度：第 " + cur418 + " 個 · 共 " + total418 + " 個" + '<div class="awd418-bar"><div class="awd418-fill" style="width:' + Math.round(100 * cur418 / total418) + '%"></div></div>') : ""; /* v444 UI45：單獎唔出「第 1 個・共 1 個」冗餘進度 */ /* v419：得一個獎項嗰陣唔出滿格條，免誤讀做已完成 */
         const tap418 = stage.querySelector(".awd62-tap");
-        if(tap418){ const left444 = stage.querySelectorAll(".awd63-card:not(.show)").length; const shown468 = stage.querySelectorAll(".awd63-card.show").length; tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "點擊畫面繼續" : (b.id === "suspense" ? "點擊畫面揭曉得主" : (shown468 === 0 ? "點擊畫面揭曉第一張" : (left444 <= 1 ? "點擊畫面揭曉" : "點擊畫面揭曉下一張"))); /* v468 UI67：未揭曉時講第一張 */ try{ const cards446=stage.querySelector(".awd63-cards"); if(cards446 && tap418.parentNode && tap418.parentNode.classList.contains("awd62-canvaswrap")) cards446.after(tap418); }catch(_e446){} } /* v444 UI45：只剩一張未揭唔再講「下一張」；v446 UI47：提示移去卡牌正下方，唔再同卡牌分隔 */ try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
+        if(tap418){ const left444 = stage.querySelectorAll(".awd63-card:not(.show)").length; const shown468 = stage.querySelectorAll(".awd63-card.show").length; tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "輕點畫面繼續" : (b.id === "suspense" ? "輕點畫面揭曉得主" : (shown468 === 0 ? "輕點畫面揭曉第一張" : (left444 <= 1 ? "輕點畫面揭曉" : ("輕點畫面揭曉下一位（第 " + (shown468 + 1) + " 位）")))); /* v500 UI98：講明下一位係第幾位，問號卡唔使猜 */ /* v468 UI67：未揭曉時講第一張 */ try{ const cards446=stage.querySelector(".awd63-cards"); if(cards446 && tap418.parentNode && tap418.parentNode.classList.contains("awd62-canvaswrap")) cards446.after(tap418); }catch(_e446){} } /* v444 UI45：只剩一張未揭唔再講「下一張」；v446 UI47：提示移去卡牌正下方，唔再同卡牌分隔 */ try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
         const phase419 = stage.querySelector(".awd419-phase"); /* v419：拍次條跟 beat 更新 */
         if(phase419) phase419.textContent = (b.id === "names" || b.id === "nominee") ? "入圍名單" : (b.id === "suspense" ? "即將揭曉" : ((b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "得獎者揭曉" : ""));
       }catch(_e418){}
@@ -49734,7 +49756,7 @@ function enc79HoTrustLine(){
     const rel = (typeof S!=="undefined" && S && S.npcs && Number(S.npcs.agent)) || 0;
     let s = "何生信任：" + rel + "／100";
     const hint = (typeof npcNextTierHint==="function") ? npcNextTierHint("agent", rel) : null;
-    if(hint) s += "\n" + hint.label + "：尚差 " + hint.need + " 點\n何生信任達 60 後：何生親自引薦一次機會"; /* v493 UI91：門檻主語講明係何生信任 */
+    if(hint) s += "\n" + hint.label + "：尚差 " + hint.need + " 點\n信任達 60 後，何生親自引薦一次"; /* v493 UI91：門檻主語講明係何生信任 */
     else s += "\n已達 60：內幕情報已開放，可從「聽風聲」取得\n" + ((S.flags && S.flags.hoRef422Done) ? "已獲發一次引薦機會" : "引薦機會待何生派發"); /* v466 UI65：達標狀態明示，唔使玩家估 */ /* v460 UI59：達標後交代派發結果 */
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
@@ -51989,7 +52011,7 @@ function locpanel118QuotaHtml(used, remain, spent){
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
-  let h='<span class="lp118-l1"><span class="lp118-dots">'+dots+'</span><b>'+(remain>0 ? '今日還可到訪 '+remain+' 次' : '仍可使用此處的服務')+'</b></span>' /* v499 UI97：額度用完先講可用服務，限制放次行，唔再要玩家讀完限制先知仲用到 */
+  let h='<span class="lp118-l1">'+(remain>0 ? '<span class="lp118-dots">'+dots+'</span>' : '')+'<b>'+(remain>0 ? '今日還可到訪 '+remain+' 次' : '仍可使用此處的服務')+'</b></span>' /* v500 UI98：額度用完唔再出實心點，免誤讀做尚餘次數 *//* v499 UI97：額度用完先講可用服務，限制放次行，唔再要玩家讀完限制先知仲用到 */
     +'<span class="lp118-l3">'+(remain>0 ? '<span class="keep471 lp118-first486">場內行動不扣到訪次數。</span><span class="keep471">'+(spent ? '' : '今次入場未扣除到訪次數。')+'</span>' : '<span class="keep471 lp118-first486">今日到訪額度已用完。</span><span class="keep471">場內行動不扣到訪次數。</span>')+'</span>'; /* v499 UI97：用完態只講額度用完＋場內不扣，刪走同額度重複嘅入場扣次句 */
   return h;
 }
@@ -54709,10 +54731,10 @@ function doAudition(gig, L){
   /* v20a399 UI399-2：試鏡等消息卡用 scene 模式（同休息／訓練／病倒卡同一套 scene398
      場景／地圖背底，唔再黑背底 bottom-sheet）；標題加「・等消息」，唔再令人誤解為已出結果。 */
   modal(`<h3>試鏡完畢・等消息 ${gig.title}</h3>
-    <p>試鏡完畢，返去等消息啦——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
+    <p>試鏡完畢，回去等消息——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
-    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。成數受表現／壓力／信用影響；正式獲聘後才簽約收取簽約金。</p>
+    <p class="var-note wait484">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。成數受<span class="keep452">表現／壓力／信用</span>影響；正式獲聘後才簽約收取簽約金。</p>
     ${ended?`<p class="dayres-stamp397">一週完結</p>`:""}
     <p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p>`,[
     {label: ended?"回家編排新一週行程":"繼續", role:"p", on:cont}

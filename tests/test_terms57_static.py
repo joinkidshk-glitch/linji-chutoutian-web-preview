@@ -153,7 +153,7 @@ chk('A3 zero 刷新 in player strings', not bad('刷新', lambda s: False))
 chk('A4 zero 撳 in player strings (dialogue 撳牌 only)',
     not bad('撳', lambda s: '撳牌' in s or '撳通告牌' in s))
 chk('A4 UI strings use 點擊',
-    '點擊畫面揭曉下一張' in src and '點擊海報卡可查看作品詳情' in src and '按「確定本週行程」生效' in src)
+    '輕點畫面揭曉下一位' in src and '點擊海報卡可查看作品詳情' in src and '按「確定本週行程」生效' in src)
 # v20a392 UI392 ①：「點擊外面＝⋯」細字已刪（撳外面唔再推進，唔使再定義後果），上面 A4 唔再釘嗰兩句。
 chk('B1 zero 解鎖 in player strings', not bad('解鎖', lambda s: False))
 chk('B6 zero 周刊 in player strings',
@@ -169,7 +169,7 @@ chk('A1 no 事態 text node', '>事態<' not in src and '>事態 <' not in src)
 # ---- spot outcomes ----
 chk('A3 board toast', '廣告通告欄更新了：有新通告' in src and '通告欄更新了' in src)
 chk('B5 deposit wording', '"存款不足 $"+fee+"——債項未清。"' in src and '存款亦不足 $200' in src)
-chk('B7 成數 note x2（v128 A4 N9 刪咗落選 modal 嗰份，原 x3）', src.count('成數受表現／壓力／信用影響') == 2)
+chk('B7 成數 note x2（v128 A4 N9 刪咗落選 modal 嗰份，原 x3）', src.count('成數受<span class="keep452">表現／壓力／信用</span>影響') == 1 and src.count('成數受表現／壓力／信用影響') == 1)
 chk('B7 success-rate labels kept', '成功率約' in src)
 chk('B2 gate/tag values renamed (castmig: migration assignments gone, 4→2; v20a392: N12 閘刪 tagAny, 2→1)', src.count('"身手好"') == 1)
 chk('B2 ending neg tags', '["八卦", "耍大牌", "高冷", "爛片"]' in src)

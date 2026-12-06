@@ -37,7 +37,7 @@ da = seg('function doAudition(gig, L){', 'function aud91PresentOne')
 ok('doAudition 入 pending', 'aud91CreatePending' in da)
 ok('doAudition 唔再即場 scheduleShoot', 'scheduleShoot(' not in da)
 ok('doAudition 有上限閘', 'AUD91_CAP' in da and '等緊消息' in da)
-ok('doAudition 試鏡日文案係等消息', '返去等消息啦' in da)
+ok('doAudition 試鏡日文案係等消息', '回去等消息' in da)
 
 # ---- 公佈呈現接線 ----
 ok('公佈呈現函數在位', 'function aud91PresentDue' in html and 'function aud91PresentOne' in html)
