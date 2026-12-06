@@ -33,7 +33,7 @@ i_remap = src.find('if(typeof loc96RemapGiftShop==="function") loc96RemapGiftSho
 ok(0 <= i_assign < i_remap, "正規化喺 pack 賦值之後即刻行")
 shops = json.load(open(os.path.join(ROOT, "content", "shops.json"), encoding="utf-8"))
 ok(shops["shops"][0]["locId"] == "rec_hk", "pack shops.json 原封不動（locId 仍係 rec_hk，搬遷靠正規化）")
-ok('add("買禮物"' in src, "新店 sheet 出「買禮物」掣")
+ok('add("查看禮物"' in src, "新店 sheet 出「買禮物」掣")
 ok('add("小賣／禮品"' not in src, "舊「小賣／禮品」掣已清走（唱片公司唔再賣禮物）")
 for dead in ["附設於香江唱片", "去香江唱片小賣", "旺角唱片旁小賣", "先去旺角小賣看看", 'openLoc("rec_hk"); }catch(_e){ toast("請去旺角香江唱片")']:
     ok(dead not in src, "舊寄生文案清零：" + dead)

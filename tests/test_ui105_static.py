@@ -57,7 +57,7 @@ ok('S-32 冇舊 height:100%（max-height 除外）', 'height:100%' not in seg.re
 # S-44 開局冬季債狀態對齊＋台詞唔重播
 i = html.find('card_biao_winter')
 seg = html[i:i + 260] if i >= 0 else ''
-ok('S-44 阿標冬季卡「就嚟到期」', '就嚟到期' in seg)
+ok('S-44 阿標冬季卡「即將到期」', '即將到期' in seg)
 ok('S-44 阿標冬季卡冇「已逾期」', '已逾期' not in seg)
 b = body_of('function seasonCollectToast', 1500)
 ok('S-44 toast 唔再直用 overdue.line', 'overdue.line' not in b)

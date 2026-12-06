@@ -204,7 +204,7 @@ function approx(a, b){ return Math.abs(a - b) < 1e-3; } // 曲線值 0.033／0.0
   const expectNew = {
     wf4_ev_day17: 'bg_wf4_home.jpg', wf4_ev_day18: 'bg_wf4_market.jpg', wf4_ev_day19: 'bg_wf4_park.jpg',
     wf4_ev_day20: 'bg_loc_gift_shop.jpg', wf4_ev_day21: 'bg_loc_gift_shop.jpg', wf4_ev_day22: 'bg_wf4_mtr.jpg',
-    wf4_ev_day23: 'bg_wf4_market.jpg', wf4_ev_day24: 'bg_loc_tvb_kowloon.jpg', wf4_ev_day25: 'bg_c1_tea_restaurant.jpg',
+    wf4_ev_day23: 'bg_wf4_market.jpg', wf4_ev_day24: 'bg_loc_tvb_kowloon.jpg', wf4_ev_day25: 'bg_wf4_dpd495.jpg',
     wf4_ev_day26: 'bg_wf4_taxi.jpg', wf4_ev_day27: 'bg_loc_film_harbour.jpg', wf4_ev_day28: 'bg_wf4_home.jpg',
   };
   ok('N2 12 單新 day 事件全部有場景圖（唔留灰）',

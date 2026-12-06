@@ -98,7 +98,7 @@ ok('v20a206 C2 review 話可接受／勉強嗰 7 單唔郁（day11／20／21／2
    and table.get('wf4_ev_day20') == 'assets/story/locs/bg_loc_gift_shop.jpg?v=20a104'
    and table.get('wf4_ev_day21') == 'assets/story/locs/bg_loc_gift_shop.jpg?v=20a104'
    and table.get('wf4_ev_day23') == 'assets/story/locs/bg_wf4_market.jpg?v=20a134'
-   and table.get('wf4_ev_day25') == 'assets/story/locs/bg_c1_tea_restaurant.jpg?v=20a134'
+   and table.get('wf4_ev_day25') == 'assets/story/locs/bg_wf4_dpd495.jpg'
    and table.get('wf4_ev_day26') == 'assets/story/locs/bg_wf4_taxi.jpg?v=20a146'
    and table.get('wf4_ev_day28') == 'assets/story/locs/bg_wf4_home.jpg?v=20a134')
 

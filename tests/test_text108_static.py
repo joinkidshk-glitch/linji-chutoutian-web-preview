@@ -143,7 +143,7 @@ ok('覆核 S-35 獲聘 modal 冇成功率行', '成功率約' not in hired)
 ok('覆核 S-37 殺青對帳只留 payWrapNote 一段', 'payWrapNote(sh)' in html)
 ok('覆核 S-37 舊重複段只剩刪除註解', html.count('今次入帳係餘額') == 1)
 ok('覆核 S-39 生活費用完成日計星期', 'weekdayIdx((S.dayIndex|0)-1)' in body_of('function livingCostDayEndHint', 800))
-ok('覆核 S-44 開局冬債狀態＝就嚟到期', 'card_biao_winter' in html and 'status:"就嚟到期"' in html)
+ok('覆核 S-44 開局冬債狀態＝即將到期', 'card_biao_winter' in html and 'status:"即將到期"' in html)
 ok('覆核 S-45 遠幕合併行在位', 'farMerged105' in html)
 
 print()

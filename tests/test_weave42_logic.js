@@ -259,7 +259,7 @@ const LEDGER_SRC = ['favorCreditCountsAsHeld','ensureFavorLedger','favorLedgerNo
   const cred = S.mockCredits.find(c=>c.id==='credit_fen_rescue');
   ok('exodus: credit becomes 絕響', !!cred && cred.status==='絕響');
   ok('exodus: ledger.exodus lists credit', S.favorLedger.exodus.indexOf('credit_fen_rescue')>=0);
-  ok('exodus: 情報唔寫卡（v267：芬姐口風改 toast 副文）', S.mockRumors.length===0 && toastCalls[0].opts && String(toastCalls[0].opts.sub||'').indexOf('片場口風')>=0);
+  ok('exodus: 情報唔寫卡（v267：芬姐口風改 toast 副文）', S.mockRumors.length===0 && toastCalls[0].opts && String(toastCalls[0].opts.sub||'').indexOf('片場消息')>=0);
   ok('exodus: toast fired once with write-off main', toastCalls.length===1 && toastCalls[0].m.indexOf('一筆勾銷')>=0);
   exodusFenTick();
   ok('exodus: fires only once', toastCalls.length===1 && S.favorLedger.settled===0); // v259 R3：勾銷唔計 settled
