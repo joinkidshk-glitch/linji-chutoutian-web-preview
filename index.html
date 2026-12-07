@@ -3532,9 +3532,9 @@ body.day-res-open .day-row{
 /* v509 UI107：日結板捲讀底漸隱——有餘下內容嗰陣捲動區底邊 20px 漸隱，末行底部截斷，一眼知下面仲有嘢（dayres398：720 帽下末行完整＋橫線，似已讀到底；690 帽反令末行成行匿埋＋留 33px 空隙，更似完結；高度調校靠隨機結算文案斷行，唔可靠，改用內容無關嘅漸隱訊號）。has-more493 由提示同一條件開關（見 modal 提示 upd493b），捲到底即除漸隱；漸隱只在 #modal-inner 入面，唔橫過掣列。 */
 #mask.day-res #modal-inner.has-more493{ -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent 100%); mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent 100%); }
 /* v509 UI107 fix round：捲動位置指示——日結板＋通告詳情卡捲動區自繪 DOM 指示條（track＋thumb），捲動位置一目了然。底漸隱只在文字貼近底緣先有效（dayres398：摺行係「今日安排」段，末行同底緣隔 33px 空白，漸隱落喺空白上睇唔到；10_gig_detail：檔期段完整收尾＋底框，睇落已到底）。唔用原生捲動條：headless Chromium 用 overlay 捲動條，靜態截圖唔出 ::-webkit-scrollbar（scrolltest 實測證實），原生條喺評級圖睇唔到。指示條由 upd493b 按捲動位置更新 thumb 幾何，冇溢出嗰陣隱藏；只限呢兩個捲動區，唔影響其他 modal。 */
-#mask .scroll-ind509{ display:none; position:absolute; width:5px; border-radius:3px; background:rgba(107,83,64,.22); pointer-events:none; z-index:6; }
-#mask.day-res .scroll-ind509, #mask.casting-sheet-on .scroll-ind509{ display:block; }
-#mask .scroll-ind509 i{ display:block; width:100%; border-radius:3px; background:rgba(107,83,64,.65); }
+#mask .scroll-ind509{ display:none; position:absolute; width:6px; border-radius:3px; background:transparent; pointer-events:none; z-index:6; } /* v510 UI108：去 track，只留 thumb pill——全高 track 易被讀成分隔線（10_gig_detail 定案）；thumb 本身就係標準捲動條形態 */
+#mask.day-res .scroll-ind509, #mask.casting-sheet-on .scroll-ind509, #mask.board-tall392 .scroll-ind509{ display:block; } /* v510 UI108 fix round：指示條擴至通告欄（boardTall 文字提示已退役，指示條係唯一訊號） */
+#mask .scroll-ind509 i{ display:block; width:100%; border-radius:3px; background:rgba(107,83,64,.7); }
 #mask.day-res .modal{
   border-radius:16px 16px 12px 12px !important;
   padding:14px 14px 10px !important;
@@ -3560,6 +3560,7 @@ body.day-res-open .day-row{
   object-fit:cover; border-radius:4px !important;
   box-shadow:0 2px 6px rgba(26,20,16,.14);
 }
+#mask.day-res .act-fx102.fx-train503 video{ height:120px !important; } /* v510 UI108：訓練片收窄 154→120px（dayres398：插圖佔高，資訊擠埋一屏；只限訓練片，rest／shoot／still 唔郁） */
 #mask.day-res .rest-sleep-inline{ margin:8px 0 10px; }
 #mask.day-res .rest-sleep-inline video{
   width:100% !important; max-width:none !important; height:154px !important; max-height:none !important;
@@ -3602,8 +3603,9 @@ body.day-res-open .day-row{
 #mask.day-res .result-notes .res-sec374{
   flex:1 1 100%; margin-top:4px; padding-top:6px;
   border-top:1px solid rgba(107,83,64,.3);
-  font-size:.8rem; font-weight:800; color:#8a5a20; letter-spacing:.04em;
+  font-size:.8rem; font-weight:400; color:#8a5a20; letter-spacing:.04em;
 }
+#mask.day-res .result-notes .res-sec374 .gold{ font-weight:800; } /* v510 UI108 fix round：小插曲只保留小標粗體（GPT：整段粗體深啡壓過「今日安排」；.gold 係標籤本身，體文降回正常字重） */
 .res-prog374{ height:6px; margin-top:5px; background:rgba(107,83,64,.22); border-radius:3px; overflow:hidden; }
 .res-prog374 i{ display:block; height:100%; background:#C9A227; border-radius:3px; }
 /* 事件紙條（片場小事）：牛皮紙底＋選項等闊 ≥44px */
@@ -3620,6 +3622,7 @@ body.day-res-open .day-row{
 #mask.day-res #modal-btns{ margin-top:10px !important; padding-top:10px; }
 #mask.day-res .modal-note202{ font-size:.84rem; color:#6b4e2e; padding:4px 4px 0; }
 #mask.day-res .modal-note202{ padding-top:10px; } /* v496 UI94：快進掣同說明之間留距，說明唔貼卡底 */
+#mask.day-res .modal-note202.ff-note508{ font-size:.8rem !important; padding-top:6px !important; } /* v510 UI108：快進說明再降一級（dayres398：掣下方說明密度偏高；只做呈現，字句一字不改） */
 #mask.day-res #modal-btns{ padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
 body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } /* v496 UI94：結算遮罩開住時地圖提示唔再透出同前景重複 */
 #mask.board-tall392 .gig-board-list{ gap:12px !important; padding-bottom:12px !important; } /* v496 UI94：卡距統一 12px（GPT 方案），唔再 gap＋margin 疊加 */
@@ -5774,6 +5777,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 #mask:has(.ending375-sheet) #modal-btns{ margin-top:4px !important; }
 #mask .modal:has(.ending375-sheet) #modal-inner{ flex:0 1 auto !important; } /* v484 UI82：結局內容區跟內容收高，尾段同操作掣唔再隔大段空白；長內容仍可捲 */
 #mask:has(.ending375-sheet) #modal-btns button{ padding-inline:18px !important; } /* v484 UI82：結局三掣字同邊界拉開，唔再擠 */ #mask .modal:has(.ending375-sheet) #modal-inner{ padding-bottom:4px !important; scroll-padding-bottom:4px !important; } /* v485 UI83：總結頁尾段同三掣拉近 */
+#mask .modal:has(.ending375-sheet) .ending375-sheet{ padding-bottom:2px !important; } /* v510 UI108：結局紙底留白收窄 14→2px（end_E7：捲到底時分隔線貼住首行字頂；內容 sh 減 12px，首行離分隔線由約 9px 變約 21px；傳聞卡底仍在容器內） */
 /* 設定：列內距加闊、未推出行對比加深 */
 .settings-row{ padding:10px 14px !important; gap:14px !important; }
 .settings-row.settings-soon454 .hint{ margin-right:0 !important; } /* v487 UI85：未推出列右側文字同其他列掣位邊距睇齊 */
@@ -5781,6 +5785,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 .settings-row.settings-soon454 .hint, .settings-row.settings-soon453 .hint{ color:#5E503D !important; }
 /* 地圖：行程文案同確認掣拉開距離 */
 #v-map #map-confirm-plan433{ margin-top:14px !important; }
+#v-map:has(#map-confirm-plan433) .map-polaroid{ filter:brightness(.72) saturate(.85); } /* v510 UI108：確認態壓暗地圖（05_map_studio：確認面板出現時地圖完整顯示無遮罩，同確認內容爭注意力；只壓圖＋針＋籤，頂欄／圖例／底欄確認掣唔郁；確認後掣消失，壓暗自動解除） */
 /* 確認卡：底部留白加深，卡底唔再貼住螢幕下緣 */
 .mask{ padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
 /* ===== v483 UI81 完 ===== */
@@ -9792,7 +9797,6 @@ body:has(#mask.on) #v-map *, body:has(#mask.on) #v-home *, body:has(#mask.on) #l
 #mask.board-tall392 .board-menu397.board-menu429{ padding:4px 10px 6px !important; gap:2px !important; margin:2px 0 4px !important; }
 #mask.board-tall392 .modal{ padding-bottom:4px !important; position:relative !important; }
 #mask.board-tall392 #modal-btns{ margin-top:0 !important; padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
-#mask.board-tall392 .modal::after{ content:""; position:absolute; left:14px; right:14px; bottom:64px; height:10px; /* v502 UI100：漸隱帶抬高至返回掣上方，唔再橫過掣字 */ background:linear-gradient(180deg, rgba(248,241,222,0), #f8f1de); pointer-events:none; z-index:7; }
 /* v498 UI96：詳情檔期同組、續讀提示獨立列、返回掣降層 */
 .cn-summary .cn-sched425 .cn-sched-sub426, .cn-summary .cn-sched425 .cn-kv-weekly{ border-top:0 !important; padding-top:0 !important; }
 .cn-scroll-hint468{ position:static !important; width:auto !important; margin:8px 0 0 !important; padding:6px 0 0 !important; background:transparent !important; border:0 !important; border-top:1px solid #C9B99C !important; border-radius:0 !important; box-shadow:none !important; text-align:center !important; font-size:12px !important; font-weight:600 !important; color:#6b5636 !important; }
@@ -9911,7 +9915,7 @@ body:has(.ending375-sheet) #home-tabs::after, body:has(.ending410-scene) #home-t
 #mask:has(.sick-choice464) #modal-inner p.sick503{ margin:0 0 2px !important; line-height:1.5 !important; }
 #mask:has(.sick-choice464) #modal-inner p.sick503:last-of-type{ margin-bottom:0 !important; }
 /* v503 UI101：訓練片完整入框唔裁切（GPT 方案 C；倒影對應屬資產偏差，UI 只防裁切放大） */
-#mask.day-res .act-fx102.fx-train503 video{ object-fit:contain !important; background:#e9dfc8 !important; }
+#mask.day-res .act-fx102.fx-train503 video{ object-fit:contain !important; background:transparent !important; width:auto !important; max-width:100% !important; margin:0 auto !important; } /* v510 UI108 fix round：訓練片外框貼近圖像（GPT：左右灰底似網頁播放器補邊；contain 全景唔裁切，闊度改 auto 由 120px 高按 16:9 定出約 213px，置中，唔再留灰底） */
 /* v503 UI101：結局三掣焦點環留白、傳聞右留白（GPT 方案 D／E；focus 框與傳聞原文裁決保留） */
 #mask:has(.ending375-sheet) #modal-btns{ gap:14px !important; margin-top:24px !important; padding-left:8px !important; padding-right:8px !important; padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
 .ending375-sheet .e499-rumor{ padding-right:30px !important; line-break:strict !important; word-break:normal !important; }
@@ -18444,7 +18448,7 @@ function endingSummaryHtml410(){
     + "<p class=\"e375-grp exo476\">" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + ((!(rec.exodusNames && rec.exodusNames.length)) ? (((rec.creditsHeld|0) > 0) ? "。欠你人情的人都留在香港。" : "。") : "。") + "</p>" /* v502 UI100：主角去留同人情對象留港分句，主語唔再混讀 */
     + ((!(rec.exodusNames && rec.exodusNames.length)) ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
     + e7Note506
-    + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("（已償還 0 筆，別人欠你 0 筆）", "<br><span class='e375-sub488'>已償還 0 筆<br>別人欠你 0 筆</span>").replace("筆 · ", "筆<br>") /* v509 UI107：replace 目標同源字串同步改「已償還」，唔係次行出唔返嚟；v508 UI106 fix round 還原：零筆變體恢復主句＋次行細字兩層寫法——首輪刪次行後再評，SK／E4／E6_leave／E6_job／E3_boss 五屏一致指次行被刪（「欠了本輪指定的細字」、「無法分辨從未有過人情往來定曾經欠下而已還清」），兩層版首評 3A 勝過刪行版 2A；非零變體無此子串，唔受影響；次行內用 <br> 而唔用「 · 」，免被其後「筆 · 」replace 食走分隔符 */.replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
+    + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("（已償還 0 筆，別人欠你 0 筆）", "<br><span class='e375-sub488'>已償還 0 筆、別人欠你 0 筆</span>").replace("筆 · ", "筆<br>") /* v510 UI108：次行合併一行（已償還 0 筆、別人欠你 0 筆），零值明細由三行變兩行，數字齊全、兩層寫法不變，唔刪次行（v508 教訓）；「、」唔會被其後「筆 · 」replace 食走 */.replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
     + favorBreak
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
@@ -30092,21 +30096,24 @@ function modal(html, buttons, opts){
   }catch(_e493){}
   /* v493 UI91：長彈窗（結局紙／破產結算等）捲讀提示，內容溢出先出、捲到底消失 */
   try{
-    if(!opts.paperSheet && !opts.boardTall){
+    if(!opts.paperSheet){
       const mi493b = document.getElementById("modal-inner");
       if(mi493b){
-        const hint493b = document.createElement("div");
+        let hint493b = null;
+        if(!opts.boardTall){ /* v510 UI108 fix round：通告欄（boardTall）唔出文字捲讀提示（v434／v436 釘住該句退役），只出指示條；其餘 modal 照舊 */
+        hint493b = document.createElement("div");
         hint493b.className = "paper-hint493 modal-hint493";
         hint493b.textContent = (mi493b.querySelector(".dayres-head454") || /昨日結算/.test(mi493b.textContent||"")) ? "向上滑動結算正文，查看其餘內容" : "向上滑動查看其餘內容"; /* v502 UI100：日結提示講明捲結算正文，唔再泛指其餘內容 */
         hint493b.hidden = true;
-        if(mi493b.querySelector(".ending375-sheet")||mi493b.querySelector(".reconfirm236")){ hint493b.remove(); } /* v495 UI93：短確認紙唔出捲讀提示，唔再夾喺扣款說明同掣之間 */ else { mi493b.after(hint493b); } /* v494 UI92：結局已有固定紙帶，唔再雙提示；其餘入槽位唔浮壓 */
+        if(mi493b.querySelector(".ending375-sheet")||mi493b.querySelector(".reconfirm236")){ hint493b.remove(); hint493b = null; } /* v495 UI93：短確認紙唔出捲讀提示，唔再夾喺扣款說明同掣之間 */ else { mi493b.after(hint493b); } /* v494 UI92：結局已有固定紙帶，唔再雙提示；其餘入槽位唔浮壓 */
+        }
         const upd493b = ()=>{
           const over493b = mi493b.scrollHeight > mi493b.clientHeight + 4;
           const atEnd493b = mi493b.scrollTop + mi493b.clientHeight >= mi493b.scrollHeight - 4;
-          hint493b.hidden = !(over493b && !atEnd493b);
+          if(hint493b) hint493b.hidden = !(over493b && !atEnd493b);
           try{ mi493b.classList.toggle("has-more493", over493b && !atEnd493b); }catch(_e493f){} /* v509 UI107：同提示同步開關底漸隱 */
-          try{ /* v509 UI107 fix round：自繪捲動位置指示（見 CSS .scroll-ind509）——原生捲動條喺 headless 靜態截圖唔現形；指示條放捲動區右緣內側（padding 溝），thumb 高＝可見比例、thumb 頂＝捲動比例，冇溢出嗰陣隱藏。只限日結板＋通告詳情卡。注意：通告詳情卡嘅真捲動區唔係 #modal-inner（佢 overflow:hidden），而係內層 .notice_sheet_body（sh 1056／ch 317）；日結板先係 #modal-inner 本身。指示條跟真捲動區量度＋定位，動態提示（hint493b）維持跟 #modal-inner，唔同靜態 hint468 雙提示。 */
-            if(maskEl.classList.contains("day-res") || maskEl.classList.contains("casting-sheet-on")){
+          try{ /* v509 UI107 fix round：自繪捲動位置指示（見 CSS .scroll-ind509）——原生捲動條喺 headless 靜態截圖唔現形；指示條放捲動區右緣內側（padding 溝），thumb 高＝可見比例、thumb 頂＝捲動比例，冇溢出嗰陣隱藏。日結板＋通告詳情卡＋通告欄（v510 fix round 加通告欄）。注意：通告詳情卡嘅真捲動區唔係 #modal-inner（佢 overflow:hidden），而係內層 .notice_sheet_body（sh 1056／ch 317）；日結板／通告欄先係 #modal-inner 本身。指示條跟真捲動區量度＋定位，動態提示（hint493b）維持跟 #modal-inner，唔同靜態 hint468 雙提示。 */
+            if(maskEl.classList.contains("day-res") || maskEl.classList.contains("casting-sheet-on") || maskEl.classList.contains("board-tall392")){ /* v510 UI108 fix round：指示條擴至通告欄（09b_board_filtered：篩選後 11 張只見 3 張，無續讀提示；boardTall 文字提示已退役，指示條係唯一訊號） */
               const scInd509 = (maskEl.classList.contains("casting-sheet-on") ? mi493b.querySelector(".notice_sheet_body") : null) || mi493b;
               if(scInd509 !== mi493b && !scInd509._ind509listened){ scInd509._ind509listened = true; scInd509.addEventListener("scroll", upd493b, { passive:true }); }
               const overInd509 = scInd509.scrollHeight > scInd509.clientHeight + 4;
@@ -30117,9 +30124,11 @@ function modal(html, buttons, opts){
               const thumbH509 = Math.max(18, Math.round(trackH509 * scInd509.clientHeight / Math.max(1, scInd509.scrollHeight)));
               const maxTop509 = Math.max(0, trackH509 - thumbH509);
               const thumbTop509 = overInd509 ? Math.round(maxTop509 * scInd509.scrollTop / Math.max(1, scInd509.scrollHeight - scInd509.clientHeight)) : 0;
-              ind509.style.top = (r509.top + 4) + "px"; ind509.style.left = (r509.right + 2) + "px"; ind509.style.height = trackH509 + "px";
+              ind509.style.display = overInd509 ? "" : "none"; /* v510 UI108 fix round 2：先顯示先有 offsetParent（display:none 嗰陣 offsetParent 係 null） */
+              const par509 = ind509.offsetParent; const pr509 = par509 ? par509.getBoundingClientRect() : { left:0, top:0 };
+              ind509.style.top = (r509.top - pr509.top + 4) + "px"; ind509.style.left = (r509.right - pr509.left + 2) + "px"; ind509.style.height = trackH509 + "px"; /* v510 UI108 fix round 2：指示條係 absolute，top／left 必須相對 offsetParent 計，唔可以用 viewport 座標——board 嗰個 .modal 係 position:relative（x=10、y=34.6），舊寫法將條推咗去 modal 右緣 x=380 貼住金邊，截圖睇唔到（GPT fix round 話「右側未見捲動指示」）；gig 嗰個 offsetParent 係 #mask（0,0）所以之前啱，今次一併統一 */
               const th509 = ind509.firstChild; th509.style.height = thumbH509 + "px"; th509.style.marginTop = thumbTop509 + "px";
-              ind509.style.display = overInd509 ? "" : "none";
+              if(overInd509){ if(hint493b) hint493b.hidden = true; const h468 = mi493b.querySelector(".cn-scroll-hint468"); if(h468) h468.hidden = true; } /* v510 UI108：提示二揀一——指示條顯示嗰陣，文字捲讀提示（日結 hint493b／詳情卡 hint468）唔再同場，免被讀成重複；指示條係唯一捲讀訊號，fade 保留 */
             }
           }catch(_e509){}
         };
@@ -35846,10 +35855,11 @@ function mockAskDefs(locId){
     if(locId==="agency_ho"){
       /* v460 UI59：「聽風聲」只交代點按即時結果（今日消息＋信任 +3–5）；引薦規則移去頂部信任行，唔再令人誤會點按會用掉引薦。 */
       const listened460 = !!(S.flags && S.flags.enc79AgencyWindDay === (S.dayIndex|0));
+      const intelOpen460 = ((S.npcs && S.npcs.agent) || 0) >= 60; /* v510 UI108：已達 60 內幕情報開放（同便箋「已達 60」門檻一致），卡面加第三行明示用途，唔使靠便箋先知 */
       out = out.map(d=> d.id==="act_ho_rumor"
         ? Object.assign({}, d, {
-            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>", /* v466 UI65：引薦派發狀態集中喺信任便箋，卡面唔重複 */
-            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。" : "即時聽取今日消息；何生信任 +3–5。") }) /* v461 UI60：寫明聽風聲唔觸發引薦（GPT v460 點名） */
+            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>" + (intelOpen460 ? "<span class=\"ho460-line\">內幕情報已開放</span>" : ""), /* v466 UI65：引薦派發狀態集中喺信任便箋，卡面唔重複；v510：已解鎖用途要喺行動卡本身可見 */
+            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。" : "即時聽取今日消息；何生信任 +3–5。") + (intelOpen460 ? "內幕情報已開放。" : "") }) /* v461 UI60：寫明聽風聲唔觸發引薦（GPT v460 點名） */
         : d);
     }
     if(locId==="agency_ho" && typeof tape383State==="function"){
@@ -49990,7 +50000,7 @@ function enc79HoTrustLine(){
     let s = "何生信任：" + rel + "／100";
     const hint = (typeof npcNextTierHint==="function") ? npcNextTierHint("agent", rel) : null;
     if(hint) s += "\n何生信任尚差 " + hint.need + " 點。\n信任達 60 後，何生親自引薦一次。"; /* v501 UI99：差額歸返何生信任，唔再掛喺「內幕情報」後似另一數值；v507 UI105：每項以句號收尾 */
-    else s += "\n已達 60：內幕情報已開放，可從「聽風聲」取得。\n\n" + ((S.flags && S.flags.hoRef422Done) ? "已獲發一次引薦機會。" : "引薦機會待何生派發。"); /* v466 UI65：達標狀態明示，唔使玩家估；v507 UI105：每項以句號收尾，項間空行分隔 */ /* v460 UI59：達標後交代派發結果 */
+    else s += "\n已達 60：內幕情報已開放，可從「聽風聲」取得。\n" + ((S.flags && S.flags.hoRef422Done) ? "已獲發一次引薦機會。" : "引薦機會待何生派發。"); /* v466 UI65：達標狀態明示，唔使玩家估；v507 UI105：每項以句號收尾；v510 UI108：空行改單換行，同 <60 分支兩句睇齊，「引薦機會待何生派發。」唔再脫離 */ /* v460 UI59：達標後交代派發結果 */
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
     /* v457 UI56：引薦文案只留「聽風聲」卡，頂部信任行唔再重複 */
