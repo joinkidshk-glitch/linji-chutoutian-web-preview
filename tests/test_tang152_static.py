@@ -1,3 +1,4 @@
+# v512 resync：index.html 淨 +2 行（v511 56894 → v512 56896）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa512/resync512.py。
 # v511 resync：index.html 淨 +10 行（v510 56884 → v511 56894）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa511/resync511.py。
 # v510 resync：index.html 淨 +10 行（v509 56874 → v510 56884）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa510/resync510.py。
 # v509 resync：index.html 淨 +31 行（v508 56843 → v509 56874）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa509/resync509.py。
@@ -201,8 +202,8 @@ ok('刪線：DengLine 程式碼引用清零（只剩註解提及，註解入面�
 # v20a235 resync：index.html 淨 −24 行（N17 前夕刪三選項）；3 個釘行按 difflib 映射重寫（normaliseTangStub152 15610→15586、stub 呼叫行 15733→15709；HELD 10053 唔郁），內容逐字核實純漂移。
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表；刪除區間舊 L6597–6735／7559–7579／15085–15092）；3 個釘行按段重算（HELD 9358→9212，−146；normaliseTangStub152 14973→14830，−143；stub 呼叫行 15096→14952，−144），內容逐字核實純漂移。
 # --- 4. 載入機制：stub 正規化（v20a358：push mock 過濾連 mock 一齊刪，見 §3） ---
-ok('機制：normaliseTangStub152 函數在位', lines()[19678].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實
-ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[19803].strip().startswith('try{ normaliseTangStub152(rom2);'))
+ok('機制：normaliseTangStub152 函數在位', lines()[19679].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實
+ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[19804].strip().startswith('try{ normaliseTangStub152(rom2);'))
 ok('機制：stub 新 synopsis＝純公事（排片聯絡）；舊開閘句只剩 v152 註解引文 1 次',
    '交換電話方便日後排片聯絡。' in src and src.count('正式開線需同時滿足') == 1
    and '交換聯絡與否' not in src)

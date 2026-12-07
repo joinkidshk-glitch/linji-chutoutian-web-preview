@@ -427,7 +427,7 @@ button.g{
 .slot-row .slot-tag{font-size:.66rem;color:var(--gold-seal,#e8b86d)}
 .settings-list{display:grid;gap:10px;margin:8px 0}
 /* v20a399 UI399-1：設定深啡條對比度——深啡底（#4a433c）配近黑字 9 項低過 4.5:1
-   （音效／音樂 1.88、未推出行 1.35、對白速度 1.88、副文 1.36、減少動態／家庭友善內容 1.88）；
+   （音效／音樂 1.88、未推出行 1.35、對白速度 1.88、副文 1.36、減少動態／家庭友善模式 1.88）；
    改淺紙底 #fbf4dd 配深墨字，逐項 ≥4.5:1（lab #1a1410≈15.9、hint #5c4a1f≈7.8，實駕驗）。 */
 .settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--paper-face-soft);border:1px solid #a98d4f;border-radius:10px;color:#1a1410}
 .settings-row .lab{font-size:.84rem;font-weight:600}
@@ -5755,6 +5755,8 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 .dayres-still374.bust374{ width:min(58%,230px) !important; margin-left:auto !important; margin-right:auto !important; }
 .map-me363.me363-below482 .me363-tag{ top:auto !important; bottom:-18px !important; } /* v482 UI80：病假半身圖框收窄置中，唔再橫框留大片空白 */
 .dayres-still374.bust374 img{ width:100% !important; } /* v482 UI80：半身圖填滿收窄後相框 */
+.dayres-still374.bust374{width:fit-content!important;max-width:min(58%,230px)!important} /* v512：貼合原圖 */
+.dayres-still374.bust374 img{width:auto!important;max-width:100%!important} /* v512：唔放大唔裁切 */
 #mask.day-res #modal-inner{ padding-bottom:22px !important; scroll-padding-bottom:22px !important; } /* v482 UI80：日結底說明同畫面下緣留返空隙，唔再貼邊 */
 #mask.day-res .modal-note202{ color:#43301c !important; } /* v482 UI80：日結快進說明加深墨色，唔再淡到難讀 */
 .nb-plan-mode{ padding:4px 2px !important; } /* v482 UI80：唯讀狀態句同紙面橫線拉開，字腳唔再俾線掠過 */
@@ -8681,8 +8683,7 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #loc-sheet.sheet.locpanel118 h2{ font-size:18px !important; white-space:nowrap !important; }
 #app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ content:""; position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); width:64%; height:14px; background:radial-gradient(ellipse at center, rgba(0,0,0,.38), rgba(0,0,0,0) 70%); z-index:-1; }
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota{ width:fit-content !important; white-space:nowrap !important; }
-#mask.board-tall392 .board-head392{ top:44px !important; } /* v476 UI74：貼齊 44px 標題底，唔留露字縫 */
-#mask.board-tall392 .modal h3{ position:sticky; top:0; z-index:6; background:var(--paper); }
+#mask.board-tall392 .modal h3{ position:sticky; top:0; z-index:6; background:var(--paper); } /* v512：margin -2px 已還原 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .shop-scroll-hint431{ position:static !important; float:none !important; grid-column:1 / -1; justify-self:center; margin:2px 0 0 !important; }
 .shop-scroll-hint431{ position:static !important; float:none !important; display:block !important; width:max-content; margin:6px auto 0 !important; }
 #app #v-start .start52.has-save441 #btn-new .sn-note, #app #v-start .start52.has-save441 #btn-new .sn-stamp{ display:none; }
@@ -8757,7 +8758,7 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #mask.board-tall392 .gig-teaser .gt-val424{ font-size:13px; line-height:1.22; }
 #mask.board-tall392 .gig-teaser .gt-meta-line{ margin-top:3px; font-size:12px; }
 #mask.board-tall392 .modal h3{ height:44px; box-sizing:border-box; display:flex; align-items:center; padding:0 2px; margin:0; }
-#mask.board-tall392 .board-head392{ top:44px !important; padding:4px 2px !important; margin-bottom:6px !important; box-shadow:0 -8px 0 var(--paper); }
+#mask.board-tall392 .board-head392{ top:42px !important; padding:4px 2px !important; margin-bottom:6px !important; box-shadow:0 -8px 0 var(--paper); } /* v512：top 44→42px（唯一生效） */
 #mask.board-tall392 .board-lead{ margin:2px 2px 4px; font-size:13px; }
 #mask.board-tall392 #modal-btns{ padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); }
 #mask.board-tall392 #modal-btns button{ min-height:44px; border-width:1px; font-size:15px; font-weight:600; box-shadow:none; }
@@ -9684,7 +9685,7 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #mask .board-state425 .board-state-seg425{ white-space:nowrap !important; }
 #mask.board-tall392 .modal{ height:min(93dvh,93svh,800px) !important; }
 #mask.board-tall392 .board-ctl397-btn{ padding-top:2px !important; padding-bottom:2px !important; }
-#mask.board-tall392 .modal h3{ margin-bottom:2px !important; }
+#mask.board-tall392 .modal h3{ margin-bottom:2px !important; } /* v512：實效 margin 規則 */
 /* ===== v478 UI76 ===== */
 /* 病假頂欄狀態：紅棕字淡米底，同額度數字分開 */
 #map-dual-hud .hud-travel431.sick478{ color:#702C22 !important; background:#F5E9CC !important; padding:2px 6px !important; border-radius:3px !important; font-weight:700 !important; }
@@ -21667,7 +21668,7 @@ function openSettingsModal(){
         <input type="hidden" id="set-speed" value="${speed}"></div>
       <div class="settings-row"><div><div class="lab">略過過場動畫</div><div class="hint">其他動態效果照常</div></div>
         <label class="set-toggle453"><input type="checkbox" id="set-motion" ${p.reduceMotion?"checked":""}/> <span class="set-state453">${p.reduceMotion?"已開啟":"已關閉"}</span></label></div>
-      <div class="settings-row"><div><div class="lab">家庭友善內容</div><div class="hint">隱藏／替換抽煙、醉酒等描寫</div></div>
+      <div class="settings-row"><div><div class="lab">家庭友善模式</div><div class="hint">隱藏／替換抽煙、醉酒等描寫</div></div> <!-- v512 UI110：改名「家庭友善模式」 -->
         <label class="set-toggle453"><input type="checkbox" id="set-family" ${familyOn?"checked":""}/> <span class="set-state453">${familyOn?"已開啟":"已關閉"}</span></label></div>
       <div class="settings-row"><div><div class="lab">開局教學</div></div>
         <button type="button" id="set-replay-tut" aria-label="重看開局教學">重看</button></div>
@@ -26014,7 +26015,7 @@ function confirmSpendDay(actionLabel, onYes, opts){
   if(next.weekEnds){
     nextLine = `完成後進入新一週——會<strong>回家編排新一週行程</strong>。`; /* v500 UI98：同非週結句同一時序講法 */
   } else {
-    nextLine = `完成後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，當日依手帳自動執行「<b>${next.planName}</b>」。`; /* v500 UI98：先講今日行動、後講明日安排，先後次序唔使猜 */
+    nextLine = `完成後日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，到時依手帳自動執行「<b>${next.planName}</b>」。`; /* v500 UI98：先講今日、後講明日；v512 UI110：「當日」→「到時」 */
   }
   /* v425 UI27：opts 可覆寫標題／正文／掣名／dismiss（試鏡確認用）；預設行為不變。 */
   modal(opts.bodyHtml || `<h3>${opts.title||"確認進行"}</h3>
@@ -29201,7 +29202,7 @@ function paintBar(){
             const todayId481 = S.weekPlan[ti481];
             const mapish481 = (typeof isMapDay==="function") ? isMapDay(todayId481) : false;
             const rem481 = (typeof travel114Remain==="function") ? travel114Remain() : 0;
-            const cons481 = mapish481 ? (rem481>0 ? ("確認後，今日仍可到訪 " + rem481 + " 次。") : "今日到訪次數已用完") : "確認後，今日行程即時執行"; /* v505 UI103：確認後果寫明餘額——自由日確認後返地圖繼續探索、額度不變（commitPlanAndGo→runScheduleFromToday→isMapDay 返地圖）；排程日確認後即時執行，唔再令玩家怕用掉到訪機會唔敢按 */
+            const cons481 = mapish481 ? (rem481>0 ? ("確認前後均可到訪，共用今日餘下的 " + rem481 + " 次。") : "今日到訪次數已用完") : "確認前可到訪；<br>確認後鎖定本週，今日行程即時執行。"; /* v505 UI103：確認後果寫明餘額；v512 UI110：補確認前＋鎖定本週；fix1：同一額度＋排程日補確認前；fix2：GPT 句＋補今日 */
             const rows504=[]; for(let i504=0;i504<rest481.length;i504+=2) rows504.push(rest481.slice(i504,i504+2).join("・")); weekLine481 = `<span class="map-hint-aud108" style="color:#6E6250!important;font-weight:400">${cons481}</span><span class="map-hint-aud108 week504" style="color:#6E6250!important;font-weight:400"><span class="week504-lab">其後：</span><span class="week504-rows">${rows504.map(r504=>`<span class="week504-row">${r504}</span>`).join("")}</span></span>`; /* v504 UI102：其後行程兩項一行，分隔點只喺同行兩項之間，唔落行尾 */
           }
         }
@@ -30127,6 +30128,7 @@ function modal(html, buttons, opts){
               const scInd509 = (maskEl.classList.contains("casting-sheet-on") ? mi493b.querySelector(".notice_sheet_body") : null) || mi493b;
               if(scInd509 !== mi493b && !scInd509._ind509listened){ scInd509._ind509listened = true; scInd509.addEventListener("scroll", upd493b, { passive:true }); }
               const overInd509 = scInd509.scrollHeight > scInd509.clientHeight + 4;
+              const atEndInd509 = scInd509.scrollTop + scInd509.clientHeight >= scInd509.scrollHeight - 12; /* v512 UI110：真捲動區計，容差 12px */
               let ind509 = maskEl.querySelector(".scroll-ind509");
               if(!ind509){ ind509 = document.createElement("div"); ind509.className = "scroll-ind509"; ind509.innerHTML = "<i></i>"; mi493b.after(ind509); }
               const r509 = scInd509.getBoundingClientRect();
@@ -30134,7 +30136,7 @@ function modal(html, buttons, opts){
               const thumbH509 = Math.max(18, Math.round(trackH509 * scInd509.clientHeight / Math.max(1, scInd509.scrollHeight)));
               const maxTop509 = Math.max(0, trackH509 - thumbH509);
               const thumbTop509 = overInd509 ? Math.round(maxTop509 * scInd509.scrollTop / Math.max(1, scInd509.scrollHeight - scInd509.clientHeight)) : 0;
-              ind509.style.display = overInd509 ? "" : "none"; /* v510 UI108 fix round 2：先顯示先有 offsetParent（display:none 嗰陣 offsetParent 係 null） */
+              ind509.style.display = (overInd509 && !atEndInd509) ? "" : "none"; /* v512：捲到底收起指示條；v510：先顯示先有 offsetParent */
               const par509 = ind509.offsetParent; const pr509 = par509 ? par509.getBoundingClientRect() : { left:0, top:0 };
               ind509.style.top = (r509.top - pr509.top + 4) + "px"; ind509.style.left = (r509.right - pr509.left + 2) + "px"; ind509.style.height = trackH509 + "px"; /* v510 UI108 fix round 2：指示條係 absolute，top／left 必須相對 offsetParent 計，唔可以用 viewport 座標——board 嗰個 .modal 係 position:relative（x=10、y=34.6），舊寫法將條推咗去 modal 右緣 x=380 貼住金邊，截圖睇唔到（GPT fix round 話「右側未見捲動指示」）；gig 嗰個 offsetParent 係 #mask（0,0）所以之前啱，今次一併統一 */
               const th509 = ind509.firstChild; th509.style.height = thumbH509 + "px"; th509.style.marginTop = thumbTop509 + "px";
@@ -35868,8 +35870,8 @@ function mockAskDefs(locId){
       const intelOpen460 = ((S.npcs && S.npcs.agent) || 0) >= 60; /* v510 UI108：已達 60 內幕情報開放（同便箋「已達 60」門檻一致），卡面加第三行明示用途，唔使靠便箋先知 */
       out = out.map(d=> d.id==="act_ho_rumor"
         ? Object.assign({}, d, {
-            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>" + (intelOpen460 ? "<span class=\"ho460-line\">內幕情報已開放</span>" : ""), /* v466 UI65：引薦派發狀態集中喺信任便箋，卡面唔重複；v510：已解鎖用途要喺行動卡本身可見 */
-            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。" : "即時聽取今日消息；何生信任 +3–5。") + (intelOpen460 ? "內幕情報已開放。" : "") }) /* v461 UI60：寫明聽風聲唔觸發引薦（GPT v460 點名） */
+            hint:(listened460 ? "<span class=\"ho460-line\">今日消息已聽取</span>" : "<span class=\"ho460-line\">即時聽取今日消息</span>") + "<span class=\"ho460-line\">何生信任 +3–5</span>" + (intelOpen460 ? "<span class=\"ho460-line\">可取得內幕情報</span>" : ""), /* v466 UI65：引薦派發狀態集中喺信任便箋，卡面唔重複；v510：已解鎖用途要喺行動卡本身可見；v512 UI110：卡面講動作 */
+            choiceHint:(listened460 ? "今日消息已聽取；何生信任 +3–5。" : "即時聽取今日消息；何生信任 +3–5。") + (intelOpen460 ? "可取得內幕情報。" : "") }) /* v461 UI60：寫明聽風聲唔觸發引薦；v512 UI110：同卡面睇齊 */
         : d);
     }
     if(locId==="agency_ho" && typeof tape383State==="function"){
@@ -37023,7 +37025,7 @@ function renderProgressPane71(){
   let progTitleLine162 = "";
   try{ progTitleLine162 = '<p class="prog71-note" style="margin-top:2px">'+prog71Esc(titles162ProgressLine162())+'</p>'; }catch(_e){}
   const progAllDone492 = rows.length>0 && rows.every(r492=>r492 && r492.state==="done"); /* v492 UI90：全幕完成唔再保留解鎖說明，唔令玩家以為仲有主線未揭曉 */
-  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "下方先列<span class='keep471'>主線紙條</span>，其後是番外與<span class='keep471'>分岔紀錄</span>；主線已全數完成，明細已摺疊，見下方「主線已完成」一欄。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162]; /* v499 UI97：全幕完成先講分組次序，唔再用「餘下紀錄」令玩家猜首列歸屬；v511 UI109：補一句講明主線明細已摺疊（12_notebook_progress GPT：玩家要讀到下方「主線已完成 17／17 幕」先知點查看） */
+  const html = ['<div class="prog71-wrap"><h3 class="prog71-h">主線進度</h3><p class="prog71-intro">' + (progAllDone492 ? "主線已全數完成，明細已摺疊，見下方「主線已完成」一欄；其後是番外與<span class='keep471'>分岔紀錄</span>。" : "逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。") + '</p>' + progTitleLine162]; /* v499 UI97：全幕完成先講分組次序；v511 UI109：補一句講明主線明細已摺疊；v512 UI110：一句講晒 */
   /* v20a371 FIX371-3：主線期限欄——預告期／窗口內嘅未完成章節按截止日列出 */
   try{
     const _lst371 = (typeof season371List==="function") ? season371List() : [];
