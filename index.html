@@ -2577,7 +2577,7 @@ body.day-res-open #mask.day-res{
 }
 .story-play .sp-result{font-size:.86rem;color:#2a2118;max-height:none;overflow:visible}
 .story-play .sp-result ul{margin:6px 0;padding-left:1.1em}
-.story-play .sp-next-step{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(42,122,75,.1);color:#1f5a38;font-size:.82rem;line-height:1.4}
+.story-play .sp-next-step{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(42,122,75,.1);color:#1f5a38;font-size:.82rem;line-height:1.4;text-wrap:balance} /* v509 UI107：平衡折行，末行唔留孤行（去 <br> 後先有效） */
 .story-play .sp-done-tag{display:inline-block;margin-left:4px;font-size:.68rem;color:#2a7a4b;font-weight:700}
 /* v18h StoryPlay cinematic：N1 UI-test art drop-in（bust／bg）；Soft≠PASS；全量出圖 HOLD */
 .story-play.sp-cinematic{
@@ -3529,6 +3529,12 @@ body.day-res-open .day-row{
    只改呈現：卡高跟內容（短卡唔空肚、長卡 #modal-inner 內捲、掣列照 sticky）；
    今日畫面做橫幅主體；數值做簿頁短列（兩格並排）；敘述／警示／事件分層。
    結算邏輯／數值／流程一律唔郁。 */
+/* v509 UI107：日結板捲讀底漸隱——有餘下內容嗰陣捲動區底邊 20px 漸隱，末行底部截斷，一眼知下面仲有嘢（dayres398：720 帽下末行完整＋橫線，似已讀到底；690 帽反令末行成行匿埋＋留 33px 空隙，更似完結；高度調校靠隨機結算文案斷行，唔可靠，改用內容無關嘅漸隱訊號）。has-more493 由提示同一條件開關（見 modal 提示 upd493b），捲到底即除漸隱；漸隱只在 #modal-inner 入面，唔橫過掣列。 */
+#mask.day-res #modal-inner.has-more493{ -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent 100%); mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent 100%); }
+/* v509 UI107 fix round：捲動位置指示——日結板＋通告詳情卡捲動區自繪 DOM 指示條（track＋thumb），捲動位置一目了然。底漸隱只在文字貼近底緣先有效（dayres398：摺行係「今日安排」段，末行同底緣隔 33px 空白，漸隱落喺空白上睇唔到；10_gig_detail：檔期段完整收尾＋底框，睇落已到底）。唔用原生捲動條：headless Chromium 用 overlay 捲動條，靜態截圖唔出 ::-webkit-scrollbar（scrolltest 實測證實），原生條喺評級圖睇唔到。指示條由 upd493b 按捲動位置更新 thumb 幾何，冇溢出嗰陣隱藏；只限呢兩個捲動區，唔影響其他 modal。 */
+#mask .scroll-ind509{ display:none; position:absolute; width:5px; border-radius:3px; background:rgba(107,83,64,.22); pointer-events:none; z-index:6; }
+#mask.day-res .scroll-ind509, #mask.casting-sheet-on .scroll-ind509{ display:block; }
+#mask .scroll-ind509 i{ display:block; width:100%; border-radius:3px; background:rgba(107,83,64,.65); }
 #mask.day-res .modal{
   border-radius:16px 16px 12px 12px !important;
   padding:14px 14px 10px !important;
@@ -9506,6 +9512,8 @@ body:has(#mask.on) #map-labels, body:has(#mask.on) .map-names68, body:has(#mask.
 #home-subtabs .hsub-group[data-hsubgroup="plan"] .prog486-s{ font-size:12px; line-height:16px; color:#5f4a2e; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost.cost464 .ac-commit486{ margin-right:auto; }
 body:has(#mask.on .reconfirm236) .today-stk363{ visibility:hidden; } /* v486 UI84：確認卡開啟時收起摘要貼紙，底層紙面唔再有亮邊掠過文字 */
+body:has(#mask.on .reconfirm236) #map-hint, body:has(#mask.on .reconfirm236) #book389-handle{ visibility:hidden; } /* v509 UI107：確認卡開啟時收起地圖底板（內含無字掣框）同手帳拉柄——遮罩下去字化只去文字，框身留低似未載入；籤本身（.map-names68）遮罩下已 display:none，唔使再收 */
+body:has(#mask.on) #v-map .map-me363{ visibility:hidden; } /* v509 UI107 fix round：目前位置標記（空膠囊籤＋圓點）任何遮罩下都收起——27_dayres_coffee 證實故事遮罩下同一問題（大排檔卡後地圖左上空白籤框）；標記只係地圖裝飾，遮罩下唔應留低 */
 body:has(#mask.on .reconfirm236) #v-map .map-hint{ background:#f5e7c6 !important; } /* v486 UI84：確認卡開啟時摘要改純紙底，紙紋亮帶唔再掠過文字區 */
 body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：手帳底部漸隱只屬手帳畫面（元素掛 body），地圖／劇情畫面唔再洩漏成亮帶 */
 #mask:has(.reconfirm236){ background:rgba(12,8,4,.70) !important; } /* v486 UI84：抉擇確認遮罩加深，焦點落卡面（焦點環保留） */
@@ -9883,13 +9891,16 @@ body:has(.ending375-sheet) #home-tabs::after, body:has(.ending410-scene) #home-t
 #app #loc-sheet.sheet.locpanel118 #loc-acts:not(.loc-acts-more171){ padding-bottom:8px !important; } /* v502 UI100：不可捲動時尾卡貼近底欄，唔留 28px 空紙面 */
 
 /* v503 UI101：地圖未開始／額度用完共用降權（GPT 方案 gpt503_plan_map.txt；地圖佈局與標籤密度裁決不變） */
-#v-map .md97-venue99{ font-size:13px !important; line-height:14px !important; } /* v507 UI105：同上，行高收窄 */
-#v-map .md97-venue99 .venue-sub431{ font-size:12px !important; line-height:14px !important; } /* v507 UI105：同上 */
-#v-map .md97-venue99 .venue-state464{ font-size:11px !important; line-height:13px !important; color:#745638 !important; } /* v507 UI105：同上 */
+#v-map .md97-venue99{ font-size:13px !important; line-height:13px !important; } /* v509 UI107：同上，行高再收 1px（籤高 45→42，籤底離飛機頂 ~6px；錨點維持 30，手術無效見 MAP403_ANCHORS 註解） */
+#v-map .md97-venue99 .venue-sub431{ font-size:12px !important; line-height:13px !important; } /* v509 UI107：同上 */
+#v-map .md97-venue99 .venue-state464{ font-size:11px !important; line-height:12px !important; color:#745638 !important; } /* v509 UI107：同上 */
 #v-map .map-names68.prestart491 .mn68, #v-map .map-names68.quota-locked478 .mn68:not(.mn68-here){ background:#E8E1D3 !important; color:#51483B !important; opacity:1 !important; filter:none !important; box-shadow:none !important; border-color:#b8ab8d !important; }
 #v-map:has(.map-names68.prestart491) .md97-venue99, #v-map:has(.map-names68.quota-locked478) .md97-venue99{ background:#E8E1D3 !important; color:#51483B !important; box-shadow:none !important; border-color:#b8ab8d !important; }
 #v-map:has(.map-names68.prestart491) .md97-venue99 .venue-state464, #v-map:has(.map-names68.quota-locked478) .md97-venue99 .venue-state464{ color:#62584A !important; }
 #v-map:has(.map-names68.prestart491) .pin, #v-map:has(.map-names68.quota-locked478) .pin{ opacity:.65 !important; filter:saturate(0) !important; }
+/* v509 UI107 fix round：未開始／額度用完時，有通告地點嘅金光要一併收起——has-board pin-img 金色光暈（L997）＋plab 金邊（L1001）唔受上面 saturate(0) 影響（子元素自身 filter／border），剩返金邊似可即時點選（40_start_day：籤本身已灰米化，GPT 仍話獅子山製片／紅棉影業有醒目金邊）。收光暈＋縮放＋plab 金邊，歸返底色。 */
+#v-map:has(.map-names68.prestart491) .pin.has-board .pin-img, #v-map:has(.map-names68.quota-locked478) .pin.has-board .pin-img{ filter:none !important; transform:none !important; }
+#v-map:has(.map-names68.prestart491) .pin.has-board .plab, #v-map:has(.map-names68.quota-locked478) .pin.has-board .plab{ border-color:rgba(255,255,255,.2) !important; color:var(--cream) !important; background:rgba(26,20,16,.82) !important; }
 #v-map .map-me363 .me363-tag{ box-shadow:0 0 0 2px rgba(42,30,16,.85) !important; }
 /* v503 UI101：等消息卡簽約句獨立成段、日期獨立行（GPT 方案 A；等候日數維持動態句） */
 #mask.scene-paper401 .wait-sign503{ margin-top:6px !important; }
@@ -15651,7 +15662,7 @@ const StoryPlay = (()=>{
       const prev = [];
       if(Number(st.craft)>0) prev.push("業內信用將會提升");
       if(Number(st.wealth)>0) prev.push("金錢將會增加");
-      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`今次與你互動的${nm483}，對你的好感度將會上升`:"對方對你的好感度將會上升"); /* v494 UI92：後果點明對象同今次互動嘅關係 */ } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
+      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`${nm483}對你的好感度將會上升`:"對方對你的好感度將會上升"); /* v494 UI92：後果點明對象同今次互動嘅關係；v509 UI107 fix round：刪「今次與你互動的」（似系統紀錄），對象名已足夠 */ } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
       if(prev.length) bits.push(esc(prev.join("、")) + "。"); /* v498 UI96：後果直接陳述，唔再同劇情結果各起一次「確定後」 */
     }catch(_e){}
     if(n && n.id==="N17") bits.push("去留決定一旦落定，不可更改。");
@@ -15781,7 +15792,7 @@ const StoryPlay = (()=>{
       }catch(_e){ face = u0.title || ""; }
       if(face){
         const face506 = esc(String(face).replace(/。$/,"")).replace(/阿偉/g, "<span class=\"keep452\">阿偉</span>");
-        nextHtml = `<div class="sp-next-step"><span class="keep452">下一節劇情已開放，按「下一節」即時播放。</span><br><span class="keep452">劇情時間：</span>${face506}。</div>`; /* v506 UI104：操作提示同劇情預告分行，「劇情時間」同「阿偉」整組不拆行 */
+        nextHtml = `<div class="sp-next-step"><span class="keep452">下一節劇情已開放，按「下一節」即時播放。</span> <span class="keep452">劇情時間：</span>${face506}。</div>`; /* v509 UI107：刪 <br> 改由 text-wrap:balance 分行——實測 balance 跨 <br> 無效，孤行「等著阿偉。」照舊；去 <br> 後排成 17／13／15 字，首行仍係操作提示，「劇情時間」同「阿偉」整組不拆行（keep452） */
       } else {
         nextHtml = `<div class="sp-next-step">下一節劇情已開放，按「下一節」即時播放。</div>`;
       }
@@ -18282,9 +18293,9 @@ const ENDING410_ADJ_RUMOR = {
   TK: "如果你嗰陣接咗嗰套大製作電影，話唔定影藝獎最佳男主角提名都有你份。", /* v492 UI90：電影獎講明影藝獎最佳男主角 */
   SK: "如果你嗰陣拍多兩套戲，話唔定影藝獎最佳男主角提名都有你份。", /* v492 UI90：講明演出提名類別，唔再令歌王差啲攞咩獎要靠估 */
   GH: "如果你嗰陣接做嗰套戲嘅男主角，話唔定影藝獎最佳男主角提名都有你份。", /* v493 UI91：刪欠承接嘅末句 */
-  CK: "如果你嗰陣唔使下下逗人笑，可能有人搵你擔正拍部正劇。要係真係拍成，話唔定仲有機會爭影藝獎最佳男主角提名。", /* v492 UI90：接戲同提名分兩句，提名講明影藝獎最佳男主角 */
+  CK: "如果你嗰陣唔使下下逗人笑，可能有人搵你擔正拍部正劇。真係拍得成嘅話，話唔定仲有機會爭影藝獎最佳男主角提名。", /* v492 UI90：接戲同提名分兩句，提名講明影藝獎最佳男主角；v509 UI107 fix round：「要係真係拍成」改「真係拍得成嘅話」 */
   AK: "如果你嗰陣唔使捱咁多下真打，啲骨可能冇咁痛；不過影藝獎最佳男主角提名，話唔定就冇你份喇。", /* v492 UI90：保留取捨語意，提名講明獎項類別 */
-  ID: "如果你嗰陣肯沉住氣磨多兩年戲，影藝獎最佳男主角提名可能會有你份，識你嘅亦唔止後生嗰輩。", /* v492 UI90：去「提名名單入面」累贅，講明類別 */
+  ID: "如果你嗰陣肯沉住氣磨多兩年戲，影藝獎最佳男主角提名，你可能都有份，識你嘅亦唔止後生嗰輩。", /* v509 UI107：「提名可能會有你份」語序拗口（提名做主語配「有你份」），改「提名，你可能都有份」；v492 UI90：去「提名名單入面」累贅，講明類別 */
   CR: "如果你嗰陣肯接嗰啲賣埠大製作，話唔定影藝獎最佳男主角提名都有你份，連阿媽嗰輩都識你個名。", /* v492 UI90：講明係演員個人提名，唔再同作品提名混淆 */
   E2: "如果你嗰陣冇轉做幕後，繼續做演員，話唔定影藝獎最佳男配角提名就有你份喇。", /* v493 UI91：提名歸屬講明係演員本人 */
   E3: "如果你嗰陣早啲執導電影，話唔定今屆影藝獎最佳導演提名都有你份。", /* v492 UI90：導演提名講明影藝獎 */
@@ -18387,7 +18398,7 @@ function endingSummaryHtml410(){
   try{ setTimeout(function(){ if(typeof rumor504Layout==="function") rumor504Layout(); },0); }catch(_r504){}
   const rec = (typeof S!=="undefined" && S && S.ending410) || null;
   if(!rec) return "<h3>三年埋單</h3><p>未埋單——去到 1992 年冬、台慶之後那一晚，才是埋單的時候。</p>";
-  const favorLine = ((rec.settled|0) === 0 && (rec.creditsHeld|0) === 0 && !(rec.exodusNames && rec.exodusNames.length)) ? "沒有未了人情（已還清 0 筆，別人欠你 0 筆）" /* v507 UI105：兩項皆 0 又無絕響嗰陣合併一行，唔再兩行 0 筆；刪「目前」兩字等成行唔留「筆）」孤行 */
+  const favorLine = ((rec.settled|0) === 0 && (rec.creditsHeld|0) === 0 && !(rec.exodusNames && rec.exodusNames.length)) ? "沒有未了人情（已償還 0 筆，別人欠你 0 筆）" /* v509 UI107：零筆「已還清」→「已償還」——「還清」帶曾欠後結嘅意味，配 0 筆讀起生硬（E3_boss／SS／E6_job／SK／E4 五屏同判）；兩層寫法不變（v508 教訓：唔刪次行）；非零分支「你已還清的人情 N 筆」指實數，唔郁 */
     : ("你已還清的人情 " + (rec.settled|0) + " 筆 · 別人欠你的人情 " + (rec.creditsHeld|0) + " 筆" /* v470 UI69：講明方向，唔再同下一行口徑混淆 */
     + ((rec.exodusNames && rec.exodusNames.length) ? " · 絕響 " + rec.exodusNames.length + " 筆" : ""));
   /* v20a259 R4：結局頁人情分佈——故事債權／茶餐廳幫手／已兌現分開計（live 讀 S.mockCredits；
@@ -18433,12 +18444,12 @@ function endingSummaryHtml410(){
     + "<p class=\"e375-grp exo476\">" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + ((!(rec.exodusNames && rec.exodusNames.length)) ? (((rec.creditsHeld|0) > 0) ? "。欠你人情的人都留在香港。" : "。") : "。") + "</p>" /* v502 UI100：主角去留同人情對象留港分句，主語唔再混讀 */
     + ((!(rec.exodusNames && rec.exodusNames.length)) ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
     + e7Note506
-    + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("（已還清 0 筆，別人欠你 0 筆）", "<br><span class='e375-sub488'>已還清 0 筆<br>別人欠你 0 筆</span>").replace("筆 · ", "筆<br>") /* v508 UI106 fix round 還原：零筆變體恢復主句＋次行細字兩層寫法——首輪刪次行後再評，SK／E4／E6_leave／E6_job／E3_boss 五屏一致指次行被刪（「欠了本輪指定的細字」、「無法分辨從未有過人情往來定曾經欠下而已還清」），兩層版首評 3A 勝過刪行版 2A；非零變體無此子串，唔受影響；次行內用 <br> 而唔用「 · 」，免被其後「筆 · 」replace 食走分隔符 */.replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
+    + "<p class=\"e375-grp\"><b>人情總帳</b><br>" + endingEsc410(favorLine).replace("（已償還 0 筆，別人欠你 0 筆）", "<br><span class='e375-sub488'>已償還 0 筆<br>別人欠你 0 筆</span>").replace("筆 · ", "筆<br>") /* v509 UI107：replace 目標同源字串同步改「已償還」，唔係次行出唔返嚟；v508 UI106 fix round 還原：零筆變體恢復主句＋次行細字兩層寫法——首輪刪次行後再評，SK／E4／E6_leave／E6_job／E3_boss 五屏一致指次行被刪（「欠了本輪指定的細字」、「無法分辨從未有過人情往來定曾經欠下而已還清」），兩層版首評 3A 勝過刪行版 2A；非零變體無此子串，唔受影響；次行內用 <br> 而唔用「 · 」，免被其後「筆 · 」replace 食走分隔符 */.replace(" · 絕響", "；絕響").replace("絕響", "<span class=\"keep452\">絕響</span>").replace(/(別人欠你的人情 \d+ 筆)/, "<span class=\"keep452\">$1</span>") + "</p>" /* v462 UI61：「別人欠你的人情 N 份」整組唔拆行（GPT v461 二十屏點名） */
     + favorBreak
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王與巨星兩個稱號，最多只容得下一項負面紀錄", "天王與巨星兩個稱號合共最多只容許一項負面紀錄") /* v507 UI105：舊存檔 gaps95 經第一重 replace 後再對齊新句（合共＋只容許），同 end95BuildGaps 新寫法一致；唔改門檻 */.replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")) /* v500 UI98：稱號句自然換行，唔再整組不拆行令主語孤行 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
-    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br><span class=\"rumor504-quote\">「" + endingEsc410(rumor).replace(/(今屆影藝獎最佳導演提名|影藝獎最佳男主角提名|影藝獎最佳男配角提名|影藝獎最佳導演提名|影藝獎最佳男主角|影藝獎最佳男配角|出事嗰陣|話唔定都有你份|話唔定就冇你份|可能冇咁痛|都未必有你份|可能冇你份|可能會有你份|可能有你份|連阿媽嗰輩|識你嘅|爭角色|天王接班|就有你份喇|都有你份喇|都有你份|有你份喇|有你份|嗰陣|啲骨|影藝獎|提名|今屆|話唔定|可能|做演員|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」</span><br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v504 UI102：傳聞折行由量度排版器保詞組同短尾；v505 UI103：加「就有你份喇」保 E2 末行完整短語，再加「做演員」保首行不斷開 */
+    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br><span class=\"rumor504-quote\">「" + endingEsc410(rumor).replace(/(今屆影藝獎最佳導演提名|影藝獎最佳男主角提名|影藝獎最佳男配角提名|影藝獎最佳導演提名|影藝獎最佳男主角|影藝獎最佳男配角|出事嗰陣|話唔定都有你份|話唔定就冇你份|可能冇咁痛|都未必有你份|可能冇你份|你可能都有份|可能會有你份|可能有你份|連阿媽嗰輩|識你嘅|爭角色|天王接班|就有你份喇|都有你份喇|都有你份|有你份喇|有你份|嗰陣|啲骨|影藝獎|提名|今屆|話唔定|可能|做演員|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」</span><br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v504 UI102：傳聞折行由量度排版器保詞組同短尾；v505 UI103：加「就有你份喇」保 E2 末行完整短語，再加「做演員」保首行不斷開 */
     + "</div>"; /* v491 UI89：E7 結語升做獨立「結算說明」小節連觸發原因，唔再似傳聞附註；本局結束同角色去向分開講；v506 UI104：結算說明已移至其後去向之後（e7Note506） */
 }
 function showEndingSummary410(){
@@ -20547,11 +20558,13 @@ function ux68OrganizeLocSheet(L){
     head418.type = "button";
     head418.className = "ux68-locked-toggle ux68-done442-head";
     head418.setAttribute("aria-expanded", "false");
-    head418.textContent = "已完成（" + doneItems418.length + "）▸";
+    const doneCats418 = [...new Set(doneItems418.map(it=>it.group))].map(g=>({story:"劇情",work:"通告",train:"訓練",rest:"休息"}[g]||g)).join("、"); /* v509 UI107：摺疊列講明類別（例：已完成：劇情（1）），唔再只寫數字；done 項現時只限劇情組，寫法按組通用 */
+    const doneHead418 = open442 => "已完成：" + doneCats418 + "（" + doneItems418.length + "）" + (open442 ? "▾" : "▸");
+    head418.textContent = doneHead418(false);
     const body418 = document.createElement("div");
     body418.className = "ux68-locked-body ux68-done442-body";
     body418.hidden = true;
-    head418.addEventListener("click", function(){ const open442 = body418.hidden; body418.hidden = !open442; head418.setAttribute("aria-expanded", open442 ? "true" : "false"); head418.textContent = "已完成（" + doneItems418.length + "）" + (open442 ? "▾" : "▸"); try{ locScrollHint430(); }catch(_e){} }); /* v442 UI43：「已完成」改摺疊列，唔再貼底欄同捲動提示重疊 */
+    head418.addEventListener("click", function(){ const open442 = body418.hidden; body418.hidden = !open442; head418.setAttribute("aria-expanded", open442 ? "true" : "false"); head418.textContent = doneHead418(open442); try{ locScrollHint430(); }catch(_e){} }); /* v442 UI43：「已完成」改摺疊列，唔再貼底欄同捲動提示重疊 */
     doneItems418.forEach(it=>body418.appendChild(it.btn));
     wrap418.appendChild(head418); wrap418.appendChild(body418);
     frag.appendChild(wrap418);
@@ -22667,7 +22680,7 @@ function conseq61ResolveSickDay(id){
       if(Array.isArray(S.weekPlan) && S.weekPlan[wd] != null) S.weekPlan[wd] = "sick61";
     }catch(_e){}
     if(dayNo===1){
-      notes.push(`<span class="sick-narr468">早上起身時全身骨痛、頭重得抬不起，體溫計一量——燒到三十九度。不是疲倦，是真病。醫生證明註明：<span class="nb481-nowrap">要休息 ${c.sick.days} 日</span>。</span>`);
+      notes.push(`<span class="sick-narr468">早上起身時全身骨痛、頭重得抬不起，體溫計一量——燒到三十九度。不是疲倦，是真病。醫生證明上寫着：<span class="nb481-nowrap">要休息 ${c.sick.days} 日</span>。</span>`);
     }
     if(isShoot){
       const shid = sid.slice(6);
@@ -29362,7 +29375,7 @@ const MAP403_ANCHORS = {
   "何生事務所":[29,84,-42], "廟街禮品":[32,16,-18], "仁康醫院":[86,78,34], /* v491 UI89：廟街籤右移下移避開屋企位置橫條 */
   "花園街成衣店":[68,7,44], /* v508 UI106：430×707 推撞鏈將籤推至 228px 正蓋飛機尾翼，錨點 x 由 78 改 68（右緣讓出飛機左緣約 9px）；LOCS x:78 不變，HTML 靜態 left 同步改 68%（positionMapLabels137 以呢表為準，唔讀 HTML style） */ "阿偉屋企":[13,8,34], "尖沙咀海傍":[31,42,34],
   "山頂":[90,63,34], "酒廊唱歌":[43,84,-52], "旺角戲院":[40,8,31],
-  "淺水灣":[85,96,-52], "啟德機場":[82,35,-52], "金禧大酒店":[86,24,30] /* v507 UI105：錨點維持 30（16px 實測反效果，落點反落 293；修法改做籤身收窄，見下） */
+  "淺水灣":[85,96,-52], "啟德機場":[82,35,-52], "金禧大酒店":[86,24,30] /* v509 UI107：錨點還原 30——實測 aoff 25／20 落點同 30 一模一樣（240.8），deCollide363 強制同紅棉籤 14px 間距（唔係 clamp397 嘅 8px），籤頂釘喺紅棉底＋14；aoff 0 更反落 249（底 291），推撞鏈超調；錨點手術無效，淨留行高收窄（籤高 45→42，底 285→283，離飛機頂 ~6px） */
 };
 function map403AnchorFor(el){
   try{
@@ -30091,6 +30104,24 @@ function modal(html, buttons, opts){
           const over493b = mi493b.scrollHeight > mi493b.clientHeight + 4;
           const atEnd493b = mi493b.scrollTop + mi493b.clientHeight >= mi493b.scrollHeight - 4;
           hint493b.hidden = !(over493b && !atEnd493b);
+          try{ mi493b.classList.toggle("has-more493", over493b && !atEnd493b); }catch(_e493f){} /* v509 UI107：同提示同步開關底漸隱 */
+          try{ /* v509 UI107 fix round：自繪捲動位置指示（見 CSS .scroll-ind509）——原生捲動條喺 headless 靜態截圖唔現形；指示條放捲動區右緣內側（padding 溝），thumb 高＝可見比例、thumb 頂＝捲動比例，冇溢出嗰陣隱藏。只限日結板＋通告詳情卡。注意：通告詳情卡嘅真捲動區唔係 #modal-inner（佢 overflow:hidden），而係內層 .notice_sheet_body（sh 1056／ch 317）；日結板先係 #modal-inner 本身。指示條跟真捲動區量度＋定位，動態提示（hint493b）維持跟 #modal-inner，唔同靜態 hint468 雙提示。 */
+            if(maskEl.classList.contains("day-res") || maskEl.classList.contains("casting-sheet-on")){
+              const scInd509 = (maskEl.classList.contains("casting-sheet-on") ? mi493b.querySelector(".notice_sheet_body") : null) || mi493b;
+              if(scInd509 !== mi493b && !scInd509._ind509listened){ scInd509._ind509listened = true; scInd509.addEventListener("scroll", upd493b, { passive:true }); }
+              const overInd509 = scInd509.scrollHeight > scInd509.clientHeight + 4;
+              let ind509 = maskEl.querySelector(".scroll-ind509");
+              if(!ind509){ ind509 = document.createElement("div"); ind509.className = "scroll-ind509"; ind509.innerHTML = "<i></i>"; mi493b.after(ind509); }
+              const r509 = scInd509.getBoundingClientRect();
+              const trackH509 = Math.max(0, r509.height - 8);
+              const thumbH509 = Math.max(18, Math.round(trackH509 * scInd509.clientHeight / Math.max(1, scInd509.scrollHeight)));
+              const maxTop509 = Math.max(0, trackH509 - thumbH509);
+              const thumbTop509 = overInd509 ? Math.round(maxTop509 * scInd509.scrollTop / Math.max(1, scInd509.scrollHeight - scInd509.clientHeight)) : 0;
+              ind509.style.top = (r509.top + 4) + "px"; ind509.style.left = (r509.right + 2) + "px"; ind509.style.height = trackH509 + "px";
+              const th509 = ind509.firstChild; th509.style.height = thumbH509 + "px"; th509.style.marginTop = thumbTop509 + "px";
+              ind509.style.display = overInd509 ? "" : "none";
+            }
+          }catch(_e509){}
         };
         mi493b.addEventListener("scroll", upd493b, { passive:true });
         requestAnimationFrame(upd493b); setTimeout(upd493b, 300); setTimeout(upd493b, 900);
@@ -54640,7 +54671,7 @@ function aud91PresentOne(rec, next){
     saveQ();
     return;
   }
-  modal(`<div class="phone-fail497"><h3>何生來電</h3><p><b>${rec.title}</b></p><p>來電內容：「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p></div>`,[ /* v497 UI95：落選卡專屬標記，遮罩加深＋唔出無字膠紙 */
+  modal(`<div class="phone-fail497"><h3>何生來電</h3><p><b>${rec.title}</b></p><p>「嗰邊有回音喇——今次冇你份，<span class="keep452">唔使等喇。</span>」</p>${formatResultNotes(notes)}${rivalTookHtml}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()}</p></div>`,[ /* v497 UI95：落選卡專屬標記，遮罩加深＋唔出無字膠紙 */
     {label:"繼續", role:"p", on:cont}
   ], {onDismiss: cont, scenePaper401:true}); /* v20a401 UI401-1：電話落選卡實物紙卡＋場景 dim */
   saveQ();
@@ -54935,7 +54966,7 @@ function doAudition(gig, L){
   /* v20a399 UI399-2：試鏡等消息卡用 scene 模式（同休息／訓練／病倒卡同一套 scene398
      場景／地圖背底，唔再黑背底 bottom-sheet）；標題加「・等消息」，唔再令人誤解為已出結果。 */
   modal(`<h3>試鏡完畢・等消息 ${gig.title}</h3>
-    <p>試鏡完畢，回去等消息——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
+    <p>回去等消息——${aud91WaitPhrase(rec.wait).replace(/(明日|兩日左右|三日左右|四日左右)/,"<b class=\"gold\">$1</b>")}。何生收到消息便會通知你。等候期間可照常生活，也可試其他通告（最多同時等候 ${AUD91_CAP} 張）或做兼職；手帳「事業」頁可查看等候中的通告。</p>
     ${advice229?`<p class="gold">鍾楚凝的忠告：臨試鏡前，阿偉想起她臨走時留下的那句話——「${advice229}」</p>`:""}
     ${rec.src422?`<p class="var-note">此試鏡經「${rec.src422}」取得。</p>`:""}
     <p class="var-note wait484"><span class="wait504-line">獲聘機率約 ${Math.round(p*100)}%，結果以公佈為準。</span><span class="wait504-line">成數受表現、壓力及信用影響。</span></p><p class="var-note wait484 wait-sign503">正式獲聘後，簽約時領取簽約金。</p>
