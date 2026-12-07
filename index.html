@@ -116,6 +116,7 @@ html,body{margin:0;height:100%;font-family:var(--font);background:var(--bg);colo
 }
 /* v20a117 S-30 DEDUP117：.cn-detail-toggle／.cn-detail 已隨詳細區刪除，CSS 一併清。 */
 .cn-summary .cn-sum-row{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:var(--tx-secondary)} /* v424 UI26 */
+.cn-summary .cn-sum-row.cn-stamina-row505{ margin-bottom:10px; } /* v505 UI103：動作底子多行說明與下方虛線分隔線拉開，唔再貼住 */
 /* v20a378（U6）：詳情頁成功率行（GPT 規格：紙底金邊、標籤 13px、數值 14px 粗體） */
 .cn-chance378{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:40px;margin:8px 0 10px;padding:8px 10px;color:#1A1410;background:#F8F1DE;border:1px solid rgba(201,162,39,.72);border-radius:3px;box-sizing:border-box}
 .cn-chance378-lab{font-size:var(--tx-secondary);line-height:1.4;font-weight:600} /* v424 UI26 */
@@ -8231,6 +8232,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 #prog389-badge{ font-family:"Kaiti TC","STKaiti","KaiTi","Noto Serif CJK TC",serif !important; background:#fbf3df !important; border:1px solid #b99b62 !important; border-radius:3px !important; color:#3a2e22 !important; box-shadow:0 1px 0 rgba(107,78,46,.35) !important; }
 /* U2 回憶空狀態密度：紙面橫線承托文字，剪報空框收緊 */
 #home-pane-memory .mem-empty60{ background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(185,138,47,.16) 27px 28px) !important; padding:4px 6px 10px !important; }
+#home-pane-memory #memory-list{ min-height:185px; } /* v505 UI103：回憶空卡 153px 高＋列表內距 28px，flex 只分得 114px 令第三行「日子發生了甚麼。」被裁；min-height 保空卡完整顯示，剪報區照常內捲 */
 #home-pane-memory .empty156-wide{ min-height:104px !important; }
 /* U3 教學步數指示 */
 .tut-step418{ font-size:.72rem; color:#6f5420; font-weight:800; letter-spacing:.08em; margin-bottom:4px; }
@@ -9946,6 +9948,14 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
 #app #v-map .map-names68.quota-locked478 .mn68-ask373::after{ color:#524739 !important; font-size:11px !important; line-height:14px !important; }
 /* v504 UI102：等消息機率句按語意分行（GPT 方案 C） */
 .wait504-line{ display:block; }
+/* v505 UI103：本輪集中修復（GPT 方案 gpt505_plan_a/b；E2 行段拒用方案 B 拆「影藝獎」版本，改排版器成本＋末行完整短語豁免） */
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l1.lp118-merged505{ display:block !important; white-space:normal !important; max-width:100% !important; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l1.lp118-merged505 .lp118-m2{ display:block; margin-top:2px; font-size:12px; line-height:1.45; font-weight:500; color:#5a4632; }
+#mask.day-res .modal-note202{ padding-top:6px !important; }
+#mask.day-res:has(.dayres-stamp397) .dayend-next447{ margin-top:10px !important; margin-bottom:12px !important; border-top:0 !important; padding-top:0 !important; }
+#mask.casting-sheet-on .cn-scroll-hint468{ margin:10px 0 6px !important; padding:8px 0 8px !important; }
+#mask.casting-sheet-on #modal-btns .modal-note202.cost-note476{ padding:6px 4px 10px !important; }
+#mask:has(.ending375-sheet) #modal-btns{ margin-top:0 !important; }
 </style>
 </head>
 <body>
@@ -18289,7 +18299,7 @@ function rumor504Layout(){
   try{
     const quotes504=[...document.querySelectorAll(".rumor504-quote")];
     if(!quotes504.length) return;
-    const phrases504=["今屆影藝獎最佳導演提名","影藝獎最佳男主角提名","影藝獎最佳男配角提名","影藝獎最佳導演提名","影藝獎最佳男主角","影藝獎最佳男配角","出事嗰陣","話唔定都有你份","話唔定就冇你份","可能冇咁痛","都未必有你份","可能冇你份","可能會有你份","可能有你份","連阿媽嗰輩","識你嘅","爭角色","天王接班","都有你份喇","都有你份","有你份喇","有你份","嗰陣","啲骨","影藝獎","提名","今屆","話唔定","可能","演員","幕後","導演","出事"];
+    const phrases504=["今屆影藝獎最佳導演提名","影藝獎最佳男主角提名","影藝獎最佳男配角提名","影藝獎最佳導演提名","影藝獎最佳男主角","影藝獎最佳男配角","出事嗰陣","話唔定都有你份","話唔定就冇你份","可能冇咁痛","都未必有你份","可能冇你份","可能會有你份","可能有你份","連阿媽嗰輩","識你嘅","爭角色","天王接班","就有你份喇","都有你份喇","都有你份","有你份喇","有你份","嗰陣","啲骨","影藝獎","提名","今屆","話唔定","可能","做演員","演員","幕後","導演","出事"]; /* v505 UI103：加「就有你份喇」——E2 末行完整短語，唔俾排版器喺「就有｜你份喇」中間斷開；再加「做演員」——首評話「做演員」跨行令口語節奏頓，唔俾喺「做｜演員」中間斷開 */
     quotes504.forEach(q504=>{
       const card504=q504.closest(".e499-rumor"); if(!card504) return;
       const cs504=getComputedStyle(card504);
@@ -18316,7 +18326,8 @@ function rumor504Layout(){
         else if(prev504==="，") c504=5;
         else if(starts504.has(j504) || ends504.has(j504)) c504=10;
         const before504=chars504.slice(Math.max(0,j504-4),j504).join("");
-        if(/(不過|都未必|未必|話唔定|可能|就|都|仲|可)$/.test(before504)) c504+=120;
+        if(/話唔定$/.test(before504)) c504+=8000; /* v505 UI103：行尾唔可以剩「話唔定」——E2 舊行段第二行收「話唔定」留大片行尾空位，GPT 點名；重罰令排版器改選「話唔定影藝獎最佳男配角提名」同行、末行「就有你份喇。」收尾 */
+        else if(/(不過|都未必|未必|可能|就|都|仲|可)$/.test(before504)) c504+=120;
         if(prev504==="搵" && next504==="你") c504+=80;
         return c504;
       };
@@ -18336,7 +18347,7 @@ function rumor504Layout(){
           if(j504===n504 && i504>0){
             const np504=nonPunct504(i504,j504);
             if(np504<6) c504+=6000+(6-np504)*300;
-            if(w504<inner504*0.45) c504+=6000+(inner504*0.45-w504)*12;
+            if(w504<inner504*0.35) c504+=6000+(inner504*0.35-w504)*12; /* v505 UI103：末行寬比門檻由 0.45 放寬至 0.35——E2 新末行「就有你份喇。」係完整 5 字短語（就有你份喇），寬約 0.37；短尾 np<6 仍罰 +6300，但「話唔定」行尾重罰 +8000 更大，DP 寧取短尾完整短語。GPT 方案 B 將「影藝獎」拆行嘅預期行段已拒用（違反唔拆獎項名） */
           } else if(j504<n504 && w504<inner504*0.70){
             c504+=(inner504*0.70-w504)*2;
           }
@@ -18403,7 +18414,7 @@ function endingSummaryHtml410(){
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
     + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410(String(g).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")) /* v500 UI98：稱號句自然換行，唔再整組不拆行令主語孤行 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>") + "</p>").join("") : "")
-    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br><span class=\"rumor504-quote\">「" + endingEsc410(rumor).replace(/(今屆影藝獎最佳導演提名|影藝獎最佳男主角提名|影藝獎最佳男配角提名|影藝獎最佳導演提名|影藝獎最佳男主角|影藝獎最佳男配角|出事嗰陣|話唔定都有你份|話唔定就冇你份|可能冇咁痛|都未必有你份|可能冇你份|可能會有你份|可能有你份|連阿媽嗰輩|識你嘅|爭角色|天王接班|都有你份喇|都有你份|有你份喇|有你份|嗰陣|啲骨|影藝獎|提名|今屆|話唔定|可能|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」</span><br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v504 UI102：傳聞折行由量度排版器保詞組同短尾 */
+    + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br><span class=\"rumor504-quote\">「" + endingEsc410(rumor).replace(/(今屆影藝獎最佳導演提名|影藝獎最佳男主角提名|影藝獎最佳男配角提名|影藝獎最佳導演提名|影藝獎最佳男主角|影藝獎最佳男配角|出事嗰陣|話唔定都有你份|話唔定就冇你份|可能冇咁痛|都未必有你份|可能冇你份|可能會有你份|可能有你份|連阿媽嗰輩|識你嘅|爭角色|天王接班|就有你份喇|都有你份喇|都有你份|有你份喇|有你份|嗰陣|啲骨|影藝獎|提名|今屆|話唔定|可能|做演員|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」</span><br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v504 UI102：傳聞折行由量度排版器保詞組同短尾；v505 UI103：加「就有你份喇」保 E2 末行完整短語，再加「做演員」保首行不斷開 */
     + (rec.career==="E7"
       ? "<p class=\"e375-grp\"><b>結算說明</b><br>這次收場不是你選的。下次不要等何生出聲才著急。</p>"
       : "") + "</div>"; /* v491 UI89：E7 結語升做獨立「結算說明」小節連觸發原因，唔再似傳聞附註；本局結束同角色去向分開講 */
@@ -19127,11 +19138,11 @@ function loc96AddSheetActs(add, L){
     const today = Number(S.dayIndex)||0;
     if(h && today < h.checkupUntil){
       const left = h.checkupUntil - today;
-      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">判定病倒風險時，先將目前壓力減 ${LOC96_CFG.checkupShield} 點</span></span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */
-        toast(`體檢效果尚餘 ${left} 日：這段期間判定病倒風險時，先將目前壓力減 ${LOC96_CFG.checkupShield} 點。`);
+      add("身體檢查（生效中）", `<span class="hosp458-line">效果尚餘 ${left} 日</span><span class="hosp458-line"><span class="nowrap457">判定病倒風險時，按當前壓力減 ${LOC96_CFG.checkupShield} 點計算</span></span><span class="hosp458-line">只計病倒風險，實際壓力不變。</span>`, "生效中", ()=>{ /* v464 UI63：耗時／到訪／收費改由卡底三義列交代，描述唔再重複 */ /* v505 UI103：10 點只用於風險計算口徑，卡面講明實際壓力不變，唔再令玩家猜係咪真扣壓力；再評話「按低…計算」讀唔順，改 GPT 建議寫法「按當前壓力減 10 點計算」＋下一行「實際壓力不變」雙重講明 */
+        toast(`體檢效果尚餘 ${left} 日：這段期間判定病倒風險時，按當前壓力減 ${LOC96_CFG.checkupShield} 點計算（只計風險，實際壓力不變）。`);
       }, "act-priority act-wide456 act-paid457 act-hosp460", "<div class=\"act-go460\">查看效果 ›</div>"); /* v460 UI59：整卡動作列，成本章只做標示 */
     } else {
-      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">判定病倒風險時，先將目前壓力減 ${LOC96_CFG.checkupShield} 點</span></span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */
+      add("身體檢查", `<span class="hosp458-line">效果維持 ${LOC96_CFG.checkupDays} 日</span><span class="hosp458-line"><span class="nowrap457">判定病倒風險時，按當前壓力減 ${LOC96_CFG.checkupShield} 點計算</span></span><span class="hosp458-line">只計病倒風險，實際壓力不變。</span>`, `$${LOC96_CFG.checkupFee}`, ()=>{ /* v464 UI63：三義列固定交代不耗日／到訪已計入／收費 $50，不寫免費 */ /* v505 UI103：10 點只用於風險計算口徑，卡面講明實際壓力不變；再評話「按低…計算」讀唔順，改「按當前壓力減 10 點計算」 */
         if((Number(S.money)||0) < LOC96_CFG.checkupFee){ toast("不夠錢——體檢要 $"+LOC96_CFG.checkupFee+"，先去趕一兩個通告吧。"); return; }
         /* v20a105 UI105 S-25：付費服務撳落去先確認，唔再一撳即扣（同其他付費／耗日動作睇齊） */
         modal(`<h3>身體檢查</h3>
@@ -24045,7 +24056,7 @@ function castingNoticeDetailHtml(g){
       const ok=cur>=need;
       /* v20a389 UI389（共識項＋GPT 方案）：未達標格直接標差額（「差 N」），
          取代詳情下方成版「差幾多達標」重複數字。 */
-      cells.push(`<div class="cn-req-cell ${ok?"ok":"no"}"><div class="cn-req-top"><span class="cn-req-lab">${lab}</span><span class="cn-req-mark">${ok?"✓":"✕"}</span></div><div class="cn-req-val">目前 ${cur}／要求 ${need}${bonus265?`·衫+${bonus265}`:""}${ok?"":`·<b class="cn-req-gap389">還差 ${need-cur}</b>`}</div></div>`); /* v425：數值詞組唔拆行；v434 UI35：要求欄改自然句，同板卡一致 */
+      cells.push(`<div class="cn-req-cell ${ok?"ok":"no"}"><div class="cn-req-top"><span class="cn-req-lab">${lab}</span><span class="cn-req-mark">${ok?"✓":"✕"}</span></div><div class="cn-req-val">目前 ${cur}／要求 ${need}${bonus265?`·衫+${bonus265}`:""}${ok?"":`·<b class="cn-req-gap389 nowrap426">還差 ${need-cur}</b>`}</div></div>`); /* v425：數值詞組唔拆行；v434 UI35：要求欄改自然句，同板卡一致；v505 UI103 再評：`還差 15` 唔准拆行（nowrap426），寧願成組落下一行，唔好將差額數字獨留行首 */
     };
     if(floor30v2>0) push30v2("fame",(STAT_LABEL&&STAT_LABEL.fame)||"幕前聲望",floor30v2);
     const ORDER30v2=["acting","vocal","stage","charm","looks","stamina","iq"];
@@ -24179,7 +24190,7 @@ function castingNoticeDetailHtml(g){
       ${limitsHtml}
       ${costume382DetailRowHtml(g)}
       ${(()=>{ try{ return (g && g.duty392 && typeof duty422ProgressText==="function")?`<div class="cn-sum-row"><span class="k">幕後履歷</span><span class="v">${duty422ProgressText()}</span></div>`:""; }catch(_e){ return ""; } })()}
-      ${(()=>{ try{ return (typeof stamina422IsActionGig==="function" && stamina422IsActionGig(g))?`<div class="cn-sum-row"><span class="k">動作底子</span><span class="v">武師班 ${stamina422Lessons()} 堂（結局身份條件須 5 堂${stamina422Lessons()>=5?"，已達":""}；堂數不計入試鏡分數，試鏡按體能數值計算）</span></div>`:""; }catch(_e){ return ""; } })()}
+      ${(()=>{ try{ return (typeof stamina422IsActionGig==="function" && stamina422IsActionGig(g))?`<div class="cn-sum-row cn-stamina-row505"><span class="k">動作底子</span><span class="v">武師班 ${stamina422Lessons()} 堂（結局身份條件須 5 堂${stamina422Lessons()>=5?"，已達":""}；堂數不計入試鏡分數，試鏡按體能數值計算）</span></div>`:""; }catch(_e){ return ""; } })()}
       <div class="cn-lab cn-sec424">檔期</div>
       <div class="cn-sched425">
       ${deadlineRow30v2}
@@ -24402,8 +24413,8 @@ function openCastingNoticeDetail(g, L){
          呢度只留去向 CTA（去訓練／手帳／成衣店）。 */
       let ctaLabel = "去訓練／手帳";
       if(plan && plan.gap && plan.gap.label){
-        ctaLabel = "去訓練／手帳 · 練"+plan.gap.label;
-        if(plan.enrolled) ctaLabel = "去訓練／手帳 · 入手帳排課";
+        ctaLabel = "去練"+plan.gap.label+"，開放後報名"; /* v505 UI103：試鏡未開放時講明訓練係為開放後報名——去向掣唔再似叫玩家為未開放試鏡做無用功；再評話原版「去訓練／手帳 · 練演技，開放後報名」塞咗去向＋內容＋時機三件事，縮做「去練演技，開放後報名」（去向由「去練」交代） */
+        if(plan.enrolled) ctaLabel = "去訓練／手帳 · 入手帳排課，開放後報名"; /* v505 UI103：同上，已報名者去手帳排課，開放後報名；r295 靜態測試釘住「去訓練／手帳 · 入手帳排課」字串在位，唔可以縮寫 */
       }
       /* v20a382：只欠戲服（冇數值缺口）→ CTA 改去成衣店，唔好叫人去訓練 */
       let costumeOnly382 = false;
@@ -27327,7 +27338,7 @@ function nextDayLabel202(){
 function dayEndNextLine202(ended){
   /* v447 UI48：下一步區（掣上方）——今日日期只喺呢度出現，同結果區嘅昨日結算分開 */
   let td447 = ""; try{ td447 = fmtShortDate396(displayDateObj()); }catch(_e447){}
-  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("本週限制：目前不能繼續安排行程。")}</p>`; /* v504 UI102：印章已講一週完結、主掣已講下一步，限制句只講本週不可再排 */
+  if(ended) return `<p class="dayend-next202 dayend-next447">${esc202("本週限制：目前不能繼續安排行程。")}</p>`; /* v504 UI102：印章已講一週完結、主掣已講下一步，限制句只講本週不可再排；v505 UI103 曾按 GPT 刪走提示行，但 test_dayend202_logic (b)(d) 釘住此句（suite 額外 FAIL 2 項），且「現在可編排下週行程」一句 v504 根本唔存在、刪除前提有誤，故還原 */
   const d = nextDayLabel202();
   const txt = "今日安排" + (td447 ? " · " + td447 : "") + "：" + d.label + (d.kind==="map" ? "（返回地圖自由行動）" : "（已排定）"); /* v418＋v450 UI50：排定行程寫「已排定」，執行交主掣講明，唔再同「自動結算」混淆 */
   return `<p class="dayend-next202 dayend-next447">${esc202(txt)}</p>`;
@@ -27389,7 +27400,7 @@ function dayEndContinueButtons(ended, goRunSchedule, opts){
         role:"link",
         on:()=>confirmWeekAccel(()=>{ if(typeof goRunSchedule==="function") goRunSchedule(); })
       });
-      btns.push({label: (()=>{ try{ const d491 = nextDayLabel202(); return (d491 && d491.kind==="schedule" && d491.label) ? ("快進何時停止\n未排定的自由日開始前；殺青／試鏡日結算後。\n已排定的行程照常進行，快進期間跳過地圖操作。") /* v504 UI102：標籤改講停止時機，唔再似地圖位置 */ : "快進何時停止\n殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; }catch(_e491){ return "快進何時停止\n殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; } })(), role:"note"}); /* v491 UI89：快進說明講明今日已排定行程照常進行，唔使玩家猜訓練去向 */
+      btns.push({label: (()=>{ try{ const d491 = nextDayLabel202(); return (d491 && d491.kind==="schedule" && d491.label) ? ("快進何時停止\n未排定的自由日：開始前停下，待你編排。\n殺青／試鏡日：當日結算後停下。\n已排定的行程照常進行，快進期間跳過地圖操作。") /* v505 UI103：停止條件分行列明，唔再同一行混讀；寫法歷經五版輪換，今版按語言硬規則收口——非對白介面文案須用香港書面語，「停低」改「停下」、「等你」改「待你」；時點兩邊都講明（自由日開始前／殺青試鏡日當日結算後），後果（待你編排）一併講清 */ : "快進何時停止\n殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; }catch(_e491){ return "快進何時停止\n殺青／試鏡日結算後。\n快進期間跳過地圖操作。"; } })(), role:"note"}); /* v491 UI89：快進說明講明今日已排定行程照常進行，唔使玩家猜訓練去向 */
     }
   }catch(_e){}
   return btns;
@@ -29140,7 +29151,7 @@ function paintBar(){
             const todayId481 = S.weekPlan[ti481];
             const mapish481 = (typeof isMapDay==="function") ? isMapDay(todayId481) : false;
             const rem481 = (typeof travel114Remain==="function") ? travel114Remain() : 0;
-            const cons481 = mapish481 ? (rem481>0 ? "仍可點選地點探索" : "今日到訪次數已用完") : "確認後，今日行程即時執行"; /* v501 UI99：額度數字只喺頂欄出現一次，底欄講明此刻可直接點地點，唔再令人以為要先確認 */
+            const cons481 = mapish481 ? (rem481>0 ? ("確認後，今日仍可到訪 " + rem481 + " 次。") : "今日到訪次數已用完") : "確認後，今日行程即時執行"; /* v505 UI103：確認後果寫明餘額——自由日確認後返地圖繼續探索、額度不變（commitPlanAndGo→runScheduleFromToday→isMapDay 返地圖）；排程日確認後即時執行，唔再令玩家怕用掉到訪機會唔敢按 */
             const rows504=[]; for(let i504=0;i504<rest481.length;i504+=2) rows504.push(rest481.slice(i504,i504+2).join("・")); weekLine481 = `<span class="map-hint-aud108" style="color:#3a2c1c">${cons481}</span><span class="map-hint-aud108 week504" style="color:#3a2c1c"><span class="week504-lab">其後：</span><span class="week504-rows">${rows504.map(r504=>`<span class="week504-row">${r504}</span>`).join("")}</span></span>`; /* v504 UI102：其後行程兩項一行，分隔點只喺同行兩項之間，唔落行尾 */
           }
         }
@@ -35798,7 +35809,7 @@ function mockAskDefs(locId){
           /* v459 UI58：卡面直接交代本季機會與存款是否足夠（GPT 方案表）；判定與定價不變 */
           if(money383>=p383){
             return Object.assign({}, d, { moneyCost:p383, cost:"$"+p383.toLocaleString()+" 試鏡帶費", tape383Off:false,
-              choiceHint:"現可購買。",
+              choiceHint:"付款後即拍攝，取得試鏡資格", /* v505 UI103：副文講明付款結果——確認頁原文「拍攝並寄出試鏡帶，取得試鏡資格」，唔再只寫「現可購買」要玩家估係安排拍攝定直接取得；首評話「取得資格」未講明係邊項資格，改寫明「試鏡資格」；無標點，避免折行時標點落行首 */
               hint:String(d.hint||"")+" 本季尚未使用，現有存款 $"+money383.toLocaleString()+"，足夠支付。" });
           }
           const short383 = p383-money383;
@@ -51816,7 +51827,7 @@ function openLoc(id, opts){
     /* v476 UI74：補位情報線索移入情報紙面（organizer ask-slip 尾），底欄只留巧遇紀錄同返回，唔再截卡。 */
   }
   if(L.id==="agency_ho"){
-    document.getElementById("loc-who").textContent = "試鏡門檻：須達到列明要求。" + ((typeof enc79HoTrustLine==="function" && enc79HoTrustLine()) ? "\n" + enc79HoTrustLine() : ""); /* v501 UI99：試鏡門檻同引薦條件分標籤，唔再同層混排 */ /* v460 UI59：寫明係通告報名資格，同試鏡帶購買資格分開 */
+    document.getElementById("loc-who").textContent = (typeof enc79HoTrustLine==="function" && enc79HoTrustLine()) ? enc79HoTrustLine() : ""; /* v505 UI103：刪「試鏡門檻：須達到列明要求。」首句——三行信任資料（現值／尚欠／達 60 引薦）本身已自明，首句無補充資訊又延遲玩家讀到實際條件 */ /* v460 UI59：寫明係通告報名資格，同試鏡帶購買資格分開 */
   }
   try{
     /* v20a164：鄧麗萍送禮入口——見面後（flag_tang_open）先出，行現成 openGiftPick；
@@ -52178,8 +52189,8 @@ function locpanel118QuotaHtml(used, remain, spent){
   let dots="";
   for(let i=0;i<cap;i++) dots+='<span class="lp118-dot'+(i<used?" used":"")+'"></span>';
   /* v429 UI31：出行狀態只交代已用同剩餘兩項（已用數已反映今次扣額，唔再加第三行重複扣額）。 */
-  let h='<span class="lp118-l1'+(remain>0 ? '' : ' lp118-plain501')+'">'+(remain>0 ? '<span class="lp118-dots">'+dots+'</span>' : '')+'<b>'+(remain>0 ? '今日還可到訪 '+remain+' 次' : '仍可使用此處的服務')+'</b></span>' /* v501 UI99：服務可用句去掣感，唔再似入口 */ /* v500 UI98：額度用完唔再出實心點，免誤讀做尚餘次數 */
-    +(remain>0 ? (spent ? '' : '<span class="lp118-l3"><span class="keep471">今次入場未扣除到訪次數。</span></span>') : '<span class="lp118-l3"><span class="keep471 lp118-first486">今日到訪額度已用完。</span><span class="keep471">場內行動不扣到訪次數。</span></span>'); /* v501 UI99：有額度時唔再重述場內不扣規則，規則只喺用完態交代一次；無規則句時唔出空籤 */
+  let h='<span class="lp118-l1'+(remain>0 ? '' : ' lp118-plain501 lp118-merged505')+'">'+(remain>0 ? '<span class="lp118-dots">'+dots+'</span>' : '')+'<b>'+(remain>0 ? '今日還可到訪 '+remain+' 次' : '今日到訪額度已用完。')+'</b>'+(remain>0 ? '' : '<span class="lp118-m2">仍可使用此處服務，場內行動不扣到訪次數。</span>')+'</span>' /* v501 UI99：服務可用句去掣感，唔再似入口 */ /* v500 UI98：額度用完唔再出實心點，免誤讀做尚餘次數 */ /* v505 UI103：額度用完三句併入同一張狀態卡（lp118-merged505），唔再兩塊緊貼、寬度不同嘅紙籤似兩則提示 */
+    +(remain>0 ? (spent ? '' : '<span class="lp118-l3"><span class="keep471">今次入場未扣除到訪次數。</span></span>') : ''); /* v501 UI99：有額度時唔再重述場內不扣規則，規則只喺用完態交代一次；無規則句時唔出空籤 */
   return h;
 }
 /* 選項圖標：按掣類／標題揀 v112 手繪圖標（經 iconHtml112；樣本 mock 嗰陣暫用 emoji）。

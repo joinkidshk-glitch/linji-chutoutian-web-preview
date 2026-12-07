@@ -250,7 +250,9 @@ try:
 
     # v468 豁免（UI67 文案連貫）：tutorial 教學文案＋頒獎請柬資格用語（入圍／提名→入圍）。
     _v468_allowed = {'content/tutorial_zh_HK.json', 'content/SCHEMA_AWARDS_CEREMONY_v1.json', 'content/STUB_AWARDS_CEREMONY_v1.json'}
-    ok('X05_content_json_untouched', all(l[3:] in _v217_allowed | _v210_allowed | _v229_allowed | _v229_b3_allowed | _v229_b7_allowed | _v239_allowed | _v241_allowed | _v243_allowed | _v244_allowed | _rw8_allowed | _v268_allowed | _v327_allowed | _v297_allowed | _v342_allowed | _v358_allowed | _v468_allowed for l in touched))
+    # v505 豁免（UI103 剪報修復，已拍板）：E6 舞獅相片頂部白色空招牌改以樓宇外牆延續（相片像素問題，非 DOM 遮罩）；其餘 key byte-identical。
+    _v505_allowed = {'content/news_images_v82.json'}
+    ok('X05_content_json_untouched', all(l[3:] in _v217_allowed | _v210_allowed | _v229_allowed | _v229_b3_allowed | _v229_b7_allowed | _v239_allowed | _v241_allowed | _v243_allowed | _v244_allowed | _rw8_allowed | _v268_allowed | _v327_allowed | _v297_allowed | _v342_allowed | _v358_allowed | _v468_allowed | _v505_allowed for l in touched))
 except Exception as e:
     ok('X05_content_json_untouched (git unavailable: %s)' % e, False)
 

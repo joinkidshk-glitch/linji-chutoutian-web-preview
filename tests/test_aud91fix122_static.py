@@ -122,8 +122,10 @@ try:
 
     # v468 豁免（UI67 文案連貫）：tutorial 教學文案＋頒獎請柬資格用語（入圍／提名→入圍）。
     _v468_allowed = {'content/tutorial_zh_HK.json', 'content/SCHEMA_AWARDS_CEREMONY_v1.json', 'content/STUB_AWARDS_CEREMONY_v1.json'}
+    # v505 豁免（UI103 剪報修復，已拍板）：E6 舞獅相片頂部白色空招牌改以樓宇外牆延續（相片像素問題，非 DOM 遮罩）；其餘 key byte-identical。
+    _v505_allowed = {'content/news_images_v82.json'}
     ok('content pack JSON 冇俾本包改動（v157＋v217＋v218＋v210＋v229／B3／B7＋v239＋v241＋v244＋RW-8＋v268＋v327＋v342 豁免以外一律唔准郁）',
-       all(p in _v157_allowed | _v217_allowed | _v218_allowed | _v210_allowed | _v229_allowed | _v229_b3_allowed | _v229_b7_allowed | _v239_allowed | _v241_allowed | _v244_allowed | _rw8_allowed | _v268_allowed | _v327_allowed | _v342_allowed | _v468_allowed for p in touched if p.startswith('content/') and p.endswith('.json')))
+       all(p in _v157_allowed | _v217_allowed | _v218_allowed | _v210_allowed | _v229_allowed | _v229_b3_allowed | _v229_b7_allowed | _v239_allowed | _v241_allowed | _v244_allowed | _rw8_allowed | _v268_allowed | _v327_allowed | _v342_allowed | _v468_allowed | _v505_allowed for p in touched if p.startswith('content/') and p.endswith('.json')))
 except Exception as e:
     print('SKIP content pack 檢查（git 唔可用：%s）' % e)
 
