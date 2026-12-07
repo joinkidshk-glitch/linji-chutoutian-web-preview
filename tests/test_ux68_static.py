@@ -1,3 +1,4 @@
+# v506 resync：loc-desc setter 由 textContent 改 innerHTML＋esc59＋keep452 span（店名整組不拆行）；desc 仍由 L.desc 數據驅動，標題獨立設定，測試意圖不變。
 # v20a159 resync：地點 15→21（MAP159 B2 加 6 個約會新點；位置逐個對 index.html 實量：海傍 58%/40%/−52、山頂 52%/63%/+34、酒廊 74%/60%/−52、戲院 22%/32%/+31、淺水灣 55%/92%/−52、啟德 78%/38%/−52）。
 # v20a214 rebase 上 main d1239d4 resync：主檔 5524996 bytes，上限 5,510,000→5,565,000（NP214 報紙重做有意增長，見 qa214/resync214_rebase.py）。
 # v20a225 resync：主檔 5586915 bytes，上限 5,630,000 不變（對手線強化 rebase 上 main 719975f）。
@@ -69,7 +70,7 @@ ok('v74：目標標示已移除（冇 badges 函數／冇 .ux68-tgt）', 'ux68Ap
 # v20a128 A2 N3：描述唔再截 28 字（descShort 已刪），出全文 L.desc。
 ok('sheet 標題加地區、desc 唔重複', 'document.getElementById("loc-title").innerHTML=iconHtml112(L.emoji||"")' in src
    and 'esc59(L.name)' in src and 'esc59(L.area)' in src
-   and 'document.getElementById("loc-desc").textContent = L.desc||""' in src)
+   and 'document.getElementById("loc-desc").innerHTML = esc59(L.desc||"")' in src)
 
 # --- (3) 地圖墨字地名（方案 B 定版：index-alt-b.html） ---
 # v128 A1：星河電視台改 plain top（left:26%;top:2%，唔再用 calc 扣 50px）——regex 要識
