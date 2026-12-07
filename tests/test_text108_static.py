@@ -41,10 +41,10 @@ ok('紅線 softRev s107', 's107' in html)
 ok('紅線產品 ?v= v20a10', 'v20a10' in html)
 
 # ---- S-26：地點板括號說明只第一次出 ----
-ok('S-26 長句仍在（第一次用）', '巧遇出現時間因日期及時段而異；有巧遇的地點會在地圖上標亮' in html)
+ok('S-26 長句仍在（第一次用）', '有巧遇的地點會在地圖上標亮' in html)  # v507 UI105：長句縮短做一行，「標亮嘅係地點」關鍵句保留，重新立項
 ok('S-26 短句在位（之後用）', 'who = "今日未有巧遇"' in html)
 ok('S-26 旗標 seenLocWhoHint26 落 S.flags', 'seenLocWhoHint26' in html)
-ok('S-26 長句只出現一次（唔係每板重複寫死）', html.count('巧遇出現時間因日期及時段而異；有巧遇的地點會在地圖上標亮') == 1)
+ok('S-26 長句只出現一次（唔係每板重複寫死）', html.count('有巧遇的地點會在地圖上標亮') == 1)
 
 # ---- S-42：系統 modal 文案潤飾（TUTORIAL_ZH_HK 系統組） ----
 # v241b: inline TUTORIAL_ZH_HK deleted (JSON sole source); the 13 new sentences now live
