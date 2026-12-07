@@ -84,8 +84,9 @@
 - resync：第一輪 `qa508/resync508.py`（index.html 淨 +4：+1@L839、+2@L9517–9518、+1@L40974；9 測試檔，逐字核實純漂移；期間捉到自製 bug——註解放喺 spec 行中會食走其後內容，已修正並加註警告）。Fix round 後再漂移 +1（cost-note 規則 @L9116），`qa508/resync508b.py`＋`qa508/resync508c.py` 補 resync（N>=9116 加 1；resync508b 中途因 text125 驗證錨點寫錯（查 "FALLBACK" 字面而非其值）而停，rom159／rom176／tang152／text125 已修好並逐個 PASS，剩低 travel114＋總行數鏈由 resync508c 完成）。8 個測試逐個覆驗全 PASS 後全套重跑 438／11。
 - `qa296/derive296.json` suite 重跑會再生，commit 前 `git checkout --` 還原，不入版。
 
-## 7. 出貨（待填）
+## 7. 出貨
 
-- main hash：待填。
-- Pages md5：待填。
-- 工作副本已刪：待填。
+- main hash：`5087217f`（常駐 clone squash merge FETCH_HEAD，工作分支 `v508-ui106` commit `4c62e9d2`）。
+- Push：經 gh_tunnel 推 main 成功（頭兩次 Broken pipe／remote hung up，egress proxy reset，第三次成功——v160 已知現象，重試即可）。
+- Pages md5：`c94204a4cf39355ff671ffdccb09981c`（本地與 Pages 一致，byte-identical；初查時 Pages 仍係舊版 md5，約 5 分鐘後同步）。
+- 工作副本已刪：`~/workspace/linji-work508`（`git worktree remove`／`rm -rf` 後核實）。
