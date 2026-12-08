@@ -54,7 +54,7 @@ const MAP = api.GIG_ISSUER_FIGURE_MAP30V2;
 
 /* ---- (1) 額度 pill ---- */
 let h = api.locpanel118QuotaHtml(1, 1, true);
-ok('pill 入場後：有額度唔再重述場內不扣規則（v501 去重，規則只喺用完態交代）', h.indexOf('場內行動不扣到訪次數。') < 0 && h.indexOf('今次入場已扣到訪次數') < 0);
+ok('pill 入場後：有額度都恆常出「場內行動不另計到訪」（v515 F6：規則句唔再只喺用完態交代；v515 fix-round Fix1：加範圍限定詞，裸句退役）', h.indexOf('場內行動不另計到訪') >= 0 && h.indexOf('>不另計到訪<') < 0 && h.indexOf('今次入場已扣到訪次數') < 0);
 ok('pill 入場後：還可去 1 次', h.indexOf('今日還可到訪 1 次') >= 0);
 ok('pill 入場後：唔再重複交代扣額（v429）', h.indexOf('已扣除') < 0);
 ok('pill 點數：2 粒點、1 粒已用', (h.match(/lp118-dot[ "]/g) || []).length === 2 && (h.match(/lp118-dot used/g) || []).length === 1);
@@ -64,8 +64,8 @@ h = api.locpanel118QuotaHtml(0, 2, true);
 ok('pill 未入場：還可去 2 次、0 粒已用',
    h.indexOf('今日還可到訪 2 次') >= 0 && (h.match(/lp118-dot used/g) || []).length === 0);
 h = api.locpanel118QuotaHtml(2, 0, true);
-ok('pill 用盡：還可去 0 次、唔出實心點（v500：免誤讀尚餘次數）；規則句只喺用完態交代（v501）',
-   h.indexOf('今日到訪額度已用完') >= 0 && h.indexOf('場內行動不扣到訪次數。') >= 0 && h.indexOf('lp118-plain501') >= 0 && (h.match(/lp118-dot/g) || []).length === 0);
+ok('pill 用盡：還可去 0 次、唔出實心點（v500：免誤讀尚餘次數）；規則句改統一寫法「場內行動不另計到訪」（v515 F6；v515 fix-round Fix1：加範圍限定詞）',
+   h.indexOf('今日到訪額度已用完') >= 0 && h.indexOf('場內行動不另計到訪') >= 0 && h.indexOf('，不另計到訪。') < 0 && h.indexOf('場內行動不扣到訪次數') < 0 && h.indexOf('lp118-plain501') >= 0 && (h.match(/lp118-dot/g) || []).length === 0);
 
 /* ---- (1b) 已到埗行：探訪記憶（巧遇／WF4 攔截後免費返嚟、modal 免費重開都出） ---- */
 const L_AG = { id: 'agency_ho' };
