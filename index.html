@@ -461,6 +461,10 @@ html.reduce-motion *::after, body.reduce-motion *::after{
 @media(min-width:900px){.mask{width:min(468px,100%);top:18px;bottom:18px;left:calc(50% + (min(220px,22vw) + 22px)/2)}}
 .mask.on{display:flex}
 .modal{width:100%;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;max-height:min(78dvh,720px);overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
+#mask:not(.tut-on) .modal:has(#gift-shop-list){ max-height:min(81dvh,748px) !important; }
+#mask:not(.tut-on) .modal:has(#clothing-shop265-list){ max-height:min(80dvh,740px) !important; } /* v513 UI111 fix2：禮品店 81dvh（第 7 卡完整露出）、服裝店 80dvh（第 7 卡頂剛好藏喺摺位下，唔露殘框；81dvh 嗰陣第 7 卡露 8px 殘框，二評 B） */
+#clothing-shop265-list .act.dim .ac-fee464{ color:#8a7a5f !important; } /* v513 UI111 fix2：鎖住／已擁有／唔夠錢嘅衫，售價改用鎖色，唔再同可買款一樣紅色，掃讀分得開（29_wardrobe_shop 二評 B） */ /* v513 UI111 fix1：商店彈窗加高 78→80dvh（31_gift_pick 首評 C：第 7 件禮物只露 18.5px 頂緣，名＋價被截；探針實測 modal-inner 底 679 CSS，第 7 卡頂 660.5 CSS；加高約 17px，末卡可見約 35px，名行完整露出；服裝店同結構一併加高，29 底卡唔再貼提示區） */
+#mask:not(.tut-on) .modal:has(.ending375-sheet){ max-height:min(82dvh,740px) !important; } /* v513 UI111 fix1：結局總結彈窗加高 78→82dvh（review_e7_summary 首評 C：傳聞卡頂只露 7px 圓角框頂，似有卡被操作區蓋住；探針實測 modal-inner 底 664 CSS，傳聞標題 664.9–686.9 CSS；加高約 26px，標題完整露出成續讀提示） */
 .modal h3{margin:0 0 8px;font-size:1.02rem}
 .modal p{margin:0 0 8px;color:var(--muted);font-size:.86rem;line-height:1.45}
 
@@ -3997,14 +4001,14 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
   border:none !important;
   background:transparent !important;
   box-shadow:none !important;
-  padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  padding:12px 12px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
   overflow:hidden !important;
   gap:6px !important;
 }
 #app.toast-up.keep-sheet #loc-sheet.sheet.locpanel118,
 #app.toast-up.keep-sheet #v-map #loc-sheet.sheet.locpanel118{
   max-height:none !important;
-  padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)) !important;
 }
 /* 場景圖全幅底（唔再係 210px banner） */
 #app #loc-sheet.sheet.locpanel118 .loc-bg,
@@ -8136,6 +8140,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 .board-priority426{ white-space:normal !important; }
 .board-menu397 .board-formula424{ margin:0 0 2px 20px; }
 .board-menu397 .board-formula424 summary{ min-height:44px; background:transparent; border:0; box-shadow:none; padding:2px 0; font-weight:700; color:#6b4e2e; text-decoration:underline; text-underline-offset:3px; }
+.board-menu397.board-menu429 .board-formula424 summary{ min-height:28px !important; } /* v513 UI111：靜態整理選單入面公式連結收窄，同欄掣高睇齊，首張通告提早上嚟（09b_board_sorted GPT；彈出式選單 44px 觸控唔郁） */
 .board-menu-note426{ font-size:var(--tx-label); color:var(--ink-secondary-paper); line-height:1.4; padding:2px 0 0 20px; }
 #mask.board-tall392 #modal-btns{ margin-top:4px !important; padding-top:6px !important; padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
 #mask.board-tall392 #modal-btns button{ min-height:44px; padding-top:6px; padding-bottom:6px; }
@@ -8611,7 +8616,7 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #mask .modal:has(.ending410-title-card) #modal-btns button.g{ flex:1 1 40%; }
 /* ===== v442 UI43 追加：用戶實機截圖——地點面板票件化＋標題屏海報化 ===== */
 #app #loc-sheet.sheet.locpanel118::before{ height:170px; }
-#app #loc-sheet.sheet.locpanel118 #loc-acts{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-content:start; max-height:50dvh; padding:10px 12px 28px !important; scroll-padding-bottom:30px; } /* v501 UI99：尾行捲到底離開固定底欄交界，唔再半截貼邊 */ #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ padding:7px 12px !important; } /* v486 UI84：卡距收窄令尾段標題首屏完整露出，唔再半截貼底部狀態欄 */
+#app #loc-sheet.sheet.locpanel118 #loc-acts{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-content:start; max-height:50dvh; padding:6px 12px 28px !important; scroll-padding-bottom:30px; } /* v501 UI99：尾行捲到底離開固定底欄交界，唔再半截貼邊 */ #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ padding:6px 12px !important; } /* v513 UI111：面板頂墊＋卡身各減，面板頂下移多露場景；底墊 28px 唔郁（v501） */ /* v486 UI84：卡距收窄令尾段標題首屏完整露出，唔再半截貼底部狀態欄 */
 #app #loc-sheet.sheet.locpanel118 #loc-acts .ux68-ghead{ display:none !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act{ grid-column:span 1; min-width:0; overflow:hidden; display:flex !important; flex-direction:column !important; align-items:flex-start !important; gap:2px !important; min-height:64px !important; padding:10px 12px !important; background:#fff8e8 !important; border:1px solid #d8c9a8 !important; border-radius:6px !important; box-shadow:0 1px 3px rgba(60,40,10,.18) !important; text-align:left; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act:first-of-type{ grid-column:1 / -1; }
@@ -9806,7 +9811,7 @@ body:has(#mask.on) #v-map *, body:has(#mask.on) #v-home *, body:has(#mask.on) #l
 /* v498 UI96：地點額度句實底、負責人名牌留距、簡介唔遮場景標誌 */
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3{ background:#f5eddc !important; border:1px solid #c9b98a !important; color:#43301c !important; }
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l3 .lp118-first486{ color:#43301c !important; font-weight:600 !important; }
-#loc-sheet .locpanel118-owner{ gap:8px !important; }
+#loc-sheet .locpanel118-owner{ gap:3px !important; } /* v513 UI111：負責人標籤貼近頭像，唔再浮喺人物上方（loc_ad_adm GPT） */
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc{ max-width:min(168px,44%) !important; }
 /* v498 UI96：覆蓋核對同掣拉近、等消息段距、地圖行程呼吸位、結局尾頁密度 */
 #mask.slot486-on #modal-inner{ flex:0 1 auto !important; padding-bottom:0 !important; }
@@ -9893,6 +9898,7 @@ body:has(.ending375-sheet) #home-tabs::after, body:has(.ending410-scene) #home-t
 #app #loc-sheet.sheet.locpanel118 .btnrow #loc-who{ align-self:center !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-desc{ line-height:1.55 !important; }
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc{ max-width:min(186px,48%) !important; } /* v502 UI100：簡介盒闊少少，句號唔孤行 */
+#app #loc-sheet.sheet.locpanel118.locpanel118-has-owner[data-loc443="rec_wanchai"] #loc-desc{ max-width:136px !important; } /* v513 UI111 fix1：灣仔錄音室簡介框再收窄 160→136px（首評 GPT 指 160px 框右緣 172 CSS 仍壓燈框左緣約 155 CSS，約 17px 重疊；探針 DOM 實測框右緣確係 172 CSS，v512 像素掃描估嘅 184 CSS 係舊態誤差，唔可信；136px 框右緣約 148 CSS，清開燈框約 7px；兩行文案不變，8 字首行 112px＋內距仍入 136px）；只限呢個地點 */
 #mask.scene398:has(.settings-row){ background:rgba(30,24,19,.74) !important; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts:not(.loc-acts-more171){ padding-bottom:8px !important; } /* v502 UI100：不可捲動時尾卡貼近底欄，唔留 28px 空紙面 */
 
@@ -10722,9 +10728,8 @@ function openClothingShop265(L){
   }).join("") || `<div class="empty464"><p>本週暫無貨。</p><p>每週補貨，可先返回地點。</p></div>`;
   try{ closeSheet(); }catch(_e){}
   modal(`<h3>花園街成衣店</h3>
-    <p class="sub shop-sub417">旺角花園街 · <span class="nowrap426">購買不消耗天數</span> · <span class="nowrap426">服裝加成</span>只在試鏡時計算</p>
+    <p class="sub shop-sub417">旺角花園街 · <span class="nowrap426">購買不消耗天數</span><br><span class="nowrap426">服裝加成</span>只在試鏡時計算</p>
     <p>存款 <b class="gold">$${(S.money||0).toLocaleString()}</b></p>
-    <p class="sub">選擇一件<span class="nowrap426">服裝</span>後，按「購買」確認。</p>
     <div id="clothing-shop265-list">${body}</div>`,[
       {label:"購買", role:"p", cls:"shop-buy396", stay:true, on:(btn)=>{
         const sel = document.querySelector("#clothing-shop265-list .act-sel396");
@@ -18049,10 +18054,10 @@ function endingCareerScene410(rec){
         + "<p>你走出事務所時，樓下有一組人拍著外景。你站著看了一陣——那些位置，你站過；那些燈，你捱過。未紅先收，四個字不好聽，但你那段日子，沒有白過。</p>";
       if(v==="review1991") return "<p>第二年年尾，事務所會議室。何生拿著你兩年的記數簿，翻了很久，才開口：「阿偉，唔係一年，係兩年喇。」</p>"
         + "<p>聲望與信用合計，離公司肯留人的那條線，還差一截。這行不是沒有等過你。兩年來，多少張通告、多少場戲，機會來過，你沒有抓緊。何生沒有罵你，只是嘆氣：「有啲人，係要遲啲先開竅。但公司，唔可以陪你等到嗰陣。」</p>"
-        + "<p>你收拾東西時，牆上還貼著今年賀歲片那張海報。你的名字，沒有在上面。未紅先收，不是誰判你死刑，是時間與數字，一起說了句：到此為止。</p>";
+        + "<p>你收拾東西時，牆上還貼著今年賀歲片那張海報。你的名字，沒有在上面。未紅先收，不是誰判你死刑，是時間與數字一起說了句：到此為止。</p>";
       if(v==="review1992") return "<p>第三年年尾，事務所會議室。何生拿著你三年的記數簿，翻到最後一頁，才開口：「阿偉，三年喇。」</p>"
         + "<p>聲望與信用合計，離公司肯留人的那條線，還差一截。這行不是沒有等過你。三年來，多少張通告、多少場戲，機會來過，你沒有抓緊。何生沒有罵你，只是嘆氣：「有啲人，係要遲啲先開竅。但公司，唔可以陪你等到嗰陣。」</p>"
-        + "<p>你收拾東西時，牆上還貼著今年賀歲片那張海報。你的名字，沒有在上面。未紅先收，不是誰判你死刑，是時間與數字，一起說了句：到此為止。</p>";
+        + "<p>你收拾東西時，牆上還貼著今年賀歲片那張海報。你的名字，沒有在上面。未紅先收，不是誰判你死刑，是時間與數字一起說了句：到此為止。</p>";
       return "<p>第一年年尾，事務所做評核。何生叫你進房，攤開那本記數簿：聲望與信用合計，離公司肯留人的那條線，還差一截。</p>"
         + "<p>「你唔係冇嚟開工，」何生說，「係開嚟開去，都未開出一條路。呢行好現實：畀咗成年你，冇起色，就要換第二個嚟試。」他語氣不差，甚至有點可惜——但合約就是合約，年尾不續，就是不續。</p>"
         + "<p>你走回出去時，走廊有個新臨記在那裡等面試，緊張到手心出汗——好像年初那個你。未紅先收。你那盞燈，未亮過，就要熄滅。</p>";
@@ -18455,7 +18460,7 @@ function endingSummaryHtml410(){
     + (titleHasCareer439 ? "" : "<p>事業結局：<b class=\"ending375-stamp\">" + endingEsc410(careerName439) + "</b>")
     + ((()=>{ const v370 = rec.careerVariant || ""; const m370 = (rec.career==="E3" || titleHasCareer439) ? "" : (v370==="rescued" ? "沉唔死" : (v370==="sunk" ? "真沉" : (v370==="job" ? "轉行" : (v370==="leave" ? "遠走" : (/^(review\d+|bankrupt)$/.test(v370) ? "" : v370))))); return m370 ? "（" + endingEsc410(m370) + "）" : ""; })()) + "</p></div>"
     + "<p><span class=\"keep452\">幕前聲望 <b>" + (rec.fame|0) + "</b></span><span class=\"keep452\"> · 業內信用 <b>" + (rec.credit|0) + "</b></span></p>" /* v462 UI61：合計另起一行，分隔點唔懸行尾、數字唔溢出 */
-    + (rec.career==="E7" ? "<p class=\"e375-grp\"><b>本局結束原因</b><br>" + (((rec.earlyEnd && rec.earlyEnd.kind==="review") ? ("年終評核未達標：聲望與信用合計 " + ((rec.earlyEnd.dual|0) || ((rec.fame|0)+(rec.credit|0))) + "，評核線 " + ((rec.earlyEnd.floor|0) || "—") + "，本局提早結束。") : "本局因破產而提早結束。")) + "</p>" : "") /* v493 UI91：提早結束原因貼住分數，唔再讀到頁尾先知 */
+    + (rec.career==="E7" ? "<p class=\"e375-grp\"><b>本局結束原因</b><br>" + (((rec.earlyEnd && rec.earlyEnd.kind==="review") ? ("年終評核未達標：聲望與信用合計 " + ((rec.earlyEnd.dual|0) || ((rec.fame|0)+(rec.credit|0))) + "（評核當時），評核線 " + ((rec.earlyEnd.floor|0) || "—") + "，本局提早結束。") : "本局因破產而提早結束。")) + "</p>" : "") /* v493 UI91：提早結束原因貼住分數，唔再讀到頁尾先知；v513 UI111 fix1：加「（評核當時）」——合計數係評核嗰刻快照（earlyEnd.dual），上方幕前聲望／業內信用係收場嗰刻數值，兩者時點唔同（評核後結算入帳可令總數上升），唔加限定會讀成矛盾（首評 C：55＋79＝134 卻話合計 105 未達標） */
     + "<p class=\"e375-grp exo476\">" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + ((!(rec.exodusNames && rec.exodusNames.length)) ? (((rec.creditsHeld|0) > 0) ? "。欠你人情的人都留在香港。" : "。") : "。") + "</p>" /* v502 UI100：主角去留同人情對象留港分句，主語唔再混讀 */
     + ((!(rec.exodusNames && rec.exodusNames.length)) ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
     + e7Note506
@@ -24508,7 +24513,7 @@ function openCastingNoticeDetail(g, L){
     const nb468=document.querySelector("#modal-inner .notice_sheet_body");
     if(nb468){
       const hint468=document.createElement("div"); hint468.className="cn-scroll-hint468"; hint468.textContent=(nb468.querySelector(".cn-kv-weekly") ? "向上滑動查看劇組安排與報名說明" : "向上滑動查看報名說明、劇情簡介與角色說明"); /* v481 UI79：提示講明仲有其餘內容，唔再似頁尾；v507 UI105：刪「檔期、」——檔期已在提示上方列出，列入提示會令玩家以為漏看另一段檔期；v508 UI106：按已渲染內容分提示——劇組安排行只喺多日通告先出（total 喺另一函數作用域，呢度直接驗 DOM 有無 .cn-kv-weekly），一日通告（例：綜藝伴舞）無此行，提示改講明報名說明、劇情簡介與角色說明（probe508_hint468 實測：綜藝摺下無劇組安排行） */ nb468.after(hint468); /* v471 UI70：提示入固定槽位，唔再浮壓檔期正文 */
-      const upd468=()=>{ const scrollable468 = nb468.scrollHeight > nb468.clientHeight + 4; const more468 = scrollable468 && nb468.scrollTop + nb468.clientHeight < nb468.scrollHeight - 4; hint468.hidden = !scrollable468; hint468.style.visibility = more468 ? "visible" : "hidden"; };
+      const upd468=()=>{ const scrollable468 = nb468.scrollHeight > nb468.clientHeight + 4; const more468 = scrollable468 && nb468.scrollTop + nb468.clientHeight < nb468.scrollHeight - 4; const indOn468 = !!document.querySelector("#mask.casting-sheet-on .scroll-ind509"); hint468.hidden = !scrollable468 || indOn468; hint468.style.visibility = (more468 && !indOn468) ? "visible" : "hidden"; }; /* v513 UI111：指示條在場嗰陣 hint468 唔再同場（提示二揀一）——upd493b 隱藏 hint468 後，upd468 喺 900ms／fonts.ready 重跑會再顯示返（probe513_h468 實測：400ms 隱藏、800ms 後可見），兩邊打架；依家 upd468 識得讓路畀指示條 */
       nb468.addEventListener("scroll", upd468, {passive:true}); setTimeout(upd468, 120); setTimeout(upd468, 600);
       const align472=()=>{ try{ if(nb468.scrollTop>2) return; const br472=nb468.getBoundingClientRect(); let best472=null; nb468.querySelectorAll("div,p,li,tr").forEach(el472=>{ const r472=el472.getBoundingClientRect(); if(r472.top<br472.bottom-2 && r472.bottom>br472.bottom+2 && r472.height>8 && r472.height<80){ if(!best472 || r472.height<best472.height) best472=r472; } }); if(best472){ const shrink472=br472.bottom-best472.top; if(shrink472>2 && shrink472<best472.height) nb468.style.maxHeight=(nb468.clientHeight-shrink472)+"px"; } }catch(_a472){} }; /* v472 UI71：詳情初始底邊落完整一行之後，唔再露下一行字頂 */
       setTimeout(align472, 350); setTimeout(align472, 900); try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(align472); }catch(_f472){} /* v511 UI109：upd468 同步延遲重跑——早段 120／600ms 量度時版面未定，hint468 會卡死 hidden（probe511F 實測：1500ms 仍 hidden，詳情卡只剩捲動滑塊提示續讀）；900ms＋fonts.ready 重跑後 modal 向上長高容納提示，摺位與「獲聘後 14 日內」行不變（probe511F2 實測） */ setTimeout(upd468, 900); try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(upd468); }catch(_f468){}
@@ -50011,7 +50016,7 @@ function enc79HoTrustLine(){
     const rel = (typeof S!=="undefined" && S && S.npcs && Number(S.npcs.agent)) || 0;
     let s = "何生信任：" + rel + "／100";
     const hint = (typeof npcNextTierHint==="function") ? npcNextTierHint("agent", rel) : null;
-    if(hint) s += "\n何生信任尚差 " + hint.need + " 點。\n信任達 60 後，何生親自引薦一次。"; /* v501 UI99：差額歸返何生信任，唔再掛喺「內幕情報」後似另一數值；v507 UI105：每項以句號收尾 */
+    if(hint) s += "\n距離引薦門檻尚差 " + hint.need + " 點。\n信任達 60 後，何生親自引薦一次。"; /* v501 UI99：差額歸返何生信任，唔再掛喺「內幕情報」後似另一數值；v507 UI105：每項以句號收尾；v513 UI111：差額句講明係距離引薦門檻，唔使再讀下一行先對得上數（v423_25_07 GPT） */
     else s += "\n已達 60：內幕情報已開放，可從「聽風聲」取得。\n" + ((S.flags && S.flags.hoRef422Done) ? "已獲發一次引薦機會。" : "引薦機會待何生派發。"); /* v466 UI65：達標狀態明示，唔使玩家估；v507 UI105：每項以句號收尾；v510 UI108：空行改單換行，同 <60 分支兩句睇齊，「引薦機會待何生派發。」唔再脫離 */ /* v460 UI59：達標後交代派發結果 */
     /* v20a105 UI105 S-24：結局路線條件句刪走（劇透＋塞版）；信任數字＋下一階提示保留，
        結局條件留返人情頁／進度頁講。v422：加質性階段與引薦線索（不提結局名）。 */
@@ -52106,7 +52111,7 @@ function openLoc(id, opts){
     const already=!!(S.enrolled && S.enrolled[tr.courseId]) || trained;
     const nTrain = (S.trainCount && S.trainCount[tr.courseId]) || 0;
     const label = already ? enrolledCourseCta(tr.courseId) : `<span class="keep458">${tr.name}</span>`; /* v464 UI63：訓練名整組不斷行，斜線後唔再獨行 */
-    const trainHint = already ? (`已報名 · ${LEVELS75_NAMES[levels75Level(S, tr.courseId)]} · 已練 ${nTrain} 次 · 可再練`) : "報名即佔用今日<span class=\"keep458\">行程，</span>今日可<span class=\"keep458\">開始練習</span>" /* v511 UI109：講明報名＝今日即上第一課（doEnroll 註解：enroll = first lesson，stat gains today）——之前「報名後可在此練習」令玩家猜今日定改日先練（loc_film_cotton／loc_rec_hk GPT）；「行程，」入 keep458，逗號唔再落行首（08b GPT） */; /* v457 UI56：短句唔再孤字換行；v458 UI57：練習詞組不拆 */
+    const trainHint = already ? (`已報名 · ${LEVELS75_NAMES[levels75Level(S, tr.courseId)]} · 已練 ${nTrain} 次 · 可再練`) : "報名即上第一課，<span class=\"keep458\">佔用今日行程</span>" /* v511 UI109：講明報名＝今日即上第一課（doEnroll 註解：enroll = first lesson，stat gains today）——之前「報名後可在此練習」令玩家猜今日定改日先練（loc_film_cotton／loc_rec_hk GPT）；「行程，」入 keep458，逗號唔再落行首（08b GPT）；v513 UI111：改寫——半闊卡欄 136px，舊句 18 字斷三行「行程，」獨佔一行（<br> 冇用，探針實測）；新句首段 8 字＋次段 keep458 6 字，半闊兩行、全闊一行，兩要點齊全 */; /* v457 UI56：短句唔再孤字換行；v458 UI57：練習詞組不拆 */
     add(label, trainHint, dayCostLabel(true), ()=>doEnroll(L), "act-priority");
   }
   if(L.type==="film" || L.type==="tv" || L.type==="music" || L.type==="ad")

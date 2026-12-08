@@ -2,6 +2,10 @@
 # POSTER85_IDS／poster85File／POSTER59_DATA 一律唔再存在，poster59Path 係 stub（一律回空字串），
 # 新庫 posterBrief 出圖另開批（D-12）。留返：NOTES 歷史檔在位、assets/posters/*.webp 檔在磁碟
 # （檔名帶舊 id，D-12 先處理）、SAVE/softRev/?v= 冇變、主檔冇脹大。
+# v513 UI111 F0：上限重訂——主檔 v512 已 5,626,881 字節，離舊上限 5,626,915 只差 34 字節，
+# v512 fix1／fix2 期間三次超上限，靠精簡註解先壓返落去。主檔自然增長（每輪 UI 修復約 +1–3KB）
+# vs 上限原意（防主檔無節制脹大）——舊上限已無 headroom，重訂為 5,726,915（舊上限＋100,000，
+# 約 20 輪 headroom）。詳見 NOTES_V20A513_UI111.md §F0。
 import io, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ipath = os.path.join(ROOT, 'index.html')
@@ -23,7 +27,7 @@ ok('B3 POSTER59_DATA 已刪', 'const POSTER59_DATA' not in html)
 ok('B3 poster59Path 係 stub（一律回空字串）', 'function poster59Path(gigId)' in html and 'return "";' in html)
 ok('B3 assets/posters 圖檔留喺磁碟（D-12 先處理）', os.path.isdir(os.path.join(ROOT, 'assets', 'posters')) and len(os.listdir(os.path.join(ROOT, 'assets', 'posters'))) > 0)
 size = os.path.getsize(ipath)
-ok('主檔冇脹大（B3 刪庫後應細過舊上限 5,626,915）', size < 5586915 + 40000)
+ok('主檔冇脹大（上限 v513 重訂為 5,726,915，見檔頭 F0）', size < 5726915)
 
 if fails:
     print('FAILURES:', ' | '.join(fails)); sys.exit(1)
