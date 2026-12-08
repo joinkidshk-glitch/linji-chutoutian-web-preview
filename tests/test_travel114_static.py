@@ -1,3 +1,4 @@
+# v514 resync：index.html 淨 +1 行（v513 56901 → v514 56902）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa514/resync514.py。
 # v513 resync b：index.html 淨 +5 行（v512 56896 → v513 56901）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa513/resync513b.py。
 # v512 resync：index.html 淨 +2 行（v511 56894 → v512 56896）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa512/resync512.py。
 # v511 resync：index.html 淨 +10 行（v510 56884 → v511 56894）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa511/resync511.py。
@@ -307,7 +308,7 @@ ck("drawMap 計 travelLocked114（travel114Remain() <= 0）",
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重算，內容逐字核實純漂移；呼叫點總數不變。
 # v20a355 resync：index.html 淨 +34 行（rom159PrepareNode 葉／蘇 BE 路線閘，插入點舊 L26375 之後）；其後錨點各 +34，之前唔郁；逐行核實 openLoc( 內容相同，純漂移。
 # v375 resync：index.html 淨 +116 行（UI375 CSS 層＠舊 L6501 +115＋作品卡殺青印行 +1）；COUNT／FREE／DEF／WRAPPER 按 git hunk 段移位（＜16233 者 +115、＞16233 者 +116），54 處錨點逐行核實含 openLoc(，純漂移；openLoc( 呼叫點總數不變。
-COUNT_LINES = {20342, 24388, 24493, 27172, 28563, 29685, 29688, 29719, 36477, 55184, 55393, 55561, 55582}
+COUNT_LINES = {20342, 24388, 24493, 27172, 28563, 29685, 29688, 29719, 36477, 55185, 55394, 55562, 55583}
 # v476 UI74 resync：index.html 行號漂移，COUNT／FREE／DEF／WRAPPER 按 openLoc( 掃描重寫，呼叫點分類不變，純漂移。
 # v20a361 resync：index.html 淨 +93 行（P1 平衡修復：合約信用／結局次序／負標籤預警／頒獎 q 表）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
 # v20a358 resync：index.html 淨 −441 行（soft 層鄧麗萍清理：WF5 −59＠舊 L7466／DengLine IIFE −296＠舊 L9305／呼叫點散刪）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
@@ -316,7 +317,7 @@ COUNT_LINES = {20342, 24388, 24493, 27172, 28563, 29685, 29688, 29719, 36477, 55
 # 免費清單（帶旗，唔計）：40 處（舊 38 加 v265 買衫 modal 關閉／dismiss 新 2 處）（舊 35 加 v159 約會返程新 3 處；舊 34 減 v196 D4 刪走 leaveStory 嗰行 28386；舊 27 減 2 條改行 back176 守衛，加 ROM176 新 8 處＋v183 C9 intro 1 處）
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重算，內容逐字核實純漂移；呼叫點總數不變。
 # v436 UI37 resync：index.html 淨 +7 行；COUNT／FREE／DEF／WRAPPER 按 difflib 映射重寫，內容逐行核實純漂移；openLoc( 呼叫點總數不變。
-FREE_LINES = {10752, 10753, 12354, 19205, 19206, 19218, 19219, 19230, 19231, 19326, 32318, 33772, 33773, 33863, 36248, 36281, 49026, 49155, 49252, 49460, 49504, 49510, 49577, 49579, 49582, 49609, 50420, 50441, 51297, 51379, 51443, 51444, 51807, 51837, 51874, 52033, 52038, 53202, 54316, 54937, 55059, 55060, 55097, 55098, 55127, 56176}
+FREE_LINES = {10752, 10753, 12354, 19205, 19206, 19218, 19219, 19230, 19231, 19326, 32318, 33772, 33773, 33863, 36248, 36281, 49026, 49155, 49252, 49460, 49504, 49510, 49577, 49579, 49582, 49609, 50420, 50441, 51297, 51379, 51443, 51444, 51808, 51838, 51875, 52034, 52039, 53203, 54317, 54938, 55060, 55061, 55098, 55099, 55128, 56177}
 FREE_FLAGS = ("travelFree:true", "encDone:true", "forceRestore:true", "wf4Done:true")
 DEF_LINE = 51481
 WRAPPER_LINE = 37184

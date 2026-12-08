@@ -162,7 +162,7 @@ ok("openClothingShop265：在位＋先確認後扣錢（confirmChoice236＋buyCo
 ok("openClothingShop265：鎖住寫明要求", 'lockDisp468' in shop_src and '須達' in shop_src)
 ok("openClothingShop265：已擁有顯示，唔可以重複買", '"已擁有"' in shop_src)
 ok("openLoc 服裝店出「買衫」掣",
-   'if(L.id==="clothing_shop") add("選購衣服", "查看款式及售價，不另計到訪","免費", ()=>openClothingShop265(L), "act-priority");' in src)  # v464 UI63：入口卡 hint 改查看款式及售價；v511 UI109：hint 加「不另計到訪」，講明入店唔另用到訪次數
+   'if(L.id==="clothing_shop") add("選購衣服", "查看款式及售價，不另計到訪","免費", ()=>openClothingShop265(L), "act-priority", "<div class=\\"h\\">12 款在售 · $120–$1,500</div>");' in src)  # v464 UI63：入口卡 hint 改查看款式及售價；v511 UI109：hint 加「不另計到訪」，講明入店唔另用到訪次數；v514 UI112：加第 6 參數預覽行（12 款在售，$120–$1,500），連測試一併更新（唔係靜默改）
 
 # ---------- 6. 瞓覺掣／衣櫃入口 ----------
 ok("HTML 有 #btn-sleep265（瞓覺掣）", 'id="btn-sleep265"' in src)
