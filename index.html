@@ -9561,6 +9561,8 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #home-pane-stats389 .stats-grid .stat.stat-stress .l, #home-pane-ledger .stats-grid .stat.stat-stress .l{ color:#8F352B !important; font-weight:800; } /* 壓力標籤用代價色，唔似停用狀態 */
 #mask.slot486-on #modal-btns button.d:disabled{ opacity:.45 !important; filter:saturate(.3) !important; } /* 覆蓋掣停用時名稱仍可讀，啟用後對比再分明 */
 .paper-sheet .np214-body2 p.np214-cat490{ text-align:left !important; } .paper-sheet .np214-body2 p.psr-weak62{ text-align:left !important; } /* v493 UI91：落選原因提示左齊，唔再兩端對齊拉散字距 */ /* 獎項行唔用兩端對齊拉散字距 */
+/* v517 UI115 35c：診斷虛線框 margin-top 0→32px（只限結果卡 P1，晨報／P2 唔郁）——探針 PROBE35C_517：摺位 731 係 modal 底釘死（828−掣列），帽 ±8 只移內容唔郁摺位（加帽惡化 dist 6→14）；框頂原 725、摺位上 6px 被切。框上 margin 同上一格 mb 7px 摺疊，實隙 max(32,7)=32，較原 7px 淨 +25；檔案版實測框頂 715.9（未移位）+25 → 740.9，摺位下留 ~10px，cut 清零。注意：注入試驗會高估（摺位 JS awd403FoldAndHint 已移紙 +9.09px 凍結咗，注入 mt23 量到 741；檔案版 JS 重算 shift=0，mt23 只得 731.9、隙 0.9px，唔夠；mt32 先穩陣）。唔用 cat490 margin-bottom：有相片嗰陣 rep62 會隔喺中間，唔穩陣。 */ .paper-sheet.awd-result396 .np214-body2 p.psr-weak62{ margin-top:32px; }
+/* v517 UI115 fix1：約會揀場卡簡介 text-wrap:balance——首評 intel_spot_397「獅子山製片」卡「順便多走一陣。」孤字成行（第二行淨「陣。」）；balance 令多行簡介均分，唔再留孤字。只限 #rom159-date-list 揀場卡，其他 .act .h 唔郁；文案零改動（intro 亦係約會場景開場白，改寫會郁埋場景，唔值得）。 */ #rom159-date-list .act .h{ text-wrap:balance; }
 .set-state453{ white-space:nowrap; } /* v490 UI88：開關狀態唔拆行 */
 /* v489 UI87 */
 .ending375-sheet .e375-grp{ margin-top:22px !important; padding-top:2px !important; } /* 分隔線上下留白睇齊，段落轉接唔再上緊下鬆 */
