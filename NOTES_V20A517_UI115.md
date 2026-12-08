@@ -73,4 +73,4 @@
 - suite 定案：`TOTAL PASS 438 FAIL 11`（11 項全部穩定 pre-existing，同 v516 基線逐項相同：slot50 logic/static、wrap38 logic/static、flash51、soft_tip_111、start53、weave43、weave44、weave49、wf5_87；首跑 430／19，8 項額外 FAIL 全部行號釘漂移，`qa517/resync517.py` difflib 映射重寫、內容逐字核實純漂移——總行數鏈 3 檔、openLoc DEF 2 檔、rom159 7 釘、rom176 6 釘、tang152 2 釘、text125 3 釘、travel114 FREE 46＋COUNT 13＋DEF／WRAPPER 常數——8 個測試逐個覆驗 PASS 後全套重跑回復 438／11）。`suite517_final.txt` 已留喺證據目錄 `~/workspace/linji-ui-audit-2026-11-24by/`（v516 出貨員漏咗，主對話要重跑補返；本輪已留低）。
 - `qa296/derive296.json` 已還原，唔入版。
 - 主檔字節：5,648,399（上限 5,726,915，低上限 78,516 字節）；總行數 56,926（v516 56,924，淨 ＋2）。
-- 出貨：（待補——main hash／Pages md5／工作副本刪除，落地後補完）
+- 出貨：main `e5f6f18c`（工作副本 commit `508682fa` squash merge，11 檔）；Pages md5 `a543aa611a9c37a84569efb12352ff3b`，與本地 byte-identical（push 後約 18 分鐘同步，Last-Modified 已更新）；工作副本已刪。
