@@ -84,4 +84,4 @@
 - suite 定案：`TOTAL PASS 438 FAIL 11`（11 項全部穩定 pre-existing，同 v514 基線逐項相同：slot50 logic/static、wrap38 logic/static、flash51、soft_tip_111、start53、weave43、weave44、weave49、wf5_87；首跑 430／19，8 項額外 FAIL 全部行號釘漂移，`qa515/resync515.py` difflib 映射重寫、內容逐字核實純漂移——總行數鏈 3 檔、openLoc DEF 2 檔、rom159 7 釘、rom176 6 釘、tang152 2 釘、text125 3 釘、travel114 FREE 46＋COUNT 13＋DEF／WRAPPER 常數——8 個測試逐個覆驗 PASS 後全套重跑回復 438／11）。
 - `qa296/derive296.json` 已還原，唔入版。
 - 主檔字節：5,641,075（上限 5,726,915，低上限 85,840 字節）；總行數 56,915（v514 56,902，淨 ＋13）。
-- 出貨：（留空等統籌填）
+- 出貨：main `ddda0f5e`（工作副本 commit `ce8558cf` squash merge，15 檔）；Pages md5 `7c9a6c60a0af72a21f451e38774e6cbb`，與本地 byte-identical（push 後約 3 分鐘同步，Last-Modified 已更新）；工作副本已刪。
