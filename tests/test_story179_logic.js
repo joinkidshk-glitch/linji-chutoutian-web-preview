@@ -49,10 +49,10 @@ ok('N3 鎖行：其餘條件句唔變（前置／週數／聲望）',
 
 /* C4：OR 行 */
 CASES.N4 = { done:false, needDone:['N3'], weekMin:8, week:4, gigNeed:0, gigHave:0,
-  remain:['人情債 0／1／何生人情 0／1／或到何生事務所'] };
+  remain:['人情債 0／1／何生信任 0／1／或到何生事務所'] };
 const c4 = texts('N4');
 ok('N4 OR 行：改做標籤式「或場景：何生事務所」',
-  c4.indexOf('以下任一達標：人情債 0／1／何生人情 0／1／或場景：何生事務所') >= 0);
+  c4.indexOf('以下任一達標：人情債 0／1／何生信任 0／1／或場景：何生事務所') >= 0);
 ok('N4 OR 行：成列冇「（場景：」括號寫法', c4.every(function(t){ return t.indexOf('（場景：') < 0; }));
 ok('N4 OR 行：冇留「或到」觸發寫法', c4.every(function(t){ return t.indexOf('或到') < 0; }));
 

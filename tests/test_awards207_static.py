@@ -122,8 +122,11 @@ chk('C3-nom 診斷盒 weak62 收緊', '.awd-sheet .psr-weak62{margin:2px 0 0;pad
 chk('C3-nom 安慰行 comfort147 收 margin', '.awd-sheet .psr-comfort147{margin:2px 0 0;font-size:.85rem;line-height:1.35}' in src)
 chk('C3-nom eyebrow mb 2px', '.awd-sheet .psr-eyebrow{ letter-spacing:.14em; margin-bottom:2px; }' in src)
 chk('C3-nom 同屆提名行 lh 1.3', '.awd-sheet .psr-fellows63{margin-top:0;font-size:12px;line-height:1.3}' in src)
+# v516 UI114 fix4：px 帽 720→745——35c 首段原底緣 752，摺位 731 停喺逗號後半句；帽加高後 modal 頂 108→83、內容高 613→638，首段上移到 678–718，摺位 731 已喺句尾之後（初覽 hint 佔 25px，摺位本身唔郁；捲起 hint 收起嗰陣摺位先到 756）。94dvh 部分不變。
+# v516 fix round 1 G5：帽 745→749（再加 4px，摺位同虛線框頂距離改前 6px、改後見 probe_fix1_516 覆核）。
+# v516 fix round 2 H4：帽 749→741（減 8px）——加帽已證實無效（摺位同框頂距離 6px→6px，框上內容重排吸咗 4px），改減帽令內容下移、摺位落入段落同框頂之間空隙；探針證實無效（摺位 731 唔郁、框頂 725→723.9、距離 6→7.1px，miScrollH 吸咗 9px），已還原 749px，35c 記偏差。
 chk('N3 結果 modal 掛 awd-sheet-on 放寬 94dvh',
-    '#mask.awd-sheet-on' in src and 'min(94dvh,94svh,720px)' in src)
+    '#mask.awd-sheet-on' in src and 'min(94dvh,94svh,749px)' in src)
 chk('C3-nom btns 收窄（只限結果卡）', '#mask.awd-sheet-on #modal-btns{margin-top:4px!important;padding:6px 0 calc(8px + env(safe-area-inset-bottom, 0px))!important}' in src)
 chk('C3-nom modal padding 收窄（只限結果卡）', '#mask.awd-sheet-on .modal{padding-top:8px!important;padding-bottom:8px!important}' in src)
 chk('N3 presentAwardResult 傳 awardSheet:true', 'awardSheet:true' in src)

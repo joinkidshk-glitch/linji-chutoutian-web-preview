@@ -3535,9 +3535,9 @@ body.day-res-open .day-row{
 /* v509 UI107：日結板捲讀底漸隱——有餘下內容嗰陣捲動區底邊 20px 漸隱，末行底部截斷，一眼知下面仲有嘢（dayres398：720 帽下末行完整＋橫線，似已讀到底；690 帽反令末行成行匿埋＋留 33px 空隙，更似完結；高度調校靠隨機結算文案斷行，唔可靠，改用內容無關嘅漸隱訊號）。has-more493 由提示同一條件開關（見 modal 提示 upd493b），捲到底即除漸隱；漸隱只在 #modal-inner 入面，唔橫過掣列。 */
 #mask.day-res #modal-inner.has-more493{ -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent 100%); mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent 100%); }
 /* v509 UI107 fix round：捲動位置指示——日結板＋通告詳情卡捲動區自繪 DOM 指示條（track＋thumb），捲動位置一目了然。底漸隱只在文字貼近底緣先有效（dayres398：摺行係「今日安排」段，末行同底緣隔 33px 空白，漸隱落喺空白上睇唔到；10_gig_detail：檔期段完整收尾＋底框，睇落已到底）。唔用原生捲動條：headless Chromium 用 overlay 捲動條，靜態截圖唔出 ::-webkit-scrollbar（scrolltest 實測證實），原生條喺評級圖睇唔到。指示條由 upd493b 按捲動位置更新 thumb 幾何，冇溢出嗰陣隱藏；只限呢兩個捲動區，唔影響其他 modal。 */
-#mask .scroll-ind509{ display:none; position:absolute; width:6px; border-radius:3px; background:transparent; pointer-events:none; z-index:6; } /* v510 UI108：去 track，只留 thumb pill——全高 track 易被讀成分隔線（10_gig_detail 定案）；thumb 本身就係標準捲動條形態 */
+#mask .scroll-ind509{ display:none; position:absolute; width:7px; border-radius:3px; background:transparent; pointer-events:none; z-index:6; } /* v510 UI108：去 track，只留 thumb pill——全高 track 易被讀成分隔線（10_gig_detail 定案）；thumb 本身就係標準捲動條形態；v516 fix round 1 G3：6→8px（390 指示偏弱，加粗易見）；v516 fix round 2 H2：8→7px 折衷（09_board 複評話 8px 粗搶眼，detail_430x932 6px 偏弱；兩屏探針核實，若 detail 退化即還原 8px） */
 #mask.day-res .scroll-ind509, #mask.casting-sheet-on .scroll-ind509, #mask.board-tall392 .scroll-ind509{ display:block; } /* v510 UI108 fix round：指示條擴至通告欄（boardTall 文字提示已退役，指示條係唯一訊號） */
-#mask .scroll-ind509 i{ display:block; width:100%; border-radius:3px; background:rgba(107,83,64,.7); }
+#mask .scroll-ind509 i{ display:block; width:100%; border-radius:3px; background:rgba(107,83,64,.55); } /* v516 fix round 1 G3：.7→.55（430 指示條深棕略搶眼，減對比；加粗 8px 補返可見度） */
 #mask.day-res .modal{
   border-radius:16px 16px 12px 12px !important;
   padding:14px 14px 10px !important;
@@ -5780,6 +5780,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 #mask #modal-inner:has(.ending375-sheet) .ending375-sheet{ min-height:0 !important; } /* v483：壓過 v473 min-height，內容同掣唔再隔大段空白 */
 #mask .modal #modal-inner:has(.ending375-sheet, .ending410-scene){ padding-bottom:4px; scroll-padding-bottom:4px; }
 #mask:has(.ending375-sheet) #modal-btns{ margin-top:4px !important; }
+#app:has(#mask.on .ending375-sheet) #home-awi{ visibility:hidden; } /* v516 UI114 fix9：結局總結頁開住嗰陣，屋企頁頭人像卡唔好喺 modal 頂緣露一截殘影；只限掛咗 ending375-sheet 嘅總結頁，唔郁共用頁頭；關 modal（mask 落 on）即還原 */
 #mask .modal:has(.ending375-sheet) #modal-inner{ flex:0 1 auto !important; } /* v484 UI82：結局內容區跟內容收高，尾段同操作掣唔再隔大段空白；長內容仍可捲 */
 #mask:has(.ending375-sheet) #modal-btns button{ padding-inline:18px !important; } /* v484 UI82：結局三掣字同邊界拉開，唔再擠 */ #mask .modal:has(.ending375-sheet) #modal-inner{ padding-bottom:4px !important; scroll-padding-bottom:4px !important; } /* v485 UI83：總結頁尾段同三掣拉近 */
 #mask .modal:has(.ending375-sheet) .ending375-sheet{ padding-bottom:2px !important; } /* v510 UI108：結局紙底留白收窄 14→2px（end_E7：捲到底時分隔線貼住首行字頂；內容 sh 減 12px，首行離分隔線由約 9px 變約 21px；傳聞卡底仍在容器內） */
@@ -5879,7 +5880,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
    78dvh 喺 700 高得 546px，旁聽版 scroll 579 vs client 439；94dvh（modal 658／inner ~551）＋收緊 ~73px
    先令旁聽版齊見；提名版 scroll 601 vs client 509，要再慳 ~50px 內容（.awd-sheet C3-nom）＋btns／modal
    padding 各收 ~12px／8px 先齊見。跟 casting-sheet／day-res 前例，!important 先壓得過 L3271 嘅 78dvh；932 高嗰陣 min(94dvh,720px)＝720，唔郁。 */
-#mask.awd-sheet-on:not(.tut-on) .modal{ max-height:min(94dvh,94svh,720px) !important; } /* v20a207 C3-nom：btns／modal padding 同行收窄（只限結果卡） */ #mask.awd-sheet-on #modal-btns{margin-top:4px!important;padding:6px 0 calc(8px + env(safe-area-inset-bottom, 0px))!important} #mask.awd-sheet-on .modal{padding-top:8px!important;padding-bottom:8px!important}
+#mask.awd-sheet-on:not(.tut-on) .modal{ max-height:min(94dvh,94svh,749px) !important; } /* v516 UI114 fix4：35c 帽 720→745（+25px）——摺位由 731 移到 ~756，首段底緣 752 之後、虛線框之前；v516 fix round 1 G5：帽再加 4px（745→749，摺位同虛線框頂距離見 probe_fix1_516）；v516 fix round 2 H4：試過減帽 749→741（−8px）無效——探針：modal 頂 79→87、底 828 唔郁、摺位 731 唔郁，但框頂 725→723.9（內容重排吸咗，miScrollH 1096→1087），摺位同框頂距離 6px→7.1px，仲係掂框；帽唔係槓桿，已還原 749px，35c 記偏差留 B，唔硬修 */ /* v20a207 C3-nom：btns／modal padding 同行收窄（只限結果卡） */ #mask.awd-sheet-on #modal-btns{margin-top:4px!important;padding:6px 0 calc(8px + env(safe-area-inset-bottom, 0px))!important} #mask.awd-sheet-on .modal{padding-top:8px!important;padding-bottom:8px!important}
 /* 卡身內捲區底墊：原 calc(12px + safe-area) 喺呢個 sheet 係重複嘅——掣列本身已有 safe-area 底墊；
    收返 12px，等摺疊狀態唔使為咗 28px 空白而碌。展開嗰陣照捲，唔影響。
    注意：原規則（約 3657 行）用咗 !important，呢度都要 !important 先壓得過。 */
@@ -5927,6 +5928,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 /* 承上：值唔肯斷詞之後，flex 會反過來壓縮左邊標籤（「通告期／間」）——標籤鎖死唔換行，闊度畀值。 */
 .notice_sheet_frame.cn-paper30v2 .cn-summary .cn-sum-row .k{ flex:0 0 auto; white-space:nowrap; }
 .notice_sheet_frame.cn-paper30v2 .cn-pills{ margin:0; flex:0 1 auto; justify-content:flex-end; } /* v425：類型列併入標題行，首屏省一行 */
+.notice_sheet_frame.cn-paper30v2 .notice_header_orange:has(.cn-stamp30) .cn-pills{ margin-bottom:10px; } /* v516 UI114 fix6：有紅印章嗰陣，標題區 pills 行加底距，印章離開標題區底緣雙線（探針：印章底到「片酬與合約」頂 11–14px，加 10px 後約 21–24px）；只限有印章嘅鎖定通告，唔郁其他詳情頁首屏。L3083 嘅 margin 俾 L5929 嘅 margin:0 蓋過，改嗰處唔生效 */
 /* S-32 保留：卡高按內容收（v105 已修，紙框唔加固定高度） */
 
 /* ===== v20a108 UI108 視覺統一包（B 級）===== */
@@ -8698,7 +8700,7 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 /* ===== v443 UI44：NPC 收腳落點＋捲動提示入底欄＋左上資訊對比 ===== */
 #app #loc-sheet.sheet.locpanel118::before{ height:262px; background:linear-gradient(rgba(20,14,8,.78), rgba(20,14,8,.42) 62%, transparent); }
 #app #loc-sheet.sheet.locpanel118 #loc-desc, #app #loc-sheet.sheet.locpanel118 #loc-who{ text-wrap:balance; }
-#app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ bottom:calc(var(--npc-tuck443,28px) - 9px); width:58%; height:13px; }
+#app #loc-sheet.sheet.locpanel118 .locpanel118-owner::after{ bottom:-4px; width:58%; height:13px; background:radial-gradient(ellipse at center, rgba(0,0,0,.58), rgba(0,0,0,0) 60%); } /* v516 fix round 2 H1：影心對正鞋底線——探針：資產鞋底＝owner 底 −1.6px（tuck 6／10 通用），舊 calc(tuck-5.5) 影心喺鞋底上 5.5px（tuck 10：9.3px），影喺鞋底位置已 fade 到 0，亮隙由此而來；bottom 改 -4px 定值，影心＝owner 底 −2.5px≈可見鞋底線；中心 .5→.58＋fade 70%→60% 收窄模糊半徑，影似接觸影唔似污漬；唔加全域黑塊 */
 #app #loc-sheet.sheet.locpanel118 .locpanel118-quota .lp118-l2::before{ content:"· "; }
 #app #loc-sheet.sheet.locpanel118 .btnrow .loc-scroll-hint430{ position:static !important; left:auto !important; transform:none !important; margin-right:auto; align-self:center; height:fit-content; }
 #app #loc-sheet.sheet.locpanel118 .btnrow{ background:#F5EBD2 !important; border-top:1px solid #C9B99C !important; margin:0 !important; padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)) !important; } /* v466 UI65：底欄入紙面，捲動提示唔再浮喺場景地面 */
@@ -9942,6 +9944,9 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
 #mask.board-tall392 .gig-board-list{ gap:4px !important; -webkit-mask-image:none !important; mask-image:none !important; } /* v503 UI101：通告板清單與固定底欄分層（GPT 方案 G；漸隱只在清單內，捲到底收起）；v514 UI112 fix1：gap 8→6→4px——卡頂墊 +4px 令卡高增長，兩度收 gap 抵銷，保第四卡 peek（探針：收 6px 嗰陣 peek −0.3px，第四卡唔露；收 4px 令卡 4 頂上移 6px，peek 回約 6px）同卡 3 底裕度 */
 #mask.board-tall392 .modal #modal-inner{ scroll-snap-type:none !important; -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 12px),transparent 100%) !important; mask-image:linear-gradient(180deg,#000 calc(100% - 12px),transparent 100%) !important; } #mask.board-tall392 .modal #modal-inner.board-end503{ -webkit-mask-image:none !important; mask-image:none !important; }
 #mask.board-tall392 #modal-btns{ border-top:1px solid #C9B99C !important; background:#f7efdb !important; }
+#app #mask.board-tall392 #modal-btns{ margin-top:0 !important; padding-top:2px !important; padding-bottom:calc(2px + env(safe-area-inset-bottom, 0px)) !important; } /* v516 UI114 fix7：提示行加咗約 16px，頁尾上下 padding 各收 4px＋margin-top 歸零，抵銷約 10px，第三張卡保得住 */
+#app #mask.board-tall392 #modal-btns .modal-note202.board-more516{ font-size:.78rem !important; line-height:1.3 !important; padding:0 4px !important; } /* v516 UI114 fix7：提示行收窄到約 16px，唔好食晒列表高 */
+#app #mask.board-tall392 #modal-btns .modal-note202.board-more516{ order:-1 !important; } /* v516 fix round 1 G2：續捲提示排喺「返回地點」掣之前（v464 通用 order:3 將 note 推到底行，閱讀順序變掣先、提示後；只限通告欄 boardTall，確認對話 note 繼續留底行） */
 /* v504 UI102：地點底欄巧遇紀錄標題／正文分行，返回掣固定尺寸（GPT 方案 A） */
 #app #loc-sheet.sheet.locpanel118 .btnrow{ gap:8px !important; padding:8px 12px 12px !important; }
 #app #loc-sheet.sheet.locpanel118 .btnrow #loc-who{ flex:1 1 150px !important; min-width:0 !important; line-height:20px !important; }
@@ -12798,7 +12803,7 @@ const BehaviorGate = (function(){
       if(!leftOk && !locOk){
         const orBits = [];
         if(dmin>0) orBits.push("人情債 "+debt+"／"+dmin);
-        if(min>0) orBits.push("何生人情 "+have+"／"+min);
+        if(min>0) orBits.push("何生信任 "+have+"／"+min);
         if(locs.length) orBits.push("或到"+locs.map(locPlayerName).join("或"));
         if(orBits.length) bits.push(orBits.join("／"));
       }
@@ -12810,7 +12815,7 @@ const BehaviorGate = (function(){
       if((Number(trig.favorMin)||0) > 0){
         const have = favorValue(trig.favorTarget||"agency_ho", ctx);
         const min = Number(trig.favorMin)||0;
-        if(have < min) bits.push("何生人情未夠（現 "+have+"／需要 "+min+"）");
+        if(have < min) bits.push("何生信任未夠（現 "+have+"／需要 "+min+"）");
       }
     }
     if(!stepFame(trig, ctx)) bits.push("聲望未夠（現 "+(Number(ctx.fame)||0)+"／需要多於 15）");
@@ -13357,14 +13362,14 @@ const BehaviorGate = (function(){
         if(!leftOk && !locOk){
           const bits = [];
           if(dmin>0) bits.push("人情債 "+debt+"／"+dmin);
-          if(min>0) bits.push("何生人情 "+have+"／"+min);
+          if(min>0) bits.push("何生信任 "+have+"／"+min);
           if(locs.length) bits.push("或到"+locs.map(locPlayerName).join("或"));
           if(bits.length) remain.push(bits.join("／"));
         }
       } else if((Number(trig.favorMin)||0)>0){
         const have = favorValue(trig.favorTarget||"agency_ho", ctx);
         const min = Number(trig.favorMin)||0;
-        if(have < min) remain.push("何生人情 "+have+"／"+min);
+        if(have < min) remain.push("何生信任 "+have+"／"+min);
       }
       if(!stepFame(trig, ctx)) remain.push("聲望需多於 15（現 "+(Number(ctx.fame)||0)+"）");
       if(!stepSeason(trig, ctx)){
@@ -18315,7 +18320,7 @@ function endingInserts410(rec, favor){
 const ENDING410_ADJ_RUMOR = {
   E1: "如果你嗰陣冇咁搏命，影藝獎最佳男主角提名可能冇你份，天王接班呢個位都唔會輪到你。", /* v492 UI90：傳聞講明獎項同提名類別，唔再得「今屆提名」；v508 UI106：末句書面語收口，「輪到」比「係你」順，唔跟 GPT 口語「輪唔到你」 */
   SS: "如果你嗰陣入圍影藝獎最佳男主角，話唔定天王個位都有你份。", /* v493 UI91：「入到提名」改「入圍」 */
-  FK: "如果你嗰陣肯轉去電視嗰邊拍劇，話唔定電視嗰邊嘅當家小生都有你份。", /* v492 UI90：傳聞講明電視獎項同類別 */
+  FK: "如果你嗰陣肯轉去電視嗰邊拍劇，話唔定你都做咗當家小生喇。", /* v492 UI90：傳聞講明電視獎項同類別；v516 fix round 1 G4：第二句去重「電視嗰邊」（首句已講明電視，GPT 建議句式；結局判定／門檻唔郁） */
   TK: "如果你嗰陣接咗嗰套大製作電影，話唔定影藝獎最佳男主角提名都有你份。", /* v492 UI90：電影獎講明影藝獎最佳男主角 */
   SK: "如果你嗰陣拍多兩套戲，話唔定影藝獎最佳男主角提名都有你份。", /* v492 UI90：講明演出提名類別，唔再令歌王差啲攞咩獎要靠估 */
   GH: "如果你嗰陣接做嗰套戲嘅男主角，話唔定影藝獎最佳男主角提名都有你份。", /* v493 UI91：刪欠承接嘅末句 */
@@ -18325,7 +18330,7 @@ const ENDING410_ADJ_RUMOR = {
   CR: "如果你嗰陣肯接嗰啲賣埠大製作，話唔定影藝獎最佳男主角提名都有你份，連阿媽嗰輩都識你個名。", /* v492 UI90：講明係演員個人提名，唔再同作品提名混淆 */
   E2: "如果你嗰陣冇轉做幕後，繼續做演員，話唔定影藝獎最佳男配角提名就有你份喇。", /* v493 UI91：提名歸屬講明係演員本人 */
   E3: "如果你嗰陣早啲執導電影，話唔定今屆影藝獎最佳導演提名都有你份。", /* v492 UI90：導演提名講明影藝獎 */
-  E4: "如果你嗰陣冇留返嗰一兩份人情，出事嗰陣未必有人拉你一把，影藝獎最佳男主角提名都未必有你份。", /* v492 UI90：提名講明獎項類別 */
+  E4: "如果你嗰陣有留返嗰一兩份人情，出事嗰陣話唔定有人拉你一把，影藝獎最佳男主角提名都可能有你份。", /* v492 UI90：提名講明獎項類別；v516 UI114 fix8：因果修正——「有留返」先係錯失援手嘅反事實條件，原句「冇留返…未必有人拉」讀出玩家有留人情、有人幫過佢，同原意相反 */
   E5: "如果你嗰陣冇咁講義氣，多啲為自己爭角色，影藝獎最佳男配角提名話唔定都有你份。", /* v492 UI90：提名講明影藝獎最佳男配角，唔硬加人情佔時間情節 */
   E6: "如果你嗰陣冇收山，仲喺度拍戲，話唔定影藝獎最佳男配角提名都有你份。", /* v492 UI90：提名講明獎項類別，轉行同遠走兩版都啱用 */
   E0: "如果你嗰陣肯企出嚟爭個電影配角，話唔定影藝獎最佳男配角提名都有你份。", /* v492 UI90：爭咩同邊個提名都講明 */
@@ -21522,7 +21527,7 @@ function openSaveSlotsModal(mode){
         if(!S){ toast("未有進行中進度"); return; }
         const doSave=()=>{ saveToSlot(slot); closeModal(); };
         if(!info.empty){
-          const behind486 = `<div class="slot-behind486" aria-hidden="true"><h3>存檔管理</h3><div class="slot-list">${slots404.filter(s486=>(s486.slot|0)===(slot|0)).map(s486=>`<div class="slot-row slot-manage404 ${s486.empty?"is-empty":""} ${(s486.slot|0)===(slot|0)?"is-target486":""}"><span class="slot-title">存檔位 ${s486.slot}</span><span class="slot-meta">${s486.empty?"空白":`第 ${s486.summary.week} 週 · 存款 $${Number(s486.summary.money).toLocaleString()} · 幕前聲望 ${s486.summary.stage}`}</span></div>`).join("")}</div></div>`;
+          const behind486 = `<div class="slot-behind486" aria-hidden="true"><h3>存檔管理</h3><div class="slot-list">${slots404.filter(s486=>(s486.slot|0)===(slot|0)).map(s486=>`<div class="slot-row slot-manage404 ${s486.empty?"is-empty":""} ${(s486.slot|0)===(slot|0)?"is-target486":""}"><span class="slot-title">存檔位 ${s486.slot}</span><span class="slot-meta">${s486.empty?"空白":`原有存檔 · 第 ${s486.summary.week} 週 · 存款 $${Number(s486.summary.money).toLocaleString()} · 幕前聲望 ${s486.summary.stage}`}</span></div>`).join("")}</div></div>`;
           slotOverwrite486(slot, info, `覆蓋存檔位 ${slot}？`, "目前的遊戲進度將取代原有存檔，原有進度無法復原。", "覆蓋存檔", doSave, ()=>openSaveSlotsModal("manage"), behind486); /* v486 UI84：確認疊喺存檔管理列表上，來源連貫，目標列描邊 */
         } else doSave();
       }));
@@ -28448,8 +28453,8 @@ function storyMainProgressLine(){
         if(lm71){ remainLocNames71 = lm71[1]; return; }  /* 播點收去尾句，唔再做碎片 */
         if(s.indexOf("要到秋或冬")>=0){ seasonLine71 = s; return; }  /* N5 季節鎖本身係完整句，獨立成句 */
         if(s==="檔期未到該季"){ diffs71.push("要等到合適的季節"); return; }
-        const fm71 = s.match(/^何生人情\s*(\d+)／(\d+)$/);
-        if(fm71){ diffs71.push("何生人情仲差 "+(Number(fm71[2])-Number(fm71[1]))+" 分（而家 "+fm71[1]+"／"+fm71[2]+"）"); return; }
+        const fm71 = s.match(/^何生信任\s*(\d+)／(\d+)$/);
+        if(fm71){ diffs71.push("何生信任仲差 "+(Number(fm71[2])-Number(fm71[1]))+" 分（而家 "+fm71[1]+"／"+fm71[2]+"）"); return; }
         if(s.indexOf("或到")>=0){ diffs71.push(s+"（任一達標即可）"); return; }
         diffs71.push(s.replace("需多於","需要多於").replace("（現 ","（現在 "));
       });
@@ -30149,7 +30154,7 @@ function modal(html, buttons, opts){
               const thumbTop509 = overInd509 ? Math.round(maxTop509 * scInd509.scrollTop / Math.max(1, scInd509.scrollHeight - scInd509.clientHeight)) : 0;
               ind509.style.display = (overInd509 && !atEndInd509) ? "" : "none"; /* v512：捲到底收起指示條；v510：先顯示先有 offsetParent */
               const par509 = ind509.offsetParent; const pr509 = par509 ? par509.getBoundingClientRect() : { left:0, top:0 };
-              ind509.style.top = (r509.top - pr509.top + 4) + "px"; ind509.style.left = (r509.right - pr509.left + 2) + "px"; ind509.style.height = trackH509 + "px"; /* v510 UI108 fix round 2：指示條係 absolute，top／left 必須相對 offsetParent 計，唔可以用 viewport 座標——board 嗰個 .modal 係 position:relative（x=10、y=34.6），舊寫法將條推咗去 modal 右緣 x=380 貼住金邊，截圖睇唔到（GPT fix round 話「右側未見捲動指示」）；gig 嗰個 offsetParent 係 #mask（0,0）所以之前啱，今次一併統一 */
+              ind509.style.top = (r509.top - pr509.top + 4) + "px"; ind509.style.left = (r509.right - pr509.left + (maskEl.classList.contains("casting-sheet-on") ? 0 : 2)) + "px"; /* v516 fix round 2 H3：只限詳情卡（casting-sheet-on）指示條左移 2px——複評：加闊後貼近紙框右邊、右側略擠；通告欄／日結板維持 +2，唔郁全域定位機制（v510 offsetParent 基準） */ ind509.style.height = trackH509 + "px"; /* v510 UI108 fix round 2：指示條係 absolute，top／left 必須相對 offsetParent 計，唔可以用 viewport 座標——board 嗰個 .modal 係 position:relative（x=10、y=34.6），舊寫法將條推咗去 modal 右緣 x=380 貼住金邊，截圖睇唔到（GPT fix round 話「右側未見捲動指示」）；gig 嗰個 offsetParent 係 #mask（0,0）所以之前啱，今次一併統一 */
               const th509 = ind509.firstChild; th509.style.height = thumbH509 + "px"; th509.style.marginTop = thumbTop509 + "px";
               if(overInd509){ if(hint493b) hint493b.hidden = true; const h468 = mi493b.querySelector(".cn-scroll-hint468"); if(h468) h468.hidden = true; } /* v510 UI108：提示二揀一——指示條顯示嗰陣，文字捲讀提示（日結 hint493b／詳情卡 hint468）唔再同場，免被讀成重複；指示條係唯一捲讀訊號，fade 保留 */
             }
@@ -37144,7 +37149,7 @@ function renderProgressPane71(){
   if(!allDone142){
     html.push('<div class="prog71-next142"><p class="prog71-next142-k">星途寄語</p><p>臨記這行，沒有一步登天——每一天跑的通告、練的功、識的人，都是之後那幕的伏線。</p><p>先走著——明日通告欄會有新單，片場亦會有新面孔。</p></div>');
   } else {
-    html.push('<div class="prog71-next142"><p class="prog71-next142-k">星途寄語</p><p>十七幕走完了——由黃大仙屋邨出發的臨記仔，走到這一步，已經不是當初那個阿偉。</p><p>前路尚未寫定，往後的路，由你自己決定。</p></div>');
+    html.push('<div class="prog71-next142"><p class="prog71-next142-k">星途寄語</p><p>十七幕走完了——由黃大仙屋邨出發的臨記仔，走到<span class="keep452">這一步</span>，已經不是當初那個阿偉。</p><p>前路尚未寫定，往後的路，由你自己決定。</p></div>'); /* v516 UI114 fix3：keep452 保「這一步」整組唔拆行 */
   }
   html.push('</div>');
   el.innerHTML = html.join("");
@@ -52076,7 +52081,7 @@ function openLoc(id, opts){
       if(hubGigs && hubGigs.length){
         /* v20a389 UI389（用戶 2026-11-23 拍板）：逐張通告掣收埋入通告欄，
            面板只留「通告欄（N）」一粒入口（GPT 方案）。 */
-        add(`查看通告欄（${hubGigs.length}）`,"查看可報名的通告，不另計到訪","不耗日", ()=>doScout(L), "act-priority"); /* v501 UI99：入口名同數量同一掣，唔再題目同入口唔對應 */ /* v511 UI109 fix1：hint 加「不另計到訪」——只睇通告欄唔扣到訪（loc_rec_hk 首評：卡面只寫「不耗日」，玩家猜會唔會扣最後一次到訪；doScout 註明 FREE） */ /* v511 UI109 fix2：「可接通告清單」易讀成「可接收一份通告清單」，改「查看可報名的通告」（fix1 重評 loc_ad_central）；「不另計到訪」保留 */
+        add(`查看通告欄（${hubGigs.length}）`,"查看可報名的通告","不耗日", ()=>doScout(L), "act-priority"); /* v501 UI99：入口名同數量同一掣，唔再題目同入口唔對應 */ /* v511 UI109 fix1：hint 加「不另計到訪」——只睇通告欄唔扣到訪（loc_rec_hk 首評：卡面只寫「不耗日」，玩家猜會唔會扣最後一次到訪；doScout 註明 FREE） */ /* v511 UI109 fix2：「可接通告清單」易讀成「可接收一份通告清單」，改「查看可報名的通告」（fix1 重評 loc_ad_central）；v516 UI114 fix3：hint 刪「，不另計到訪」——pill 次行已講同一規則，卡面唔重複 */
         try{ if(typeof softPreviewOn==="function" && softPreviewOn() && typeof pinSoftBridgeOnBoard==="function") pinSoftBridgeOnBoard(L.id); }catch(_br389){}
       }
     }catch(_hb){}
@@ -52108,7 +52113,7 @@ function openLoc(id, opts){
     /* v20a389：板數要同 advanceDay 一樣先 sync 通告庫，讀檔後未翻日都唔會顯示（0）。 */
     try{ if(typeof syncGigsForCalendarYear==="function") syncGigsForCalendarYear(false); }catch(_sg389){}
     let n389=0; try{ n389=(gigsForLocSeasonBoard(L.id, calendarSeason())||[]).length; }catch(_n389){}
-    add(`查看通告欄（${n389}）`,"查看可報名的通告，不另計到訪","不耗日", ()=>doScout(L), "act-priority"); /* v501 UI99：同上 */ /* v511 UI109 fix1：hint 加「不另計到訪」——只睇通告欄唔扣到訪（loc_rec_hk 首評：卡面只寫「不耗日」，玩家猜會唔會扣最後一次到訪；doScout 註明 FREE） */ /* v511 UI109 fix2：「可接通告清單」易讀成「可接收一份通告清單」，改「查看可報名的通告」（fix1 重評 loc_ad_central）；「不另計到訪」保留 */
+    add(`查看通告欄（${n389}）`,"查看可報名的通告","不耗日", ()=>doScout(L), "act-priority"); /* v501 UI99：同上 */ /* v511 UI109 fix1：hint 加「不另計到訪」——只睇通告欄唔扣到訪（loc_rec_hk 首評：卡面只寫「不耗日」，玩家猜會唔會扣最後一次到訪；doScout 註明 FREE） */ /* v511 UI109 fix2：「可接通告清單」易讀成「可接收一份通告清單」，改「查看可報名的通告」（fix1 重評 loc_ad_central）；v516 UI114 fix3：hint 刪「，不另計到訪」——pill 次行已講同一規則，卡面唔重複 */
   }
   try{ if(typeof softPreviewOn==="function" && softPreviewOn() && typeof pinSoftBridgeOnBoard==="function") pinSoftBridgeOnBoard(L.id); }catch(_br389){}
   /* v19z20：報名／休息室釘喺通告列表前（首屏可點），避免被多張通告壓到 fold 下 */
@@ -52380,6 +52385,7 @@ function locpanel118AnchorOwner(){
     let imgH=Math.max(120, Math.min(360, (actsTop - tagH - 24 + anc443.tuck) * anc443.scale));
     let ownerH456=imgH+tagH+4;
     let bot456=Math.max(0, sheet.clientHeight - actsTop - anc443.tuck);
+    if((sheet.dataset&&sheet.dataset.loc443)==="cafe_cha" && sheet.clientHeight<=700) bot456+=6; /* v516 fix round 1 G6：只限 cafe_cha＋682 視口——682 夾住名牌（tag 頂＝標題底＋4），imgH 149、鞋高 ~7px、鞋底喺面板頂邊下 4.5px（淡出帶內，只露鞋尖）；加 6px 底距令鞋底升到面板頂邊，clamp 隨後將 imgH 縮 ~6px（~143），名牌唔壓標題；844／其他地點唔郁 */
     if(titleBot456>0){ const maxBot456=sheet.clientHeight - ownerH456 - (titleBot456+4); if(bot456>maxBot456){ const bite456=bot456-maxBot456; imgH=Math.max(100, imgH-bite456); ownerH456=imgH+tagH+4; const maxBot456b=sheet.clientHeight - ownerH456 - (titleBot456+4); if(bot456>maxBot456b) bot456=Math.max(0, maxBot456b); } } /* v515 UI113 fix1 R1：v456 clamp 原意係名牌唔壓標題，但成個立繪沉落面板（agency_ho／cafe_cha／film_harbour 844 實測圖底伸入 36.5px，682 全族都咬）——改為咬幾多縮幾多：名牌頂留喺標題底＋4（slack 4px 不變），圖底伸入維持 tuck 左右；唔咬嗰啲屏（08b 等）imgH／bottom 完全唔郁；縮細下限 100（只限呢條分支，682 film_harbour 要 106 先夠位）；下限兜底仍保留 clamp，名牌永不壓標題 */
     if(img) img.style.height=imgH+"px";
     owner.style.height=ownerH456+"px";
@@ -52388,17 +52394,19 @@ function locpanel118AnchorOwner(){
     if(owner.style.setProperty) owner.style.setProperty("--npc-tuck443", anc443.tuck+"px");
   }catch(_e){}
 }
-function locpanel465AlignActs(){ /* v465 UI64：卡列底邊對齊卡間空隙，唔再露下一張卡嘅虛線邊 */
+function locpanel465AlignActs(){ /* v465 UI64：卡列底邊對齊卡間空隙，唔再露下一張卡嘅虛線邊；v516 UI114 fix5：改睇 .act 葉卡（情報卡包喺 .ask-slip404 紙條入面，直屬子元素係成組紙條，delta -265 超出範圍，對齊從未生效）＋開局歸零 scrollTop（開局 artifact 捲咗 6px 會觸發 early return）＋摺位改停喺卡間空隙中點（v467 預露下一張卡標題退役，捲動線索改由底緣淡出＋頁尾提示承擔） */
   try{
     const acts=document.getElementById("loc-acts"); if(!acts) return;
-    if(acts.scrollTop>2) return;
+    if(acts.scrollTop>2) acts.scrollTop=0; /* v516：開局對齊用頂部視角；呢個只喺開局 rAF／90ms／300ms 叫，唔會打斷玩家捲動 */
     acts.style.removeProperty("max-height");
     const br=acts.getBoundingClientRect(); if(!br || br.height<=0) return;
-    const kids=[...acts.children].filter(el=>el && el.offsetParent!==null && el.getBoundingClientRect().height>0);
-    for(const el of kids){
-      const r=el.getBoundingClientRect();
+    const kids=[...acts.querySelectorAll(".act")].filter(el=>el && el.offsetParent!==null && el.getBoundingClientRect().height>0);
+    for(let i516=0;i516<kids.length;i516++){
+      const el=kids[i516]; const r=el.getBoundingClientRect();
       if(r.top < br.bottom-2 && r.bottom > br.bottom+2){
-        const delta=(r.top+36)-br.bottom; /* v467 UI66：露出下一張卡標題整行，唔切字身 */
+        const prev516=kids[i516-1]; if(!prev516) break; /* 首卡本身高過可視區，無上一張卡做錨，唔郁 */
+        const target516=(prev516.getBoundingClientRect().bottom+r.top)/2; /* v516：摺位停喺上一張卡底同下一張卡頂之間嘅空隙中點 */
+        const delta=target516-br.bottom;
         if(Math.abs(delta)>2 && Math.abs(delta)<120) acts.style.setProperty("max-height",(acts.clientHeight+delta)+"px","important");
         break;
       }
@@ -53213,13 +53221,14 @@ function doScout(L){
     try{ if(L) openLoc(L.id, { forceRestore:true }); }catch(_e){}
   };
   modal(`<h3>通告欄 · ${L.name}</h3>${body}`,[
+    {label:"",role:"note",cls:"board-more516"},
     {label:"返回地點",role:"g",cls:"board-back468",on:reopenLoc}
-  ], { onDismiss: reopenLoc, keepSheetContent: true, boardTall: true });
+  ], { onDismiss: reopenLoc, keepSheetContent: true, boardTall: true }); /* v516 UI114 fix7：掣欄加「仲有 N 張」續捲提示（note 行，數字由下面 align452 即時更新） */
   /* v452 UI51：通告欄底邊對齊卡間——可視底邊落在下一張卡頂邊空隙，只露紙邊唔切文字行；舊捲動提示籤已退役 */
   try{
     const mi440=document.getElementById("modal-inner"); const bl440=document.getElementById("gig-board-list");
     if(mi440 && bl440){
-      const align452=()=>{ try{ mi440.classList.toggle("board-end503", mi440.scrollTop + mi440.clientHeight >= mi440.scrollHeight - 4); if(mi440.scrollTop>2) return; mi440.style.maxHeight=""; const mb=mi440.getBoundingClientRect().bottom; const cards452=[...bl440.querySelectorAll(".gig-teaser")]; const crossIdx503=cards452.findIndex(c=>{ const r=c.getBoundingClientRect(); return r.bottom>mb+0.5; }); if(crossIdx503<=0) return; const prev503=cards452[crossIdx503-1]; const pr503=prev503.getBoundingClientRect(); const cross=cards452[crossIdx503]; const cr=cross.getBoundingClientRect(); const target471=Math.min(pr503.bottom+16, cr.top); const shrink471=mb-target471; if(shrink471>0.5 && shrink471<cr.height+80) mi440.style.maxHeight=(mi440.clientHeight-shrink471)+"px"; /* v503 UI101：底邊收至上一張完整卡後 16px 空帶，唔預露下一張卡標題或資料 */ /* v496 UI94：對齊後覆核標籤行／決策帶仍被切就再收，露出 0px */ }catch(_a452){} };
+      const align452=()=>{ try{ /* v516 UI114 fix7：掣欄「仲有 N 張」即時計數——未完全見到底嘅卡數，捲到底（0 張）就收起提示行 */ const cards516=[...bl440.querySelectorAll(".gig-teaser")]; const note516=document.querySelector("#modal-btns .modal-note202.board-more516"); if(note516 && cards516.length){ const count516=()=>{ const mbx=mi440.getBoundingClientRect().bottom; return cards516.filter(c516=>c516.getBoundingClientRect().bottom>mbx+0.5).length; }; let rem516=count516(); note516.style.display=rem516>0?"":"none"; rem516=count516(); /* 提示行本身改 footer 高（±16px），改完再計一次，數字唔會差一張 */ note516.textContent=rem516>0?("尚有 "+rem516+" 張通告，向上滑動繼續查看"):""; /* v516 fix round 1 G2：口語「仲有 N 張未睇」改書面語（同屏「查看詳情」一致，GPT 首評用語點名）；數字邏輯唔郁 */ note516.style.display=rem516>0?"":"none"; } mi440.classList.toggle("board-end503", mi440.scrollTop + mi440.clientHeight >= mi440.scrollHeight - 4); if(mi440.scrollTop>2) return; mi440.style.maxHeight=""; const mb=mi440.getBoundingClientRect().bottom; const cards452=[...bl440.querySelectorAll(".gig-teaser")]; const crossIdx503=cards452.findIndex(c=>{ const r=c.getBoundingClientRect(); return r.bottom>mb+0.5; }); if(crossIdx503<=0) return; const prev503=cards452[crossIdx503-1]; const pr503=prev503.getBoundingClientRect(); const cross=cards452[crossIdx503]; const cr=cross.getBoundingClientRect(); const target471=Math.min(pr503.bottom+16, cr.top); const shrink471=mb-target471; if(shrink471>0.5 && shrink471<cr.height+80) mi440.style.maxHeight=(mi440.clientHeight-shrink471)+"px"; /* v503 UI101：底邊收至上一張完整卡後 16px 空帶，唔預露下一張卡標題或資料 */ /* v496 UI94：對齊後覆核標籤行／決策帶仍被切就再收，露出 0px */ }catch(_a452){} };
       /* v493 UI91：常駐捲動提示退役——下一張卡完整標題本身係捲動線索，頁尾只留返回掣（GPT 通告簇方案） */
       mi440.addEventListener("scroll", align452, {passive:true});
       setTimeout(align452, 120); setTimeout(align452, 350); setTimeout(align452, 900); setTimeout(align452, 1600); setTimeout(align452, 2400); bl440.querySelectorAll("img").forEach(im496=>{ if(!im496.complete) im496.addEventListener("load", align452, {once:true}); }); /* v496 UI94：圖載入改變卡高後再對齊 */ try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(align452); }catch(_f468){} /* v468 UI67：字體載入後版面定型再對齊 */

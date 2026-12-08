@@ -60,8 +60,11 @@ chk('A1 hideToast211 在場（清計時＋class＋children＋aria）',
 chk('A1 presentAwardResult 開卡前收起 toast', 'hideToast211()' in pres_fn)
 chk('A1 presentAwardResult 唔再開卡後叫 toast()', 'toast((pack.displayName' not in pres_fn)
 chk('A1 toast() 本身唔郁（1.8s timer 仲在）', '},1800);' in toast_fn and 'toast._t=setTimeout' in toast_fn)
+# v516 UI114 fix4：px 帽 720→745（35c 摺位修正，見 test_awards207_static.py 註解）；94dvh 部分不變，本項原意（結果 modal 帽冇為咗收 toast 而縮細）仍然成立——帽係加高，唔係縮細。
+# v516 fix round 1 G5：帽 745→749（再加 4px；原意不變——帽係加高，唔係縮細）。
+# v516 fix round 2 H4：帽 749→741（減 8px；原意修訂——加帽已證實無效，改減帽令摺位落入段落同框頂之間空隙；探針證實無效，已還原 749px；見 test_awards207_static.py 註解）。
 chk('A1 hideToast211 唔係靠縮 cap／加 padding（結果 modal 94dvh 唔郁）',
-    'min(94dvh,94svh,720px)' in src)
+    'min(94dvh,94svh,749px)' in src)
 
 # --- B1：高 viewport 舞台 480×540，矮 viewport 留 480×432 ---
 chk('B1 HS211 門檻 innerHeight ≥850 → 540，否則 432',
