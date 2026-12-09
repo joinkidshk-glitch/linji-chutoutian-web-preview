@@ -9561,7 +9561,7 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #home-pane-stats389 .stats-grid .stat.stat-stress .l, #home-pane-ledger .stats-grid .stat.stat-stress .l{ color:#8F352B !important; font-weight:800; } /* 壓力標籤用代價色，唔似停用狀態 */
 #mask.slot486-on #modal-btns button.d:disabled{ opacity:.45 !important; filter:saturate(.3) !important; } /* 覆蓋掣停用時名稱仍可讀，啟用後對比再分明 */
 .paper-sheet .np214-body2 p.np214-cat490{ text-align:left !important; } .paper-sheet .np214-body2 p.psr-weak62{ text-align:left !important; } /* v493 UI91：落選原因提示左齊，唔再兩端對齊拉散字距 */ /* 獎項行唔用兩端對齊拉散字距 */
-/* v517 UI115 35c：診斷虛線框 margin-top 0→32px（只限結果卡 P1，晨報／P2 唔郁）——探針 PROBE35C_517：摺位 731 係 modal 底釘死（828−掣列），帽 ±8 只移內容唔郁摺位（加帽惡化 dist 6→14）；框頂原 725、摺位上 6px 被切。框上 margin 同上一格 mb 7px 摺疊，實隙 max(32,7)=32，較原 7px 淨 +25；檔案版實測框頂 715.9（未移位）+25 → 740.9，摺位下留 ~10px，cut 清零。注意：注入試驗會高估（摺位 JS awd403FoldAndHint 已移紙 +9.09px 凍結咗，注入 mt23 量到 741；檔案版 JS 重算 shift=0，mt23 只得 731.9、隙 0.9px，唔夠；mt32 先穩陣）。唔用 cat490 margin-bottom：有相片嗰陣 rep62 會隔喺中間，唔穩陣。 */ .paper-sheet.awd-result396 .np214-body2 p.psr-weak62{ margin-top:32px; }
+/* v517 UI115 35c：診斷虛線框 margin-top 0→32px（只限結果卡 P1，晨報／P2 唔郁）——探針 PROBE35C_517：摺位 731 係 modal 底釘死（828−掣列），帽 ±8 只移內容唔郁摺位（加帽惡化 dist 6→14）；框頂原 725、摺位上 6px 被切。框上 margin 同上一格 mb 7px 摺疊，實隙 max(32,7)=32，較原 7px 淨 +25；檔案版實測框頂 715.9（未移位）+25 → 740.9，摺位下留 ~10px，cut 清零。注意：注入試驗會高估（摺位 JS awd403FoldAndHint 已移紙 +9.09px 凍結咗，注入 mt23 量到 741；檔案版 JS 重算 shift=0，mt23 只得 731.9、隙 0.9px，唔夠；mt32 先穩陣）。唔用 cat490 margin-bottom：有相片嗰陣 rep62 會隔喺中間，唔穩陣。v522 UI120 35c 票 1：32→36px——JS border-aware 修好後，影藝獎樣本（框頂 723.5、舊 JS shift 0、實切 7.5px）要補 shift 15.5px 先達摺位下 8px，紙頂跌 15.5px、超 A4 上限 15px；margin 36px 將框預先墊高 4px，JS 只須補 11.5px，A4 達標，捲到底間距 32→36px 仍係分段感。 */ .paper-sheet.awd-result396 .np214-body2 p.psr-weak62{ margin-top:36px; }
 /* v517 UI115 fix1：約會揀場卡簡介 text-wrap:balance——首評 intel_spot_397「獅子山製片」卡「順便多走一陣。」孤字成行（第二行淨「陣。」）；balance 令多行簡介均分，唔再留孤字。只限 #rom159-date-list 揀場卡，其他 .act .h 唔郁；文案零改動（intro 亦係約會場景開場白，改寫會郁埋場景，唔值得）。 */ #rom159-date-list .act .h{ text-wrap:balance; }
 .set-state453{ white-space:nowrap; } /* v490 UI88：開關狀態唔拆行 */
 /* v489 UI87 */
@@ -29906,15 +29906,44 @@ function awd403FoldAndHint(){
       const rects404 = range404.getClientRects();
       for(let k404=0;k404<rects404.length;k404++){
         const r404 = rects404[k404];
-        if(r404.height > 0 && !(r404.height > 40 && r404.width < 24)) lines404.push(r404);
+        if(!(r404.height > 0 && !(r404.height > 40 && r404.width < 24))) continue;
+        /* v522 UI120 35c 票 1：border-aware——hit 行命中後，沿 pe404 向上搵最近的有框祖先
+           （border-top-style 唔係 none 且 border-top-width > 0，用 getComputedStyle 驗；
+           仲要 border-bottom-width > 0——淨係得頂邊係分隔線（例如 .np214-caption 嘅 1px
+           實線，圖說兩行可以喺摺位中間分開，唔使成個圖說移落摺位下面），有齊頂＋底邊
+           先係盒（psr-weak62 四邊虛線＋底色）。只認「框頂離行頂 ≤12px」的近框
+           （psr-weak62 係 7px：padding-top 6＋border 1）；effectiveTop = 框 border-box 頂。
+           唔可以一路行到 .paper-sheet／.np214-page——紙邊離行頂以百計 px，會衝爆 64px cap。
+           底緣用 max(行底, 框底)：框夠高嗰陣，摺位可以喺行與行之間切穿個框（例如圖說少一行，
+           框頂 ~705，冇任何文字行跨摺位，但框本身橫跨摺位）——淨係認行會漏咗呢個 case。 */
+        let eff404 = r404.top, bot404 = r404.bottom, box404 = false;
+        try{
+          let anc404 = pe404;
+          while(anc404 && anc404 !== scope404 && anc404 !== sheet){
+            const cs404 = getComputedStyle(anc404);
+            const bw404 = parseFloat(cs404.borderTopWidth || "0");
+            const bbw404 = parseFloat(cs404.borderBottomWidth || "0");
+            if(cs404.borderTopStyle !== "none" && bw404 > 0 && bbw404 > 0){
+              const br404 = anc404.getBoundingClientRect();
+              if(br404.top <= r404.top && (r404.top - br404.top) <= 12){ eff404 = br404.top; bot404 = Math.max(r404.bottom, br404.bottom); box404 = true; }
+              break; /* 只認最近的有框祖先，再遠一定更遠 */
+            }
+            anc404 = anc404.parentElement;
+          }
+        }catch(_e404b){}
+        lines404.push({ t: r404.top, b: bot404, e: eff404, box: box404 });
       }
     }
-    /* v417：迭代推至冇任何一行跨折位（推過一行唔好令下一行跨折位） */
+    /* v417：迭代推至冇任何一行跨折位（推過一行唔好令下一行跨折位）
+       v522：hit 判定同步用 effectiveTop（唔係文字行頂），迴圈每輪都一樣（R3）。
+       clearance 只喺有框嗰行先 +8（框邊離摺位至少 8px，字型漂移 1–2px 唔會再切）；
+       無框沿用 +1——舊行頂目標已證實穩定，劃一 +8 會令圖說兩行嗰類密行級聯（上一行
+       再成 hit 行，紙多移 ~24px，A4 紙頂超 15px）。 */
     let shift404 = 0;
     for(let guard404 = 0; guard404 < 8; guard404++){
-      const hit404 = lines404.find(r404 => (r404.top + shift404) < fold - 1 && (r404.bottom + shift404) > fold + 1);
+      const hit404 = lines404.find(r404 => (r404.e + shift404) < fold - 1 && (r404.b + shift404) > fold + 1);
       if(!hit404) break;
-      shift404 = Math.min(64, fold - hit404.top + 1);
+      shift404 = Math.min(64, fold - hit404.e + (hit404.box ? 8 : 1));
     }
     if(shift404 > 1) sheet.style.marginTop = shift404 + "px";
     if(!sheet._fold417){ sheet._fold417 = 1; const again417=()=>{ try{ awd403FoldAndHint(); }catch(_e417){} }; setTimeout(again417, 380); setTimeout(again417, 1200); sheet.querySelectorAll("img").forEach(im417=>{ if(!im417.complete) im417.addEventListener("load", again417, {once:true}); }); } /* v417：字型／圖片定版後再對齊折位 */
