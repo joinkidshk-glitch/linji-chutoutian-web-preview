@@ -43,10 +43,10 @@ ok('S-4 setTutMask 量度殼底', '--tut-shell-bottom' in b)
 ok('S-4 tut-on 漸變 dim（殼底以上透明）', '#mask.tut-on{ background:linear-gradient(180deg, rgba(0,0,0,0) 0' in html)
 
 # S-5 B01 導入圖換新場景＋新全身
-ok('S-5 b01GuideHtml108 在', 'function b01GuideHtml108' in html)
-ok('S-5 用新事務所場景圖', 'LOC_SHEET_BG.agency_ho' in body_of('function b01GuideHtml108', 900))
+ok('S-5 開局全屏 home 舞台（v524：舊橫圖 b01GuideHtml108 已刪）', 'b01-full524' in html and 'function b01GuideHtml108' not in html and 'b01-scene108' not in html)
+ok('S-5 開局用 home 圖唔用 agency_ho（v524）', 'LOC_SHEET_BG.home' in body_of('function showB01HomeModal', 3400) and 'LOC_SHEET_BG.agency_ho' not in body_of('function showB01HomeModal', 3400))
 ok('S-5 用阿偉／何生新全身', 'fullbody/awi_base.webp?v=20a106' in html and 'fullbody/ho_sang_base.webp?v=20a106' in html)
-ok('S-5 B01 呼叫新場景（舊圖只做退路）', 'b01GuideHtml108()' in body_of('function showB01HomeModal', 2600))
+ok('S-5 B01 全屏舞台＋電話交代（v524）', 'b01-stage524' in body_of('function showB01HomeModal', 3400) and '何生（電話）' in body_of('function showB01HomeModal', 3400))
 
 # S-7 地圖標籤微調＋光暈加厚
 # v128 A1：金禧／薄扶林／星河／灣仔／銅鑼灣五個再微調（跟 §7 建議稿；金禧 3% 會出界，實測 11%）。

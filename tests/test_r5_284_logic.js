@@ -63,6 +63,7 @@ var MOCK_ASK = eval('(' + extractObjLiteral('const MOCK_ASK = {') + ')');
 var GIG_SEASON_SPAN88 = eval('(' + extractObjLiteral('const GIG_SEASON_SPAN88 = {') + ')');
 var GIG_SEASON_LEAD88 = Number((html.match(/const GIG_SEASON_LEAD88\s*=\s*(\d+)/) || [])[1] || 60);
 eval(asVar(extractConst('ENC79_STARS'), 'ENC79_STARS'));
+eval(asVar(extractConst('ENC423_NO_ART'), 'ENC423_NO_ART')); eval(extractFn('enc423NoArt')); /* v524 C */
 eval(asVar(extractConst('ENC79_TEA_POOL'), 'ENC79_TEA_POOL'));
 var S = { mockCredits: [] };
 var mirrorCalls = 0;

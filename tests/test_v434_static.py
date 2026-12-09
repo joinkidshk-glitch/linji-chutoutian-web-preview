@@ -7,9 +7,9 @@ def ok(name, cond):
     print(("PASS " if cond else "FAIL ") + name)
     if not cond: fails.append(name)
 
-ok('板頭優先次序短句（v472：推介通告置頂）', '推介通告置頂，其餘按${sortLabel425}排序' in html)
+ok('板頭無解說句（v524 D：計數＋排序入口）', '推介通告置頂' not in html and 'counts524' in html)
 ok('篩選全可報名拆段', '均可報名' in html)  # v438 UI39：指涉講明係所顯示嗰批
-ok('板卡要求自然句', '要求 ${b.need}' in html and '目前 ${b.cur}' in html and '還差 ${b.need-b.cur}' in html and '你有${b.cur}' not in html)
+ok('板卡門檻一行（v524 D：現值／要求，鎖定寫尚欠）', '尚欠 ${b.need-b.cur}（${b.cur}／${b.need}）' in html and '${b.label} ${b.cur}／${b.need}' in html and '你有${b.cur}' not in html)
 ok('詳情要求自然句', '目前 ${cur}／要求 ${need}' in html and '還差 ${need-cur}' in html)
 ok('通告捲動提示（v493：常駐提示退役，卡頭本身係線索）', 'board-scrollhint433' not in html and '向上滑動查看其餘通告' not in html)
 ok('手帳捲動範圍點名週日（v476：入口可撳）', '查看週日與" + selDay468 + "詳情 ›' in html and '查看週日與活動選項 ›' in html and 'sunHidden434' in html)

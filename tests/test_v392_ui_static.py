@@ -70,18 +70,18 @@ ok("2 confirmPlaceShoot 無 onDismiss（撳遮罩只收起）",
 ok("3 board392ExpDaily 在位（預期日薪＝成功率×片酬÷日數）", "function board392ExpDaily(g)" in src)
 ok("3 board392Compare 在位", "function board392Compare(a, b, key)" in src)
 ok("3 板頂總數行 board-sum392", "board-sum392" in src and "共 " in src and "可報名 " in src)
-ok("3 排序掣 data-sort392（預期日薪／總片酬／成功率）",
-    "data-sort392" in src and '["exp","pay","chance"]' in src
-    and "預期日薪" in src and "總片酬" in src and "成功率" in src)
+ok("3 排序掣 data-sort392（v524 D：總片酬／獲聘機率／折算日酬，預設總片酬）",
+    "data-sort392" in src and '["pay","chance","exp"]' in src
+    and 'let _boardSort392 = "pay";' in src and "折算日酬" in src and "總片酬" in src)
 ok("3 媒介篩選掣 data-filter392", "data-filter392" in src)
 ok("3 板頭 sticky 釘住", ".board-head392{ position:sticky; top:0;" in src)
-ok("3 推介卡 gt-featured＋推介標籤", "gt-featured" in src and "推介" in src)
+ok("3 最高片酬紅印（v524 D：取消置頂大卡，印章講準則）", "gt524-top-seal" in src and "可報名中總片酬最高" in src and "並列最高片酬" in src and "gt-featured" not in src)
 ok("3 未達標組有「最接近」預覽行", "board-closest392" in src and "最接近：" in src)
-ok("3 短卡 meta 併一行（$｜日｜%）", "metaLine392" in src)
-ok("3 0 張可報名直寫「今日沒有可報名試鏡的通告」", "今日沒有可報名試鏡的通告" in src)
+ok("3 短卡決策行（預計片酬｜工期｜獲聘機率）", "gt524-deal" in src and "預計片酬 <b>" in src and "獲聘約 " in src)
+ok("3 0 張可報名直寫「今日沒有可報名的通告」", "今日沒有可報名的通告。" in src)
 ok("3 細板（≤3 張）唔加分層（layered392 門檻）", "layered392 = shown.length > 3" in src)
-ok("3 gt-meta／gt-meta-line class 保留（s30 測試釘住）",
-    ".gt-meta" in src and ".gt-meta-line" in src)
+ok("3 gt-meta 容器保留、舊補充行 gt-meta-line 已刪（v524 D 直排卡）",
+    ".gt-meta" in src and "gt-meta-line" not in src)
 
 # --- (4) 18 拍攝簿截字 ---
 ok("4 作品頁整頁捲動（#home-pane-works overflow-y:auto）",

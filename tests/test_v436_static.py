@@ -16,9 +16,9 @@ ok('底部印章右下小印（148px）',
 ok('手帳捲動提示加強（800／#7a3b12）',
    'color:#7a3b12; border:0; border-radius:0; font-size:13px; font-weight:800;' in src)
 ok('通告續讀提示（v493：常駐提示退役）', '向上滑動查看其餘通告' not in src and 'board-scrollhint433' not in src)
-ok('片酬重量對齊（推介總片酬900、預期日薪600）',
-   '.gt-pay404{ font-size:1.05rem !important; font-weight:900 !important; color:#7c1d12 !important; }' in src
-   and '.gig-teaser .gt-exp416{ font-weight:600; color:#6b5a44; }' in src)
+ok('片酬係全卡最大數字（v524 D：折算移出卡面）',
+   '.gt524-pay b{ font-size:19px; font-weight:900; color:#7c1d12;' in src
+   and 'gt-exp416' not in src)
 ok('篩選板頭瘦身（解除篩選入狀態行、媒介純文字）',
    'background:transparent; border:0; box-shadow:none; white-space:nowrap; } /* v436 UI37' in src
    and '均可報名' in src)

@@ -81,8 +81,8 @@ ok("v399 金圈定位後即避圈（refresh 內調 update，離開 step 1 即還
    and 'if(!on){ ring.style.display = "none"; try{ restoreTutLabels399(); }catch(_e){}' in src  # v401 UI401-2：同一分支加清遮罩挖空，收圈＋還原標籤不變
    and 'mask.classList.remove("tut-hole401")' in src
    and "restoreTutLabels399();" in seg("function clearTutSpotlight(){", "function applyTutSpotlight("))
-ok("v399 浮貼目標標籤上移 12px＋z 521 蓋過遮罩（原標籤同時隱藏）",
-   'clone.style.top = (tr.top - appRect.top - 12) + "px";' in src
+ok("v399 浮貼目標標籤圈頂上方＋z 521 蓋過遮罩（v524：遮罩收起地名層，改由金圈 bbox 定位）",
+   'clone.style.top = (ringRect.top - appRect.top - 26) + "px";' in src
    and "z-index:521" in src
    and 'clone.textContent = "星河電視台";' in src)
 ok("v399 金圈繼續跟 pin 中心（唔靠移偏避字）",

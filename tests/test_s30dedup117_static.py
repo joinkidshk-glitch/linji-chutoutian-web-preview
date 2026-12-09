@@ -70,10 +70,10 @@ ok('D2 POSTER90 標記註保留（詳情頁仍唔出成品海報／主演行）'
 # --- 3. 通告欄卡片 meta 拆行（實駕：實際只得兩段） ---
 # v424 UI26 意圖更新：短卡改三欄決策帶（片酬／要求／檔期標籤＋值），成功率降補充行 gt-meta-line；
 # 推介卡片酬值保留 gt-pay404。舊 bits392「｜」串連寫法退役。
-ok('D3 meta 渲染（v424：三欄決策帶 gt-band424＋補充行 gt-meta-line＋推介片酬 gt-pay404）', 'metaLine392' in t and 'gt-band424' in t and 'gt-meta-line' in t and '.gt-meta-line{' in html and 'gt-pay404' in t)
+ok('D3 meta 渲染（v524 D：直排決策行 gt524-deal＋門檻行，舊三欄已刪）', 'gt524-deal' in t and 'gt524-req' in t and 'gt-band424' not in html and 'gt-meta-line' not in html)
 ok('D3 舊寫法「 · 」串連已刪', 'join(" · ")' not in t)
-ok('D3 meta 內容：片酬／門檻／檔期三欄＋成功率補充（可接先出成功率，鎖定卡唔出假成功率；v435 UI36 欄名「要求」改「門檻」）',
-   'gt-lab424">薪酬' in t and 'gt-lab424">門檻' in t and 'gt-lab424">檔期' in t and 'gigReqSummary424' in t and 'gigSchedSummary424' in t and 'if(boardState==="ready")' in t and '獲聘機率約' in t)
+ok('D3 meta 內容：預計片酬／工期／獲聘機率＋門檻（可接先出機率，鎖定卡唔出假機率）',
+   '預計片酬 <b>' in t and 'effectiveShootDays(g)' in t and 'gigReqSummary424' in t and 'if(boardState==="ready")' in t and '獲聘約 ' in t)
 ok('D3 gt-meta 容器保留（v404 模板改條件渲染）', '<div class="gt-meta">' in t)
 
 # --- 4. 紀律：v115 文字＋紅線不變 ---

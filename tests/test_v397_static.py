@@ -76,7 +76,7 @@ ok("v397 詳情預期日薪計法 helper 在位",
    and "四捨五入" in src)
 do_scout = seg("function doScout(L){", "function applyTrainLesson(")
 ok("v397 鎖定摘要移去可接清單最尾（唔再插斷）",
-   do_scout.index("readyList392.forEach") < do_scout.index("if(lockedF392.length) body+=lockedDetails392(lockedF392);"))
+   do_scout.index("readyF392.forEach((g)=>{ body+=gigBoardTeaserHtml(g, { closest: closestMark392(g), topPay524: topOpt524(g) }); });") < do_scout.index("if(lockedF392.length) body+=lockedDetails392(lockedF392);"))
 
 # ---- (4) 40／27／86 家族 ----
 ok("v397 日結卡 scene 模式（場景留低、掣收起）",
@@ -136,7 +136,7 @@ ok("v397 33b 回顧唯讀收起編輯工具（v523 A：唯讀＋未覆電 msg �
 # ---- 靜態 <button 總數：v396 係 110；v397 係 112（＋2 板下拉掣＋1 工具掣＋1 約人 picker 模板
 # －1 選單過一日－1 未開放掣；可見掣數每屏都跌，見實駕 counts397.json）；v398 係 111（兩粒板下拉掣合併做一粒「整理」） ----
 ok("v397 靜態 <button 總數 111（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v396：110）",  # v398：111
-   src.count("<button") == 113)  # v464 UI63：結局頁加跳轉掣 +1
+   src.count("<button") == 112)  # v524 D：解除篩選模板 ×2 合一 −1
 
 # ---- 唔郁嘅嘢：SAVE／softRev／?v= ----
 ok("v397 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)

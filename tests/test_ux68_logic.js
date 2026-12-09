@@ -189,7 +189,7 @@ ok('要事比對：gig matcher 認得「接通告：」掣',
 S = { dayIndex: 365 + 181, trainCount:{}, enrolled:{}, favorDueSettled:{}, shoots:[], board:{}, story:{ done:{} }, calib60Missed:{} }; /* 1991-07-01 夏 */
 _favorDebt = null;
 urg = ux68LocUrgent(LOCS.find(l=>l.id === 'film_harbour'));
-ok('要事：N7 時窗尾喺 film_harbour 出提示', urg.notes.some(n=>n.indexOf('時窗去到今季尾') >= 0));
+ok('要事：N7 時窗尾喺 film_harbour 出提示', urg.notes.some(n=>n.indexOf('的時限到本季末') >= 0));
 urg = ux68LocUrgent(LOCS.find(l=>l.id === 'cafe_cha'));
 ok('要事：N7 提示唔會喺 cafe_cha 出', !urg.notes.some(n=>n.indexOf('時窗') >= 0));
 

@@ -10,7 +10,7 @@ def ok(name, cond):
 
 ok('級別小字內縮（右距 12px）', '.gig-teaser .g-seal-cap436{ right:12px; }' in src)
 ok('板底捲動線索（清單底距 96px）', '#mask.board-tall392 .gig-board-list{ padding-bottom:96px !important; }' in src)
-ok('普通卡片酬焦點（預期日薪降級）', '.gig-teaser .gt-exp416{ font-size:.78rem; font-weight:500;' in src)
+ok('普通卡片酬焦點（v524 D：預計片酬大字＋機率靠右）', '.gt524-chance{ margin-left:auto;' in src and 'gt-exp416' not in src)
 ok('媒介＋解除篩選同組', 'board-media-group437' in src and src.count('board-media-group437') >= 3)
 ok('詳情金額主次（預計片酬加大）', 'cn-sum-row:first-child .cn-money-main425{ font-size:1.18rem' in src)
 ok('詳情肖像身分（通告發出人標籤）', 'cn-issuer-lab437">通告發出人' in src)

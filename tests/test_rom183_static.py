@@ -52,7 +52,7 @@ ok('tutorial_zh_HK.json 唔郁（TUT_NPC body 冇巧遇句——行 runtime 注�
 
 # ---- ROM183 模組在位＋呼叫點（pack 賦值＋TEXTFIX55 清洗之後） ----
 ok('ROM183 模組標記', 'v20a183 ROM183' in html)
-for fn in ('rom183XuMetBefore183', 'rom183RelVal183', 'rom183RelText183', 'rom183RelLine183',
+for fn in ('rom183XuMetBefore183', 'rom183RelVal183', 'rom183RelLine183',
            'rom183WhoLine183', 'rom183ApplyLineOverrides', 'rom183ApplyGiftReactFix'):
     ok('函數在位：' + fn, ('function ' + fn) in html)
 ok('N1/N6 覆寫呼叫點喺 textfix55SimplePack(d) 之後',
@@ -66,8 +66,8 @@ ok('giveGift 回傳冇 costsDay:true 殘留', 'costsDay:true' not in nocomment) 
 ppl = seg('function people72Html(){', 'function br89ArcStatusHtml')
 ok('B1 人脈頁女角行有感情進度行', 'rom183RelLine183(rk176)' in ppl and '感情進度 ' in html and '／7</div>' in seg('function rom183RelLine183', 'function rom183WhoLine183'))
 ok('B1 rel 讀 S.story.rel（唔讀 S.npcs）',
-   'S.story.rel["rel_"+key]' in html or "S.story.rel['rel_'+key]" in html or 'S.story.rel' in seg('function rom183RelVal183', 'function rom183RelText183'))
-ok('B1 巧遇 modal 有感情進度細字', 'rom183RelText183(key)' in html and '感情進度 ' in html)
+   'S.story.rel["rel_"+key]' in html or "S.story.rel['rel_'+key]" in html or 'S.story.rel' in seg('function rom183RelVal183', 'function rom183RelLine183'))
+ok('B1 v524 巧遇冇感情記帳、人脈頁有感情進度', 'rom183RelText183' not in html and '感情進度 ' in html)
 ok('B1 冇改鎖邏輯（flag_romance_locked 只喺 ROM159 鎖函數，B1 段零出現）', 'flag_romance_locked' not in ppl and html.count('flag_romance_locked') == 6)  # v20a159：Phase 1 引入鎖旗 6 處（rom159EnsureLock／GainAllowed），B1 只讀 rel 唔掂鎖
 
 # ---- B2：最愛獨立標記 ----

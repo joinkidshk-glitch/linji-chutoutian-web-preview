@@ -93,7 +93,7 @@ function openLoc(){}
 function paintBar(){}
 function drawMap(){}
 
-const names = ['ENC79_TIER_NAMES','ENC79_PLAYER_TIERS','ENC79_FAV_CAPS','ENC79_COOLDOWN','ENC79_DAILY_CAP','ENC79_WEEKLY_CAP','ENC79_WEEK_SOFT_CAP','ENC79_STARS','ENC79_PILOT','ENC79_DISTANCE_EXTRA','ENC79_STAGEUP','ENC79_CAP_LINES','ENC79_WRAP_ECHO','ENC79_DIALOG','ENC79_BEATS','ENC79_FIRST_ALT98','STAR_SIGHTINGS','LOCS'];
+const names = ['ENC79_TIER_NAMES','ENC79_PLAYER_TIERS','ENC79_FAV_CAPS','ENC79_COOLDOWN','ENC79_DAILY_CAP','ENC79_WEEKLY_CAP','ENC79_WEEK_SOFT_CAP','ENC79_STARS','ENC79_PILOT','ENC423_NO_ART','ENC79_DISTANCE_EXTRA','ENC79_STAGEUP','ENC79_CAP_LINES','ENC79_WRAP_ECHO','ENC79_DIALOG','ENC79_BEATS','ENC79_FIRST_ALT98','STAR_SIGHTINGS','LOCS'];
 const asVar = (code, name)=> code.replace('const ' + name + ' =', 'var ' + name + ' =');
 function extractDlg(name){
   const i = html.indexOf('const ' + name + ' =');
@@ -107,7 +107,7 @@ const consts = names.map(n=> asVar(extractConst(n), n)).join('\n')
       try{ return asVar(extractDlg('ENC79_DLG_' + sid), 'ENC79_DLG_' + sid) + '\nENC79_DIALOG["' + (sid==='yip_manzi' ? 'yip_manji' : sid) + '"] = ENC79_DLG_' + sid + ';'; }
       catch(e){ return ''; }
     }).join('\n');
-const fns = ['enc79StarDef','enc79LocName','enc79Hash','enc79Rand','enc79EnsureStars','enc79StarState','enc79TierOf','enc79PlayerTier','enc79FavCap','enc79AddFav','enc79InWindow','enc79WhisperActive','enc79PresenceP','enc79EnsureDay','enc79PresenceAt','enc79GrantWhisper','enc79GrantCredit','enc79BeatOpen','enc79AnyBeatOpen','enc79PickBeat','enc79ChoiceFx','enc79RunChoiceFx','enc79NormSeg','enc79StoryPendingAt','enc79DistanceLook','enc79OnWrap','enc79WrapPerf','enc79BuildScript','contra98EncFirstLocSwap','rom176StarPrefKind','rom176StarDelta','rom176CanGiveStarGift','rom176StarReactionLine','rom176ApplyGiftOverrides'];
+const fns = ['enc79StarDef','enc79LocName','enc79Hash','enc79Rand','enc79EnsureStars','enc79StarState','enc79TierOf','enc79PlayerTier','enc79FavCap','enc79AddFav','enc79InWindow','enc79WhisperActive','enc79PresenceP','enc79EnsureDay','enc79PresenceAt','enc79GrantWhisper','enc79GrantCredit','enc79BeatOpen','enc79AnyBeatOpen','enc79PickBeat','enc79ChoiceFx','enc79RunChoiceFx','enc79NormSeg','enc79StoryPendingAt','enc79DistanceLook','enc79OnWrap','enc79WrapPerf','enc423NoArt','enc79BuildScript','contra98EncFirstLocSwap','rom176StarPrefKind','rom176StarDelta','rom176CanGiveStarGift','rom176StarReactionLine','rom176ApplyGiftOverrides'];
 eval(consts + '\n' + fns.map(extractFn).join('\n'));
 
 const LOC_IDS = new Set(LOCS.map(l=> l.id));

@@ -93,14 +93,14 @@ function storyNodeLocId(n){ return n && n.__loc; }
 var GIGS = [];
 
 const asVar = (code, name) => code.replace('const ' + name + ' =', 'var ' + name + ' =');
-const consts306 = ['ENC79_PLAYER_TIERS', 'ENC79_FAV_CAPS', 'ENC79_WEEK_SOFT_CAP', 'ENC79_STARS', 'ENC79_PILOT', 'ENC79_STAGEUP', 'ENC79_CAP_LINES', 'ENC79_WRAP_ECHO', 'ENC79_BEATS', 'ENC79_DIALOG', 'ENC79_FIRST_ALT98', 'ENC83_FRAME_chai_zanhoi'].map(n => asVar(extractConst(n), n)).join('\n')
+const consts306 = ['ENC79_PLAYER_TIERS', 'ENC79_FAV_CAPS', 'ENC79_WEEK_SOFT_CAP', 'ENC79_STARS', 'ENC79_PILOT','ENC423_NO_ART', 'ENC79_STAGEUP', 'ENC79_CAP_LINES', 'ENC79_WRAP_ECHO', 'ENC79_BEATS', 'ENC79_DIALOG', 'ENC79_FIRST_ALT98', 'ENC83_FRAME_chai_zanhoi'].map(n => asVar(extractConst(n), n)).join('\n')
   + '\n' + ['ENC83_DLG_chai_zanhoi'].map(n => asVar(extractDlg(n), n)).join('\n')
   + '\nENC79_DIALOG["chai_zanhoi"] = ENC83_DLG_chai_zanhoi;\nENC79_STAGEUP.chai_zanhoi = ENC83_FRAME_chai_zanhoi.stageup;\nENC79_CAP_LINES.chai_zanhoi = ENC83_FRAME_chai_zanhoi.cap;\nENC79_WRAP_ECHO.chai_zanhoi = ENC83_FRAME_chai_zanhoi.wrap;';
 const p2Start = html.indexOf('/* ---------- Phase 2 四星鏈節拍');
 const p2End = html.indexOf('/* ===== ENC83 模組完 =====', p2Start);
 if(p2Start < 0 || p2End < 0) throw new Error('Phase 2 beats region not found');
 const p2Region = html.slice(p2Start, p2End);
-const fns306 = ['enc79StarDef', 'enc79Hash', 'enc79Rand', 'enc79EnsureStars', 'enc79StarState', 'enc79TierOf', 'enc79PlayerTier', 'enc79FavCap', 'enc79AddFav', 'enc79WhisperActive', 'enc79GrantWhisper', 'enc79GrantCredit', 'enc79BoardHasStar', 'enc79BoardHasActionGig', 'enc79BeatOpen', 'enc79AnyBeatOpen', 'enc79PickBeat', 'enc79NormSeg', 'enc79BuildScript', 'enc83NodeDone', 'enc83Flag', 'enc83HasCredit', 'enc83NewsOut', 'contra98EncFirstLocSwap', 'sideline280GrantCompletion', 'grant229Ensure', 'grant229GigById', 'grant229Record', 'grant229RecordFromEnc79'];
+const fns306 = ['enc79StarDef', 'enc79Hash', 'enc79Rand', 'enc79EnsureStars', 'enc79StarState', 'enc79TierOf', 'enc79PlayerTier', 'enc79FavCap', 'enc79AddFav', 'enc79WhisperActive', 'enc79GrantWhisper', 'enc79GrantCredit', 'enc79BoardHasStar', 'enc79BoardHasActionGig', 'enc79BeatOpen', 'enc79AnyBeatOpen', 'enc79PickBeat', 'enc79NormSeg', 'enc423NoArt','enc79BuildScript', 'enc83NodeDone', 'enc83Flag', 'enc83HasCredit', 'enc83NewsOut', 'contra98EncFirstLocSwap', 'sideline280GrantCompletion', 'grant229Ensure', 'grant229GigById', 'grant229Record', 'grant229RecordFromEnc79'];
 eval(consts306 + '\n' + asVar(extractConst('GRANT229_ENC79'), 'GRANT229_ENC79') + '\n' + p2Region + '\n' + fns306.map(extractFn).join('\n'));
 
 /* ---- helpers ---- */

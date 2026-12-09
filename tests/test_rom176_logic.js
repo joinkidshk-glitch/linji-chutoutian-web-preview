@@ -105,10 +105,10 @@ eval(extractConst('ROM176_P').replace('const ROM176_P =', 'var ROM176_P ='));
 for (const f of ['enc79Hash','enc79Rand','enc79StarDef','enc79EnsureStars','enc79StarState',
   'enc79PlayerTier','enc79FavCap','enc79AddFav','enc79StoryPendingAt','weekNumNow',
   'rom176SetEncounter','rom176BackOpts','rom176WomanDef','rom176WomanName','rom176IsWomanNpc',
-  'rom176WomanMet','rom176WhisperActive','rom176BeatOpen','rom176PresenceP',
+  'rom176WomanMet','rom176MeetDone524','rom176WhisperActive','rom176BeatOpen','rom176PresenceP',
   'rom176EnsureDay','rom176PresenceAt','rom176GrantWhisper','rom176TeaTargets','rom176TryIntercept',
   'rom176StarPrefKind','rom176StarDelta','rom176CanGiveStarGift','rom176StarReactionLine',
-  'rom176DoGiveStarGift','rom176ApplyGiftOverrides','rom183XuMetBefore183','rom183RelText183']) eval(extractFn(f));
+  'rom176DoGiveStarGift','rom176ApplyGiftOverrides','rom183XuMetBefore183']) eval(extractFn(f));
 } catch (e) { __extractFailed = e; }
 if (__extractFailed){
   console.log('FAIL harness: 抽取 ROM176／enc79 函數失敗（pristine 預期反證） :: ' + __extractFailed.message);
@@ -236,7 +236,7 @@ function presenceOn(day, setup){
   ok('B14 風聲未過期 active／過期失效', rom176WhisperActive('hiu') === true
     && (function(){ S.dayIndex = 13; return rom176WhisperActive('hiu') === false; })());
   ok('B15 tea targets 唔包已有風聲／未解鎖海媚', (function(){
-    S = baseSave({ dayIndex: 10 }); S.romWhispers = { hiu: { until: 12 } };
+    S = baseSave({ dayIndex: 10, story:{done:{R_lan_meet:true,R_hiu_meet:true},rel:{}} }); S.romWhispers = { hiu: { until: 12 } }; /* v524 C：風聲只指已 meet */
     const t = rom176TeaTargets();
     return t.indexOf('hiu') < 0 && t.indexOf('mei') < 0 && t.indexOf('lan') >= 0;
   })());
@@ -251,6 +251,7 @@ function findDay(pred, max){
   return -1;
 }
 (function(){
+  __storyDone = { R_hiu_meet:1, R_choi_meet:1, R_lan_meet:1, R_xu_meet:1, R_yip_meet:1, R_so_meet:1 }; /* v524 C：meet 閘後 caps 測試前提＝已 meet */
   const dPresent = findDay(p=> (p.tvb_longmen || []).indexOf('hiu') >= 0);
   ok('C0 測試前提：搵到曉晴喺長門嘅日子', dPresent >= 0, 'day=' + dPresent);
   // N1 每日 1 次
@@ -273,17 +274,30 @@ function findDay(pred, max){
   const here2 = rom176EnsureDay().presence.tvb_longmen || [];
   S.romLast = {}; here2.forEach(k=>{ S.romLast[k] = dPresent - 3; }); __played = [];
   ok('C3b 冷卻過咗（3 日前）觸發返', rom176TryIntercept('tvb_longmen') === true);
-  // N4 保底：搵長門冇人嘅日子，曉晴未見過、保底 5 日
+  // v524 C：保底退役（meet 閘後死 code）＋ meet 閘逐位
   const dEmpty = findDay(p=> !(p.tvb_longmen && p.tvb_longmen.length));
   ok('N4 測試前提：搵到長門冇人嘅日子', dEmpty >= 0, 'day=' + dEmpty);
-  S = baseSave({ dayIndex: dEmpty });
-  S.romPity = { hiu: { days: 5, day: dEmpty - 1 } }; __played = [];
-  ok('C4b 保底 5 日 → 下次入主場保證出沒', rom176TryIntercept('tvb_longmen') === true && __played[0][0] === 'hiu');
-  ok('C4c 撞到後保底清零', S.romPity.hiu.days === 0);
-  // C4d 保底未滿唔保證：今日已經計過（rec.day===當日），days 停喺 4 → 唔強制
-  S = baseSave({ dayIndex: dEmpty });
-  S.romPity = { hiu: { days: 4, day: dEmpty } }; __played = [];
-  ok('C4d 保底 4 日（今日已計）唔保證', rom176TryIntercept('tvb_longmen') === false && __played.length === 0);
+  S = baseSave({ dayIndex: dEmpty }); S.romPity = { hiu: { days: 9, day: dEmpty - 1 } }; __played = [];
+  ok('C4b 保底已刪：舊檔 romPity 唔再塞人入場', rom176TryIntercept('tvb_longmen') === false && __played.length === 0);
+  __storyDone = {};
+  ROM176_WOMEN.forEach(w=>{
+    let hit = false, seen = 0;
+    for (let d = 0; d < 120 && seen < 3; d++){
+      const pr = presenceOn(d); const loc = Object.keys(pr).find(l=> (pr[l]||[]).indexOf(w.key) >= 0);
+      if (!loc) continue; seen++;
+      S = baseSave({ dayIndex: d, flags: { ['gift_met_'+w.key]: true } }); __played = [];
+      if (rom176TryIntercept(loc)) hit = true;
+    }
+    ok('C524 未 meet（就算有 gift_met 旗）唔觸發 ' + w.key, seen > 0 && !hit);
+  });
+  __storyDone = { R_lan_meet: 1 };
+  ok('C524 藍若曦 meet done 後入池可觸發', (function(){
+    for (let d = 0; d < 120; d++){ const pr = presenceOn(d); const loc = Object.keys(pr).find(l=> (pr[l]||[]).indexOf('lan') >= 0);
+      if (!loc) continue; S = baseSave({ dayIndex: d }); __played = [];
+      if (rom176TryIntercept(loc) && __played[0][0] === 'lan') return true; }
+    return false; })());
+  ok('C524 風聲目標只包已 meet', (function(){ S = baseSave({ dayIndex: 10 }); const tt = rom176TeaTargets(); return tt.length === 1 && tt[0] === 'lan'; })());
+  __storyDone = { R_hiu_meet:1, R_choi_meet:1, R_lan_meet:1, R_xu_meet:1, R_yip_meet:1, R_so_meet:1 };
   // N5 主線待播優先
   S = baseSave({ dayIndex: dPresent });
   S.mapTips = { tvb_longmen: { kind: 'story', nodeId: 'N2' } }; __played = [];
@@ -293,45 +307,45 @@ function findDay(pred, max){
   rom176TryIntercept('tvb_longmen');
   ok('N6 觸發即計見過旗／冷卻／每週計數', S.flags.gift_met_hiu === true && S.romLast.hiu === dPresent && S.romWeek.count === 1);
   // N7 rom176WomanMet：旗／節點
+  __storyDone = {};
   S = baseSave({}); ok('C7a 未見過 → false', rom176WomanMet('hiu') === false);
   S = baseSave({ flags: { gift_met_hiu: true } }); ok('C7b gift_met 旗 → true', rom176WomanMet('hiu') === true);
   S = baseSave({ story: { done: { R_hiu_meet: true }, rel: {} } }); ok('C7c R meet 完成 → true', rom176WomanMet('hiu') === true);
 })();
 
-/* ---------- D 女角巧遇 modal（真 rom176PlayEncounter） ---------- */
+/* ---------- D 女角巧遇共用殼（真 rom176PlayEncounter，encStage524 捕捉） ---------- */
 (function(){
-  eval(extractFn('confirmChoice236')); /* v20a236：傾談掣行真確認框（只靠 modal stub） */
+  eval(extractFn('confirmChoice236'));
+  var __stages = [];
+  var encStage524 = function(o){ __stages.push(o); };
   eval(extractFn('rom176PlayEncounter'));
   __modals = []; __doTalkCalls = []; __openLocCalls = []; __giftPickCalls = [];
   __canGive = false;
   S = baseSave({ dayIndex: 20 });
   rom176PlayEncounter('lan', 'tvb_longmen');
-  let labels = __modals[0].btns.map(b=>b.label);
+  let opts = __stages[0].steps[2].options, labels = opts.map(b=>b.label);
   ok('D1 唔可以送禮嗰陣只出傾談＋行開', JSON.stringify(labels) === JSON.stringify(['傾談','行開']), labels.join('/'));
-  ok('D2 冇約會掣（v159 未落地，defensive）', labels.indexOf('邀約外出') < 0);
-  ok('D3 greet 用注入 NPC_LINES（唔係 "……"）', __modals[0].body.indexOf('通告牌嗰邊啱啱先改完') >= 0);
-  ok('D4 肖像係注入 fullbody 圖', __modals[0].body.indexOf('lan_ruoxi_base.webp') >= 0);
-  __modals[0].btns[0].on();
-  /* v20a236：撳傾談先出確認框，撳「確定」先行 doTalk。 */
-  ok('D5a 撳傾談先出確認框（reconfirm236＋返去／確定兩掣）', __modals.length === 2
-    && __modals[1].body.indexOf('reconfirm236') >= 0
-    && __modals[1].btns.map(b=>b.label).join('/') === '取消/確定選擇');
-  __modals[1].btns.find(b=>b.label==='確定選擇').on();
+  ok('D2 冇約會掣（rom159DateGate 唔存在／閘唔過）', labels.indexOf('邀約外出') < 0);
+  ok('D3 greet 用注入 NPC_LINES＋剝前綴', __stages[0].steps[1].text.indexOf('通告牌嗰邊啱啱先改完') >= 0 && __stages[0].steps[1].text.indexOf('：「') < 0);
+  ok('D4 全屏殼全身立繪 id＋旁白書面語＋唔行 modal', __stages[0].personId === 'lan_ruoxi' && __stages[0].steps[0].who === 'N' && __modals.length === 0);
+  opts[0].action524();
+  ok('D5a 撳傾談先出確認框', __modals.length === 1 && __modals[0].body.indexOf('reconfirm236') >= 0
+    && __modals[0].btns.map(b=>b.label).join('/') === '取消/確定選擇');
+  __modals[0].btns.find(b=>b.label==='確定選擇').on();
   ok('D5 撳傾談 → doTalk（npcId lan）＋設返程旗', __doTalkCalls.length === 1 && __doTalkCalls[0].npcId === 'lan'
     && rom176BackOpts().encDone === true);
-  __modals = []; __openLocCalls = [];
-  __canGive = true;
+  __stages = []; __openLocCalls = []; __canGive = true;
   S = baseSave({ dayIndex: 20 });
   rom176PlayEncounter('xu', 'ad_central');
-  labels = __modals[0].btns.map(b=>b.label);
+  opts = __stages[0].steps[2].options; labels = opts.map(b=>b.label);
   ok('D6 可以送禮嗰陣出送禮掣', JSON.stringify(labels) === JSON.stringify(['傾談','送禮','行開']), labels.join('/'));
-  __modals[0].btns[1].on();
+  opts[1].action524();
   ok('D7 撳送禮 → openGiftPick（key xu）＋設返程旗', __giftPickCalls.length === 1 && __giftPickCalls[0].key === 'xu'
     && rom176BackOpts().encDone === true);
-  __modals = []; __openLocCalls = [];
+  __stages = []; __openLocCalls = [];
   S = baseSave({ dayIndex: 20 });
-  rom176PlayEncounter('choi', 'rec_star'); /* v20a159 ROM159：海媚出局，改用采兒（行開掣同一機制） */
-  __modals[0].btns[__modals[0].btns.length - 1].on();
+  rom176PlayEncounter('choi', 'rec_star');
+  opts = __stages[0].steps[2].options; opts[opts.length - 1].action524();
   ok('D8 撳行開 → openLoc encDone', __openLocCalls.length === 1 && __openLocCalls[0].opts.encDone === true);
 })();
 

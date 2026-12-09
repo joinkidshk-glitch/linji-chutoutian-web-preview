@@ -103,7 +103,7 @@ function enc79PlayEncounter(){}
 function enc79LocName(id){ return id; }
 
 const asVar = (code, name)=> code.replace('const ' + name + ' =', 'var ' + name + ' =');
-const consts269 = ['ENC79_TIER_NAMES','ENC79_PLAYER_TIERS','ENC79_FAV_CAPS','ENC79_STARS','ENC79_PILOT','ENC79_STAGEUP','ENC79_CAP_LINES','ENC79_WRAP_ECHO','ENC79_BEATS','ENC79_DIALOG','ENC79_FIRST_ALT98'].map(n=> asVar(extractConst(n), n)).join('\n')
+const consts269 = ['ENC79_TIER_NAMES','ENC79_PLAYER_TIERS','ENC79_FAV_CAPS','ENC79_STARS','ENC79_PILOT','ENC423_NO_ART','ENC79_STAGEUP','ENC79_CAP_LINES','ENC79_WRAP_ECHO','ENC79_BEATS','ENC79_DIALOG','ENC79_FIRST_ALT98'].map(n=> asVar(extractConst(n), n)).join('\n')
   + '\n' + ['ENC79_DLG_liu_bingxing','ENC79_DLG_mak_zhendong'].map(n=> asVar(extractDlg(n), n)).join('\n')
   + '\n' + asVar(extractDlg('ENC83_DLG_gu_mingfai'), 'ENC83_DLG_gu_mingfai')
   + '\nENC79_DIALOG["liu_bingxing"] = ENC79_DLG_liu_bingxing;\nENC79_DIALOG["mak_zhendong"] = ENC79_DLG_mak_zhendong;\nENC79_DIALOG["gu_mingfai"] = ENC83_DLG_gu_mingfai;';
@@ -111,7 +111,7 @@ const t4Start = html.indexOf('/* ---------- T4 提攜');
 const t4End = html.indexOf('/* ===== v20a84 ENC84', t4Start);
 if(t4Start < 0 || t4End < 0) throw new Error('T4 region not found');
 const t4Region = html.slice(t4Start, t4End);
-const fns269 = ['enc79StarDef','enc79Hash','enc79Rand','enc79EnsureStars','enc79StarState','enc79TierOf','enc79PlayerTier','enc79FavCap','enc79AddFav','enc79WhisperActive','enc79GrantWhisper','enc79GrantCredit','enc79BoardHasStar','enc79BoardHasActionGig','enc79BeatOpen','enc79AnyBeatOpen','enc79PickBeat','enc79ChoiceFx','enc79RunChoiceFx','enc79NormSeg','enc79BuildScript','enc83NodeDone','enc83Flag','contra98EncFirstLocSwap','ensureWf3'];
+const fns269 = ['enc79StarDef','enc79Hash','enc79Rand','enc79EnsureStars','enc79StarState','enc79TierOf','enc79PlayerTier','enc79FavCap','enc79AddFav','enc79WhisperActive','enc79GrantWhisper','enc79GrantCredit','enc79BoardHasStar','enc79BoardHasActionGig','enc79BeatOpen','enc79AnyBeatOpen','enc79PickBeat','enc79ChoiceFx','enc79RunChoiceFx','enc79NormSeg','enc423NoArt','enc79BuildScript','enc83NodeDone','enc83Flag','contra98EncFirstLocSwap','ensureWf3'];
 eval(consts269 + '\n' + t4Region + '\n' + fns269.map(extractFn).join('\n'));
 
 function openBeat(sid, id){ return enc79BeatOpen(sid, beatOf(sid, id)); }

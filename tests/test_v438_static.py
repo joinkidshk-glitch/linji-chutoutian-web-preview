@@ -8,7 +8,7 @@ def ok(name, cond):
         fails.append(name)
     print(('PASS ' if cond else 'FAIL ') + name)
 
-ok('預期日薪對比回升', '.gig-teaser .gt-exp416{ font-size:.84rem; font-weight:750; color:#4f3b24;' in src)
+ok('門檻行狀態色（v524 D：可報名綠／未達標紅）', '.gt524-req[data-req424="locked"]{ color:#8f1d16; }' in src)
 ok('級別印章降裝飾', '.gig-teaser .g-seal{ height:22px; right:14px; opacity:.68;' in src)
 ok('級別小字再內縮', '.gig-teaser .g-seal-cap436{ top:32px; right:16px;' in src)
 ok('第四卡露出收緊', '#mask.board-tall392 .gig-teaser{ margin-bottom:4px; padding-top:6px; padding-bottom:6px; }' in src)

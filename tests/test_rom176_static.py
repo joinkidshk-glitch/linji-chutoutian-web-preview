@@ -1,3 +1,8 @@
+# v524 驗收 resync：index.html 淨 +4 行（56733→56737，結算收高到行界/巧遇提示 meet 閘同源）；釘行 difflib 映射逐字核實；見 qa524/resync524e.py。
+# v524 D resync：index.html 淨 -181 行（56914→56733，通告欄直排卡/刪舊CSS/板頭兩行/捲動還原）；釘行 difflib 映射逐字核實，travel 呼叫點重新盤點；見 qa524/resync524d.py。
+# v524 C resync：index.html 淨 -5 行（56919→56914，meet閘/encStage524/缺圖暫停/tuck60）；釘行 difflib 映射逐字核實，travel 呼叫點重新盤點；見 qa524/resync524c.py。
+# v524 B resync：index.html 淨 +16 行（56903→56919，何生信任/行動收起/成本例外/結算固定帶）；釘行 difflib 映射，內容逐字核實純漂移；見 qa524/resync524b.py。
+# v524 A resync：index.html 淨 -62 行（56965→56903，教學示範入卡＋開局全屏、刪舊舞台/橫圖）；釘行 difflib 映射，內容逐字核實純漂移；見 qa524/resync524a.py。
 # v523 resync：index.html 淨 +10 行（v522 56955 → v523 56965，票 A 舊 L26705 一行換 11 行；票 B/C 同行替換淨 0）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa523/resync523.py。
 # v522 resync：index.html 淨 +29 行（v521 56926 → v522 56955，awd403FoldAndHint border-aware＋L9564 mt36）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa522/resync522.py。
 # v517 resync：index.html 淨 +2 行（v516 56924 → v517 56926，L9564 mt32＋L9565 fix1 balance）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa517/resync517.py。
@@ -226,13 +231,13 @@ for fn in ('rom176TryIntercept', 'rom176PlayEncounter', 'rom176DoGiveStarGift', 
 # v20a206 C2 resync：index.html 淨 +3 行（WF4 覆寫表頭註解＋3，插入點舊 L41319 之後）；其後釘行各 +3（54372→54375、54740→54743、55879→55882、55973→55976）；qa206/resync206c2.py difflib 對位核實純漂移。
 # v20a154 resync：index.html 淨 +64 行（B1 CSS ＋38／DLG154_CACHE ＋9／B2 覆寫表 ＋12／B3 ＋5）；6 個釘行按 difflib 映射重寫，內容逐字核實純漂移；L6152／L31760 等名唔郁。
 # v20a207 rebase 上 main 8cecf7f（v206）resync：v206 +25（N1 +22／N2 +3，插入點 ~41177／41319 之後）＋v207 +34；/tmp/verify207.py 73 錨點對位零 mismatch，純漂移。
-ok('釘：NPCS lan 條目 L6152', line(10534).startswith('  lan:{ id:"lan", name:"藍若曦"'))
+ok('釘：NPCS lan 條目 L6152', line(10413).startswith('  lan:{ id:"lan", name:"藍若曦"'))
 ok('釘：載入點 L31781（GIFT_REACT 賦值同行呼叫注入）',
-   'GIFT_REACT = giftReact' in line(19768) and 'rom176ApplyGiftOverrides()' in line(19768))
-ok('釘：ROM176 block 起點 L48876', line(49313).startswith('/* ===== v20a176 ROM176'))
-ok('釘：rom176ApplyGiftOverrides 定義 L49235', line(49672).startswith('function rom176ApplyGiftOverrides()'))
-ok('釘：addLocTalkGiftActs L50949', line(51386).startswith('function addLocTalkGiftActs(add, L, npcId)'))
-ok('釘：openLoc rom176 攔截 L51141', 'rom176TryIntercept(id)' in line(51578))
+   'GIFT_REACT = giftReact' in line(19648) and 'rom176ApplyGiftOverrides()' in line(19648))
+ok('釘：ROM176 block 起點 L48876', line(49135).startswith('/* ===== v20a176 ROM176'))
+ok('釘：rom176ApplyGiftOverrides 定義 L49235', line(49489).startswith('function rom176ApplyGiftOverrides()'))
+ok('釘：addLocTalkGiftActs L50949', line(51201).startswith('function addLocTalkGiftActs(add, L, npcId)'))
+ok('釘：openLoc rom176 攔截 L51141', 'rom176TryIntercept(id)' in line(51412))
 # v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫（31951 唔郁、55302→55442、55670→55810、56763→56903、56857→56997），核實純漂移。# v20a191 rebase 上 main b3db32f resync：v189 淨 +34 行＋v191 淨 +47 行，6 個釘行按段 +2／+9／+47 重算（6070→6072、31622→31631、53417→53464、53785→53832、54924→54971、55018→55065），difflib 對位核實純漂移。
 # v20a216 resync：釘行按 difflib 映射重寫（6322→6360、31951→31989、55442→55705、55810→56073、56903→57166、56997→57260；L6152／L31760 名唔郁），qa216/resync216.py 核實純漂移。
 # v20a217 resync：標籤遷移 ＋3 行（插入點舊 L45520 之後），釘行各 ＋3（55705→55708、56073→56076、57166→57169、57260→57263）。
@@ -319,6 +324,12 @@ ok('星冇寫入 S.npcs（NPCS 冇星 id 條目）',
 ok('排他鎖／約會系統由 ROM159 定義一次（ROM176 只呼叫，唔自己寫）', html.count('function rom159DateGate') == 1 and html.count('function rom159EnsureLock') == 1)  # v20a159：Phase 1 已定義，舊斷言「未定義」過時
 ok('約會入口 defensive（只喺 typeof 檢查後出）', 'typeof rom159DateGate==="function"' in html)
 
+# ---- v524 C：meet 閘／共用殼／缺圖暫停 ----
+ok('v524 meet 閘只認節點 done（候選層）', 'rom176MeetDone524(k)' in html and 'function rom176MeetDone524' in html)
+ok('v524 offer 前移至攔截之前', 0 <= html.find('storyOfferOnEnter524(id)') < html.find('rom176TryIntercept(id)'))
+ok('v524 女角入共用殼、modal 聊天卡已刪', 'function encStage524' in html and 'enc499' not in html and '今日後果' not in html)
+ok('v524 缺圖四星唔觸發唔出在場行', 'ENC79_PILOT[sid] && !enc423NoArt(sid)' in html and 'enc79PresenceAt(locId).filter(sid=>!enc423NoArt(sid))' in html)
+ok('v524 hasDate 查真閘', 'rom159DateGate(key, null).ok' in html)
 print('---')
 print('FAILURES: %d' % len(fails) if fails else 'ALL PASS')
 sys.exit(1 if fails else 0)

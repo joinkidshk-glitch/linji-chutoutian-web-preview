@@ -31,7 +31,11 @@ ok('引薦槽三格', 'REF422_LABELS' in html and '何生引薦' in html and '�
 ok('引薦舊檔兼容', 'o.ref422' in html)
 ok('引薦板面豁免', 'isRef422' in html)
 ok('何生引薦閘 60', 'rel>=60' in seg('function ho422Tick(){', 'function pang422Tick(){'))
-ok('何生進度常駐行動', '何生信任：' in html and '尚差 ' in html and '達 60 後' in html and '何生親自引薦一次' in html)
+# v524 B：信任行改按下一階出名目（舊版寫死「達 60 後引薦」但 need 係 25 階差額，數字矛盾）。
+# 斷言新行為：<25 講日常階名目、25-59 同句講內幕＋引薦一次、>=60 講已開放＋引薦狀態，舊矛盾句已走。
+_ho = seg('function enc79HoTrustLine(){', 'const ENC79_TEA_POOL')
+ok('何生進度常駐行動（v524 按階）', '何生信任：' in _ho and 'rel<25' in _ho and 'hint.label' in _ho and '及引薦一次。' in _ho and '內幕情報已開放，' in _ho and 'hoRef422Done' in _ho)
+ok('何生信任舊矛盾句已刪', '信任達 60 後，何生親自引薦一次' not in html and '距離引薦門檻尚差' not in html)
 ok('彭引薦閘 70', 'fav>=70' in seg('function pang422Tick(){', 'function duty422ProgressText(){'))
 ok('彭拍檔線索', '彭少祺已當你是拍檔' in html)
 

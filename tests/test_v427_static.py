@@ -9,10 +9,10 @@ def ok(name, cond):
     if not cond: fails.append(name)
 
 # 1 board density: zero locked count hidden, priority wording unambiguous
-ok('零值未達標唔列', '${locked108.length?`<span class="bc-seg417">未達標 ${locked108.length} 張</span>`:""}' in html)
-ok('篩選零值未達標唔列', '${lockedF392.length?`<span class="bc-seg417">未達標 ${lockedF392.length}</span>`:""}' in html)
-ok('推介措辭講明置頂例外（v472）', '推介通告置頂，其餘按' in html)  # v434 UI35：板頭瘦身，前綴刪走，「總」字保留
-ok('卡尾指示留邊', '.gig-teaser .gt-more416{ margin-left:auto; margin-right:10px;' in html)
+ok('零值未達標唔列', '${locked108.length?` · 未達標 ${locked108.length}`:""}' in html)
+ok('篩選零值未達標唔列', '${lockedF392.length?` · 未達標 ${lockedF392.length}`:""}' in html)
+ok('紅印措辭講明準則（v524 D）', '並列最高片酬' in html and '推介通告置頂' not in html)
+ok('整卡可點、無逐卡詳情掣（v524 D）', 'gt-more416' not in html and 'role="button" tabindex="0"' in html)
 
 # 2 detail: sign-fee note in full-width basis, period label disambiguated
 ok('簽約金附註入腳註', html.count('簽約金佔片酬三成，獲聘後即收') == 1)

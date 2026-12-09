@@ -11,7 +11,7 @@ def ok(name, cond):
 
 # 篩選明示
 ok("板頭狀態行 data-board-state425", "data-board-state425" in html)
-ok("狀態行出排序先後", "其餘按" in html and "媒介：" in html)
+ok("板頭計數＋排序入口（v524 D：刪排序解說句）", "counts524" in html and "其餘按" not in html and "媒介：" in html)
 ok("篩選生效出媒介紙籤", "board-media-tag425" in html and "媒介：${filter392}" in html)
 ok("解除篩選掣與 handler", "data-clear-filter425" in html and '_boardFilter392 = "all"' in html)
 ok("整理掣改名排序與篩選", "<span class=\"board-state447\">排序與篩選 ▾</span>" in html and "整理 · " not in html)  # v464 UI63：入口掣直接講明可更改
@@ -24,7 +24,7 @@ ok("範圍用預計片酬範圍", "預計片酬範圍 $" in html)
 ok("合約主金額/附註分層", "cn-money-main425" in html and "cn-money-note425" in html)
 ok("簽約金主金額與即收分層", "簽約金佔片酬三成，獲聘後即收" in html)  # v427：附註移全寬腳註，主金額只出數字
 ok("金額寫法無 $ 空格", "$ ${" not in html and '"$ "+' not in html)
-ok("預期日薪值不疊約", '<span class="v">$${Math.round(e424)}／日</span>' in html)
+ok("折算值不疊約（v524 D：詳情改名）", '按獲聘機率折算（每拍攝日）</span><span class="v">$${Math.round(e424)}</span>' in html)
 
 # 試鏡語意與底部層級
 ok("主掣報名試鏡", 'readyLabel:"報名試鏡"' in html)

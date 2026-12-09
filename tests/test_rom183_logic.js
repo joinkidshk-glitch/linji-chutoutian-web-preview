@@ -44,6 +44,7 @@ var document = {
 };
 var __modals = [], __toasts = [], __openLocCalls = [], __doTalkCalls = [], __giftPickCalls = [];
 var modal = function(body, btns, opts){ __modals.push({ body: String(body || ''), btns: btns || [], opts: opts || {} }); };
+var encStage524 = function(o){ __modals.push({ body: o.steps.map(x=>x.text||'').join(' '), btns: [], stage: o }); }; /* v524 C：殼捕捉，語義斷言不變 */
 var toast = function(m){ __toasts.push(String(m || '')); };
 var saveQ = function(){}; var paintBar = function(){}; var drawMap = function(){};
 var openLoc = function(id, opts){ __openLocCalls.push({ id, opts: opts || {} }); };
@@ -64,6 +65,7 @@ var NPCS = {
   reporter:{ name:'周采兒', role:'娛樂記者', face:'npc_chow' },
   lan:{ name:'藍若曦', role:'電視台場記', face:'npc_lan' },
   xu:{ name:'徐寶珊', role:'廣告客戶總監', face:'npc_xu' },
+  rival:{ name:'高俊傑', role:'對手演員', face:'npc_ko' },
 };
 var LOCS = [
   { id:'tvb_longmen', name:'星河電視台' }, { id:'tvb_kowloon', name:'九龍電視城' },
@@ -97,10 +99,10 @@ eval(extractConst('ROM176_P').replace('const ROM176_P =', 'var ROM176_P ='));
 eval(extractConst('TRAVEL114_DAILY_CAP').replace('const TRAVEL114_DAILY_CAP =', 'var TRAVEL114_DAILY_CAP ='));
 for (const f of ['enc79Hash','enc79Rand','enc79LocName','enc79StoryPendingAt','weekNumNow',
   'rom176SetEncounter','rom176BackOpts','rom176WomanDef','rom176WomanName','rom176IsWomanNpc',
-  'rom176WomanMet','rom176WhisperActive','rom176BeatOpen','rom176PresenceP',
+  'rom176WomanMet','rom176MeetDone524','rom176WhisperActive','rom176BeatOpen','rom176PresenceP',
   'rom176EnsureDay','rom176PresenceAt','rom176GrantWhisper','rom176TeaTargets','rom176TryIntercept',
   'rom176PlayEncounter',
-  'rom183XuMetBefore183','rom183RelVal183','rom183RelText183','rom183RelLine183','rom183WhoLine183',
+  'rom183XuMetBefore183','rom183RelVal183','rom183RelLine183','rom183WhoLine183',
   'rom183ApplyLineOverrides','rom183ApplyGiftReactFix',
   'travel114State','travel114Remain','travel114IsFree','travel114TrySpend']) eval(extractFn(f));
 } catch (e) { __extractFailed = e; }
@@ -128,7 +130,7 @@ function baseSave(over){
   ok('B1 人脈行文案「感情：好感 2／7」',
     rom183RelLine183('hiu') === '<div class="people-next">感情進度 2／7</div>');
   ok('B1 非女角／空 key 唔出感情行', rom183RelLine183('') === '' && rom183RelLine183(null) === '');
-  ok('B1 modal 細字「感情進度 2／7。」', rom183RelText183('hiu') === '感情進度 2／7。'); /* v493 UI91：同人脈頁標籤一致 */
+  ok('B1 v524 巧遇唔再出感情記帳（rom183RelText183 已刪，人脈頁行保留）', typeof rom183RelText183 === 'undefined' && rom183RelLine183('hiu').indexOf('感情進度 2／7') >= 0);
 })();
 
 /* ---------- B2：GiftShop IIFE 最愛獨立（抽真 IIFE，唔係 stub） ---------- */
@@ -188,13 +190,15 @@ function baseSave(over){
     && rom183WhoLine183(LOCS[0], 'lan').indexOf('已遇見林曉晴') >= 0
     && rom183WhoLine183(LOCS[0], 'lan').indexOf('明日可再遇見') >= 0);
   S.romDay.doneToday = {};
-  ok('B3 未撞過 → 跌返 locNpc 行（藍若曦）',
-    rom183WhoLine183(LOCS[0], 'lan').indexOf('藍若曦') >= 0);
+  ok('B3 未撞過未 meet 女角 → 唔出假巧遇紀錄（v524 驗收）',
+    rom183WhoLine183(LOCS[0], 'lan') === '');
+  ok('B3 面板 NPC 只講在場，唔講巧遇紀錄（v524 驗收）',
+    rom183WhoLine183(LOCS[0], 'rival').indexOf('在場：') === 0 && rom183WhoLine183(LOCS[0], 'rival').indexOf('巧遇紀錄') < 0);
   S.romDay.doneToday = { hiu: 'ad_central' };
   ok('B3 撞過但唔係呢個地點 → 唔寫佢',
     rom183WhoLine183(LOCS[0], 'lan').indexOf('曉晴') < 0);
   /* 整合：TryIntercept 入帳記埋地點，唔係 1 */
-  __modals = []; __storyDone = {};
+  __modals = []; __storyDone = { R_hiu_meet: 1 }; /* v524 C：meet 前提＋殼 stub */
   S = baseSave({ dayIndex: 0 });
   S.romDay = { day: 0, presence: { tvb_longmen: ['hiu'] }, triggered: 0, doneToday: {} };
   S.romWeek = { week: 1, count: 0 }; S.romPity = {}; S.romLast = {};

@@ -18,7 +18,7 @@ ok('gap calc reuses fameFloor + req + STAT_LABEL (same source as detail)',
    'fameFloor(g)' in gap_seg and 'g.req' in gap_seg and 'STAT_LABEL' in gap_seg)
 ok('gap calc does not touch canAudition', 'canAudition' not in gap_seg)
 teaser_seg = seg('function gigBoardTeaserHtml(', 'function gigTypeCoarse(')
-ok('teaser renders gap only when locked', 'gigReqSummary424' in teaser_seg and 'gt-lab424">門檻' in teaser_seg and '尚欠' in html and 'gigGapLine34(g)' in html)
+ok('teaser renders gap only when locked', 'gigReqSummary424' in teaser_seg and 'gt524-req' in teaser_seg and '尚欠' in html and 'gigGapLine34(g)' in html)
 ok('teaser closest marker via opts', 'opts.closest' in teaser_seg and '最接近' in teaser_seg)
 scout_seg = seg('function doScout(L){', 'function applyTrainLesson(')
 ok('doScout computes closest without reordering shown', 'closest34' in scout_seg and 'gigGapTotal34(g)' in scout_seg)

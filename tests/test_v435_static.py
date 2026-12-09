@@ -14,7 +14,7 @@ ok('印章右下小印（v437 UI38：118px／30px 高／單框）',
 ok('提示籤加強（v436 UI37：800／#7a3b12）',
    '.plan-scroll-hint418{ width:max-content; max-width:88%; margin:0 auto; padding:0 6px; background:transparent; color:#7a3b12; border:0;' in src
    and 'font-weight:800; letter-spacing:.06em; line-height:1.25; pointer-events:none; }' in src)
-ok('要求欄欄名改「門檻」', 'gt-lab424">門檻' in src and 'gt-lab424">要求' not in src)
+ok('卡面無欄名（v524 D：直排通告紙，門檻一行自明）', 'gt-lab424' not in src and 'gt524-req' in src)
 ok('印章下級別字已刪', 'gt-seal-lab430' not in src and 'sealLab430' not in src)
 ok('鎖定狀態去重（v437 UI38：標題唔再重複只可查閱）', '（只可查閱）`' not in src and '檔期已定 · 不可改' in src)
 ok('確定掣名唔拆行', 'letter-spacing:.14em; white-space:nowrap; }' in src)

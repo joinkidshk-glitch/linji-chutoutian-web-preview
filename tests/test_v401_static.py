@@ -61,7 +61,12 @@ chk('① 43d／43f 電話卡掛 scenePaper401', src.count('scenePaper401:true') 
 chk('① 46b confirmChoice236 有 passthrough', 'scenePaper401' in slice_fn('confirmChoice236'))
 chk('① 46d afterDayModal 有 passthrough', 'scenePaper401: !!opts.scenePaper401' in slice_fn('afterDayModal'))
 chk('① 46d 病假路徑傳入 scenePaper401', 'still374: "sick", scenePaper401:true' in src)
-chk('① B01 教學完結卡掛 scenePaper401', 'goPlan, scenePaper401:true' in src)
+# v524 A：B01 由 scenePaper401 紙卡改全屏場景（結構跟改，唔係豁免）——斷言新行為：
+# 全屏舞台＋貼底紙面＋單人阿偉＋dismiss 仍去行程，且唔再掛 scenePaper401（幽靈手帳根因）。
+_b01 = slice_fn('showB01HomeModal')
+chk('① B01 全屏場景（v524 取代紙卡）', 'b01-full524' in _b01 and 'b01-stage524' in _b01 and 'b01-paper524' in _b01 and 'awi_base.webp' in _b01)
+chk('① B01 唔再掛 scenePaper401 且 dismiss 去行程', '{onDismiss: goPlan}' in _b01 and 'scenePaper401:true' not in _b01)
+chk('① B01 全屏 CSS 在位', '#mask:has(.b01-full524)' in src and 'height:100%' in css_block('#mask:has(.b01-full524) .modal'))
 
 # ===== (2) 教學遮罩：挖空＋頂欄同步降亮＋卡邊背景字＋窄紙條 =====
 chk('② 遮罩全幅均勻 dim（頂欄同步降亮）', '#mask.tut-on{ background:rgba(0,0,0,.78) !important; }' in src)

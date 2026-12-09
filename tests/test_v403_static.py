@@ -30,14 +30,14 @@ chk('① paintBar 定位前唔推撞（map403LabelsReady 守門）', 'map403Labe
 # (2) 截字收尾
 chk('② modal 抬頭固定＋捲動安全區', 'scroll-padding-top:12px' in src and '#modal-inner > h3:first-child' in src)
 chk('② 捲底頂沿對齊（align403ScrollEdges）', 'align403ScrollEdges' in src)
-chk('② 教學舞台卡收窄置中', '.tut-board-stage .gig-board-list{ max-width:300px' in src)
+chk('② 教學示範入卡（v524：背景舞台已刪，示範喺教學卡內）', 'tut-demo524' in src and 'tut-board-stage' not in src)
 chk('② 支票 memo 落回備註格 85.5%', '.ck-memo{left:6%;top:85.5%' in src)
 # (3) fade 改版
 chk('③ 26px mask 已拆', 'calc(100% - 26px),transparent 100%)' not in src)
 chk('③ 紙邊下接提示', 'awd-next403' in src and 'awd403FoldAndHint' in src)
 # (4) 通告欄
-chk('④ 推介真劇照（場景圖）', 'gt-still403-img' in src and 'assets/story/locs/bg_loc_' in src)
-chk('④ 推介卡片酬第一眼', 'gt-pay404">${payTxt}' in src and 'gt-lab424">薪酬' in src)
+chk('④ 通告卡唔入場景圖／成品海報（v524 D：同尺寸直排卡＋紅印）', 'gt-still403' not in src and 'gt524-top-seal' in src)
+chk('④ 卡片酬第一眼（v524 D：預計片酬大字）', '預計片酬 <b>${payTxt' in src)
 chk('④ 整理索引紙籤去方框', '.board-menu397 .board-chip392::before{ display:none' in src)
 chk('④ 詳情合約紙去框', '.cn-req-cell{ border:0' in src)
 # (5) 里程碑

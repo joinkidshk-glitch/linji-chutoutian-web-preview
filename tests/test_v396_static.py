@@ -57,18 +57,17 @@ for mark in ["np214-body2", "np214-sidebar", "np214AwardPhoto214", "np214-photow
 ok("v396 board392ExpDaily 存在：預期日薪＝片酬×成功率÷日數",
    "function board392ExpDaily(g){" in src
    and "(Number(p)||0) * pay / Math.max(1, Number(d)||1)" in src)
-ok("v396 通告欄 lead 出計法（一行）",
-   "預期日薪 ＝ 片酬 × 獲聘機率 ÷ 日數" in src)
-ok("v396 通告欄篩選總數行出「顯示 X／總數」（v471：主數字與全部數分層）",
-   '<span class="bc-main471">篩選後 ${readyF392.length+lockedF392.length} 張</span> <span class="bc-sub471">（全部 ${shown.length} 張）</span>' in src)
-ok("v396 通告欄類別 pill 先出媒介（coarse396）再出 genre",
+ok("v396 折算計法保留（v524 D：移出板頭，排序選單＋詳情先出）",
+   "折算日酬 ＝ 片酬 × 獲聘機率 ÷ 日數" in src and "按獲聘機率折算（每拍攝日）" in src)
+ok("v396 通告欄篩選總數行出「篩選後 X（全部 N）」（v524 D：板頭計數一行）",
+   '篩選後 ${readyF392.length+lockedF392.length} 張（全部 ${shown.length} 張）' in src)
+ok("v396 通告欄身份行先出媒介（coarse396）再出角色／劇種（v524 D）",
    "const coarse396 = gigTypeCoarse(g);" in src
-   and "const genrePills396" in src)
-ok("v396 通告欄可接卡出「預期日薪 $X」（v426 統一用詞）",
-   "預期日薪 $" in src)
-ok("v396 通告欄 exp 計算有 typeof 守門（test sandbox 無 board392ExpDaily／_boardSort392 都唔爆）",
-   'typeof board392ExpDaily==="function"' in src
-   and 'typeof _boardSort392!=="undefined"' in src)
+   and "gt524-idtext" in src and "gigRoleLabelText(g)" in src)
+ok("v396 通告欄可接卡主數字係預計片酬（v524 D：折算移出卡面）",
+   "預計片酬 <b>" in src and "預期日薪 $" not in src)
+ok("v396 詳情折算計算有 typeof 守門（v524 D：卡面唔再計折算）",
+   'typeof board392ExpDaily!=="function"' in src)
 ok("v396 通告欄 6 粒排序／篩選掣保留（唔減功能）",
    "board-sort392" in src and "board-filter392" in src)
 
@@ -128,7 +127,7 @@ ok("v396 禮品店唔用 gift-pick-name（gift185 禁區）",
 # v397 係 112（＋2 板下拉掣＋1 工具掣＋1 約人 picker 模板－1 選單過一日－1 未開放掣；
 # 可見掣數每屏都跌，見實駕 counts397.json） ----
 ok("v398 靜態 <button 總數 111（v425 UI27：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112）",
-   src.count("<button") == 113)  # v464 UI63：結局頁加跳轉掣 +1
+   src.count("<button") == 112)  # v524 D：解除篩選模板 ×2 合一（分層／細板共用 filterTag524）−1
 
 # ---- 唔郁嘅嘢：SAVE／softRev／?v= ----
 ok("v396 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)

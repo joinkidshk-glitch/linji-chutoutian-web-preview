@@ -32,7 +32,7 @@ ok('全檔冇 一九八八 殘留', '一九八八' not in src)
 ok('新遊戲注腳 1990 年冬', '1990 年冬 · 由零開始' in src and '1990 年春 · 由零開始' not in src)
 ok('B01 modal 日期動態衍生（冇硬編碼舊日期）', '1990年3月7日' not in src and 'return "1990年1月1日"' in src)
 ok('開局文字對照表齊（開場白＋教學）',
-   '"1990 年初，阿偉在黃大仙屋邨起步"' in src and '"1990 年初，你住在黃大仙屋邨，從臨記做起"' in src)
+   '"1990 年初，阿偉在深水埗唐樓起步"' in src and '"1990 年初，你住在深水埗唐樓，從臨記做起"' in src)
 ok('冬季開局卡來歷齊（阿標／美兒）', 'card_biao_winter:' in src and 'card_may_winter:' in src)
 ok('副題不變 1990 · 片場星途', '<p class="start-sub">1990 · 片場星途</p>' in src)
 ok('SAVE key／softRev／?v= 不變', 'starVolunteer_map_v19w' in src and "softRev: 's107'" not in src and 's107' in src and 'v20a10' in src)

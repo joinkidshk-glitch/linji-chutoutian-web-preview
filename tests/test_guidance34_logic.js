@@ -70,7 +70,7 @@ function dayIndexOf(y, m, d){ return Math.round((Date.UTC(y, m-1, d) - Date.UTC(
    'isGigConsumed','gateTrainHint','canAudition','chance','gigTierKey','gigWorkTitle',
    'gigTypeCoarse','gigLifecycleStatus','gigRecruitStatus','gigBoardCardState',
    'phase3CastCopy','reqHtml','gigLockReasonLine',
-   'gigGapBits34','gigGapTotal34','gigGapLine34','gigReqSummary424','gigSchedSummary424','gigBoardTeaserHtml','gigCardHtml'];
+   'gigGapBits34','gigGapTotal34','gigGapLine34','gigReqSummary424','gigBoardTeaserHtml','gigCardHtml']; /* v524 D：gigSchedSummary424 退役，工期直讀 effectiveShootDays */
   for(let i=0;i<FNS_A.length;i++) eval(extractFn(FNS_A[i]));
 
   const gigLocked = { id:'g34_locked', title:'《試鏡甲》主角', workTitle:'試鏡甲',
@@ -91,13 +91,13 @@ function dayIndexOf(y, m, d){ return Math.round((Date.UTC(y, m-1, d) - Date.UTC(
      lr.indexOf('聲望現 3／需要 16') >= 0 && lr.indexOf('演技現 8／需要 20') >= 0 && lr.indexOf('智商現 10／需要 15') >= 0);
 
   const tLock = gigBoardTeaserHtml(gigLocked);
-  ok('a5 teaser locked shows gap line', tLock.indexOf('幕前聲望要求 16') >= 0 && tLock.indexOf('目前 3') >= 0 && tLock.indexOf('還差 13') >= 0 && tLock.indexOf('另有2項') >= 0); /* v434 UI35：要求欄改自然句 */
+  ok('a5 teaser locked shows gap line', tLock.indexOf('幕前聲望尚欠 13（3／16）') >= 0 && tLock.indexOf('另有2項') >= 0); /* v524 D：門檻一行 */
   ok('a6 teaser locked no closest by default', tLock.indexOf('最接近') < 0);
   const tClose = gigBoardTeaserHtml(gigLocked, { closest:true });
   ok('a7 teaser closest marker when flagged', tClose.indexOf('最接近') >= 0);
   const tReady = gigBoardTeaserHtml(gigReady);
   ok('a8 teaser ready has NO gap row', tReady.indexOf('gt-gap') < 0 && tReady.indexOf('欠：') < 0);
-  ok('a9 teaser ready badge intact', tReady.indexOf('可報名試鏡') >= 0);
+  ok('a9 teaser ready threshold tick (v524 D：唔逐卡寫可報名試鏡)', tReady.indexOf('✓ 演技 8／5') >= 0 && tReady.indexOf('可報名試鏡') < 0);
 
   const cLock = gigCardHtml(gigLocked, {});
   ok('a10 gigCardHtml locked shows gap', cLock.indexOf('聲望 3／需 16（差 13）；演技 8／需 20（差 12）；智商 10／需 15（差 5）') >= 0);

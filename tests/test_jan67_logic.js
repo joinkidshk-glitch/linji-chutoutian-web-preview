@@ -104,12 +104,12 @@ ok('softC10：第二年第 41 週（絕對 93、年內 41）唔入窗', c10AtWee
 {
   /* 真形狀：beats 係 chapters[].open 字串陣列、tutorial 係 steps[].body 字串陣列
      （初版 walker 改唔到陣列字串元素，畀呢兩個 fixture 捉返） */
-  const beats = { chapters: [ { id: 'Ch1', open: ['1990 年春，阿偉在黃大仙屋邨起步。', '手上有記數簿和名片冊，開始跑通告。'] } ] };
+  const beats = { chapters: [ { id: 'Ch1', open: ['1990 年春，阿偉在深水埗唐樓起步。', '手上有記數簿和名片冊，開始跑通告。'] } ] };
   jan67OpeningTextFix(beats);
-  ok('開場白（open 陣列）：1990 年春 → 1990 年初', beats.chapters[0].open[0] === '1990 年初，阿偉在黃大仙屋邨起步。' && beats.chapters[0].open[1].indexOf('記數簿') >= 0);
-  const tut = { steps: [ { id: 'TUT_WELCOME', body: ['1990 年春，你住在黃大仙屋邨，從臨記做起。', '這階段目標很簡單：先做到有穩定收入。'], bodyAlt: ['你從臨記做起。'] } ] };
+  ok('開場白（open 陣列）：1990 年春 → 1990 年初', beats.chapters[0].open[0] === '1990 年初，阿偉在深水埗唐樓起步。' && beats.chapters[0].open[1].indexOf('記數簿') >= 0);
+  const tut = { steps: [ { id: 'TUT_WELCOME', body: ['1990 年春，你住在深水埗唐樓，從臨記做起。', '這階段目標很簡單：先做到有穩定收入。'], bodyAlt: ['你從臨記做起。'] } ] };
   jan67OpeningTextFix(tut);
-  ok('教學歡迎卡（body 陣列）：1990 年春 → 1990 年初', tut.steps[0].body[0] === '1990 年初，你住在黃大仙屋邨，從臨記做起。' && tut.steps[0].body[1].indexOf('穩定收入') >= 0);
+  ok('教學歡迎卡（body 陣列）：1990 年春 → 1990 年初', tut.steps[0].body[0] === '1990 年初，你住在深水埗唐樓，從臨記做起。' && tut.steps[0].body[1].indexOf('穩定收入') >= 0);
   const story = { main: [ { id: 'N1', when: '1990春 / W1-4' }, { id: 'N2', when: '1990春' }, { id: 'N10', when: '1991冬' } ] };
   jan67OpeningTextFix(story);
   ok('N1 時期標籤：1990春 → 1990冬；其他節點唔郁',
