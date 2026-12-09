@@ -1,6 +1,6 @@
 // v20a382 COSTUME382 自備戲服通告・邏輯測試
 // 合約（用戶 2026-11-22 拍板次序②；方案 GPT-6.2-sol）：
-//   A 選取：只中級／高級／稀有（舊 中／高）＋ id 雜湊 %10==3，佔比少；
+//   A 選取：只中級／高級／稀有（舊 中／高）＋ id 雜湊 %10 為 8、1、或（3 且日常）（v523 加 %10==1，實計 17 張）；
 //     臨記／初級永遠唔標（保開局可接數）；entryTier／softBridge／引薦觸發／
 //     人情渠道（武指／彭）／補位通告一律排除。
 //   B 類別：按 genre／type 對應 12 件衫四類（日常／正式／舞台／戲行）。
@@ -67,10 +67,16 @@ ok('no entry/bridge tagged', tagged.every(g => !g.entryTier && !g.softBridge));
 const cats = {};
 for (const g of tagged) cats[costume382GigReq(g)] = (cats[costume382GigReq(g)] || 0) + 1;
 ok('all cats valid', Object.keys(cats).every(c => ['日常','正式','舞台','戲行'].includes(c)), JSON.stringify(cats));
-/* v20a386（第七輪評估 P1）：四類每類至少 1 張生效、trigger 通告一律唔標、1990 零標（開局板面零影響） */
-ok('v386 每類至少一張', ['日常','正式','舞台','戲行'].every(c => (cats[c] || 0) >= 1), JSON.stringify(cats));
-ok('v386 trigger 通告唔標', tagged.every(g => !g.trigger));
-ok('v386 1990 零標', tagged.every(g => !String(g.id).startsWith('gig_1990_')), tagged.map(g => g.id).join(','));
+/* v523：加 %10==1 加密度，刪 v386「1990 零標」舊斷言，改精確斷言（核實員對 live 330 張實計） */
+const EXP523 = ['gig_1990_film_303', 'gig_1991_ad_107', 'gig_1991_ad_203', 'gig_1991_film_107', 'gig_1991_film_206', 'gig_1991_rec_107', 'gig_1991_tv_111', 'gig_1991_tv_206', 'gig_1991_tv_209', 'gig_1992_ad_105', 'gig_1992_ad_108', 'gig_1992_ad_204', 'gig_1992_rec_107', 'gig_1992_rec_203', 'gig_1992_tv_108', 'gig_1992_tv_110', 'gig_1992_variety_201'];
+ok('v523 精確 17 張 ID', JSON.stringify(tagged.map(g => g.id).sort()) === JSON.stringify(EXP523.slice().sort()), tagged.map(g => g.id).sort().join(','));
+ok('v523 類別 戲行4／日常4／舞台4／正式5', cats['戲行'] === 4 && cats['日常'] === 4 && cats['舞台'] === 4 && cats['正式'] === 5, JSON.stringify(cats));
+const yrs523 = {}; for (const g of tagged){ const y = String(g.id).slice(4, 8); yrs523[y] = (yrs523[y] || 0) + 1; }
+ok('v523 年份 1990:1／1991:8／1992:8', yrs523['1990'] === 1 && yrs523['1991'] === 8 && yrs523['1992'] === 8, JSON.stringify(yrs523));
+ok('v523 1990 只有 gig_1990_film_303', JSON.stringify(tagged.filter(g => String(g.id).startsWith('gig_1990_')).map(g => g.id)) === JSON.stringify(['gig_1990_film_303']));
+ok('v523 電影擔正 0', tagged.every(g => g.roleScale !== 'film_lead_big'));
+ok('v523 trigger 0', tagged.every(g => !g.trigger));
+ok('v523 臨記／初級 0', tagged.every(g => g.tier !== '臨記' && g.tier !== '初級') );
 
 /* 類別映射抽樣：用合成 gig 逐 genre 驗（雜湊要命中 %10==8，先搵 id；v20a386 改餘數） */
 function findId(){

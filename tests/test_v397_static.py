@@ -124,9 +124,13 @@ ok("v397 「未開放」改不可撳紙標",
    "sp-lock-tag" in src
    and '<button type="button" class="sp-play" disabled' not in src
    and "劇情未開放" in src)
-ok("v397 33b 回顧唯讀收起編輯工具",
+ok("v397 33b 回顧唯讀收起編輯工具（v523 A：唯讀＋未覆電 msg 且未結局鎖定保留留話簿入口）",
    'ct397.style.display = (editable && !selLocked && !(nbMon105 + planSelDay < S.dayIndex)) ? "" : "none"' in src
-   and 'ib397.style.display = editable ? "" : "none"' in src
+   and 'let show397 = !!editable;' in src
+   and 'const s523 = (typeof intel381Slot==="function") ? intel381Slot() : null;' in src
+   and 'const locked523 = (typeof ending78Locked==="function") ? ending78Locked() : false;' in src
+   and 'show397 = !!(s523 && s523.state==="msg" && !locked523);' in src
+   and 'ib397.style.display = show397 ? "" : "none";' in src
    and "ending78Locked" in src)
 
 # ---- 靜態 <button 總數：v396 係 110；v397 係 112（＋2 板下拉掣＋1 工具掣＋1 約人 picker 模板

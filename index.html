@@ -10544,25 +10544,25 @@ const NPCS = {
     homes:["ad_central","tvb_kowloon","film_cotton","rec_wanchai"] },
 };
 /* ===== v20a265 COSTUME265：服裝系統 P1（設計檔 ~/workspace/linji-costume-home/DESIGN.md §1）=====
-   12 件全表（價錢係 v261 經濟重做逐項重錨值，全套 $6,270；唔好用舊價）。
+   12 件全表（價錢係 v261 經濟重做逐項重錨值，全套 $6,270；唔好用舊價）。v523 加強理據（對 live 330 張通告窗口實計）：舊全 12 件六路線 59 個路線—通告窗口→定稿 100 個；c7 拆鎖、c10 補演技、c1／c4 補魅力係主刀；價錢不變、單件最高 +3、每圍上限 +4 不變。
    v20a293 Q6：12 件全數入店（shop:true 全部）；解鎖照表，未達條件顯示鎖定、買唔到；64 張衫圖未生成，缺圖 fallback 見 NOTES_V20A293。
    unlock：{fame} 聲望／{tier} 級數（enc79PlayerTier 口徑，取 max(即時, 最高紀錄)）／
    {vocal} 歌藝／{acting} 演技；null＝無鎖。stem＝全身圖組字首（assets/story/fullbody/<stem>_<expr>.webp）。
    鐵律（§1.3／§0.2）：衫嘅加成係「有效數值」，只喺檢查嗰刻計，永遠唔寫入 S.*——唔經 applyCalib60、
    唔入訓練／拍攝日／殺青加成、唔計聲望／信用／結局判定、唔影響 enc79PlayerTier。 */
 const COSTUME265 = [
-  { id:"c1",  name:"乾淨白恤衫＋牛仔褲", cat:"日常", price:120,  bonus:{ looks:1, charm:1 },                 unlock:null,               stem:"awi_c1",  shop:true },
-  { id:"c2",  name:"街坊波鞋套裝",       cat:"日常", price:150,  bonus:{ stamina:1, looks:1 },               unlock:null,               stem:"awi_c2",  shop:true },
-  { id:"c3",  name:"黑皮褸",             cat:"日常", price:300,  bonus:{ looks:2, charm:1 },                 unlock:{ fame:15 },        stem:"awi_c3",  shop:true },
-  { id:"c4",  name:"合身深藍西裝",       cat:"正式", price:600,  bonus:{ looks:2, charm:2 },                 unlock:{ fame:25 },        stem:"awi_c4",  shop:true },
-  { id:"c5",  name:"灰色三件頭",         cat:"正式", price:900,  bonus:{ looks:3, charm:2, stage:1 },        unlock:{ tier:1 },         stem:"awi_c5",  shop:true },
-  { id:"c6",  name:"晚宴禮服",           cat:"正式", price:1500, bonus:{ looks:3, charm:3, stage:1 },        unlock:{ tier:2, fame:40 }, stem:"awi_c6",  shop:true },
-  { id:"c7",  name:"牛仔舞台服",         cat:"舞台", price:250,  bonus:{ stage:2, vocal:2 },                 unlock:{ vocal:20 },       stem:"awi_c7",  shop:true },
-  { id:"c8",  name:"亮片舞台裝",         cat:"舞台", price:500,  bonus:{ stage:3, charm:1 },                 unlock:{ vocal:25 },       stem:"awi_c8",  shop:true },
-  { id:"c9",  name:"閃粉舞衣",           cat:"舞台", price:800,  bonus:{ stage:3, charm:2, vocal:1 },        unlock:{ tier:2 },         stem:"awi_c9",  shop:true },
-  { id:"c10", name:"武師練功服",         cat:"戲行", price:150,  bonus:{ stamina:2, acting:1 },              unlock:null,               stem:"awi_c10", shop:true },
-  { id:"c11", name:"民初長衫",           cat:"戲行", price:400,  bonus:{ acting:3, stage:1 },                unlock:{ acting:35 },      stem:"awi_c11", shop:true },
-  { id:"c12", name:"古裝戲服",           cat:"戲行", price:600,  bonus:{ acting:2, looks:2 },                unlock:{ acting:30 },      stem:"awi_c12", shop:true },
+  { id:"c1",  name:"乾淨白恤衫＋牛仔褲", cat:"日常", price:120,  bonus:{ looks:2, charm:2 },             unlock:null,              stem:"awi_c1",  shop:true },
+  { id:"c2",  name:"街坊波鞋套裝",       cat:"日常", price:150,  bonus:{ stamina:3, looks:2 },           unlock:null,              stem:"awi_c2",  shop:true },
+  { id:"c3",  name:"黑皮褸",             cat:"日常", price:300,  bonus:{ looks:3, charm:2 },             unlock:{ fame:15 },       stem:"awi_c3",  shop:true },
+  { id:"c4",  name:"合身深藍西裝",       cat:"正式", price:600,  bonus:{ looks:3, charm:3 },             unlock:{ fame:20 },       stem:"awi_c4",  shop:true },
+  { id:"c5",  name:"灰色三件頭",         cat:"正式", price:900,  bonus:{ looks:3, charm:3, stage:1 },    unlock:{ tier:1 },        stem:"awi_c5",  shop:true },
+  { id:"c6",  name:"晚宴禮服",           cat:"正式", price:1500, bonus:{ looks:3, charm:3, stage:2 },    unlock:{ tier:2, fame:40 }, stem:"awi_c6",  shop:true },
+  { id:"c7",  name:"牛仔舞台服",         cat:"舞台", price:250,  bonus:{ stage:3, vocal:3 },             unlock:null,              stem:"awi_c7",  shop:true },
+  { id:"c8",  name:"亮片舞台裝",         cat:"舞台", price:500,  bonus:{ stage:3, charm:2, vocal:1 },    unlock:{ vocal:20 },      stem:"awi_c8",  shop:true },
+  { id:"c9",  name:"閃粉舞衣",           cat:"舞台", price:800,  bonus:{ stage:3, charm:2, vocal:2 },    unlock:{ tier:2 },        stem:"awi_c9",  shop:true },
+  { id:"c10", name:"武師練功服",         cat:"戲行", price:150,  bonus:{ stamina:3, acting:2 },          unlock:null,              stem:"awi_c10", shop:true },
+  { id:"c11", name:"民初長衫",           cat:"戲行", price:400,  bonus:{ acting:3, stage:1 },            unlock:{ acting:30 },     stem:"awi_c11", shop:true },
+  { id:"c12", name:"古裝戲服",           cat:"戲行", price:600,  bonus:{ acting:3, looks:3 },            unlock:{ acting:30 },     stem:"awi_c12", shop:true },
 ];
 const COSTUME265_MAX_PER_STAT = 4; /* R4：每圍有效加成上限 +4（單件最高 +3） */
 const COSTUME265_EXPRS = ["base","angry","sad","serious","shy","smile","surprise","think"];
@@ -22935,7 +22935,7 @@ function softCastingTagGate(gig){
 }
 /* ===== v20a382 COSTUME382：自備戲服通告（用戶 2026-11-22 拍板次序②；方案 GPT-6.2-sol）=====
    少量中／高／稀有通告列明「自備戲服」：持有對應類別服裝先可報名。
-   選取規則：tier 中級／高級／稀有（舊三級 中／高）＋ id 雜湊 %10==3（約一成）；
+   選取規則：tier 中級／高級／稀有（舊三級 中／高）＋ id 雜湊 %10 為 8、1、或（3 且日常）（v523 加 %10==1，實計命中 17 張：戲行 4／日常 4／舞台 4／正式 5；1990:1 1991:8 1992:8；1990 只有 gig_1990_film_303；電影擔正 0）；
    排除入場／橋接（entryTier／softBridge）、引薦觸發、人情渠道（武指／彭）、補位通告，
    保開局可接數同人情兌現路徑不變。類別按 genre／type 對應 12 件衫四類（日常／正式／舞台／戲行）。
    只加報名門檻，唔改試鏡成功率公式、唔改換衫加成規則。 */
@@ -22970,9 +22970,9 @@ function costume382GigReq(g){
     else if(type==="唱片通告" || ["情歌","快歌","搖滾","民謠","合唱","主題曲","晚會","台慶","選拔節目"].indexOf(genre)>=0) cat382 = "舞台";
     else if(type==="廣告" || ["平面廣告","電視廣告","形象廣告","產品廣告","慈善廣告"].indexOf(genre)>=0) cat382 = "正式";
     /* v405 P1-1：排除電影擔正後 %10==8 池冇日常類（唯一日常張係 film_lead_big），
-       日常類補選 %10==3，保四類每類至少一張生效（v386 標準不變）。 */
+       日常類補選 %10==3，保四類每類至少一張生效（v386 標準不變）。v523 再加 %10==1 加密度至實計 17 張（見函數前註解），所有排除保持原樣。 */
     const hash382 = costume382Hash(g.id)%10;
-    if(hash382!==8 && !(hash382===3 && cat382==="日常")) return null;
+    if(hash382!==8 && hash382!==1 && !(hash382===3 && cat382==="日常")) return null;
     return cat382;
   }catch(_e){ return null; }
 }
@@ -26702,7 +26702,17 @@ function renderNotebook(){
     const ct397 = document.getElementById("cat-tabs");
     if(ct397) ct397.style.display = (editable && !selLocked && !(nbMon105 + planSelDay < S.dayIndex)) ? "" : "none"; /* v426 UI28：查閱鎖定日時收起分類掣；v477 UI75：已過日子同樣只供查閱 */
     const ib397 = document.getElementById("btn-intel381");
-    if(ib397) ib397.style.display = editable ? "" : "none";
+    if(ib397){ /* v523 A：唯讀＋未覆電留言（msg、未結局鎖定）仍顯示留話簿入口；其餘唯讀（無 slot／kept／expired／used）維持隱藏 */
+      let show397 = !!editable;
+      if(!show397){
+        try{
+          const s523 = (typeof intel381Slot==="function") ? intel381Slot() : null;
+          const locked523 = (typeof ending78Locked==="function") ? ending78Locked() : false;
+          show397 = !!(s523 && s523.state==="msg" && !locked523);
+        }catch(_e523){ show397 = false; }
+      }
+      ib397.style.display = show397 ? "" : "none";
+    }
     if(!editable && typeof ending78Locked==="function" && ending78Locked()){
       const hbm397 = document.getElementById("home-back-map");
       if(hbm397) hbm397.style.display = "none";
@@ -35875,7 +35885,7 @@ const MOCK_ASK = {
     { id:"act_ho_choi_news", title:"詢問采兒近況", hint:"向何生打聽采兒最新動向", cost:"免費", toast:"何生透露采兒正籌備新戲。", source:"何生事務所", intelText:"采兒最近頻密接拍賀歲片，更想物色新臨記做替身。" },
     { id:"act_ho_repay", title:"還人情 / 送禮", hint:"還清人情，或送禮表心意。", choiceHint:"還清人情，或送禮表心意。", cost:"禮物／現金", toast:"何生收低，話「大家自己人」。", resultHint:"何生心情好咗，提咗句年尾有筍盤。", source:"何生事務所", repay:true },
     { id:"act_ho_rumor", title:"聽風聲", hint:"每日一則紅星動向或開鏡消息。", cost:"無", toast:"何生壓低聲講咗一單真風聲。", source:"何生事務所" }, /* v457 UI56：短句唔再句號孤行 */
-    /* v20a383 TAPE383：自費試鏡帶（1991 年起每季一次；moneyCost 由 mockAskDefs 按季定價 $1,200–1,800，專屬流程 tape383OpenPicker） */
+    /* v20a383 TAPE383：自費試鏡帶（1991 年起每季一次；moneyCost 由 mockAskDefs 按季定價 $800–1,400（v523 減價），專屬流程 tape383OpenPicker） */
     { id:"act_ho_tape383", title:"自費拍攝試鏡帶", hint:"每季一次（1991 年起）。付款前列明通告與資格；試鏡按一般規則，不保證入選。", choiceHint:"每季一次，付款前列明資格。", cost:"試鏡帶費", toast:"", source:"何生事務所" }, /* v457 UI56：短句唔拆「資格」 */
   ],
 };
@@ -50403,14 +50413,14 @@ function intel381OpenBook(){
 /* ===== v20a383 TAPE383：後期金錢自費試鏡帶 =====
    規格（用戶 2026-11-22 拍板「按建議次序開票」第三票，方案來源 linji-systems-balance-2026-11-22/REPORT.md，
    GPT-6.2-sol 首選「自費試鏡帶」）：第二、三年（1991–1992）何生事務所新增行動「自費拍攝試鏡帶」，
-   每季一次付費 $1,200–1,800（按季種子定價，flat scale 唔跟通脹），玩家自選一類媒介
+   每季一次付費 $800–1,400（按季種子定價，flat scale 唔跟通脹；v523 減價理據：驗證 8 次全聘用、收入代理去重 $14,177、舊成本 $12,000→新 $8,800、回報 1.61x；減價唔改機制，唔證明加速），玩家自選一類媒介
    （電影／電視劇／唱片通告／廣告／綜藝），由嗰類揀一張未消費真通告（tier 窗貼近玩家級數，
    跟 v381 補位同口徑）以「自費試鏡」標籤上板，換試鏡入場資格——買入場資格唔買分：
    試鏡照常 aud91 判定，唔改成功率、唔可付費重試、唔設主線／E1 必經。7 日內去試鏡，過期失效。
    唔加新通告（庫總數 330 不變）、唔耗日（同打聽行動一致，試鏡本身耗一日）、唔計茶座上限。
    狀態存 S.tape383（單槽）。UI 規格 GPT-6.2-sol（原稿 linji-drive383/gpt_ui383.txt，brief 寫明終極目標原生 iOS app）。 */
 function tape383QuarterKey(){ try{ const d=dateObj(); return d.getFullYear()*4+Math.floor(d.getMonth()/3); }catch(_e){ return 0; } }
-function tape383Price(){ return 1200 + ((tape383QuarterKey()*37)%7)*100; }
+function tape383Price(){ return 800 + ((tape383QuarterKey()*37)%7)*100; }
 function tape383Slot(){ try{ return (typeof S!=="undefined" && S && S.tape383 && typeof S.tape383==="object") ? S.tape383 : null; }catch(_e){ return null; } }
 function tape383State(){
   try{

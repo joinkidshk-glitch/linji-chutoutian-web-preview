@@ -2,7 +2,7 @@
 // v20a383 TAPE383 自費試鏡帶・邏輯測試
 // 合約（用戶 2026-11-22 拍板次序③；方案 GPT-6.2-sol「自費試鏡帶」）：
 //   A 開閘：1991 年起（第二、三年）；每季一次（季鍵 year*4+季）；1990 年停用、本季已用停用。
-//   B 定價：按季種子 $1,200–1,800（$100 步，flat scale 唔跟通脹），同季同價、讀檔唔重擲。
+//   B 定價：按季種子 $800–1,400（v523 減價）（$100 步，flat scale 唔跟通脹），同季同價、讀檔唔重擲。
 //   C 選通告：自選媒介類別（五類），由嗰類揀一張未消費、無 trigger、tier 窗 [pt,pt+1] 嘅真通告；
 //     同季同類種子定死同一張；唔加新通告（庫 330 不變）。
 //   D 保留／到期：買後 state=kept、標籤「自費試鏡」＋截止日；7 日未試鏡→expired；已試鏡→used。
@@ -74,10 +74,10 @@ S.tape383 = null;
 const prices = new Set();
 for (let d = 365; d < 365 + 731; d += 30){ S.dayIndex = d; prices.add(tape383Price()); }
 const parr = [...prices].sort((a, b) => a - b);
-ok('定價帶 1200–1800', parr.every(p => p >= 1200 && p <= 1800 && p % 100 === 0), JSON.stringify(parr));
+ok('定價帶 800–1400', parr.every(p => p >= 800 && p <= 1400 && p % 100 === 0), JSON.stringify(parr));
 S.dayIndex = 365;
 ok('同季同價', tape383Price() === tape383Price());
-ok('1991Q1 價', tape383Price() === 1500, 'price=' + tape383Price());
+ok('1991Q1 價', tape383Price() === 1100, 'price=' + tape383Price());
 
 /* C 選通告 */
 S.dayIndex = 365;
@@ -99,7 +99,7 @@ S.flags = {};
 
 /* D 保留／到期 */
 const g1 = tape383PickGig('電視劇');
-S.tape383 = { qk: tape383QuarterKey(), gigId: g1.id, locId: g1.loc, title: g1.title, type: '電視劇', state: 'kept', keptDay: 365, price: 1500 };
+S.tape383 = { qk: tape383QuarterKey(), gigId: g1.id, locId: g1.loc, title: g1.title, type: '電視劇', state: 'kept', keptDay: 365, price: 1100 };
 ok('kept 標籤', tape383Label(g1) === '自費試鏡' && tape383KeptGig(g1) === true);
 ok('非目標通告無標籤', tape383Label({ id: 'other' }) === '');
 ok('截止日文字', tape383DeadlineText(g1) === '1991年1月8日', tape383DeadlineText(g1));

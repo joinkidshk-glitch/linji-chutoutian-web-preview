@@ -5,7 +5,7 @@
 # v416：店舖提示收去衣櫃頁首、未合要求改 span，斷言跟新寫法。
 # -*- coding: utf-8 -*-
 # v20a265 COSTUME265（服裝＋屋企系統 P1）靜態測試：
-# 一、服裝表 12 件：價錢／加成／解鎖同設計檔 §1.2 一致，全套 $6,270
+# 一、服裝表 12 件：價錢／加成／解鎖同 v523 定稿一致（窗口實計 59→100，c7 拆鎖／c10 補演技／c1／c4 補魅力），全套 $6,270
 # 二、v20a293 Q6：店賣 12 件（全數 shop:true；v265 P1 只賣 4 件 #1／#4／#10／#8 已成歷史）
 # 三、有效數值：加成函數在位、每圍上限 +4、永遠唔寫入 S.*（靜態掃描：成個 COSTUME265 塊
 #     入面唔准出現 S.<七圍／聲望> 賦值；錢只准喺 buyCostume265 入面扣）
@@ -58,18 +58,18 @@ ok("搵到 COSTUME265", bool(m))
 tab = m.group(1) if m else ""
 EXP = {
     # id: (name, cat, price, bonus dict, unlock dict-or-None, stem, shop)
-    "c1":  ("乾淨白恤衫＋牛仔褲", "日常", 120,  {"looks": 1, "charm": 1}, None, "awi_c1", True),
-    "c2":  ("街坊波鞋套裝", "日常", 150,  {"stamina": 1, "looks": 1}, None, "awi_c2", True),
-    "c3":  ("黑皮褸", "日常", 300,  {"looks": 2, "charm": 1}, {"fame": 15}, "awi_c3", True),
-    "c4":  ("合身深藍西裝", "正式", 600,  {"looks": 2, "charm": 2}, {"fame": 25}, "awi_c4", True),
-    "c5":  ("灰色三件頭", "正式", 900,  {"looks": 3, "charm": 2, "stage": 1}, {"tier": 1}, "awi_c5", True),
-    "c6":  ("晚宴禮服", "正式", 1500, {"looks": 3, "charm": 3, "stage": 1}, {"tier": 2, "fame": 40}, "awi_c6", True),
-    "c7":  ("牛仔舞台服", "舞台", 250,  {"stage": 2, "vocal": 2}, {"vocal": 20}, "awi_c7", True),
-    "c8":  ("亮片舞台裝", "舞台", 500,  {"stage": 3, "charm": 1}, {"vocal": 25}, "awi_c8", True),
-    "c9":  ("閃粉舞衣", "舞台", 800,  {"stage": 3, "charm": 2, "vocal": 1}, {"tier": 2}, "awi_c9", True),
-    "c10": ("武師練功服", "戲行", 150,  {"stamina": 2, "acting": 1}, None, "awi_c10", True),
-    "c11": ("民初長衫", "戲行", 400,  {"acting": 3, "stage": 1}, {"acting": 35}, "awi_c11", True),
-    "c12": ("古裝戲服", "戲行", 600,  {"acting": 2, "looks": 2}, {"acting": 30}, "awi_c12", True),
+    "c1":  ("乾淨白恤衫＋牛仔褲", "日常", 120,  {"looks": 2, "charm": 2}, None, "awi_c1", True),
+    "c2":  ("街坊波鞋套裝", "日常", 150,  {"stamina": 3, "looks": 2}, None, "awi_c2", True),
+    "c3":  ("黑皮褸", "日常", 300,  {"looks": 3, "charm": 2}, {"fame": 15}, "awi_c3", True),
+    "c4":  ("合身深藍西裝", "正式", 600,  {"looks": 3, "charm": 3}, {"fame": 20}, "awi_c4", True),
+    "c5":  ("灰色三件頭", "正式", 900,  {"looks": 3, "charm": 3, "stage": 1}, {"tier": 1}, "awi_c5", True),
+    "c6":  ("晚宴禮服", "正式", 1500, {"looks": 3, "charm": 3, "stage": 2}, {"tier": 2, "fame": 40}, "awi_c6", True),
+    "c7":  ("牛仔舞台服", "舞台", 250,  {"stage": 3, "vocal": 3}, None, "awi_c7", True),
+    "c8":  ("亮片舞台裝", "舞台", 500,  {"stage": 3, "charm": 2, "vocal": 1}, {"vocal": 20}, "awi_c8", True),
+    "c9":  ("閃粉舞衣", "舞台", 800,  {"stage": 3, "charm": 2, "vocal": 2}, {"tier": 2}, "awi_c9", True),
+    "c10": ("武師練功服", "戲行", 150,  {"stamina": 3, "acting": 2}, None, "awi_c10", True),
+    "c11": ("民初長衫", "戲行", 400,  {"acting": 3, "stage": 1}, {"acting": 30}, "awi_c11", True),
+    "c12": ("古裝戲服", "戲行", 600,  {"acting": 3, "looks": 3}, {"acting": 30}, "awi_c12", True),
 }
 def parse_bonus(s):
     out = {}
@@ -89,7 +89,7 @@ for mm in re.finditer(
                          mm.group(7), mm.group(8) == "true")
 ok("12 件齊", len(rows) == 12 and set(rows) == set(EXP))
 tab_ok = all(rows.get(k) == v for k, v in EXP.items())
-ok("12 件價錢／加成／解鎖／stem／shop 同設計 §1.2 一致", tab_ok)
+ok("12 件價錢／加成／解鎖／stem／shop 同 v523 定稿一致", tab_ok)
 if not tab_ok:
     for k, v in EXP.items():
         if rows.get(k) != v:
