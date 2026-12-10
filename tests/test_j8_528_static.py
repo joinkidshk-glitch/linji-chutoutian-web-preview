@@ -11,7 +11,7 @@ def ok(name, cond):
 
 # B-S3：殼頂常駐「重睇結局總結」掣（span，唔佔 button 數）＋結局後預設回憶頁
 ok('B-S3：殼頂重睇掣 span 存在', 'id="ending410-review528"' in html and '重睇結局總結' in html)
-ok('B-S3：掣唔係 button（掣數維持 115）', html.count('<button') == 115)
+ok('B-S3：掣唔係 button（掣數維持 117）', html.count('<button') == 117)  # v528 合併修正：J7 加 2 個 <button> 字面（115→117：作品牆「得獎」篩選掣 wonChip528＋典禮揭曉行多一粒掣）；J8 掣本身係 span，唔佔數
 ok('B-S3：enterHome 已結局先示掣', 'rb528.hidden=!S.ending410' in html)
 ok('B-S3：掣撳落去開結局總結', 'showEndingSummary410()' in html)
 ok('B-S3：結局後預設回憶頁', '(S.ending410 ? "memory" : "plan")' in html)
