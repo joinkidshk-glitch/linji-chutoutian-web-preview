@@ -217,8 +217,8 @@ ok('刪線：DengLine 程式碼引用清零（只剩註解提及，註解入面�
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表；刪除區間舊 L6597–6735／7559–7579／15085–15092）；3 個釘行按段重算（HELD 9358→9212，−146；normaliseTangStub152 14973→14830，−143；stub 呼叫行 15096→14952，−144），內容逐字核實純漂移。
 # --- 4. 載入機制：stub 正規化（v20a358：push mock 過濾連 mock 一齊刪，見 §3） ---
 # v525D resync：index.html 淨 +14 行（dlg106AweiTierStem 新函數＋12／dlg106Candidates fallback＋6／dlg106AweiStem 委派 −4；插入點舊 L14084–14205）；其後釘行各 +14，內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
-ok('機制：normaliseTangStub152 函數在位', lines()[20203].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
-ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[20392].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
+ok('機制：normaliseTangStub152 函數在位', lines()[20283].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
+ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[20472].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
 ok('機制：stub 新 synopsis＝純公事（排片聯絡）；舊開閘句只剩 v152 註解引文 1 次',
    '交換電話方便日後排片聯絡。' in src and src.count('正式開線需同時滿足') == 1
    and '交換聯絡與否' not in src)

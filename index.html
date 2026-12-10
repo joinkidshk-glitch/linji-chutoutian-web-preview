@@ -18887,6 +18887,61 @@ function rumor504Layout(){
     });
   }catch(_r504){}
 }
+/* ===== v528 J2：結局總結頁「三年數字」唯讀彙總（純函數，唔改判定／SAVE／計數器）。
+   殺青讀 careerStats95Of；擔正讀 leadStats229Of（SPEC 2.9 窄定義）；獎項逐格掃
+   awardsLog（同獎項頁口徑：won／nominated 按 categories 計；獎名經
+   awardsAwardLabel525）；代表作取作品牆聲望最高一作，同分取最近殺青，作品牆
+   無名作跌返 wrapHistory 最高聲望一作；零殺青唔出代表作行。錢優先讀快照
+   rec.moneyAtEnd，舊檔無快照先讀 live S.money，兩者都無先唔出呢行。 */
+function endingThreeYear528(st, rec){
+  try{
+    const s = st || {};
+    const r = rec || {};
+    const cs = (typeof careerStats95Of === "function") ? careerStats95Of(s) : { total: 0, byMedium: { film: 0, tv: 0, music: 0, variety: 0, ad: 0 } };
+    const ls = (typeof leadStats229Of === "function") ? leadStats229Of(s) : { byMedium: { film: 0, tv: 0, music: 0, variety: 0, ad: 0 } };
+    let wins = 0, noms = 0; const wonNames = [];
+    const log = Array.isArray(s.awardsLog) ? s.awardsLog : [];
+    log.forEach(function(e){
+      if(!e || !Array.isArray(e.categories)) return;
+      e.categories.forEach(function(c){
+        if(!c || (c.outcome !== "won" && c.outcome !== "nominated")) return;
+        if(c.outcome === "won"){
+          wins++;
+          let lab = "";
+          try{ lab = (typeof awardsAwardLabel525 === "function") ? awardsAwardLabel525(c.id, c.label || "") : (c.label || ""); }catch(_e){ lab = c.label || ""; }
+          wonNames.push(((e.displayName || "") ? (String(e.displayName) + "・") : "") + (lab || "獎項紀錄"));
+        } else noms++;
+      });
+    });
+    let rep = null;
+    try{
+      let entries = [];
+      if(typeof worksWallEntries59 === "function") entries = worksWallEntries59() || [];
+      if(entries.length){
+        let best = null;
+        entries.forEach(function(en){ if(!best || (Number(en.fame) || 0) > (Number(best.fame) || 0)) best = en; });
+        if(best) rep = { work: String(best.work || ""), type: String(best.type || ""), year: Number(best.year) || 0 };
+      } else {
+        const hist = Array.isArray(s.wrapHistory) ? s.wrapHistory : [];
+        let bestH = null;
+        hist.forEach(function(h){ if(!h) return; if(!bestH || (Number(h.fame) || 0) > (Number(bestH.fame) || 0)) bestH = h; });
+        if(bestH){
+          let wk = "", yr = 0;
+          try{ wk = (typeof work59WorkOf === "function") ? work59WorkOf(bestH, null) : String(bestH.workTitle || bestH.title || ""); }catch(_e){ wk = String(bestH.workTitle || bestH.title || ""); }
+          try{ yr = (typeof work59YearOf === "function") ? (work59YearOf(bestH, null) || 0) : (Number(bestH.year) || 0); }catch(_e){ yr = Number(bestH.year) || 0; }
+          if(wk) rep = { work: wk, type: String(bestH.type || ""), year: yr };
+        }
+      }
+    }catch(_e){ rep = null; }
+    if(rep && !rep.work) rep = null;
+    let money = null;
+    if(typeof r.moneyAtEnd === "number" && Number.isFinite(r.moneyAtEnd)) money = Math.max(0, Math.round(r.moneyAtEnd));
+    else if(typeof s.money === "number" && Number.isFinite(s.money)) money = Math.max(0, Math.round(s.money));
+    return { total: (cs.total | 0), byMedium: cs.byMedium || {}, wins: wins, noms: noms, wonNames: wonNames,
+      leads: ls.byMedium || {}, leadTotal: ["film", "tv", "music", "variety", "ad"].reduce(function(a, m){ return a + (((ls.byMedium || {})[m] | 0)); }, 0),
+      rep: rep, money: money };
+  }catch(_e){ return null; }
+}
 function endingSummaryHtml410(){
   try{ setTimeout(function(){ if(typeof rumor504Layout==="function") rumor504Layout(); },0); }catch(_r504){}
   const rec = (typeof S!=="undefined" && S && S.ending410) || null;
@@ -18946,6 +19001,8 @@ function endingSummaryHtml410(){
   const e3Role491 = (rec.career==="E3") ? (String(rec.careerVariant||rec.title||"").indexOf("製片老闆")>=0 ? "做製片" : (String(rec.careerVariant||rec.title||"").indexOf("金牌監製")>=0 ? "擔任監製" : "擔任導演")) : ""; /* v491 UI89：E3 後記講明以幕後身分繼續開工，唔再得「繼續開工」一句 */
   const exoLine = rec.exodus==="leave" ? "你從啟德乘飛機離港，遠走他鄉" : (rec.exodus==="stay" ? ((rec.career==="E7" ? "其後去向：你留在<span class=\"keep452\">香港</span>，<span class=\"keep452\">" + exoYear468 + " 年</span>繼續開工" : ("你留在<span class=\"keep452\">香港</span>，<span class=\"keep452\">" + exoYear468 + " 年</span>" + (e3Role491 ? ("繼續" + e3Role491) : ((rec.career==="E6" && rec.careerVariant==="job") ? "轉行謀生" : "繼續開工"))))) : "你尚未決定去留"); /* v491 UI89：E6 離港句改自然講法；E7 去向加「其後去向」標明係本局結束後嘅角色去向；未表態改主語完整句 */
   const rumor = (typeof endingRumor525==="function") ? endingRumor525(rec, (typeof S!=="undefined" ? S : null)) : (ENDING410_ADJ_RUMOR[rec.career] || ""); /* v525 B2：傳聞加事實閘（獎項提名／E4 rescued／E2 身份）；舊抽取環境跌返原表 */
+  /* v528 J2：回望摘要行——寫入點已存 inserts 首行（lookback528），舊檔無此欄即空字串，唔估唔補。 */
+  const look528 = (rec.lookback528 && String(rec.lookback528).trim()) ? String(rec.lookback528) : "";
   /* v20a61 CONSEQ61-1：E7 提早埋單標題跟返收場原因，唔扮三年埋單 */
   const head410 = (rec.career==="E7")
     ? (((rec.earlyEnd && rec.earlyEnd.kind==="review") ? ((rec.earlyEnd.year||"") + " 年尾評核") : "寬限期滿") + "・手帳總結")
@@ -18957,6 +19014,26 @@ function endingSummaryHtml410(){
     + (titleHasCareer439 ? "" : "<p>事業結局：<b class=\"ending375-stamp\">" + endingEsc410(careerName439) + "</b>")
     + ((()=>{ const v370 = rec.careerVariant || ""; const m370 = (rec.career==="E3" || titleHasCareer439) ? "" : (v370==="rescued" ? "沉唔死" : (v370==="sunk" ? "真沉" : (v370==="job" ? "轉行" : (v370==="leave" ? "遠走" : (/^(review\d+|bankrupt)$/.test(v370) ? "" : v370))))); return m370 ? "（" + endingEsc410(m370) + "）" : ""; })()) + "</p></div>"
     + "<p><span class=\"keep452\">幕前聲望 <b>" + (rec.fame|0) + "</b></span><span class=\"keep452\"> · 業內信用 <b>" + (rec.credit|0) + "</b></span></p>" /* v462 UI61：合計另起一行，分隔點唔懸行尾、數字唔溢出 */
+    + (function(){ try{ /* v528 J2：三年數字——殺青／獎項／擔正／代表作／存款，全部讀既有真相來源 */
+      const t528 = (typeof endingThreeYear528==="function") ? endingThreeYear528((typeof S!=="undefined" ? S : null), rec) : null;
+      if(!t528) return "";
+      const MED528 = { film:"電影", tv:"電視劇", music:"唱片", variety:"綜藝", ad:"廣告" };
+      const LEAD528 = { film:"電影", tv:"電視劇", music:"唱片", variety:"綜藝主持", ad:"廣告" };
+      const parts528 = function(map, counts){ const ps=[]; ["film","tv","music","variety","ad"].forEach(function(k){ const v=(counts && (counts[k]|0))||0; if(v>0) ps.push(map[k]+" "+v); }); return ps.join(" · "); };
+      const lines528 = [];
+      const bm528 = parts528(MED528, t528.byMedium);
+      lines528.push("殺青 " + (t528.total|0) + " 部" + (bm528 ? ("（" + bm528 + "）") : ""));
+      if(((t528.wins|0) + (t528.noms|0)) === 0) lines528.push("獎項：未曾入圍");
+      else lines528.push("獎項：得獎 " + (t528.wins|0) + " 格 · 入圍 " + (t528.noms|0) + " 格" + ((t528.wonNames && t528.wonNames.length) ? ("——" + t528.wonNames.join("、")) : ""));
+      const ld528 = parts528(LEAD528, t528.leads);
+      lines528.push("擔正 " + (t528.leadTotal|0) + " 次" + (ld528 ? ("（" + ld528 + "）") : ""));
+      if(t528.rep){
+        const w528 = (typeof titled525==="function") ? titled525(t528.rep.work) : String(t528.rep.work || "").replace(/[《》]/g, "");
+        lines528.push("代表作：《" + w528 + "》" + (t528.rep.type ? (" · " + t528.rep.type) : "") + ((t528.rep.year|0) ? (" · " + (t528.rep.year|0) + " 年") : ""));
+      }
+      if(t528.money != null) lines528.push("埋單存款 $" + (t528.money|0).toLocaleString());
+      return "<p class=\"e375-grp\"><b>三年數字</b><br>" + lines528.map(function(l){ return endingEsc410(l); }).join("<br>") + "</p>";
+    }catch(_e){ return ""; } })()
     + (rec.career==="E7" ? "<p class=\"e375-grp\"><b>本局結束原因</b><br>" + (((rec.earlyEnd && rec.earlyEnd.kind==="review") ? ("年終評核未達標：聲望與信用合計 " + ((rec.earlyEnd.dual|0) || ((rec.fame|0)+(rec.credit|0))) + "（評核當時），評核線 " + ((rec.earlyEnd.floor|0) || "—") + "，本局提早結束。") : "本局因破產而提早結束。")) + "</p>" : "") /* v493 UI91：提早結束原因貼住分數，唔再讀到頁尾先知；v513 UI111 fix1：加「（評核當時）」——合計數係評核嗰刻快照（earlyEnd.dual），上方幕前聲望／業內信用係收場嗰刻數值，兩者時點唔同（評核後結算入帳可令總數上升），唔加限定會讀成矛盾（首評 C：55＋79＝134 卻話合計 105 未達標） */
     + "<p class=\"e375-grp exo476\">" + (rec.exodus==="stay" ? exoLine : endingEsc410(exoLine)) + ((!(rec.exodusNames && rec.exodusNames.length)) ? ((fdHeld525 > 0) ? "。欠你人情的人都留在香港。" : "。") : "。") + "</p>" /* v502 UI100：主角去留同人情對象留港分句，主語唔再混讀；v525 B2：持有數讀 favorDisplay 呈現帳 */
     + ((!(rec.exodusNames && rec.exodusNames.length)) ? "" : goneLine) /* v469 UI68：全員留港併入去留句，唔再重複講留港；有人離開先另行列名 */
@@ -18965,7 +19042,7 @@ function endingSummaryHtml410(){
     + favorBreak
     + "<p class=\"e375-grp\"><b>感情去向</b><br>" + endingEsc410(romLine) + "。</p>" /* v487 UI85：感情段同人情總帳一樣有段題，三段關係一眼分得開 */
     /* v20a95 LADDER95 差邊瓣：去天王嗰格差邊啲（回望口吻，唔係攻略）；舊檔／E7 冇 gaps95 就唔出。 */
-    + ((rec.gaps95 && rec.gaps95.length) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + rec.gaps95.map(g => "<p>" + endingEsc410((typeof endingGapsText525==="function" ? endingGapsText525(g) : String(g)).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王與巨星兩個稱號，最多只容得下一項負面紀錄", "天王與巨星兩個稱號合共最多只容許一項負面紀錄") /* v507 UI105：舊存檔 gaps95 經第一重 replace 後再對齊新句（合共＋只容許），同 end95BuildGaps 新寫法一致；唔改門檻 */.replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")) /* v500 UI98：稱號句自然換行，唔再整組不拆行令主語孤行 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>").replace(/兩個稱號/g, "<span class=\"keep471\">兩個稱號</span>") /* v515 UI113 fix1 R2：F7 折行拆開「天王與巨星兩／個稱號」；gaps95 係儲存字串，照 v507 做法喺 renderer 加第二重 replace（唔淨改 source 字串，舊存檔一樣包住）；放喺鏈尾，等前面兩重對齊新句之後先包，唔會食走對齊目標 */ + "</p>").join("") : "")
+    + ((look528 || (rec.gaps95 && rec.gaps95.length)) ? "<p class=\"ending464-jumpwrap\"><button type=\"button\" class=\"ending452-hint ending464-jump\" hidden onclick=\"try{var g=[...document.querySelectorAll('#modal-inner .e375-grp')].find(function(x){return String(x.textContent||'').indexOf('回望三年')>=0;}); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});}catch(_e){}\">續看回望三年 ↓</button></p><p class=\"e375-grp\"><b>回望三年</b></p>" + (look528 ? "<p>" + endingEsc410(look528) + "</p>" : "") + (rec.gaps95 || []).map(g => "<p>" + endingEsc410((typeof endingGapsText525==="function" ? endingGapsText525(g) : String(g)).replace("天王與巨星那兩格，最多只容得下一項", "天王與巨星兩個稱號，最多只容得下一項負面紀錄").replace("天王與巨星兩個稱號，最多只容得下一項負面紀錄", "天王與巨星兩個稱號合共最多只容許一項負面紀錄") /* v507 UI105：舊存檔 gaps95 經第一重 replace 後再對齊新句（合共＋只容許），同 end95BuildGaps 新寫法一致；唔改門檻 */.replace("天王那一格，要五方面都站得穩", "要成為天王，五方面都要站得穩").replace("那一格，你不差", "天王這個稱號，你不差")) /* v500 UI98：稱號句自然換行，唔再整組不拆行令主語孤行 */.replace("那兩格", "<span class=\"keep452\">那兩格</span>").replace("那一格", "<span class=\"keep452\">那一格</span>").replace("五方面", "<span class=\"keep452\">五方面</span>").replace("電影擔正", "<span class=\"keep452\">電影擔正</span>").replace("電視擔正", "<span class=\"keep452\">電視擔正</span>").replace("唱片主唱", "<span class=\"keep452\">唱片主唱</span>").replace("綜藝主持", "<span class=\"keep452\">綜藝主持</span>").replace("廣告主角", "<span class=\"keep452\">廣告主角</span>").replace(/兩個稱號/g, "<span class=\"keep471\">兩個稱號</span>") /* v515 UI113 fix1 R2：F7 折行拆開「天王與巨星兩／個稱號」；gaps95 係儲存字串，照 v507 做法喺 renderer 加第二重 replace（唔淨改 source 字串，舊存檔一樣包住）；放喺鏈尾，等前面兩重對齊新句之後先包，唔會食走對齊目標 */ + "</p>").join("") : "")
     + (rumor ? "<p class=\"e375-grp e499-rumor\"><b>茶餐廳傳聞</b><br><span class=\"rumor504-quote\">「" + endingEsc410(rumor).replace(/(今屆影藝獎最佳導演提名|影藝獎最佳男主角提名|影藝獎最佳男配角提名|影藝獎最佳導演提名|影藝獎最佳男主角|影藝獎最佳男配角|出事嗰陣|話唔定都有你份|話唔定就冇你份|可能冇咁痛|都未必有你份|可能冇你份|你可能都有份|可能會有你份|可能有你份|連阿媽嗰輩|識你嘅|爭角色|天王接班|就有你份喇|都有你份喇|都有你份|有你份喇|有你份|嗰陣|啲骨|影藝獎|提名|今屆|話唔定|可能|做演員|演員|幕後|導演|出事)/g, "<span class=\"keep452\">$1</span>") + "」</span><br><span class=\"sub\">傳聞未經證實。</span></p>" : "") /* v499 UI97：傳聞做末段紙條，同結算紀錄分開沉澱；原文同來源標示不變；v504 UI102：傳聞折行由量度排版器保詞組同短尾；v505 UI103：加「就有你份喇」保 E2 末行完整短語，再加「做演員」保首行不斷開 */
     + "</div>"; /* v491 UI89：E7 結語升做獨立「結算說明」小節連觸發原因，唔再似傳聞附註；本局結束同角色去向分開講；v506 UI104：結算說明已移至其後去向之後（e7Note506） */
 }
@@ -19105,6 +19182,7 @@ function ending410ResolvePresent410(node, choice, result, key, opts){
       romanceLine: res.romance.line || "", romanceKind: res.romance.kind || "solo",
       exodus: res.exodus, title: res.title, eveKey: key,
       day: (S.dayIndex|0),
+      moneyAtEnd: (Number(S.money)||0), /* v528 J2：埋單嗰刻存款快照（總結頁三年數字用；舊檔無此欄先讀 live S.money） */
       fame: res.snapshot.fame, credit: res.snapshot.credit, dual: res.snapshot.dual,
       settled: res.snapshot.settled, creditsHeld: res.snapshot.creditsHeld,
       exodusNames: res.snapshot.exodusNames.slice()
@@ -19113,6 +19191,8 @@ function ending410ResolvePresent410(node, choice, result, key, opts){
     if(e7Floor345) S.ending410.earlyEnd = { kind: "review", year: 1992, dual: res.snapshot.dual, floor: e7Floor345, week: (typeof weekNumNow==="function" ? weekNumNow() : 0) };
     try{ saveQ(); }catch(_s){}
     const inserts = endingInserts410(res, favor);
+    /* v528 J2：回望摘要行——存 inserts 首行（總結頁重睇嗰陣第 3 頁 inserts 唔跟過去）；無 inserts 先取 gaps95 首行。 */
+    try{ const lb528 = (inserts[0] || (res.gaps95 && res.gaps95[0]) || ""); if(lb528) S.ending410.lookback528 = lb528; }catch(_lb528){}
     /* v525 B2：c13 兌現標示（endingInserts410 內）之後先寫呈現帳 favorDisplay，連 saveQ；
        總結頁同鎖檔後手帳總帳只讀呢份。判定快照 rec.creditsHeld 唔郁。 */
     try{ if(typeof endingFavorDisplay525==="function"){ S.ending410.favorDisplay = endingFavorDisplay525(S); saveQ(); } }catch(_fd){}
@@ -23522,6 +23602,7 @@ function conseq61PresentForcedEnding(){
       romanceLine: res.romance.line || "", romanceKind: res.romance.kind || "solo",
       exodus: res.exodus, title: "未紅先收・" + conseq61ExodusWord(res.exodus),
       eveKey: "forced_" + pend.kind, day: (S.dayIndex|0),
+      moneyAtEnd: (Number(S.money)||0), /* v528 J2：同正常埋單（見 ending410ResolvePresent410） */
       fame: res.snapshot.fame, credit: res.snapshot.credit, dual: res.snapshot.dual,
       settled: res.snapshot.settled, creditsHeld: res.snapshot.creditsHeld,
       exodusNames: res.snapshot.exodusNames.slice(),
@@ -23530,6 +23611,8 @@ function conseq61PresentForcedEnding(){
     try{ saveQ(); }catch(_s){}
     const rec = { career: "E7", careerVariant: variant, romance: res.romance, exodus: res.exodus, earlyEnd: earlyEnd };
     const inserts = endingInserts410(rec, favor);
+    /* v528 J2：回望摘要行（同正常埋單；強制 E7 無 gaps95 欄，淨取 inserts 首行）。 */
+    try{ if(inserts[0]) S.ending410.lookback528 = inserts[0]; }catch(_lb528){}
     /* v525 B2：強制 E7 路同樣處理——c13 兌現標示之後先寫呈現帳 favorDisplay，連 saveQ。 */
     try{ if(typeof endingFavorDisplay525==="function"){ S.ending410.favorDisplay = endingFavorDisplay525(S); saveQ(); } }catch(_fd){}
     const pages526 = [
