@@ -158,6 +158,7 @@ const SRC = [
   extractFn('function endingInserts410'),
   extractFn('function endingSummaryHtml410'),
   extractFn('function showEndingSummary410'),
+  extractFn('function endingShowPages526'), /* v526 E1b：結局真分頁 helper（插入段獨立成頁） */
   extractFn('function ending410AfterEveChoice'),
   /* v20a253：湯場 hook——ending410AfterEveChoice 而家只記 pending＋起 N17_epi，
      判定要等 ending410AfterEpi410（湯場播完）先行。 */
@@ -469,11 +470,14 @@ function eveKeys(over){
      && S.ending410.exodus === 'stay' && S.ending410.title.indexOf('甘草王') === 0);
   ok('呈現第一頁：事業場景（金牌甘草）', modalPages410.length >= 1 && modalPages410[0].html.includes('金牌甘草'));
   modalPages410[0].buttons[0].on();
-  ok('呈現第二頁：感情段（曉晴 commit）＋去留段＋個人化插入（芬姐絕響）',
-     modalPages410.length >= 2 && modalPages410[1].html.includes('林曉晴') && modalPages410[1].html.includes('芬姐'));
-  ok('v253 ECHO89：flag_stay_mind 新回望句在第二頁（插陣列最前＋上限 4，先睇到）',
-     modalPages410[1].html.includes('何生問你走定留那個黃昏，你說不走'));
+  ok('呈現第二頁：感情段（曉晴 commit）＋去留段（v526 E1b：插入段已拆去第三頁——去留名單提芬姐，但「一筆勾銷」插入句唔喺呢頁）',
+     modalPages410.length >= 2 && modalPages410[1].html.includes('林曉晴') && modalPages410[1].html.indexOf('一筆勾銷') < 0);
   modalPages410[1].buttons[0].on();
+  ok('呈現第三頁：個人化插入（芬姐絕響）',
+     modalPages410.length >= 3 && modalPages410[2].html.includes('芬姐'));
+  ok('v253 ECHO89：flag_stay_mind 新回望句在第三頁（插陣列最前＋上限 4，先睇到）',
+     modalPages410[2].html.includes('何生問你走定留那個黃昏，你說不走'));
+  modalPages410[2].buttons[0].on();
   const sum = modalPages410[modalPages410.length - 1].html;
   ok('總結頁五元素齊：稱號卡／雙軌／人情總帳／走咗名單（芬姐）／感情＋去留行',
      sum.includes('甘草王・留下來的人') && sum.includes('幕前聲望') && sum.includes('人情總帳') && sum.includes('已經離開') && sum.includes('副導演芬姐') && sum.includes('感情') && sum.includes('繼續開工'));
@@ -502,11 +506,12 @@ function eveKeys(over){
   ok('v253 N16 兌現：湯場播緊嗰陣未揭盅', !S.ending410 && S.flags.pendingEnding410Epi === 'natural');
   ending410AfterEpi410(node('N17_epi'));
   modalPages410[0].buttons[0].on();
+  modalPages410[1].buttons[0].on(); /* v526 E1b：c13 兌現行係插入段，喺第三頁 */
   const c13 = S.mockCredits.find(c => c.id === 'credit_c13_newyear');
-  ok('v253 N16 兌現：副導嗰句＋1993 優先試鏡位在第二頁', modalPages410.length >= 2 && modalPages410[1].html.includes('出年賀歲片開拍，第一個打俾你') && modalPages410[1].html.includes('1993 年賀歲片優先試鏡位'));
+  ok('v253 N16 兌現：副導嗰句＋1993 優先試鏡位在第三頁', modalPages410.length >= 3 && modalPages410[2].html.includes('出年賀歲片開拍，第一個打俾你') && modalPages410[2].html.includes('1993 年賀歲片優先試鏡位'));
   ok('v253 N16 兌現：redeemedBy 已標示（ending_c13_newyear）', c13 && c13.redeemedBy === 'ending_c13_newyear');
   ok('v253 N16 兌現：snapshot creditsHeld 照計 c13（標示唔反改計數）', S.ending410 && S.ending410.creditsHeld === 1);
-  ok('v253 N16 兌現：通用已兌現行唔會重複出 c13（濾除）', modalPages410[1].html.indexOf('那次引薦試鏡，是他開聲') < 0);
+  ok('v253 N16 兌現：通用已兌現行唔會重複出 c13（濾除）', modalPages410[2].html.indexOf('那次引薦試鏡，是他開聲') < 0);
 }
 {
   /* v20a95 改版：E4 前夕——危機 beats 照插，但 to_backstage 取消（新梯 E4／E3 唔相鄰）；

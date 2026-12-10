@@ -147,6 +147,7 @@ eval(extractFn("endingExodusScene410"));
 eval(extractFn("endingInserts410"));
 eval(extractFn("endingSummaryHtml410"));
 eval(extractFn("showEndingSummary410"));
+eval(extractFn("endingShowPages526")); /* v526 E1b：E7 收場經真分頁 helper 出 modal */
 /* 存檔正規化（舊檔安全） */
 eval(extractFn("normalizeSaveObj"));
 /* CONSEQ61 本體 */

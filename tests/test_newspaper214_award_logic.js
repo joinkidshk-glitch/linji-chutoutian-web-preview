@@ -220,7 +220,7 @@ const OLD_AWARD_STUB = {
 const NEW_AWARD_STUB = {
   inviteDek: "唱片年中有金碟夜，阿偉收到一張席位信。誰上台領獎，席上見分曉。",
   headline: "金碟夜，樂壇新人輩出",
-  dek: "星河金碟夜結束，陳偉翔的名字第一次出現在典禮側記上。",
+  dek: "星河金碟夜結束，陳偉翔的名字出現在典禮側記上。",  // v526 E4：跟 live press dek 改通用寫法,
   newsLine: "金碟夜散場，掌聲未完。",
   galleryLine: "阿偉坐在席上，聽人答謝唱片公司。他記住樂壇怎樣叫人的名字。",
   newsLine2: "台慶頒獎夜散場，鏡頭掃過觀禮席。"
@@ -229,7 +229,7 @@ const cleanedOld = textfix55Walk(JSON.parse(JSON.stringify(OLD_AWARD_STUB)), nul
 const cleanedNew = textfix55Walk(JSON.parse(JSON.stringify(NEW_AWARD_STUB)), null, null, TEXTFIX55_OPTS_SIMPLE);
 ok("e1 RW-7: old NP214 strings pass through unchanged (mappings deleted)", JSON.stringify(cleanedOld) === JSON.stringify(OLD_AWARD_STUB));
 ok("e2 RW-7: current strings pass through unchanged", JSON.stringify(cleanedNew) === JSON.stringify(NEW_AWARD_STUB));
-ok("e3 RW-7: current strings carry new terms, no old terms", cleanedNew.inviteDek.indexOf("席上見分曉") >= 0 && cleanedNew.headline.indexOf("樂壇新人輩出") >= 0 && cleanedNew.dek.indexOf("陳偉翔的名字第一次出現") >= 0 && cleanedNew.newsLine.indexOf("掌聲未完") >= 0 && cleanedNew.galleryLine.indexOf("樂壇怎樣叫人的名字") >= 0 && cleanedNew.newsLine2.indexOf("觀禮席") >= 0 && !JSON.stringify(cleanedNew).includes("碟市") && !JSON.stringify(cleanedNew).includes("臨記席"));
+ok("e3 RW-7: current strings carry new terms, no old terms", cleanedNew.inviteDek.indexOf("席上見分曉") >= 0 && cleanedNew.headline.indexOf("樂壇新人輩出") >= 0 && cleanedNew.dek.indexOf("陳偉翔的名字出現在典禮側記上") >= 0 && cleanedNew.newsLine.indexOf("掌聲未完") >= 0 && cleanedNew.galleryLine.indexOf("樂壇怎樣叫人的名字") >= 0 && cleanedNew.newsLine2.indexOf("觀禮席") >= 0 && !JSON.stringify(cleanedNew).includes("碟市") && !JSON.stringify(cleanedNew).includes("臨記席"));
 // ---- (f) 報紙路徑零 🏆／零術語 ----
 ok("f1 渲染結果零 🏆", !outNom.includes("🏆") && !outWon.includes("🏆") && !outGal.includes("🏆") && !outGalOther.includes("🏆"));
 ok("f2 渲染結果零碟市／臨記席", !outNom.includes("碟市") && !outNom.includes("臨記席") && !outWon.includes("碟市"));

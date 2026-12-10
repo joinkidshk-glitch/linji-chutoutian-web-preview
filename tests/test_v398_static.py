@@ -1,3 +1,6 @@
+# v526 final resync round 2：補 round 1 重疊 pair 食錨點（總行數斷言 == 58548 未換）＋v398「約」check 跟 E6b 新寫法；見 qa526_final_resync/resync526_final_round2.py。
+# v526 final resync：掣數 111→115（E6 +1 boardNextSteps526 trainBtn526 去訓練掣；E7 +3 作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支算式 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；見 qa526_final_resync/resync526_final.py。
+# v526 E7 resync：index.html 淨 +87 行（58461→58548；共用導航 CSS ＋10／作品牆篩選＋排序 ＋27／人脈分組 ＋29／剪報年份分組＋跳轉 ＋29，舊行 −8）；釘行按 difflib 映射重寫，內容逐字核實純漂移；掣數 111→114 係有意圖改動（作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1）；見 qa526/resync526_E7.py。
 # v433 UI34 resync：index.html 淨 +66 行（54053→54119）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
 # v406：選單刪「返回」列，靜態 <button 111→110（有意圖改動）。
 # v404 意圖更新：presentStartScheduleConfirm45 刪除，scene 家族計數 11→10。
@@ -114,9 +117,10 @@ ok("v398 總數行縮成紅印紙章（同一句，唔改數）",  # v399：改�
 ok("v398 板頭去報表工具列（透明貼紙底、冇框冇漸變，sticky 保留）",
    ".board-head392{ position:sticky; top:0;" in src
    and "background:var(--paper); border:0;" in src)  # --panel 係深啡 #3A3530，用佢會留返條深色報表帶；紙底先啱
-ok("v398 列表成功率加「約」（詳情計法行註明用精確值）",
+ok("v398 列表成功率加「約」（v526 E6b：詳情精確算式收起，折算只留整數＋「估算」；計法本身唔郁）",
    "約 ${Math.round(chance(g)*100)}%" in src
-   and "獲聘機率用精確值" in src)
+   and "按獲聘機率折算（每拍攝日，估算）" in src
+   and "獲聘機率用精確值" not in src)
 ok("v398 高版 modal 捲動區底 26px 淡出＋列表底墊",  # v399：底漸隱已刪（第 6 張 chips 行橫跨摺位，漸隱洗字）；底墊保留
    "#mask.board-tall392 #modal-inner{" not in src
    and ".gig-board-list{ padding-bottom:26px; }" in src)
@@ -148,8 +152,8 @@ ok("v398 休息卡 scene 模式唔郁（已有 keepScene397）",
 ok("v398 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)
 ok("v398 softRev 不變 s107", 'SOFT_REV = "s107"' in src)
 ok("v398 ?v= 不變 v=20a10", "v=20a10" in src)
-ok("v398 靜態 <button 總數 111（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
-   src.count("<button") == 111)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111
+ok("v398 靜態 <button 總數 115（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
+   src.count("<button") == 115)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）
 
 print(f"\n{total[0] - len(fails)}/{total[0]} passed")
 sys.exit(1 if fails else 0)

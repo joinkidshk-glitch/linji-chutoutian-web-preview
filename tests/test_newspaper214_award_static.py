@@ -119,7 +119,7 @@ ok('T01_np214_deleted', '碟市' not in exact and '臨記席' not in exact)
 ok('T02_gigsub_deleted_v243', 'const TEXTFIX55_GIG_SUB' not in html and '夜半靈異主題曲主唱' not in html)
 venue = seg('const VENUE99_INVITE_DEK = {', 'const VENUE99_NEWS_LINE')
 venue += seg('const VENUE99_NEWS_LINE = {', 'const venue99ApplyOverlay')
-ok('T03_venue99_clean', '誰上台領獎' in venue and '陳偉翔的名字第一次出現' in venue
+ok('T03_venue99_clean', '誰上台領獎' in venue and '陳偉翔的名字出現在典禮側記上' in venue  # v526 E4：press dek 改通用寫法，唔寫「第一次」
    and '掌聲未完' in venue and '碟市' not in strip_comments(venue) and '臨記席' not in strip_comments(venue))
 awd188 = strip_comments(seg('const AWARDS188_CATEGORIES = {', 'function awards188ApplyNpOverlay('))
 ok('T04_awards188_clean', '樂壇怎樣叫人的名字' in awd188 and '錄音室還有下一更' in awd188

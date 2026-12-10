@@ -59,6 +59,6 @@ ok('卡面：無折算／欄名／詳情掣／成品圖，身份＋片酬＋工�
    !teaser.includes('board392ExpDaily') && !teaser.includes('gt-lab424') && !teaser.includes('查看詳情')
    && !teaser.includes('bg_loc_') && teaser.includes('gt524-idtext') && teaser.includes('預計片酬 <b>')
    && teaser.includes('獲聘約 ') && teaser.includes('gt524-req'));
-ok('折算只留詳情並改名', html.includes('按獲聘機率折算（每拍攝日）') && html.includes('function board392ExpDaily(g)'));
+ok('折算只留詳情並改名', html.includes('按獲聘機率折算（每拍攝日，估算）') && html.includes('function board392ExpDaily(g)')); /* v526 E6b：精確算式收起，詳情只留整數折算值加「估算」 */
 console.log(fails.length ? ('FAILURES: ' + fails.join(' | ')) : 'ALL PASS');
 process.exit(fails.length ? 1 : 0);

@@ -98,6 +98,7 @@ eval(extractFn('settledDateObj396'));
 eval(extractFn('fmtShortDate396'));
 eval(extractFn('dayResDateLine396'));
 eval(extractFn('dayResHead454')); /* v454 */
+eval(extractFn('dayResFixedBand526')); /* v526 E1b：日結固定帶抽取 */
 
 /* ---- (a) nextDayLabel202：種類＋實名 ---- */
 (function(){
@@ -181,10 +182,10 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   afterDayModal('<p>RESULT-BODY</p>', '訓練', null, false, null, {});
   const m = lastModal();
-  ok('d next line sits at card bottom (after result body, v447)',
-    m.html.indexOf('dayend-next447') > m.html.indexOf('RESULT-BODY'));
+  ok('d next line moved to fixed band (v526 E1b: 固定帶，唔再跟正文捲；正文唔再含去向行）',
+    m.opts.fixedBandHtml.indexOf('dayend-next447') >= 0 && m.html.indexOf('dayend-next447') < 0 && m.opts.foldShrink526 === true);
   ok('d next line text is the scheduled plan',
-    m.html.indexOf('今日安排：街頭表演（已排定）') >= 0);
+    m.opts.fixedBandHtml.indexOf('今日安排：街頭表演（已排定）') >= 0);
   ok('d no dismiss note button (v392)', !m.btns.some(b => b && b.role === 'note'));
   ok('d scheduled day still has no 返回地圖 button',
     !labels(m.btns).some(l => l.indexOf('返回地圖') >= 0));
@@ -197,7 +198,7 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan = ['rest', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   afterDayModal('<p>RESULT-BODY</p>', '訓練', null, false, null, {});
   const m = lastModal();
-  ok('d map day: next line says 到處逛逛', m.html.indexOf('今日安排：到處逛逛（返回地圖自由行動）') >= 0);
+  ok('d map day: next line says 到處逛逛', m.opts.fixedBandHtml.indexOf('今日安排：到處逛逛（返回地圖自由行動）') >= 0);
   ok('d map day: dismiss is null (v392: 撳外面唔返地圖）', m.opts.onDismiss == null);
 })();
 (function(){
@@ -206,7 +207,7 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   afterDayModal('<p>RESULT-BODY</p>', '訓練', null, true, null, {});
   const m = lastModal();
-  ok('d ended: next line names today only, button starts new week (v473)', m.html.indexOf('dayend-next447') >= 0 && m.html.indexOf('結算後開展新一週') < 0 && m.btns.some(b => b && b.label === '回家編排新一週行程') && !m.btns.some(b => b && b.role === 'note'));
+  ok('d ended: next line names today only, button starts new week (v473)', m.opts.fixedBandHtml.indexOf('dayend-next447') >= 0 && m.html.indexOf('結算後開展新一週') < 0 && m.btns.some(b => b && b.label === '回家編排新一週行程') && !m.btns.some(b => b && b.role === 'note'));
   m.opts.onDismiss();
   ok('d ended: dismiss still goes home (週結唔推進日期）', homeCalls === 1 && schedCalls === 0 && mapCalls === 0);
 })();
@@ -218,8 +219,8 @@ eval(extractFn('dayResHead454')); /* v454 */
   S.weekPlan = ['rest', 'street', 'scout_all', 'scout_all', 'scout_all', 'scout_all', 'scout_all'];
   presentRestSleepDayEnd({ title: '休息', notes: [], ended: false, summary: null });
   const card = lastModal();
-  ok('e rest card has next line at bottom (v447)',
-    card.html.indexOf('dayend-next447') > card.html.indexOf('dayres-date374') && card.html.indexOf('今日安排：街頭表演（已排定）') >= 0);
+  ok('e rest card has next line in fixed band (v526 E1b)',
+    card.opts.fixedBandHtml.indexOf('dayend-next447') >= 0 && card.opts.fixedBandHtml.indexOf('今日安排：街頭表演（已排定）') >= 0 && card.html.indexOf('dayend-next447') < 0);
   ok('e rest card dismiss is null (撳外面唔推進日期)', card.opts.onDismiss == null);
   ok('e execute button names consequence （開始今日行程）', !!findBtn(card.btns, '執行今日行程'));
   press(card, '執行今日行程');

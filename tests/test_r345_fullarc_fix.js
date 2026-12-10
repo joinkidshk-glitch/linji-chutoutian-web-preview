@@ -167,6 +167,7 @@ var showEndingSummary410 = function(){};
 
 eval(safeExtractFn('function ending361FloorExempt(career)', 'function ending361FloorExempt(career){ return career==="E6"; }')); // v361 P1-B：F2 豁免 helper（舊 code 無此函數時退回 E6-only 語義）
 eval(extractFn('function ending410ResolvePresent410(node, choice, result, key, opts)'));
+eval(extractFn('function endingShowPages526(pages)')); /* v526 E1b：結局真分頁 helper */
 ok('harness: ending410ResolvePresent410 載入', typeof ending410ResolvePresent410 === 'function');
 
 function mkRes(career, dual, exodus){

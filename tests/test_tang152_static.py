@@ -1,3 +1,6 @@
+# v526 final resync：index.html 淨 +190 行（58548→58738；E4 +105／E5 +4／E6 +81／E8 +0；舊檔以 E3 160cca13＋E7 patch 重建，difflib 對位）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526_final_resync/resync526_final.py。
+# v526 E7 resync：index.html 淨 +87 行（58461→58548；共用導航 CSS ＋10／作品牆篩選＋排序 ＋27／人脈分組 ＋29／剪報年份分組＋跳轉 ＋29，舊行 −8）；釘行按 difflib 映射重寫，內容逐字核實純漂移；掣數 111→114 係有意圖改動（作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1）；見 qa526/resync526_E7.py。
+# v526 resync：index.html 淨 +122 行（58213→58335）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526/resync526.py。
 # v525 B2 resync：index.html 淨 +206 行（57453→57659）；釘行 difflib 映射逐字核實；見 qa525/resync525b2b.py。
 # v525 A1 resync：index.html 淨 +302 行（56751→57053，storyNodeTruth 五態＋進度幕號序／合併第 6 幕／揭曉統一規則）；釘行 difflib 映射逐字核實；見 qa525/resync525a1.py。
 # v524 驗收 resync：index.html 淨 +4 行（56733→56737，結算收高到行界/巧遇提示 meet 閘同源）；釘行 difflib 映射逐字核實；見 qa524/resync524e.py。
@@ -214,8 +217,8 @@ ok('刪線：DengLine 程式碼引用清零（只剩註解提及，註解入面�
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表；刪除區間舊 L6597–6735／7559–7579／15085–15092）；3 個釘行按段重算（HELD 9358→9212，−146；normaliseTangStub152 14973→14830，−143；stub 呼叫行 15096→14952，−144），內容逐字核實純漂移。
 # --- 4. 載入機制：stub 正規化（v20a358：push mock 過濾連 mock 一齊刪，見 §3） ---
 # v525D resync：index.html 淨 +14 行（dlg106AweiTierStem 新函數＋12／dlg106Candidates fallback＋6／dlg106AweiStem 委派 −4；插入點舊 L14084–14205）；其後釘行各 +14，內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
-ok('機制：normaliseTangStub152 函數在位', lines()[19779].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
-ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[19968].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
+ok('機制：normaliseTangStub152 函數在位', lines()[19875].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
+ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[20064].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
 ok('機制：stub 新 synopsis＝純公事（排片聯絡）；舊開閘句只剩 v152 註解引文 1 次',
    '交換電話方便日後排片聯絡。' in src and src.count('正式開線需同時滿足') == 1
    and '交換聯絡與否' not in src)

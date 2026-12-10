@@ -56,7 +56,8 @@ ok('2：無選項版標題「《標題》——這一節完了。」', sr.indexO
 ok('2：無選項版行先出，唔出「你的選擇」', sr.indexOf('這一節完了') < sr.indexOf('<p>你的選擇'));
 ok('2：無選項版真影響先出 list（無 notes 就唔出 list）', sr.indexOf('notes.length ? `<p class="sp-impact492">') >= 0);
 ok('2：無選項版憑 __empty525__ 內部 label 識別', sr.indexOf('choice.label === "__empty525__"') >= 0);
-ok('2：有選項版「你的選擇」／「選擇已記下」保留', sr.indexOf('<p>你的選擇') >= 0 && sr.indexOf('選擇已記下') >= 0);
+ok('2：有選項版「你的選擇」保留（v526 E8 D2-7：系統味 fallback「選擇已記下」已刪，有選項版同無選項版看齊，零 notes 唔出 list）', sr.indexOf('<p>你的選擇') >= 0 && sr.indexOf('選擇已記下') < 0);
+ok('2：有選項版零 notes 唔出影響 list（兩版皆以 notes.length 把關）', (sr.split('notes.length ? `<p class="sp-impact492">').length - 1) === 2);
 
 /* ---- (3) playerNotes 防線（邏輯） ---- */
 eval(extractFn('relDisplayName'));

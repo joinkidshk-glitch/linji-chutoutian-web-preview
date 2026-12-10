@@ -65,16 +65,17 @@ ok('B1 result dest line uses 今日 framing for schedule slot',
    '關閉之後：繼續執行今日行程' in fn_helpers)
 
 # ---- B1/B2：三塊日結板都掛咗去向行＋dismiss note ----
-ok('B1 afterDayModal: next line at card bottom (v447)',
-   '${dayEndNextLine202(ended)}`, btns' in fn_after)
+ok('B1 afterDayModal: next line extracted to fixed band (v526 E1b：總帳＋今日安排行抽去固定帶，唔再跟正文捲)',
+   'dayResFixedBand526(_body526, ended)' in fn_after
+   and 'fixedBandHtml:_band526.band' in fn_after and 'foldShrink526:true' in fn_after)
 ok('B2 afterDayModal: dismiss note 已刪（v392：撳外面唔再推進日期，唔再推 note）',
    'dayEndDismissNote202' not in fn_after)
-ok('B1 resolvePlannedDay: both modal branches have next line at card bottom (v447)',
-   fn_resolve.count('${dayEndNextLine202(ended)}`, btns') == 2)
+ok('B1 resolvePlannedDay: both modal branches extract next line to fixed band (v526 E1b)',
+   fn_resolve.count('dayResFixedBand526(') == 2 and fn_resolve.count('fixedBandHtml:') == 2)
 ok('B2 resolvePlannedDay: dismiss note 已刪（v392，兩分支共用 btns 亦唔再推）',
    fn_resolve.count('dayEndDismissNote202') == 0)
-ok('B1 rest card: next line at card bottom (v447)',
-   '${gold}${dayEndNextLine202(ended)}`, btns' in fn_rest)
+ok('B1 rest card: next line extracted to fixed band (v526 E1b)',
+   'dayResFixedBand526(_b526c, ended)' in fn_rest and 'fixedBandHtml:_band526c.band' in fn_rest)
 ok('B2 rest card: dismiss note 已刪（v392）',
    'dayEndDismissNote202' not in fn_rest)
 ok('B1 showResult: dest line right after <h3>劇情結算</h3>',

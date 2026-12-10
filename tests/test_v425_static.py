@@ -24,7 +24,7 @@ ok("範圍用預計片酬範圍", "預計片酬範圍 $" in html)
 ok("合約主金額/附註分層", "cn-money-main425" in html and "cn-money-note425" in html)
 ok("簽約金主金額與即收分層", "簽約金佔片酬三成，獲聘後即收" in html)  # v427：附註移全寬腳註，主金額只出數字
 ok("金額寫法無 $ 空格", "$ ${" not in html and '"$ "+' not in html)
-ok("折算值不疊約（v524 D：詳情改名）", '按獲聘機率折算（每拍攝日）</span><span class="v">$${Math.round(e424)}</span>' in html)
+ok("折算值不疊約（v524 D：詳情改名；v526 E6b：精確算式收起，只留整數加「估算」）", '按獲聘機率折算（每拍攝日，估算）</span><span class="v">$${Math.round(e424)}</span>' in html)
 
 # 試鏡語意與底部層級
 ok("主掣報名試鏡", 'readyLabel:"報名試鏡"' in html)

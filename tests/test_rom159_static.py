@@ -1,3 +1,7 @@
+# v526 final resync：index.html 淨 +190 行（58548→58738；E4 +105／E5 +4／E6 +81／E8 +0；舊檔以 E3 160cca13＋E7 patch 重建，difflib 對位）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526_final_resync/resync526_final.py。
+# v526 E7 resync：index.html 淨 +87 行（58461→58548；共用導航 CSS ＋10／作品牆篩選＋排序 ＋27／人脈分組 ＋29／剪報年份分組＋跳轉 ＋29，舊行 −8）；釘行按 difflib 映射重寫，內容逐字核實純漂移；掣數 111→114 係有意圖改動（作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1）；見 qa526/resync526_E7.py。
+# v526 E3 resync：index.html 淨 +110 行（58351→58461；終身計數器 tpl526＋模板首次／重複版：fresh ＋1／normalize backfill ＋2／通告詳情 pending 分支 ＋11／afterDayModal 註解 ＋2／confirmWeekAccel ＋3／dayEndContinueButtons 計數＋每週首次 ＋6／rumor 尾句 ＋5／填充輪換 ＋18／tpl526 helper ＋35／aud91CreatePending ＋2／aud91PresentOne ＋18／doAudition ＋7）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526/resync526_E3.py。
+# v526 resync：index.html 淨 +122 行（58213→58335）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526/resync526.py。
 # v525 C5 resync：index.html 淨 +49 行（58164→58213）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa525/resync525c5.py。
 # v525 C4 resync：index.html 淨 +36 行（58128→58164）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa525/resync525c4.py。
 # v525 C3 resync：index.html 淨 +86 行（58042→58128）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa525/resync525c3.py。
@@ -264,19 +268,19 @@ def line_has(n, frag):
 
 # v525 B3 resync：index.html 淨 −60 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（33606→33546、34532→34472、19961→19899、34387→34327、全佳 33634→33574；12275／14705 喺刪除點之前唔郁），內容逐字相同，純漂移。
 # v525 B4 resync：淨 +17 行（33546→33563、34472→34489、19899→19916、34327→34344），內容逐字相同，純漂移。
-ok("行號釘 ROM159 block 頭 25558", line_has(34080, "v20a159 ROM159 Phase 1"))  # v525 C1 resync：33563→33620（＋57，difflib 映射，內容逐字相同，純漂移）
-ok("行號釘 bumpRel 凍結鉤 8032", line_has(12275, "rom159GainAllowed(k)"))
-ok("行號釘 CMT_lan_commit 26393", line_has(35006, "COMMIT48_NODES.CMT_lan_commit"))  # v525 C1 resync：34489→34546（＋57）
-ok("行號釘 StoryPlay 預備鉤 10612", line_has(14705, "rom159PrepareNode(node)"))
-ok("行號釘載入覆寫呼叫 14936", line_has(19916, "rom159ApplyGiftOverrides()"))
-ok("行號釘 rom159SoMeetGate 26308", line_has(34861, "function rom159SoMeetGate"))  # v525 C1 resync：34344→34401（＋57）
+ok("行號釘 ROM159 block 頭 25558", line_has(34272, "v20a159 ROM159 Phase 1"))  # v525 C1 resync：33563→33620（＋57，difflib 映射，內容逐字相同，純漂移）
+ok("行號釘 bumpRel 凍結鉤 8032", line_has(12352, "rom159GainAllowed(k)"))
+ok("行號釘 CMT_lan_commit 26393", line_has(35198, "COMMIT48_NODES.CMT_lan_commit"))  # v525 C1 resync：34489→34546（＋57）
+ok("行號釘 StoryPlay 預備鉤 10612", line_has(14782, "rom159PrepareNode(node)"))
+ok("行號釘載入覆寫呼叫 14936", line_has(20012, "rom159ApplyGiftOverrides()"))
+ok("行號釘 rom159SoMeetGate 26308", line_has(35053, "function rom159SoMeetGate"))  # v525 C1 resync：34344→34401（＋57）
 
 # costsDay:true 殘留已拎走（code 值；註解提到舊值唔計）
 ok("giveGift 回傳冇 costsDay:true", "before, after, costsDay:true" not in idx)
 ok("全檔冇 after, costsDay:true", "after, costsDay:true" not in idx)
 
 # 「全佳 7 分」查實：code 入面從來冇「全佳」閘門——唯一一次出現係 ROM159 註解嘅查實說明
-ok("全佳只出現喺 ROM159 查實註解", idx.count("全佳") == 1 and "查實" in idx_lines[34107])  # v525 C1 resync：33590→33647（＋57）  # v525 B4 resync：33573→33590（淨 +17，內容逐字核實純漂移）  # v525 A2 resync（33336→33337，＋1，內容逐字核實）  # v525D resync（33061→33075，＋14，內容逐字核實）  # v449 resync（31344→31358，difflib 核實）  # v446 resync（31281→31318，difflib 核實）  # v444 resync（31263→31268，difflib 核實）  # v443 resync（31240→31254，grep 核實）  # v441 resync（31082→31138，difflib 核實）  # v440 resync（30917→31082，difflib 核實）  # v434 resync（30788→30798，difflib 核實）  # v392 resync（27273→27332，difflib 核實）  # v393-endings resync（27332→27878，difflib 核實）  # v391 resync（27030→27273，difflib 核實）  # v390 resync（27012→27030，difflib 核實）  # v389 resync（26993→27012，difflib 核實）  # v377 resync（26652→26657，difflib 核實）  # v376 resync（26628→26652，difflib 核實）  # v375 resync（26512→26628，grep 核實）  # v374 resync（26397→26512，grep 核實）  # v373 resync +41（26356→26397，grep 核實）  # v372 resync +76  # v20a159 整合：B1＋B2 後行號 +86；v20a358 resync −424；v361 resync +76；v363 resync +437；v369 resync +181（26016→26184，difflib 核實純漂移）
+ok("全佳只出現喺 ROM159 查實註解", idx.count("全佳") == 1 and "查實" in idx_lines[34299])  # v525 C1 resync：33590→33647（＋57）  # v525 B4 resync：33573→33590（淨 +17，內容逐字核實純漂移）  # v525 A2 resync（33336→33337，＋1，內容逐字核實）  # v525D resync（33061→33075，＋14，內容逐字核實）  # v449 resync（31344→31358，difflib 核實）  # v446 resync（31281→31318，difflib 核實）  # v444 resync（31263→31268，difflib 核實）  # v443 resync（31240→31254，grep 核實）  # v441 resync（31082→31138，difflib 核實）  # v440 resync（30917→31082，difflib 核實）  # v434 resync（30788→30798，difflib 核實）  # v392 resync（27273→27332，difflib 核實）  # v393-endings resync（27332→27878，difflib 核實）  # v391 resync（27030→27273，difflib 核實）  # v390 resync（27012→27030，difflib 核實）  # v389 resync（26993→27012，difflib 核實）  # v377 resync（26652→26657，difflib 核實）  # v376 resync（26628→26652，difflib 核實）  # v375 resync（26512→26628，grep 核實）  # v374 resync（26397→26512，grep 核實）  # v373 resync +41（26356→26397，grep 核實）  # v372 resync +76  # v20a159 整合：B1＋B2 後行號 +86；v20a358 resync −424；v361 resync +76；v363 resync +437；v369 resync +181（26016→26184，difflib 核實純漂移）
 ok("rel 上限 7 校準說明在場", "理論最高 7" in idx)
 
 # ROM159_WOMEN：最終六人，37 場（spots 順序照任務表）

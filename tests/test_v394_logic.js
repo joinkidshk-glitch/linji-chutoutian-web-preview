@@ -65,6 +65,7 @@ var showEndingSummary410 = function(){};
 
 eval(safeExtractFn('function ending361FloorExempt(career)', 'function ending361FloorExempt(career){ return career==="E6"; }'));
 eval(extractFn('function ending410ResolvePresent410(node, choice, result, key, opts)'));
+eval(extractFn('function endingShowPages526(pages)')); /* v526 E1b：結局真分頁 helper */
 eval(extractConst('const CONSEQ61_REVIEWS = {').replace('const CONSEQ61_REVIEWS', 'var CONSEQ61_REVIEWS'));
 ok('harness: ending361FloorExempt 載入', typeof ending361FloorExempt === 'function');
 ok('harness: ending410ResolvePresent410 載入', typeof ending410ResolvePresent410 === 'function');
