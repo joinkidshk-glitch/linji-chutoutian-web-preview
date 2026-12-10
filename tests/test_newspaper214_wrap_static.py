@@ -67,7 +67,7 @@ ok('S17_ads_helper', 'function np214Page2Ads214(' in html
    and '金龍茶餐廳' in html and '菠蘿油' in html and '絲襪奶茶' in html
    and '通宵營業' in html)
 ok('S18_ads_two_boxes', html.count('<div class="np214-adbox">') == 2)
-ok('S19_ads_wired_once', html.count('np214Page2Ads214()') == 2)  # 定義 1 次＋渲染器插入呼叫 1 次
+ok('S19_ads_wired_once', html.count('np214Page2Ads214()') == 3)  # 定義 1 次＋第一版補版呼叫 1 次（v528 J6 N1）＋第二版呼叫 1 次
 ok('S20_adbox_css_reused', '.paper-sheet .np214-adbox{' in html
    and '.paper-sheet .np214-adbox .np214-ad-name{' in html)
 render = seg('function renderMorningPaperHtml(', 'function commitMorningPaper(')  # v20a267：pushNewspaperRumor 已刪，改以其後函數做段尾

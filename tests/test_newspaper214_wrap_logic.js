@@ -199,8 +199,12 @@ function saveQ(){}
   ok('F02_ads_two_boxes', countSub(ads, 'np214-adbox')===2 && ads.indexOf('碟市')<0 && ads.indexOf('臨記席')<0);
   const htmlAds = renderMorningPaperHtml({ headline:'頭條', dek:'主文。', shorts:[{ eventKey:'wrap:s:1', paperName:'娛樂版', headline:'短訊頭條', dek:'短訊。', source:'wrap' }], fameDelta:1, dateLabel:'1990年1月1日 星期一', paperName:'娛樂版' });
   ok('F03_ads_on_page2', htmlAds.indexOf('data-np214-page="2"')>=0 && htmlAds.indexOf('星光卡拉 OK')>=0 && htmlAds.indexOf('金龍茶餐廳')>=0);
+  /* v528 J6 N1：無相第一版改用第二版廣告格補版面——冇短訊（冇第二版）嗰陣廣告提前到第一版；
+     有相嗰陣第一版唔出廣告（相已填版）。 */
   const htmlNoShorts = renderMorningPaperHtml({ headline:'頭條', dek:'主文。', shorts:[], fameDelta:1, dateLabel:'1990年1月1日 星期一', paperName:'娛樂版' });
-  ok('F04_no_page2_no_ads', htmlNoShorts.indexOf('data-np214-page="2"')<0 && htmlNoShorts.indexOf('星光卡拉 OK')<0);
+  ok('F04_no_page2_ads_on_p1', htmlNoShorts.indexOf('data-np214-page="2"')<0 && htmlNoShorts.indexOf('星光卡拉 OK')>=0 && htmlNoShorts.indexOf('金龍茶餐廳')>=0);
+  const htmlPhotoNoShorts = renderMorningPaperHtml({ headline:'頭條', dek:'主文一句。', imgKey:'E1', shorts:[], fameDelta:1, dateLabel:'1990年1月1日 星期一', paperName:'娛樂版' });
+  ok('F04b_photo_no_p1_ads', htmlPhotoNoShorts.indexOf('np214-photo')>=0 && htmlPhotoNoShorts.indexOf('星光卡拉 OK')<0);
   ok('F05_ads_not_in_edition_data', (edBig.shorts||[]).every(s=>s && String(s.headline||'').indexOf('卡拉 OK')<0 && String(s.headline||'').indexOf('金龍茶餐廳')<0));
 
   // ---- (g) 邊欄留返 ----

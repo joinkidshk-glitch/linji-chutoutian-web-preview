@@ -5123,9 +5123,23 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
   margin:2px 0 5px; color:#111;
   text-wrap:balance; overflow-wrap:break-word;
 }
+/* v528 J6 N5：首段特長再降兩級——13–16 字 16px、≥17 字 14px（見 headClass216）。 */
+.paper-sheet .np214-headline5{
+  font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  font-weight:900; font-size:16px; line-height:1.3; letter-spacing:1px;
+  margin:2px 0 5px; color:#111;
+  text-wrap:balance; overflow-wrap:break-word;
+}
+.paper-sheet .np214-headline6{
+  font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  font-weight:900; font-size:14px; line-height:1.3; letter-spacing:0;
+  margin:2px 0 5px; color:#111;
+  text-wrap:balance; overflow-wrap:break-word;
+}
 .paper-sheet .np214-nobreak{ white-space:nowrap; }
 .paper-sheet .np214-headline .red, .paper-sheet .np214-headline2 .red,
-.paper-sheet .np214-headline3 .red, .paper-sheet .np214-headline4 .red{ color:#b32020; }
+.paper-sheet .np214-headline3 .red, .paper-sheet .np214-headline4 .red,
+.paper-sheet .np214-headline5 .red, .paper-sheet .np214-headline6 .red{ color:#b32020; }
 .paper-sheet .np214-dek{
   font-size:15px; font-weight:700; line-height:1.5; letter-spacing:1px;
   border-top:1px solid #1a1a1a; border-bottom:1px solid #1a1a1a;
@@ -31304,7 +31318,10 @@ function align403ScrollEdges(root){
     /* v20a408：重跑先還原上次加嘅底墊再量——modal 未定高嗰陣量到「可捲」加咗墊，
        定高後唔還原就會留低量板大片空白（實駕 run3 blank108）。還原會縮短 scrollHeight，
        已捲到底嘅位置會俾瀏覽器夾走，頂沿落返行中間——記住捲底狀態，加返墊後捲返底。 */
-    const wasBottom408 = root.scrollTop >= root.scrollHeight - root.clientHeight - 4;
+    /* v528 J6：開場 scrollTop==0 唔係「捲到底」——初開嗰陣內容未定高，scrollHeight 隨時
+       細過 clientHeight+4，舊寫法會誤判捲到底而將成版捲到底（晨報無相加廣告後紙變長先觸發，
+       開場見唔到報頭＋聲望行）。捲返底只適用於用家本身已捲到底（scrollTop>2）。 */
+    const wasBottom408 = root.scrollTop > 2 && root.scrollTop >= root.scrollHeight - root.clientHeight - 4;
     if(root._align408Pad){ try{ const cur0 = parseFloat(getComputedStyle(root).paddingBottom) || 0; root.style.setProperty("padding-bottom", Math.max(0, cur0 - root._align408Pad) + "px", "important"); }catch(_r){} root._align408Pad = 0; void root.offsetHeight; }
     if(root.scrollHeight <= root.clientHeight + 2) return;
     const blocks = Array.from(root.querySelectorAll("p,h3,h4,li,.cn-sum-row,.gig-teaser,.debt-row,.result-line,.np214-short,.cn-req-cell,.cn-kv,.cn-kv-top,.cn-wd-sub,.cn-chance378,.notice_synopsis_frame,.cn-lab,.cn-pills,.cn-stars-role30v2")).filter(el=>el.offsetParent!==null || el===root.firstElementChild);
@@ -43922,9 +43939,12 @@ function newspaperWrapFaceLines(subject, angle){
       ? ("廣告殺青，"+ref+"於"+book+"擔任"+role+"，"+_dekV35(["曝光留影。","嗰格相俾客戶點名話好。","企姿俾攝影師讚咗句。"]))
       : ("廣告殺青，"+ref+"完成"+book+"，"+_dekV35(["夾頁留了一眼。","出街嗰日俾人多望咗眼。","夾頁嗰格幾入眼。"]));
   }
+  /* v528 J6 N2：steady 版 rumor 尾句變體池——同 dek 尾句一樣以作品＋角色 hash 定版
+     （同一作品每次同一句、唔同作品唔同講法）；原句「場記話佢跟得齊。」留做池內一款。
+     spotlight 版下面照舊覆寫 rumor，唔受影響；軌跡筆記附加照舊。 */
   let rumor = role
-    ? ("聽講"+book+"殺青，"+rumorRef+"做"+role+"，場記話佢跟得齊。")
-    : ("聽講"+book+"殺青，場記話"+rumorRef+"跟得齊。");
+    ? ("聽講"+book+"殺青，"+rumorRef+"做"+role+"，"+_dekV35(["場記話佢跟得齊。","場記話佢企位穩陣。","場記話佢收工最準時。","同組話佢做嘢爽手。"]))
+    : ("聽講"+book+"殺青，"+_dekV35(["場記話"+rumorRef+"跟得齊。","場記話"+rumorRef+"企位穩陣。","同組話"+rumorRef+"做嘢爽手。"]));
   if(angle==="spotlight"){
     if(medium==="tv"){
       dek = role ? ("電視劇組殺青，"+ref+"於"+book+"飾演"+role+"，"+_dekV35(["嗰場戲俾場記翻嚟覆去咁講。","嗰場戲俾人記住。","收工嗰陣有人問佢攞簽名。"])) : ("電視劇組殺青，"+ref+"完成"+book+"，"+_dekV35(["嗰場戲俾人記住","嗰場戲俾人翻嚟覆去咁講"])+(nameTier==="anon" ? "。" : "，名字上了內頁。"));
@@ -45008,10 +45028,16 @@ function renderMorningPaperHtml(edition){
     return t;
   };
   const headClass216 = raw => {
-    const n = String(raw||"").replace(/\s+/g,"").length;
-    const segs493 = String(raw||"").trim().split(/\s+/).filter(Boolean);
-    let tier493 = n<=10 ? 1 : (n<=16 ? 2 : (n<=18 ? 3 : 4)); if(segs493.length>1 && n>10){ const segTier493 = segs493[0].length<=8 ? 2 : (segs493[0].length<=10 ? 3 : 4); if(segTier493>tier493) tier493 = segTier493; } /* v493 UI91：兩段標題首段整行不拆，字級按首段長度保不溢出紙邊 */
-    return tier493===1 ? "np214-headline" : (tier493===2 ? "np214-headline2" : (tier493===3 ? "np214-headline3" : "np214-headline4"));
+    /* v528 J6 N5：按渲染後字數定級——esc() 會將「阿偉」換成「陳偉翔」（＋1 字），舊寫法
+       按原文計，首段 11 字實繪 12 字都仲用 26px，險過紙邊；首段（不換行整組）特長
+       嗰陣再降兩級：13–16 字 16px、≥17 字 14px（實測紙面內容闊 268px、紙闊 310px；
+       19 字首段 22px 實繪 437px 會切字，14px 先收到 280px 內）。無分段嘅長標題
+       （純中文可逐字斷行）唔郁，保 R1d。 */
+    const rendered493 = String(raw||"").replace(/阿偉/g, "陳偉翔");
+    const n = rendered493.replace(/\s+/g,"").length;
+    const segs493 = rendered493.trim().split(/\s+/).filter(Boolean);
+    let tier493 = n<=10 ? 1 : (n<=16 ? 2 : (n<=18 ? 3 : 4)); if(segs493.length>1 && n>10){ const segTier493 = segs493[0].length<=8 ? 2 : (segs493[0].length<=10 ? 3 : 4); if(segTier493>tier493) tier493 = segTier493; if(segs493[0].length>=17) tier493 = 6; else if(segs493[0].length>=13) tier493 = 5; }
+    return tier493===1 ? "np214-headline" : (tier493===2 ? "np214-headline2" : (tier493===3 ? "np214-headline3" : (tier493===4 ? "np214-headline4" : (tier493===5 ? "np214-headline5" : "np214-headline6"))));
   };
   const fame = Number(e.fameDelta)||0;
   const fameLine = fame
@@ -45160,6 +45186,7 @@ function renderMorningPaperHtml(edition){
       ${bodyParas ? `<div class="np214-body2"${(!e.worldId && dekLen216<80) ? ' style="column-count:1;"' : ""}>${bodyParas}</div>` : ""}
       ${headImg ? "" : factbox216}
       ${fillerP1216}
+      ${(!e.worldId && !headImg && typeof np214Page2Ads214==="function") ? np214Page2Ads214() : ""}<!-- v528 J6 N1：無相第一版用固定廣告格補版面；有相／世界事件唔郁 -->
     </div>${sidebar}</div>
     ${pagefoot("第一版 · "+section)}
     ${hasShorts ? `<div class="np214-switchrow"><button type="button" class="np214-switch" onclick="np214ShowPage(this,2)">第二版 →</button></div>` : ""}
@@ -45258,6 +45285,18 @@ function presentDueMorningPaper(thenFn){
     modal(renderMorningPaperHtml(edition), [
       { label:"收下這份剪報", role:"p", on: done }
     ], { onDismiss: done, paperSheet: true, foldShrink526:true }); /* v526 E1b：收高到行界 */
+    /* v528 J6 N4：開場回頂——高紙面（無相加廣告格後約 850px）開場會原生捲到底（實測：modal() 歸零後、首個 _al403 前，scrollTop 由 0 跳到 maxScroll；align403 嘅 wasBottom 恢復再將佢鎖底；focus／anchoring／snap／fold408／提示格／inert 逐一排除後仍在，屬開場佈局行為）。首幀 rAF（同 _al403 同幀、其後註冊）同 1300／2100ms 各歸零一次，只限未有人手捲動（wheel／touchmove／keydown 設旗）且仍處底端嗰陣，免打斷玩家。 */
+    try{
+      const mi528 = document.getElementById("modal-inner");
+      if(mi528){
+        let touched528 = false;
+        const mark528 = ()=>{ touched528 = true; };
+        ["wheel","touchmove","keydown"].forEach(ev528=>{ try{ mi528.addEventListener(ev528, mark528, { passive:true, once:true }); }catch(_e528){} });
+        const top528 = ()=>{ try{ if(touched528) return; const mi = document.getElementById("modal-inner"); if(!mi) return; if(mi.scrollTop > 2 && mi.scrollTop >= mi.scrollHeight - mi.clientHeight - 4) mi.scrollTop = 0; }catch(_e528){} };
+        try{ requestAnimationFrame(top528); }catch(_e528){}
+        setTimeout(top528, 1300); setTimeout(top528, 2100);
+      }
+    }catch(_e528){}
     return true;
   }catch(_e){
     if(FREEPLAY_FW) FREEPLAY_FW._paperShowing = false;

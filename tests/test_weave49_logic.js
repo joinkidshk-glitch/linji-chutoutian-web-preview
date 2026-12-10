@@ -240,8 +240,11 @@ ok('tierPool reporter aff80 + idol -> traj empty (agent only)', npcTierPool('rep
    段四：殺青評語——池組成＋rumor 附加＋未定型逐字一致
    ================================================================ */
 console.log('段四：殺青評語軌跡詞');
-const BASE_RUMOR = '聽講《街景臨記》殺青，阿偉做路人，場記話佢跟得齊。';
-const BASE_RUMOR_ANON = '聽講《街景臨記》殺青，有個臨記做路人，場記話佢跟得齊。';
+/* v528 J6 N2：steady rumor 尾句變體池——逐字釘改釘「含指定關鍵字」：
+   rumor ＝ 固定前綴（作品＋角色）＋ 尾句變體池其中一款（作品＋角色 hash 定版）＋ 軌跡筆記（定型先附加）。 */
+const BASE_RUMOR_PREFIX = '聽講《街景臨記》殺青，阿偉做路人，';
+const BASE_RUMOR_TAILS = ['場記話佢跟得齊。','場記話佢企位穩陣。','場記話佢收工最準時。','同組話佢做嘢爽手。'];
+const BASE_RUMOR_ANON_PREFIX = '聽講《街景臨記》殺青，有個臨記做路人，';
 {
   const cases = {
     idol: st({ fame:50, stage:10, acting:10 }),
@@ -259,24 +262,34 @@ const BASE_RUMOR_ANON = '聽講《街景臨記》殺青，有個臨記做路人�
 }
 {
   S = st({ fame:45, stage:20, acting:20, castingTags:[TAG.reliable, TAG.endure] });
-  const tails = new Set();
-  let allPrefixed = true, allInPool = true;
+  const notes = new Set();
+  let allOk = true;
   for(let i=0;i<80;i++){
     const r = newspaperWrapFaceLines(SUBJ, 'steady').rumor;
-    if(!r.startsWith(BASE_RUMOR)) allPrefixed = false;
-    const tail = r.slice(BASE_RUMOR.length);
-    if(!TRAJ_WRAP_NOTES49.support.includes(tail)) allInPool = false;
-    tails.add(tail);
+    if(!r.startsWith(BASE_RUMOR_PREFIX)) allOk = false;
+    if(!BASE_RUMOR_TAILS.some(t=> r.includes(t))) allOk = false;
+    const note = TRAJ_WRAP_NOTES49.support.find(n=> r.endsWith(n));
+    if(!note) allOk = false; else notes.add(note);
   }
-  ok('support wrap: rumor = baseline + support note (always appended)', allPrefixed && allInPool);
-  ok('support wrap: both notes appear over samples', tails.size===2);
+  ok('support wrap: rumor = fixed prefix + tail variant + support note (always appended)', allOk);
+  ok('support wrap: both notes appear over samples', notes.size===2);
 }
 {
   S = NULL_S;
-  ok('unformed wrap: rumor byte-identical to baseline', newspaperWrapFaceLines(SUBJ, 'steady').rumor===BASE_RUMOR);
+  const r0 = newspaperWrapFaceLines(SUBJ, 'steady').rumor;
+  ok('unformed wrap: rumor = fixed prefix + one tail variant (no note)',
+    r0.startsWith(BASE_RUMOR_PREFIX) && BASE_RUMOR_TAILS.some(t=> r0===BASE_RUMOR_PREFIX+t));
   S = st({ fame:5, castingTags:[TAG.street, { label:'識做' }] });
-  ok('anon wrap: rumor byte-identical to anon baseline (no note)',
-    newspaperWrapFaceLines(SUBJ, 'steady').rumor===BASE_RUMOR_ANON);
+  const rA = newspaperWrapFaceLines(SUBJ, 'steady').rumor;
+  ok('anon wrap: rumor = anon prefix + one tail variant (no note)',
+    rA.startsWith(BASE_RUMOR_ANON_PREFIX) && BASE_RUMOR_TAILS.some(t=> rA===BASE_RUMOR_ANON_PREFIX+t));
+}
+{
+  /* v528 J6 N2 variety：唔同作品 hash 出唔同尾句（6 款作品至少 2 款尾句）。 */
+  S = NULL_S;
+  const tails = new Set(['街景臨記','屋邨風雲','大排檔一夜','電視劇金曲錄音','便利店短片','幽林魅影夜追逐']
+    .map(w=> newspaperWrapFaceLines({ gigId:'g49', work:w, role:'路人', type:'電影' }, 'steady').rumor));
+  ok('steady rumor: tail varies across works (>=2 of 6)', tails.size>=2);
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
