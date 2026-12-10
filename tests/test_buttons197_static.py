@@ -6,7 +6,7 @@
 # （用戶 2026-11-13 21:11 拍板「一次過修晒」）。
 # 反證：喺 pristine main（2760680）index 上行會 FAIL（冇 BUTTONS197 段）。
 # 用法：python3 tests/test_buttons197_static.py [path-to-index.html]
-import sys
+import re, sys
 from pathlib import Path
 p = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / 'index.html'
 src = p.read_text(encoding='utf-8')
@@ -47,8 +47,9 @@ ok('D1：三個呼叫點齊（renderNotebook／setUnderlyingInert／confirmPlan 
    src.count('syncConfirmPlanStamp197(') >= 4)  # 定義＋三個呼叫點
 
 # --- B3：頒獎禮「跳過」釘死喺舞台固定位 ---
-ok('B3：跳過掣搬入 canvaswrap（480×432 固定比例，v20a207 B2，唔跟 beat 高度走）',
-   'awd62-skip">跳過揭曉</button>\' + "</div>" + glamHtml' in src)
+ok('B3：跳過掣搬入 canvaswrap（480×432 固定比例，v20a207 B2，唔跟 beat 高度走；v528 J7 (e)：跳過掣同閂標記之間可選插跳格掣三元式）',
+   re.search(r'awd62-skip">跳過揭曉</button>\' \+ (?:\(.*?awd62-skipmine528.*? : ""\) \+ )?\"</div>\" \+ glamHtml', src) is not None)
+ok('B3：跳格掣模板在場（v528 J7 (e)：只睇我入圍嗰格，喺跳過掣同閂標記之間可選出）', 'awd62-skipmine528' in src)
 ok('B3：跳過掣 CSS 搬去底邊（v20a207 B3：absolute bottom:8 right:8，唔再壓框角「角度」pill）',
    '.awd62-skip{position:absolute;bottom:8px;right:8px' in src)
 

@@ -90,10 +90,12 @@ chk('N2：海報＋同屆提名照留（改寫法唔係刪行）',
     'awd63-invite-poster' in rep_fn and '同屆提名' in rep_fn)
 
 # --- v192 殘留：nominee 行改標籤唔改 slate；gallery 唔郁 ---
-chk('殘留：nominee 行標籤改做「你爭嘅獎項」', '你競逐的獎項：' in invite_fn)
+# v528 J7 (f) 取代殘留：nominee 行改列全晚表（「今晚獎項：」），「你競逐的獎項：」
+# 只留做 truth 讀唔到嗰陣嘅後備；「今晚獎項：」字面因此出現兩次（gallery＋nominee）。
+chk('殘留：nominee 後備行仲有「你爭嘅獎項」字面', '你競逐的獎項：' in invite_fn)
 chk('殘留：gallery 行仲係「今晚獎項」＋（觀禮）全 slate', '今晚獎項：' in invite_fn and '（觀禮）' in invite_fn)
-chk('殘留：非 gallery 分支唔再用「今晚獎項」做標籤',
-    invite_fn.count('今晚獎項：') == 1)
+chk('J7：nominee 行改用「今晚獎項」全晚表（讀 awardsTruth525 nightCats）',
+    invite_fn.count('今晚獎項：') == 2 and 'awardsTruth525' in invite_fn and 'nightCats' in invite_fn)
 
 # --- 唔郁嘅嘢 ---
 chk('唔郁：SAVE key', 'starVolunteer_map_v19w' in src)

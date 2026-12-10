@@ -191,10 +191,11 @@ ok('N4：gallery 請柬列全 slate（廣告 4 格男女獎齊）',
   /今晚獎項：最佳廣告男主角、最佳廣告女主角、最佳廣告男配角、最佳廣告女配角（觀禮）/.test(galAd));
 const nomFilm = renderAwardInviteHtml(invPack(
   [{ id: 'cat_film_support_m', label: '最佳男配角' }, { id: 'cat_film_lead_m', label: '最佳男主角' }], 'nominee'));
-/* v20a200（v192 殘留已修）：nominee 行標籤由「今晚獎項」改做「你爭嘅獎項」，
-   slate 照舊淨列你爭嗰 2 格，唔加女獎／觀禮標記。 */
-ok('N4：nominee 請柬唔郁（淨列你爭嗰 2 格，唔加女獎／觀禮標記）',
-  /你競逐的獎項：最佳男主角、最佳男配角<\/p>/.test(nomFilm) && nomFilm.indexOf('（觀禮）') < 0);
+/* v528 J7 (f) 取代 v20a200 殘留：nominee 請柬唔再淨列你爭嗰 2 格——改列全晚表
+   （awardsTruth525().nightCats，電影 4 格），同典禮實播格數一致；唔加觀禮標記。
+   （呢個沙盒嘅 fixture cat 冇 outcome，玩家格標記「（你競逐）」喺 qa528 J7 專測驗。） */
+ok('N4：nominee 請柬列全晚表（電影 4 格，唔加觀禮標記）',
+  /今晚獎項：最佳男主角、最佳女主角、最佳男配角、最佳女配角<\/p>/.test(nomFilm) && nomFilm.indexOf('（觀禮）') < 0);
 ok('N4：gallery 請柬女獎只係列名（唔寫阿偉會爭女獎）',
   galFilm.indexOf('女主角') >= 0 && galFilm.indexOf('你競逐') < 0);
 

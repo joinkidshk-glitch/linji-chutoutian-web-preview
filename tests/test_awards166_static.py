@@ -10,7 +10,7 @@
 # (4) setCaption 單一 choke point：innerHTML 之後按 textContent.trim() 切換 style.display（空→none，有字→""）。
 # (5) 空 caption beats 齊：walkup／glamour／won-out 係 ""；有字 beats（open／reveal／comfort）＋names（lines 填字）唔受影響。
 # 反證：run against pristine main (276ffa1) -> B1／N1 斷言全部 FAIL（唔 crash）。
-import os, sys
+import os, re, sys
 
 idx_path = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 root = os.path.dirname(os.path.abspath(idx_path))
@@ -68,10 +68,11 @@ play_fn = slice_fn('awards62PlayCeremony')
 chk('B1 glamHtml 包 .awd63-glamour-panel', '<div class="awd63-glamour" style="aspect-ratio:480/\' + HS211 + \'"><div class="awd63-glamour-panel">' in play_fn) # v20a211 B1：glamour overlay 高跟 HS211
 chk('B1 glamHtml 仍有海報 img＋cap', 'posterOf(pack.repGigId63)' in play_fn and 'awd63-glamour' in play_fn)
 inner_i = play_fn.find("stage.innerHTML = '<div class=\"awd62-frame\">'")
-inner_block = play_fn[inner_i:inner_i+700] if inner_i >= 0 else ''
+inner_block = play_fn[inner_i:inner_i+900] if inner_i >= 0 else ''  # v528 J7 (e)：700→900——跳格掣三元式約 250 字推後 '+ glamHtml'（舊窗內搵唔到，實測 rel 818）
 chk('B1 glamour 層喺 frame 入面（canvas 之後；v20a197 B3：skip 掣搬入 canvaswrap，喺 glamHtml 之前）',
     inner_block.find('awd62-canvas') < inner_block.find('awd62-skip') < inner_block.find('+ glamHtml'))
-chk('B1 glamHtml 新位置（canvaswrap 閂標記之後；v20a197 B3：skip 掣搬入 wrap，喺閂標記之前）', 'awd62-skip">跳過揭曉</button>\' + "</div>" + glamHtml' in play_fn)
+chk('B1 glamHtml 新位置（canvaswrap 閂標記之後；v20a197 B3：skip 掣搬入 wrap，喺閂標記之前；v528 J7 (e)：跳過掣同閂標記之間可選插跳格掣三元式）', re.search(r'awd62-skip">跳過揭曉</button>\' \+ (?:\(.*?awd62-skipmine528.*? : ""\) \+ )?\"</div>\" \+ glamHtml', play_fn) is not None)
+chk('B1 跳格掣模板在場（v528 J7 (e)：只睇我入圍嗰格，喺跳過掣同閂標記之間可選出）', 'awd62-skipmine528' in play_fn)
 chk('B1 walkup GIF 層已撤（v181：改由 canvas 畫，唔再係 stage 尾段 overlay）', '"</div>" + walkupHtml' not in play_fn and '.awd62-walkup160' not in src)
 chk('B1 reveal／glamour／walkup／out 燕尾服唔郁（共 5 處，v187 C3 out 加一處）', play_fn.count('tuxedo: true') == 5)
 

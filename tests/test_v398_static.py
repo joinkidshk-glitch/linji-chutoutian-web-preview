@@ -157,8 +157,8 @@ ok("v398 休息卡 scene 模式唔郁（已有 keepScene397）",
 ok("v398 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)
 ok("v398 softRev 不變 s107", 'SOFT_REV = "s107"' in src)
 ok("v398 ?v= 不變 v=20a10", "v=20a10" in src)
-ok("v398 靜態 <button 總數 115（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
-   src.count("<button") == 115)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）
+ok("v398 靜態 <button 總數 117（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
+   src.count("<button") == 117)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；v528 J7：得獎掣模板 wonChip528＋跳格掣模板 skipmine528 各 +1，總數 115→117
 
 print(f"\n{total[0] - len(fails)}/{total[0]} passed")
 sys.exit(1 if fails else 0)
