@@ -46,6 +46,7 @@ chk('⑤ 人情頁弱印唔疊字', '#home-pane-favor389.on) .weak-seals{ displa
 chk('⑤ 資料卡手寫卡', '#home-pane-stats389 .stats-grid{ grid-template-columns:1fr' in src)
 chk('⑤ 資料卡條形可見（v527 F2：推翻 v484 UI82，七圍＋人氣條形還原，註腳 300 量尺真係見到）', '#home-pane-stats389 .stats-grid .stat:not(.stat-stress) .barline{ display:block' in src and '#home-pane-stats389 .stats-grid .stat:not(.stat-stress) .barline{ display:none' not in src)
 chk('⑤ 資料卡條形 v468 底規則仲喺度（L9040 橫條回復顯示）', '#home-pane-stats389 .stats-grid .stat .barline{ display:block !important; grid-column:1/-1' in src)
+chk('⑤ 資料卡量尺端標可見（v528 J1：F2 殘留，聲望 0／350＋人氣 0／300 尾標還原，唔再俾 L7763 隱藏規則壓住）', '#home-pane-stats389 .stats-grid .stat .stat-scale453{ display:flex !important; grid-column:1/-1' in src)
 # (6) 暗角 dismiss
 _mi = src.find('getElementById("mask").addEventListener("click"')
 chk('⑥ 通告欄暗角 dismiss（board-tall 例外＋modal 框）', _mi >= 0 and 'board-tall392' in src[_mi:_mi+700] and 'e.target.id!=="modal"' in src[_mi:_mi+700])
