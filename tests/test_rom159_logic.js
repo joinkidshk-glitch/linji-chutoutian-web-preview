@@ -229,11 +229,13 @@ resetS();
 S.story.rel = { rel_so: 6, rel_yip: 5 };
 ok('D 遷移：鎖蘇芷茵（6 分最高）', env.rom159EnsureLock() === 'so');
 
-/* ---- D2. 舊檔遷移照舊靜默：直接 EnsureLock 鎖人，唔出通知／toast（鎖定時刻已過）。 ---- */
+/* ---- D2. v528 J9：舊檔遷移唔再靜默——直接 EnsureLock 鎖人嗰陣補一個 lock 通知
+       （pendingNotice，現成 rom159FlushNotices 彈 modal）；toast 唔出（遷移通知
+       只經 pendingNotice，唔行 rom159SetLock 嗰句即場 toast）。 ---- */
 resetS();
 S.story.rel = { rel_choi: 5, rel_hiu: 3 };
 ok('D2 遷移鎖采兒', env.rom159EnsureLock() === 'choi');
-ok('D2 遷移唔出通知', !S.romance159.pendingNotice);
+ok('D2 遷移補 lock 通知', S.romance159.pendingNotice && S.romance159.pendingNotice.type === 'lock' && S.romance159.pendingNotice.who === 'choi');
 ok('D2 遷移唔出 toast', toasts.length === 0);
 
 /* ---- E. 送禮拒收 ---- */

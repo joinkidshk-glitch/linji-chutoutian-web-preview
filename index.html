@@ -35125,6 +35125,12 @@ function rom159EnsureLock(){
     f.romance_locked_who = best;
     const st = rom159State();
     st.lockDay = S.dayIndex|0;
+    /* v528 J9 G4：遷移補鎖都要通知——舊檔載入嗰陣呢度靜默立鎖（probe 證實：
+       flag 由無變有、pendingNotice 仍 null、無 modal），玩家全程唔知已鎖死。
+       呢度立旗即係首次立旗（有旗嗰陣上面已 return），無 pendingNotice 先補一個
+       lock 通知，由現成 rom159FlushNotices 彈返鎖定 modal；鎖邏輯／先後次序／
+       ROM159_LOCK_REL 一律唔郁。 */
+    if(!st.pendingNotice) st.pendingNotice = { type:"lock", who:best };
     try{ saveQ(); }catch(_e){}
     return best;
   }catch(_e){ return null; }
