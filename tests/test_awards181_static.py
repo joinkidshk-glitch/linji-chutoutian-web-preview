@@ -1,3 +1,4 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a181：頒獎禮舞台按參考圖重建成橫向闊舞台＋人物換 PixelLab character。
 # 設計（見 NOTES_V20A181.md §1–§2）：canvas 邏輯 480×360（4:3）／backing 720×540／setTransform 1.5；
 #   (a) 橫向呈現：撐滿框冇黑帶（canvas width:100%＋height:auto，frame min(96vw,760px) 唔郁）。
@@ -132,7 +133,7 @@ chk('黃字 fix：牌內細字夠對比（#7c4f22 on #fdfbf5，對比 %.1f ≥ 4
 chk('黃字 fix：細字唔再係黃色（#ffe14d 唔喺 .awd181-sub）', '#ffe14d' not in s_rule)
 chk('黃字 fix：.long 條件覆蓋長細字行（細字行 ＞10 字都縮）',
     'awd181Line1).length > 10' in play_fn and 'awd181Line2).length > 10' in play_fn)
-chk('程式舞台函數在場', 'function awards181DrawBase(ctx, W, H, off)' in src)
+chk('程式舞台函數在場', 'function awards181DrawBase(ctx, W, H, off, tint528)' in src)
 chk('地板 y274–372（#d9a75f，H 比例；v20a207 B2）', '#d9a75f' in base_fn and '228 / 360' in base_fn and '310 / 360' in base_fn) # v20a187 B1 resync：舊 y200–334／134px
 chk('地板深 98px＝22.7% 高（v20a187 B1；v20a207 B2）', 'const FLOOR = Math.round(314 * HSC211)' in play_fn and 'const W = 480, H = HS211' in play_fn)
 chk('地板前緣深木邊 y372（#5a3a1e；v20a207 B2）', '#5a3a1e' in base_fn and '310 / 360' in base_fn and '316 / 360' in base_fn)
@@ -154,7 +155,7 @@ chk('4 slots 唔出 canvas 界', WON[0] - FIG_W // 2 >= 0 and WON[-1] + FIG_W //
 chk('gallery 唔出 canvas 界', GAL[0] - FIG_W // 2 >= 0 and GAL[-1] + FIG_W // 2 <= 480)
 chk('4 slots 相鄰罅 ≥65px（大段空地板；v20a207 B2：人闊咗，69px 保守罅）', all(WON[i+1] - WON[i] - FIG_W >= 65 for i in range(3)))
 chk('gallery 相鄰罅 ≥100px', all(GAL[i+1] - GAL[i] - FIG_W >= 100 for i in range(2)))
-chk('入場由台側行入（from -40／520，界外起步）', 'p.from = side < 0 ? -40 : 520' in play_fn)
+chk('入場台上短行入（from 企位側邊 72px；v528 J4 (a)）', 'p.from = p.cx + side * 72' in play_fn)
 chk('入場分流界＝240（中央）', 'slotCx(i) <= 240 ? -1 : 1' in play_fn)
 chk('行前向中央 240 集中（舊 212 唔再出現）', '(240 - cx0) * 0.22' in play_fn and '(212 - cx0)' not in play_fn)
 chk('行前腳 FLOOR＋10＝324（v20a207 B2）', 'y: Math.round(10 * p)' in play_fn)

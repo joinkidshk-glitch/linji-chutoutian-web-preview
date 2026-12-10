@@ -1,3 +1,4 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a211 B1 resync：雙幾何（矮 480×432／高 480×540，HS211／HSC211＝×1.25）——短基準值不變，高 viewport 按比例換算；見 NOTES_V20A211。
 # v20a181：橫向舞台幾何 static tests（原 v20a170 檔成份改寫；v170 係 FLOOR 跟底圖頂線，v181 成個舞台重建）。
 # v181 幾何：canvas 邏輯 480×360（4:3）／backing 720×540／setTransform 1.5；FLOOR＝262（木地板 y228–310，
@@ -5,7 +6,7 @@
 # 深 82px＝22.8% 高；v20a187 B1 收窄，舊 y200–334／134px 係讀錯參考圖）；slotCx 置中 240／間距 120（4 slots 60／180／300／420；gallery 75／240／405）；
 # 人物 px 幀 dispH 112（fellow）／116（玩家）／燕尾服 112；行前向中央 240 集中 22%、y＋10（新腳 272）；
 # 光池 99；獎盃 glyph −110（燕尾服頭頂，v20a187 C6；舊 −112）／−52（對手胸前）；後備舞台＝同一個程式舞台（awards181DrawBase）。
-# 唔郁：slotCx 行前 x 向中心 22%、entryPlan（左右兩流／0.16px/ms／rank*380）、glamour overlay 並置
+# 唔郁：slotCx 行前 x 向中心 22%、glamour overlay 並置；entryPlan（左右兩流／0.16px/ms／rank*260；v528 J4 (a) 台上短行入）
 # （aspect 跟 canvas 改 480/360）、卡列隱藏 choke point（display:none）、SAVE key、softRev、?v=。
 # M4 walkup GIF＋M1 底圖已撤（見 test_awards160_m4／m1）；walkup beat 而家由 canvas 畫人物（唔再淨係壓暗）。
 # 反證：run against pristine main 91f264a -> (1)(2)(3)(4) 斷言全部 FAIL（唔 crash）；(5)(6) 係回歸守衛，pristine 應 PASS。
@@ -59,8 +60,8 @@ chk('程式舞台觀眾席 y379–432 在場（H 比例）', '#120c20' in base_f
 chk('slotCx 公式（置中 240／間距 120，v181）', '240 + (i - (slots.length - 1) / 2) * 120' in play_fn)
 chk('gallery 3 slots 用 [75, 240, 405]', '[75, 240, 405]' in play_fn)
 chk('4 slots 阿偉 x＝180（slotCx(1)＝240-60）', 'slotCx' in play_fn and 'playerSlot' in play_fn)
-chk('入場 entryPlan 唔郁（左右兩流／0.16px/ms／rank*380）',
-    'entryPlan' in play_fn and '0.16' in play_fn and 'rank * 380' in play_fn)
+chk('入場 entryPlan（左右兩流／0.16px/ms／rank*260；v528 J4 (a) 台上短行入）',
+    'entryPlan' in play_fn and '0.16' in play_fn and 'rank * 260' in play_fn)
 
 # --- (4) 腳底 y 對地板 ---
 chk('drawFigure 腳底＝FLOOR＋o.y（跟常數，唔寫死）', 'const fy = FLOOR + (o.y || 0)' in play_fn)

@@ -1,10 +1,11 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a211 B1 resync：雙幾何（矮 480×432／高 480×540，HS211／HSC211＝×1.25）——短基準值不變，高 viewport 按比例換算；見 NOTES_V20A211。
 # v20a181：頒獎禮舞台橫向重建 static tests（原 v20a177 檔成份改寫；v177 幾何成批作廢）。
 # 設計（見 NOTES_V20A181.md §1）：canvas 邏輯 480×360（4:3）／backing 720×540／setTransform 1.5；
 #   (a) 地板：木地板 y228–310（深 82px＝22.8% 高；v20a187 B1 收窄，舊 y200–334／134px 係讀錯參考圖），FLOOR＝262，行前腳 272；後備舞台＝同一個程式舞台。
 #   (b) 企位：won／nominated 4 slots 60／180／300／420（間距 120，置中 240；人闊約 42px，罅 78px，
 #       兩邊各留 39px；冇圓台／講台）；gallery 3 slots 75／240／405（罅 165／165，左／中／右分開企）。
-#   (c) 行走：enter beat 逐個由台側行到企位（entryPlan 0.16px/ms＋rank*380，唔郁；from −40／520）；
+#   (c) 行走：enter beat 逐個由企位側邊 72px 外短行入企位（entryPlan 0.16px/ms＋rank*260；v528 J4 (a)；舊 from −40／520 台側長行入已改）；
 #       行幀跟方向揀 east／west；reveal 行前向中央 240 行 22%；walkup beat 改由 canvas 畫（唔再用 M4 GIF）。
 # 唔郁守衛（v174 五項，v181 幾何跟住改）：獎盃金底 chip、舞台 480×360／720×540、卡列預留（flex＋visibility）、
 #   glamour frame 收短（display:none）、glamour 海報並置（44% panel＋燕尾服左邊留位）。
@@ -86,9 +87,9 @@ chk('glamour 燕尾服右緣 236／480＝49.2%（<56%，海報 panel 唔重疊�
     180 + 136 // 2 < 480 * 0.56) # v20a207 B2：dispH 136
 
 # --- (c) 行走接線 ---
-chk('入場 entryPlan 唔郁（左右兩流／0.16px/ms／rank*380）',
-    'entryPlan' in play_fn and '0.16' in play_fn and 'rank * 380' in play_fn)
-chk('入場由台側行入（from −40／520）', 'p.from = side < 0 ? -40 : 520' in play_fn)
+chk('入場 entryPlan（左右兩流／0.16px/ms／rank*260；v528 J4 (a) 台上短行入）',
+    'entryPlan' in play_fn and '0.16' in play_fn and 'rank * 260' in play_fn)
+chk('入場台上短行入（from 企位側邊 72px；v528 J4 (a)）', 'p.from = p.cx + side * 72' in play_fn)
 chk('enter beat 用 east／west 側面幀行入', 'id === "enter"' in play_fn and 'frame: (p.side < 0) ? "east" : "west"' in play_fn)
 chk('reveal 得獎者行前（fwd64，向 240 行 22%）',
     'fwd64' in play_fn and '(240 - cx0) * 0.22' in play_fn)

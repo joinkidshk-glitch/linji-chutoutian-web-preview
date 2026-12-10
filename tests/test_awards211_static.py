@@ -1,6 +1,7 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a211：v207 設計 review 七項修復（A1＋B1＋B2＋C1–C3＋B7）。
 #   A1 結果卡開出嗰刻收起 toast（hideToast211；開卡後唔再叫 toast()——嗰句就係遮住 700 提名版眉題嘅元兇）。
-#   B1 高 viewport（≥850px，即 932）舞台加高 480×540（×1.25），矮 viewport（700）留返 480×432——
+#   B1 高 viewport（≥844px，即 844／932；v528 J4 (b)：850→844）舞台加高 480×540（×1.25），矮 viewport（700）留返 480×432——
 #       700 提名版 frame 已經 644px，canvas 再高會頂爆 viewport；FLOOR／人物／光池／glyph／閃粉全部按 HSC211 換算。
 #   B2 won 版銷量卡點名得主＋作品（win211：won 類別攞玩家＋代表作，動態，唔寫死）。
 #       v20a214 適配：結果卡改做《維港日報》報紙，第二版用 playerWinLine214／winLine214／metricHead214；
@@ -67,8 +68,8 @@ chk('A1 hideToast211 唔係靠縮 cap／加 padding（結果 modal 94dvh 唔郁�
     'min(94dvh,94svh,749px)' in src)
 
 # --- B1：高 viewport 舞台 480×540，矮 viewport 留 480×432 ---
-chk('B1 HS211 門檻 innerHeight ≥850 → 540，否則 432',
-    'window.innerHeight >= 850) ? 540 : 432' in play_fn)
+chk('B1 HS211 門檻 innerHeight ≥844 → 540，否則 432（v528 J4 (b)）',
+    'window.innerHeight >= 844) ? 540 : 432' in play_fn)
 chk('B1 HSC211＝HS211/432 換算比在場', 'const HSC211 = HS211 / 432' in play_fn)
 chk('B1 draw() H 跟 HS211', 'const W = 480, H = HS211' in play_fn)
 chk('B1 canvas backing 高動態（432→648／540→810）', 'Math.round(HS211 * 1.5)' in play_fn)

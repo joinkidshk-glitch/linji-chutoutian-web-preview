@@ -847,6 +847,12 @@ canvas.awd62-canvas{display:block;width:100%;height:auto;image-rendering:pixelat
 .awd418-progress{margin:12px auto 2px;padding-top:8px;max-width:340px;width:100%;text-align:center;color:#d8cfae;font-size:.78rem;letter-spacing:.04em} /* v419：進度貼近字幕，唔再隔大片空白 */
 .awd418-progress .awd418-bar{height:5px;border-radius:99px;background:rgba(242,193,78,.22);margin-top:5px;overflow:hidden}
 .awd418-progress .awd418-fill{height:100%;background:linear-gradient(90deg,#f2c14e,#ffe9a8)}
+.awd528-foot{margin:6px auto 0;width:100%;max-width:360px;text-align:center;color:#d8cfae;font-size:12px;line-height:1.4;letter-spacing:.04em;padding:4px 8px;border-top:1px solid rgba(242,193,78,.35);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* v528 J4 (c)：黑帶區底欄——典禮名＋日期＋「第 N 格／共 N 格」；單行省略 */
+.awd528-tall .awd63-cards{margin-top:2px} /* v528 J4 (b)：高舞台（≥844）收緊縱罅——390×844 最爆 ＋27px，呢組共慳 ~36 佈局 px，頂返高舞台 ＋87px 顯示高＋底欄，唔頂爆；932 有餘量，只係收窄空隙 */
+.awd528-tall .awd62-caption{margin-top:6px}
+.awd528-tall .awd419-phase{margin-top:2px}
+.awd528-tall .awd418-progress{margin-top:4px}
+.awd528-tall .awd528-foot{margin-top:2px;padding-top:2px;padding-bottom:2px}
 
 .awd63-csscard{aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#3a2a4a,#241736);color:#ffe9b0;font-weight:900;font-size:13px;line-height:1.4;padding:6px;text-align:center;border:1px solid #8a6d2f} /* v20a182 C1：卡面改做 fellow 專屬——大字首字＋全名＋媒介細行，唔再三張都印同一典禮名；底色按卡位 index 揀 tint（見 play 內 AWDS63_TINTS182），一眼分得開 */
 .awd63-csscard .awd63-cssmono{font-size:30px;line-height:1;font-weight:900;color:#ffe9b0}
@@ -42194,8 +42200,22 @@ function awards62SeasonHints(st, w){
    （深 82px＝22.8% 高，橫木紋＋深木前緣 y310–316；v20a187 B1 收窄，舊 y200–334／134px 係讀錯參考圖）；暗觀眾席 y316–360（少量光點）。
    橫額／數字條／白牌／牌下黃字係 DOM 層（.awd181-*），唔喺 canvas 畫字；人物／光池／彩紙／獎盃
    由 draw() 之後畫。off＝pan beat 橫移量（±6，邊位各預留 8px 唔露底）。 */
-function awards181DrawBase(ctx, W, H, off){
+/* v528 J4 (d)：四場色板（橫額／側幕／地板，仿 AWDS63_TINTS182；幕布＋觀眾席共用；未知 id 跌返 film）。 */
+const AWDS528_TINTS = {
+  award_harbour_film:   { banner: ["#a06a35", "#7c4f22"], band: "#6e1a20", side: "#7a1f24", floor: "#d9a75f", edge: "#5a3a1e" },
+  award_singho_tv:      { banner: ["#2f4a8a", "#1d2f5e"], band: "#1d2a52", side: "#232f5e", floor: "#c8a25e", edge: "#4a3a20" },
+  award_golddisc_music: { banner: ["#8a6d1f", "#5e4a12"], band: "#5e4d0e", side: "#6e5a10", floor: "#e0b45f", edge: "#5a4416" },
+  award_harbour_ad:     { banner: ["#1f6e52", "#134a37"], band: "#0f4234", side: "#14503f", floor: "#cfa860", edge: "#4a3a1a" }
+};
+function awards528Tint(ceremonyId){
+  return AWDS528_TINTS[ceremonyId] || AWDS528_TINTS.award_harbour_film;
+}
+function awards181DrawBase(ctx, W, H, off, tint528){
   off = off || 0;
+  /* v528 J4 (d) 跟進：預設 tint 寫死喺函數內，唔引用外層 AWDS528_TINTS 常數——
+     邏輯測試將本函數單獨 eval 抽出，抽出環境無此名會 ReferenceError；
+     字面值＝film 紅金預設（同 AWDS528_TINTS.award_harbour_film），實機效果不變。 */
+  tint528 = tint528 || { banner: ["#a06a35", "#7c4f22"], band: "#6e1a20", side: "#7a1f24", floor: "#d9a75f", edge: "#5a3a1e" };
   /* v20a207 B2：舞台加高 360→432（10:9，×1.2）——縱座標全部按 H/360 比例換算（舊數值見註），
      地板 y274–372（深 98px＝22.7%，同舊 22.8% 一致）、觀眾席 y379–432；橫座標唔郁。 */
   const rb = Math.round(H * 36 / 360);    /* 紅帶高（舊 36） */
@@ -42205,15 +42225,15 @@ function awards181DrawBase(ctx, W, H, off){
   const sy = (y)=> Math.round(y * H / 360); /* 縱向換算（燈架／光點用） */
   ctx.save();
   ctx.translate(off, 0);
-  /* 幕布：淺米底＋直紋摺（左右深淺交替 16px 帶），頂部 y0–rb 留深紅帶做橫額底 */
-  ctx.fillStyle = "#6e1a20"; ctx.fillRect(-8, 0, W + 16, rb);
+  /* 幕布：淺米底＋直紋摺（左右深淺交替 16px 帶），頂部 y0–rb 留深色帶做橫額底（v528 J4：帶色跟典禮 tint） */
+  ctx.fillStyle = tint528.band; ctx.fillRect(-8, 0, W + 16, rb);
   ctx.fillStyle = "#f2e8d5"; ctx.fillRect(-8, rb, W + 16, curtB - rb); /* v20a187 B1：幕布拉長到地板頂，唔留生口 */
   for(let x = -8; x < W + 8; x += 32){
     ctx.fillStyle = "rgba(120,90,40,0.10)"; ctx.fillRect(x, rb, 16, curtB - rb);
     ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.fillRect(x + 16, rb, 3, curtB - rb);
   }
-  /* 側幕：深紅＋直摺線 */
-  ctx.fillStyle = "#7a1f24"; ctx.fillRect(-8, 0, 38, curtB); ctx.fillRect(W - 30, 0, 38, curtB);
+  /* 側幕：深色＋直摺線（v528 J4：側幕色跟典禮 tint） */
+  ctx.fillStyle = tint528.side; ctx.fillRect(-8, 0, 38, curtB); ctx.fillRect(W - 30, 0, 38, curtB);
   ctx.fillStyle = "rgba(0,0,0,0.25)";
   for(let x = -4; x < 30; x += 10) ctx.fillRect(x, 0, 3, curtB);
   for(let x = W - 26; x < W + 8; x += 10) ctx.fillRect(x, 0, 3, curtB);
@@ -42226,8 +42246,8 @@ function awards181DrawBase(ctx, W, H, off){
     ctx.fillRect(tx, sy(40), 16, 4); ctx.fillRect(tx, sy(224), 16, 4);
     ctx.beginPath(); ctx.moveTo(tx, sy(58)); ctx.lineTo(tx + 16, sy(76)); ctx.moveTo(tx + 16, sy(58)); ctx.lineTo(tx, sy(76)); ctx.strokeStyle = "#3a3a44"; ctx.lineWidth = 2; ctx.stroke();
   });
-  /* 木地板：淺木底＋橫紋＋豎縫＋頂部高光；前緣深木邊（v20a187 B1：地板 y228–310，深 82px＝22.8% 高；v20a207 B2：按 H 換算 y274–372，深 98px＝22.7%；FLOOR 314，腳底以下空地板 58px＝0.54 倍人物高） */
-  ctx.fillStyle = "#d9a75f"; ctx.fillRect(-8, curtB, W + 16, floorB - curtB);
+  /* 木地板：淺木底＋橫紋＋豎縫＋頂部高光；前緣深木邊（v528 J4：地板／前緣色跟典禮 tint；v20a187 B1：地板 y228–310，深 82px＝22.8% 高；v20a207 B2：按 H 換算 y274–372，深 98px＝22.7%；FLOOR 314，腳底以下空地板 58px＝0.54 倍人物高） */
+  ctx.fillStyle = tint528.floor; ctx.fillRect(-8, curtB, W + 16, floorB - curtB);
   ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fillRect(-8, curtB, W + 16, sy(12));
   ctx.fillStyle = "rgba(90,50,10,0.28)";
   for(let y = sy(240); y < floorB; y += sy(12)) ctx.fillRect(-8, y, W + 16, 2);
@@ -42237,7 +42257,7 @@ function awards181DrawBase(ctx, W, H, off){
     const sx = (seamRow % 2 === 0) ? 20 : 80;
     for(let x = sx; x < W + 8; x += 120) ctx.fillRect(x, y, 2, sy(12));
   }
-  ctx.fillStyle = "#5a3a1e"; ctx.fillRect(-8, floorB, W + 16, edgeB - floorB);
+  ctx.fillStyle = tint528.edge; ctx.fillRect(-8, floorB, W + 16, edgeB - floorB);
   /* 暗觀眾席：暗色帶＋少量光點／彩紙點（唔畫人物）（v20a187 B1：前緣之下 y316–360，深 44px；v20a207 B2：y379–432，深 53px；光點散開覆蓋成帶） */
   ctx.fillStyle = "#120c20"; ctx.fillRect(-8, edgeB, W + 16, H - edgeB);
   ctx.fillStyle = "rgba(255,233,143,0.85)";
@@ -42667,8 +42687,9 @@ function awards62PlayCeremony(pack, doneFn){
   try{
     /* v20a211 B1：高 viewport（innerHeight ≥850，即 932）先用高舞台 480×540（×1.25），矮 viewport（700）留返 480×432——
        700 提名版 frame 已經 644px（＋N2 字幕釘死 93px 後 668px），canvas 再高會頂爆 viewport 出捲軸；932 黑帶由 232px 收窄到 ~170px。
+       v528 J4 (b)：門檻 850→844（390×844 開場黑帶實測 333px，高舞台 ＋87px 後 ~246px；932 不變；已核實唔頂爆）。
        FLOOR／人物／光池／glyph／閃粉全部按 HSC211＝HS211/432 比例換算（跟 v207 B2 ×1.2 同一做法），闊度唔郁、唔拉伸、觀眾暗帶唔加唔減、舞台-only 方向不變。 */
-    const HS211 = (typeof window !== "undefined" && window.innerHeight >= 850) ? 540 : 432;
+    const HS211 = (typeof window !== "undefined" && window.innerHeight >= 844) ? 540 : 432;
     const HSC211 = HS211 / 432;
     const beats = awards62CeremonyBeats(pack);
     const best = (pack && pack.bestOutcome) || "gallery";
@@ -42742,7 +42763,9 @@ function awards62PlayCeremony(pack, doneFn){
     /* v525 A3：舞台橫額加典禮夜日期（「維港影藝獎・9月1日晚上」）——遲播後備路徑
        （晨鏈／故事擋住，今日＞典禮日）一樣錨返典禮日，唔跟今日日期。 */
     const awd181BannerDate525 = (()=>{ try{ const d525 = (pack && pack.ceremonyDay213!=null) ? (pack.ceremonyDay213|0) : ((pack && pack.dayIndex!=null) ? (pack.dayIndex|0) : null); if(d525==null) return ""; return (typeof awards213DateLabelShort==="function") ? awards213DateLabelShort(d525) : ""; }catch(_e){ return ""; } })();
-    const awd181Html = '<div class="awd181-banner">' + esc((pack && pack.displayName) ? pack.displayName : "頒獎夜") + (awd181BannerDate525 ? " · " + esc(awd181BannerDate525) + "晚上" : "") + "</div>"
+    /* v528 J4 (d)：本場 tint（橫額／側幕／地板共用同一色板，見 awards528Tint）。 */
+    const tint528 = (typeof awards528Tint === "function") ? awards528Tint(pack && pack.ceremonyId) : null;
+    const awd181Html = '<div class="awd181-banner"' + (tint528 ? ' style="background:linear-gradient(180deg,' + tint528.banner[0] + ',' + tint528.banner[1] + ')"' : "") + '>' + esc((pack && pack.displayName) ? pack.displayName : "頒獎夜") + (awd181BannerDate525 ? " · " + esc(awd181BannerDate525) + "晚上" : "") + "</div>"
       + '<div class="awd181-strip l"><span class="lab"><i class="awd181-ic spk"></i>聲望</span><span class="num">' + awd181Fame + "</span></div>"
       + awd181SeatHtml525
       + '<div class="awd181-board' + (String(awd181Board).length > 8 || String(awd181Line1).length > 10 || String(awd181Line2).length > 10 ? " long" : "") + '"><span class="awd181-t">' + esc(awd181Board) + "</span>"
@@ -42754,6 +42777,7 @@ function awards62PlayCeremony(pack, doneFn){
     /* DOM 骨架：canvas＋唱名作品卡列（DOM 層）＋字幕；glamour 海報層另掛喺 stage */
     stage = document.createElement("div");
     stage.className = "awd62-stage";
+    if(HS211 > 432) stage.classList.add("awd528-tall"); /* v528 J4 (b)：高舞台先收緊縱罅（見 .awd528-tall），唔郁矮舞台 */
     let cardsHtml = "";
     let cardsData = buildCardsData208(curCat208, fellows, winFellow, repTitle);
     /* v20a149 B3：卡片加 win 旗（對照上面 winFellow；阿偉自己嗰張只喺 best==="won" 先係得主）。 */
@@ -42799,6 +42823,7 @@ function awards62PlayCeremony(pack, doneFn){
       + '<div class="awd419-phase" aria-hidden="true"></div>'
       + '<div class="awd62-caption"></div>'
       + '<div class="awd418-progress" aria-hidden="true"></div>'
+      + '<div class="awd528-foot" aria-hidden="true"></div>' /* v528 J4 (c)：黑帶區底欄——典禮名＋日期＋「第 N 格／共 N 格」，文字由 applyBeatCaption 跟 beat 更新 */
       + "</div>";
     document.body.appendChild(stage);
     try{ document.getElementById("app").classList.add("awd-stage-on402"); }catch(_e402){} /* v20a402 UI402-6④：典禮接管嗰陣卸載地圖＋頂欄（CSS），只留跳過掣。 */
@@ -42848,7 +42873,8 @@ function awards62PlayCeremony(pack, doneFn){
     }catch(_e){}
     const FLOOR = Math.round(314 * HSC211); /* v20a181：橫向重建——木地板 y200–334（深 134px＝37.2% canvas 高）；v20a187 B1 更正：地板改 y228–310（深 82px＝22.8% 高），「佔畫面下半約四成」係讀錯參考圖（實測下半 29%，見 review §4 B1）；人物腳底跟同一常數，行前腳 272；舊 v177 FLOOR 250／圓台講台一併作廢；v20a207 B2：canvas 加高 360→432，地板按比例 y274–372（深 98px＝22.7%），FLOOR 262→314（地板深 41% 處，腳底以下空地板 58px）；行前腳 FLOOR＋10＝324；v20a211 B1：高舞台 FLOOR＝314×1.25＝393（地板 y343–465，深 122px＝22.6%，比例不變） */
     const slotCx = (i)=>{ if(slots.length === 3) return [75, 240, 405][i]; if(slots.length === 2) return [200, 280][i]; /* v20a212 C5：得 2 位提名人嗰陣置中收窄企位（間距 80），唔好拉到兩邊留中間空位 */ let cx = 240 + (i - (slots.length - 1) / 2) * 120; return cx; }; /* v20a181：橫向企位——won／nominated 4 slots 60／180／300／420（間距 120，人闊約 48px，罅 72px，中間大段空地板；兩邊各留 36px）；gallery 3 slots 75／240／405（罅 165／165，左／中／右分開企）；v20a207 B2：dispH 112→136，人闊 42→48px */
-    /* v20a64：入場走路計劃——左右兩流、深位先行（唔使穿過已企定嘅人）；速度 0.16px/ms，行幀跟方向揀 east／west（v20a181：舊 walkA／walkB 作廢） */
+    /* v20a64：入場走路計劃——左右兩流、深位先行（唔使穿過已企定嘅人）；速度 0.16px/ms，行幀跟方向揀 east／west（v20a181：舊 walkA／walkB 作廢）
+       v528 J4 (a)：開場已預先企位，進場改台上短行入（企位側邊 72px 外行入，唔再由台側 -40／520 行入；全員 970ms 內到埗，beat 時長不變）。 */
     const buildEntryPlan208 = (sl)=>{
       const ep = sl.map((s, i)=> ({ side: slotCx(i) <= 240 ? -1 : 1, cx: slotCx(i), from: 0, delay: 0, dur: 0 }));
       [-1, 1].forEach(side=>{
@@ -42856,9 +42882,9 @@ function awards62PlayCeremony(pack, doneFn){
           .sort((a, b)=> side < 0 ? ep[b].cx - ep[a].cx : ep[a].cx - ep[b].cx)
           .forEach((slotI, rank)=>{
             const p = ep[slotI];
-            p.from = side < 0 ? -40 : 520;
-            p.delay = rank * 380;
-            p.dur = Math.abs(p.cx - p.from) / 0.16;
+            p.from = p.cx + side * 72;
+            p.delay = rank * 260;
+            p.dur = 72 / 0.16;
           });
       });
       return ep;
@@ -43026,6 +43052,12 @@ function awards62PlayCeremony(pack, doneFn){
         const total418 = Math.max(1, night208 ? night208.length : (pack && Array.isArray(pack.categories) ? pack.categories.length : 1));
         const cur418 = Math.min(total418, Math.max(1, (Number(b.catIdx) || 0) + 1));
         if(progEl418) progEl418.innerHTML = total418 > 1 ? ("獎項進度：第 " + cur418 + " 個 · 共 " + total418 + " 個" + '<div class="awd418-bar"><div class="awd418-fill" style="width:' + Math.round(100 * cur418 / total418) + '%"></div></div>') : ""; /* v444 UI45：單獎唔出「第 1 個・共 1 個」冗餘進度 */ /* v419：得一個獎項嗰陣唔出滿格條，免誤讀做已完成 */
+        /* v528 J4 (c)：底欄跟 beat 更新——典禮名＋日期＋「第 N 格／共 N 格」（讀現成數，唔新增數據）；單格唔出冗餘進度（跟 v444）。 */
+        const foot528 = stage.querySelector(".awd528-foot");
+        if(foot528){
+          const name528 = (pack && pack.displayName) || "頒獎夜";
+          foot528.textContent = name528 + (awd181BannerDate525 ? " · " + awd181BannerDate525 : "") + (total418 > 1 ? (" · 第 " + cur418 + " 格／共 " + total418 + " 格") : "");
+        }
         const tap418 = stage.querySelector(".awd62-tap");
         if(tap418){ const left444 = stage.querySelectorAll(".awd63-card:not(.show)").length; const shown468 = stage.querySelectorAll(".awd63-card.show").length; tap418.textContent = (b.id === "reveal" || b.id === "comfort" || b.id === "out") ? "輕點畫面繼續" : (b.id === "suspense" ? "輕點畫面揭曉得主" : (shown468 === 0 ? "輕點畫面揭曉第一張" : (left444 <= 1 ? "輕點畫面揭曉" : ("輕點畫面揭曉下一位（第 " + (shown468 + 1) + " 位）")))); /* v500 UI98：講明下一位係第幾位，問號卡唔使猜 */ /* v468 UI67：未揭曉時講第一張 */ try{ const cards446=stage.querySelector(".awd63-cards"); if(cards446 && tap418.parentNode && tap418.parentNode.classList.contains("awd62-canvaswrap")) cards446.after(tap418); }catch(_e446){} } /* v444 UI45：只剩一張未揭唔再講「下一張」；v446 UI47：提示移去卡牌正下方，唔再同卡牌分隔 */ try{ const nx442 = stage.querySelector(".awd63-card:not(.show)"); stage.querySelectorAll(".awd63-card.next442").forEach(function(c442){ c442.classList.remove("next442"); }); if(nx442) nx442.classList.add("next442"); }catch(_e442){} /* v442 UI43：下一張未揭卡加脈衝描邊，點按範圍講明係舞台 */ /* v418：揭曉後提示唔再叫玩家揭下一張；v419：懸念拍講明揭曉得主 */
         const phase419 = stage.querySelector(".awd419-phase"); /* v419：拍次條跟 beat 更新 */
@@ -43079,9 +43111,11 @@ function awards62PlayCeremony(pack, doneFn){
       /* v20a149 B1：canvas backing 720×648（邏輯 480×432 ×1.5）；M1 底圖已撤，舞台底由 awards181DrawBase 程式繪製。 */
       ctx.setTransform(1.5, 0, 0, 1.5, 0, 0);
       const id = b ? b.id : "";
-      awards181DrawBase(ctx, W, H, id === "pan" ? Math.round(Math.sin(tick * 0.45) * 6) : 0); /* pan beat 橫移 ±6（舊底圖 pan 同款幅度，人物企位唔郁） */
+      awards181DrawBase(ctx, W, H, id === "pan" ? Math.round(Math.sin(tick * 0.45) * 6) : 0, tint528); /* pan beat 橫移 ±6（舊底圖 pan 同款幅度，人物企位唔郁）；v528 J4 (d)：舞台底色跟典禮 tint */
       if(id === "open"){
-        /* v20a64：開場空台亮起，人仔留返 enter beat 先行入嚟 */
+        /* v528 J4 (a)：開場 beat 0 即出內容——提名人預先企位，唔再空台；揭幕暗罩照舊（人物由暗轉光）。 */
+        slots.forEach((s, i)=> drawFigure(s, i, { alpha: 1 }));
+        /* v20a64：開場亮起，人仔留返 enter beat 先行入嚟（v528 J4：enter 改做台上短行入，見 buildEntryPlan208） */
         const step = Math.min(3, Math.floor(beatElapsed / 300));
         if(step < 3){ ctx.fillStyle = "rgba(10,6,20," + (0.66 - step * 0.22).toFixed(2) + ")"; ctx.fillRect(0, 0, W, H); }
         return;

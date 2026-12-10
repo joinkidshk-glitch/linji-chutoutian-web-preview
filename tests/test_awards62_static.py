@@ -1,3 +1,4 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a62 頒獎優化包 static tests: A 評分改版接線齊（新公式／代表作／門檻行／弱瓣／季前提示／獎項頁）、
 # B 8-bit 像素動畫三路齊（序列／跳過／降級）、舊運氣骰同隱形壓分清零、插畫版 B 已全撤、硬規則（SAVE key）冇郁。
 # 反證: run against a pre-v62 index -> AWARDS62 block missing -> FAIL.
@@ -74,7 +75,7 @@ chk('setHomeTab 接 awards 頁', 'awards' in tab_fn and 'renderAwardsPane62' in 
 # v20a181：M1 實景底圖退役，舞台改程式繪製；Q 版池成批清走，人物改 PixelLab 幀。
 # 檔案在位＋尺寸由 tests/test_awards160_m1_static.py／test_awards181_static.py 負責，呢度只 pin 接線。
 chk('程式舞台在位（v20a181：awards181DrawBase，M1 底圖已撤）',
-    'function awards181DrawBase(ctx, W, H, off)' in src
+    'function awards181DrawBase(ctx, W, H, off, tint528)' in src
     and 'const AWARDS62_STAGE_BG' not in src
     and 'AWARDS62_STAGE_PX' not in src)
 chk('draw() 畫程式舞台（唔再 loader 底圖）', 'awards181DrawBase(ctx, W, H,' in slice_fn('awards62PlayCeremony'))

@@ -1,3 +1,4 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a181：Q 版池成批清走 static tests（原 v20a64「Q版群星」檔成份改寫）。
 # v181 起人物改用 PixelLab character 幀（assets/story/awards/px_<starId>_<dir>.png，south 企立／
 # east／west 行入場跟方向；12 人 × 3 向，全部腳底 y115 對齊 v180 錨；dispH 112，人物約 89px）。
@@ -48,7 +49,7 @@ chk('舊衍生標記（縮 72px）已撤', '縮 72px' not in src)
 
 # --- (3) 走路接線（PixelLab 幀） ---
 chk('play 載入 PixelLab 幀（loadPx）', 'loadPx' in play_fn and 'px_" + starId' in play_fn)
-chk('入場計劃 entryPlan（兩流深位先行）', 'entryPlan' in play_fn and 'rank * 380' in play_fn)
+chk('入場計劃 entryPlan（兩流深位先行；rank*260，v528 J4 (a) 台上短行入）', 'entryPlan' in play_fn and 'rank * 260' in play_fn)
 chk('east／west 行幀有被引用', '"east"' in play_fn and '"west"' in play_fn and 'o.frame' in play_fn)
 chk('enter beat 用側面幀行入', 'id === "enter"' in play_fn and 'frame: (p.side < 0) ? "east" : "west"' in play_fn)
 chk('reveal 得獎者行前（fwd64）', 'fwd64' in play_fn and 'moving' in play_fn)

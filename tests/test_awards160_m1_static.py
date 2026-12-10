@@ -1,3 +1,4 @@
+# v528 J4跟進 resync：index.html 淨 +34 行（59166→59200；J4 +31＋跟進 logic fix +3）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa528-j4/resync528_j4.py。
 # v20a211 B1 resync：雙幾何（矮 480×432／高 480×540，HS211／HSC211＝×1.25）——短基準值不變，高 viewport 按比例換算；見 NOTES_V20A211。
 # v20a181：M1 會場實景底圖退役 static tests（原 v20a160 M1 檔成份改寫）。
 # v181 起舞台改做 canvas 程式繪製（awards181DrawBase：淺色幕布＋木地板＋燈架），M1 實景底圖
@@ -42,7 +43,7 @@ chk('draw() 唔再畫 bgImg', 'drawImage(bgImg' not in play_fn)
 chk('舊像素舞台 data URI 繼續唔存在（AWARDS62_STAGE_PX 全檔消失）', 'AWARDS62_STAGE_PX' not in src)
 
 # --- 2. 程式舞台接替 ---
-chk('程式舞台函數在場（awards181DrawBase）', 'function awards181DrawBase(ctx, W, H, off)' in src)
+chk('程式舞台函數在場（awards181DrawBase，v528 J4 (d)：5 參＋tint528）', 'function awards181DrawBase(ctx, W, H, off, tint528)' in src)
 chk('降級舞台函數仲在（簽名唔變）', 'function awards62FallbackStage(ctx, W, H)' in src)
 chk('降級舞台＝同一個程式舞台（唔再分叉）', 'awards181DrawBase(ctx, W, H, 0)' in fb_fn)
 chk('canvas backing store 720×648（邏輯 480×432 ×1.5；v20a207 B2）', 'Math.round(HS211 * 1.5)' in src)
