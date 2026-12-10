@@ -5,8 +5,8 @@
 //     （有 leadStar 字串優先；新庫 gig 一律回空）；名冊以外兩位（程天諾 ching_tinlok、
 //     彭少祺 pang_siuki）＋新星胡美琳／韓秀婷齊喺 CAST252_STAR_NAMES
 //   B normalize 唔再掂主演：cast 原封唔郁，leadStarId／leadStar 唔回填；冪等
-//   C 海報：POSTER59_DATA／POSTER85_IDS 已刪，poster59Path 一律回空字串（D-12 出圖之前，
-//     各顯示位用 CSS 卡降級）
+//   C 海報：POSTER59_DATA／POSTER85_IDS 已刪，poster59Path 接檔案路徑（v528 J3）：
+//     有效 id → assets/posters/poster-<gigId>.webp；無效 id 回空；缺檔顯示層 onerror 降級
 //   D 通告卡冇主演行 (POSTER90 照舊)：有名製作卡都唔預告主演；主演數據經 cast 仍在
 //   E 作品牆：只收 category 作品（臨記通告／補拍唔入牆）；年份係顯示年（唔再 +2）；
 //     無星作品照入牆（冇主演冇海報）；冇海報出 CSS 片名卡；空牆有提示
@@ -126,11 +126,12 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
   ok('fill: 臨記通告 cast 照保留', extra.cast && extra.cast.leadM==='lok_gasing' && extra.cast.leadF==='wu_meilam');
 })();
 
-/* ============ 段三：poster59Path 一律回空（D-12 之前） ============ */
+/* ============ 段三：poster59Path 接檔案路徑（v528 J3） ============ */
 (function(){
   eval(setup());
-  ok('poster: 有名製作都回空', poster59Path('gig_1990_film_101')==='' && poster59Path('gig_1990_film_108')==='');
-  ok('poster: 散工／亂 id 回空', poster59Path('gig_1990_film_113')==='' && poster59Path('nope')==='' && poster59Path('')==='' && poster59Path(null)==='');
+  ok('poster: 有名製作回檔案路徑', poster59Path('gig_1990_film_101')==='assets/posters/poster-gig_1990_film_101.webp' && poster59Path('gig_1990_film_108')==='assets/posters/poster-gig_1990_film_108.webp');
+  ok('poster: 散工 id 照回路徑（檔案路徑唔分媒介）', poster59Path('gig_1990_film_113')==='assets/posters/poster-gig_1990_film_113.webp');
+  ok('poster: 無效 id 回空（唔 crash）', poster59Path('')==='' && poster59Path(null)==='' && poster59Path(undefined)==='' && poster59Path(123)==='' && poster59Path('   ')==='');
 })();
 
 /* ============ 段四：通告卡主演行（POSTER90 照舊） ============ */
@@ -163,7 +164,7 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
   ok('wall: 年份係顯示年 1990（唔再 +2）', !!hb && hb.year===1990);
   /* v20a252 CAST252：主演行改陣容行（SPEC §2.3）——film_101 玩家做男配角，主演行只出兩位主角；
      leadStar59Of 喺 v2 庫讀唔到 leadStarId（A1 未遷移），leadStar 欄係空，陣容行係唯一主演顯示。 */
-  ok('wall: 陣容行（主演：陸柏言、鍾楚凝）＋海報回空', !!hb && hb.castLine==='主演：陸柏言、鍾楚凝' && hb.poster==='' && hb.leadStar==='');
+  ok('wall: 陣容行（主演：陸柏言、鍾楚凝）＋海報接檔案路徑', !!hb && hb.castLine==='主演：陸柏言、鍾楚凝' && hb.poster==='assets/posters/poster-gig_1990_film_101.webp' && hb.leadStar==='');
   const ct = es.find(x=>x.gigId==='gig_1992_rec_102');
   ok('wall: 唱片陣容行（玩家主唱→主唱：阿偉）', !!ct && ct.castLine==='主唱：阿偉' && ct.year===1992);
   ok('wall: 臨記通告／補拍唔入牆', !es.some(x=>x.gigId==='gig_1990_film_201' || x.gigId==='gig_1990_film_301'));
@@ -172,9 +173,11 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
   S.wrapHistory.push({ gigId:'gig_1990_test_301', title:'《無星小品》臨時演員', type:'電影', totalDays:1, pay:1000, fame:1, popularity:1, wrappedDay:260, rating:'順利殺青' });
   const es2 = worksWallEntries59();
   const ns = es2.find(x=>x.gigId==='gig_1990_test_301');
-  ok('wall: 無星作品照入牆（冇主演冇海報）', !!ns && ns.leadStar==='' && ns.castLine==='' && ns.poster==='' && ns.work==='無星小品');
+  ok('wall: 無星作品照入牆（冇主演；海報路徑照接，缺檔靠 onerror）', !!ns && ns.leadStar==='' && ns.castLine==='' && ns.poster==='assets/posters/poster-gig_1990_test_301.webp' && ns.work==='無星小品');
   const wallHtml = worksWallHtml59();
   ok('wall html: 全部 CSS 片名卡（冇 data URI 海報）', wallHtml.indexOf('work-csscard59')>=0 && wallHtml.indexOf('data:image')<0);
+  ok('wall html: 卡帶檔案路徑＋onerror 降級', wallHtml.indexOf('assets/posters/poster-gig_1990_film_101.webp')>=0 && wallHtml.indexOf('onerror="this.remove()"')>=0);
+  ok('wall html: 誠實註腳（繪製中，唔再講做到主角就有圖）', wallHtml.indexOf('作品圖繪製中')>=0 && wallHtml.indexOf('做到主角那日')<0);
   ok('wall html: 顯示陣容行＋崗位', wallHtml.indexOf('主演：陸柏言、鍾楚凝')>=0 && wallHtml.indexOf('阿偉：小配角・賭場夥計')>=0);
   ok('wall html: 臨記通告／補拍唔入牆', wallHtml.indexOf('富貴茶餐廳')<0 && wallHtml.indexOf('西環月色')<0);
   S.wrapHistory = [];
@@ -186,10 +189,11 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
   ok('wall: entryTier 旗照舊排除', worksWallEntries59().length===0);
 })();
 
-/* ============ 段六：殺青圖 helper（冇海報回空） ============ */
+/* ============ 段六：殺青圖 helper（v528 J3：有路徑就出圖＋onerror，唔阻流程） ============ */
 (function(){
   eval(setup());
-  ok('wrap: 有名製作都回空（D-12 之前，唔阻流程）', wrapPoster59Html('gig_1990_film_101')==='' && wrapPoster59Html('gig_1990_film_113')==='' && wrapPoster59Html('nope')==='');
+  ok('wrap: 有名製作出殺青圖（檔案路徑＋onerror）', wrapPoster59Html('gig_1990_film_101').indexOf('assets/posters/poster-gig_1990_film_101.webp')>=0 && wrapPoster59Html('gig_1990_film_101').indexOf('onerror="this.remove()"')>=0);
+  ok('wrap: 無效 id 回空（唔阻流程）', wrapPoster59Html('')==='' && wrapPoster59Html(null)==='');
 })();
 
 /* ============ 段七：work59YearOf 顯示年 ============ */

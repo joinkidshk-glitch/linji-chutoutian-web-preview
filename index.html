@@ -744,6 +744,12 @@ button.work-card59:focus-visible{outline:2px solid #84402e;outline-offset:2px}
 button.work-card59 .work-name59,button.work-card59 .work-meta59{display:block}
 .work-open59{display:block;text-align:right;font-size:.72rem;font-weight:800;color:#6f4210;margin-top:auto;padding-top:4px}
 .works-note59{font-size:.78rem;color:var(--muted-ink);line-height:1.5;margin:12px 2px 2px}
+/* v528 J3：拍攝簿預設收合——只留一行，撳開先展開（沿 v526 people-grp526 原生 details 做法） */
+.works-jobs528{margin:14px 2px 2px;border-top:1px solid #d9c491}
+.works-jobs528>summary{cursor:pointer;padding:10px 2px;font-size:.95rem;font-weight:800;color:#43301c;list-style:none}
+.works-jobs528>summary::before{content:"▸ "}
+.works-jobs528[open]>summary::before{content:"▾ "}
+.works-jobs528>summary::-webkit-details-marker{display:none}
 /* v526 E7：後期導航——作品牆篩選／排序、剪報年份跳轉、人脈分組（共用 chip＋分組樣式；只係呈現層，唔改數據／門檻） */
 .works-nav526{margin:10px 2px 4px;display:flex;flex-direction:column;gap:6px}
 .works-navrow526{display:flex;flex-wrap:wrap;gap:6px}
@@ -21318,9 +21324,10 @@ function boardNotePlayerOk(s){
 /* ===== v20a59 POSTER59：作品圖＋主演接入（v20a229 B3 已換庫） =====
    主演唔再經對照表回填——新庫 gig 自帶 leadStarId（星 id），leadStar59Of 經
    POSTER59_STAR_IDS 反查中文名（名冊以外兩位補喺函數入面）；null＝無主演。
-   海報：舊 POSTER59_DATA（10 張舊庫海報內嵌）／POSTER85_IDS 已刪；新庫 141 張
-   posterBrief 嘅出圖另開批（D-12），poster59Path 暫時一律回空字串，各顯示位
-   用 CSS 卡降級。見 NOTES_V20A59_POSTER.md（舊選角表留檔）。 */
+   海報：舊 POSTER59_DATA（10 張舊庫海報內嵌）／POSTER85_IDS 已刪；新庫 203 張
+   posterBrief 嘅出圖另開批（P-A），poster59Path（v528 J3）接檔案路徑
+   assets/posters/poster-<gigId>.webp，各顯示位缺檔靠 onerror 降級做 CSS 卡。
+   見 NOTES_V20A59_POSTER.md（舊選角表留檔）。 */
 const POSTER59_STAR_IDS = {
   "陸柏言": "luk_baakyin", "廖炳星": "liu_bingxing", "齊鎮海": "chai_zanhoi",
   "麥震東": "mak_zhendong", "魏詠男": "ngai_wingnaam", "鍾楚凝": "chung_choning",
@@ -21330,9 +21337,11 @@ const POSTER59_STAR_IDS = {
   "胡美琳": "wu_meilam", "韓秀婷": "hon_sauting"
 };
 function poster59Path(gigId){
-  /* v20a229 B3：舊海報（POSTER59_DATA／POSTER85_IDS）已刪；新庫 posterBrief 出圖另開批（D-12）。
-     暫時一律回空字串，各顯示位用 CSS 卡降級。 */
-  return "";
+  /* v528 J3 W1：接檔案路徑（舊 POSTER59_DATA／POSTER85_IDS 已刪，唔逐張硬編、唔 base64）。
+     約定：assets/posters/poster-<gigId>.webp（P-A 按此落檔；59 張舊檔用舊 id，零引用）。
+     檔未出靠顯示層 onerror 降級，呢度只對無效 id 回空。 */
+  if(!gigId || typeof gigId !== "string" || !gigId.trim()) return "";
+  return "assets/posters/poster-" + gigId + ".webp";
 }
 function leadStar59Of(g){
   if(!g) return "";
@@ -21454,6 +21463,8 @@ function workCard59Html(e){
 }
 /* v526 E7：作品牆篩選／排序狀態（預設全部＋殺青次序；放模組層，renderWorksPane 重 render 都留得住；測試抽作品牆函數單獨行嗰陣讀唔到呢個 var，要 typeof 守住）。 */
 var worksWall526 = { type:"all", sort:"wrap" };
+/* v528 J3：拍攝簿預設收合狀態（重 render 都留得住；預設收合）。 */
+var worksJobsOpen528 = false;
 function worksWallHtml59(){
   const es = worksWallEntries59();
   if(!es.length){
@@ -21479,8 +21490,14 @@ function worksWallHtml59(){
   const wall526 = list526.length
     ? ('<div class="works-wall59">' + list526.map(workCard59Html).join("") + '</div>')
     : '<p class="works-note59">呢個媒介暫時未有作品入牆。轉返「全部」，就見到晒。</p>';
+  /* v528 J3 W2：誠實文案——舊句「做到主角就有圖」同現實相反（家下全部未出圖）。
+     兩態讀 poster59Path 非空比例（唔寫死）：0＝未出圖；>0＝繪製中，有圖先出真海報。 */
+  const withPoster528 = es.filter(e=>e.poster).length;
+  const note528 = (withPoster528 === 0)
+    ? '作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。'
+    : '作品圖繪製中，有圖的製作會出真海報，未有圖的先以片名卡留位。點擊海報卡可查看作品詳情。';
   return head526 + nav526 + wall526
-    + '<p class="works-note59">有作品圖的殺青製作會收錄在這裡。早期做臨記，海報只有明星的樣子；做到主角那日，圖中就會有阿偉一份。點擊海報卡可查看作品詳情。</p>';
+    + '<p class="works-note59">' + note528 + '</p>';
 }
 function renderWorksPane(){
   /* v20a72 MENU72：作品頁＝拍攝簿（頂）＋作品牆（底）。拍攝簿段由
@@ -21489,7 +21506,14 @@ function renderWorksPane(){
   if(!el) return;
   let jobsHtml = "";
   try{ jobsHtml = jobs72SectionHtml(); }catch(_e){ jobsHtml = ""; }
-  el.innerHTML = worksWallHtml59() + jobsHtml; /* v468 UI67：作品頁先見作品牆，拍攝簿履歷其後 */
+  /* v528 J3：拍攝簿預設收合——只留「拍攝簿（N 部）」一行，撳開先展開；N＝拍攝簿列數。
+     jobsHtml 內重複嘅 <h3> 剝走（summary 已經係標題）。 */
+  let jobsN528 = 0;
+  try{ jobsN528 = ((S.wrapHistory||[]).length + (S.booked||[]).length + (S.shoots||[]).length + (S.pendingAud||[]).length + (S.aud91Log||[]).length); }catch(_e528){}
+  const jobsInner528 = String(jobsHtml||"").replace('<h3 class="jobs72-h">拍攝簿</h3>', "");
+  el.innerHTML = worksWallHtml59() + '<details class="works-jobs528"' + (worksJobsOpen528 ? " open" : "") + '><summary>拍攝簿（' + jobsN528 + ' 部）</summary>' + jobsInner528 + '</details>'; /* v468 UI67：作品頁先見作品牆，拍攝簿履歷其後 */
+  const dt528 = el.querySelector(".works-jobs528");
+  if(dt528) dt528.ontoggle = ()=>{ try{ worksJobsOpen528 = dt528.open; }catch(_e){} };
   const gb = el.querySelector(".jobs72-goboard");
   if(gb) gb.onclick = ()=>{ try{ jobs72GoBoard(); }catch(_e){} };
   const gl = el.querySelector(".jobs72-goloc");
@@ -21540,7 +21564,7 @@ function wrapPoster59Html(gigId){
   const g = work59GigLookup(gigId);
   const work = work59WorkOf(null, g) || gigId;
   const star = leadStar59Of(g || { id: gigId });
-  return '<div class="wrap-poster59"><img src="' + src + '" alt=""/>'
+  return '<div class="wrap-poster59"><img src="' + src + '" alt="" onerror="this.remove()"/>' /* v528 J3：檔未齊之前缺檔降級（同 workCard59Html 做法），唔留破圖 */
     + '<div class="wrap-poster59-cap"><b>《' + esc59(work) + '》</b>'
     + (star ? ('<span>主演：' + esc59(star) + '</span>') : "")
     + '<span class="dim">作品已收入手帳作品牆</span></div></div>';
@@ -41377,7 +41401,7 @@ function renderAwardResultHtml(pack){
      但版面主標講得主彭少祺奪獎，大頭相讀做得主相。P2 相角加「入圍者」標記，
      講明相中人係入圍者唔係得主；玩家贏／旁聽嗰陣冇 P2 相，唔出標記。 */
   const mark214 = (pack.bestOutcome === "nominated" && win149) ? "入圍者" : "";
-  const photoFigure214 = (p, mark) => (p ? `<figure class="np214-photowrap"><div class="np214-photo${p.cropBanner ? " np214-photo-cropbanner" : ""}"${(p.cropBanner && p.key === 'np214_award_awi') ? ' style="aspect-ratio:520/500"' : ''}">${mark ? `<span class="np214-photomark">${esc214(mark)}</span>` : ""}<img src="${p.src}" alt=""></div><figcaption class="np214-caption"><b>${esc214(p.caption)}</b></figcaption></figure>` : "");
+  const photoFigure214 = (p, mark) => (p ? `<figure class="np214-photowrap"><div class="np214-photo${p.cropBanner ? " np214-photo-cropbanner" : ""}"${(p.cropBanner && p.key === 'np214_award_awi') ? ' style="aspect-ratio:520/500"' : ''}">${mark ? `<span class="np214-photomark">${esc214(mark)}</span>` : ""}<img src="${p.src}" alt="" onerror="this.closest('figure').remove()"></div><figcaption class="np214-caption"><b>${esc214(p.caption)}</b></figcaption></figure>` : ""); /* v528 J3：缺檔嗰陣成個 figure 撤走（.np214-photo 有框有底色，淨刪 img 會留空框） */
   const photo2_214 = (pack.bestOutcome === "nominated")
     ? ((typeof np214AwardPhoto214 === "function") ? (np214AwardPhoto214(pack, {aftermath:true}) || photo214) : photo214)
     : null;
@@ -42749,7 +42773,7 @@ function awards62PlayCeremony(pack, doneFn){
       return cd.map((c, ci)=>{
         const tint182 = AWDS63_TINTS182[ci % AWDS63_TINTS182.length];
         const deep184 = AWDS63_DEEPS184[ci % AWDS63_DEEPS184.length];
-        const media = c.poster ? ('<img src="' + c.poster + '" alt="《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》作品圖"/>') : ('<div class="awd63-csscard" style="background:linear-gradient(160deg,' + tint182 + ',' + deep184 + ')"><span class="awd63-cssmono">' + (c.star || "?").charAt(0) + '</span><span class="awd63-cssmed">' + medLabel182 + "</span></div>"); /* v20a182 C1 註：星名跟隔籬 .s 行一樣直接印（內部數據，唔經 esc；esc 係局部 helper，play 作用域冇佢）；媒介細行淨留文字——手繪 icon 係深啡線稿，喺深色卡面會變深色方塊 */
+        const media = c.poster ? ('<img src="' + c.poster + '" alt="《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》作品圖" onerror="this.remove()"/>') : ('<div class="awd63-csscard" style="background:linear-gradient(160deg,' + tint182 + ',' + deep184 + ')"><span class="awd63-cssmono">' + (c.star || "?").charAt(0) + '</span><span class="awd63-cssmed">' + medLabel182 + "</span></div>"); /* v528 J3：缺檔嗰陣刪 img 唔留破圖。v20a182 C1 註：星名跟隔籬 .s 行一樣直接印（內部數據，唔經 esc；esc 係局部 helper，play 作用域冇佢）；媒介細行淨留文字——手繪 icon 係深啡線稿，喺深色卡面會變深色方塊 */
         return '<div class="awd63-card' + (c.me ? " me" : "") + (c.win ? " win" : "") + '">' + media + '<div class="t">《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》</div><div class="s">' + c.star + "</div></div>";
       }).join("");
     };
@@ -42760,7 +42784,7 @@ function awards62PlayCeremony(pack, doneFn){
     if(beats.some(b=> b.id === "glamour")){
       const wonCat = (pack.categories || []).find(c=> c && c.outcome === "won") || {};
       const glamRep208 = (pack && pack.repWork62) || repTitle; /* v20a208：多格之夜初值 repTitle 係第 0 格（非玩家格就係 ""），glamour cap 要用玩家格代表作（pack.repWork62），唔用初值 */
-      glamHtml = '<div class="awd63-glamour" style="aspect-ratio:480/' + HS211 + '"><div class="awd63-glamour-panel"><img src="' + posterOf(pack.repGigId63) + '" alt="《' + ((typeof titled525==="function"?titled525(glamRep208):glamRep208)) + '》作品圖"/>' /* v20a211 B1：glamour overlay 高跟 HS211（CSS 480/432 留做短 viewport 後備） */
+      glamHtml = '<div class="awd63-glamour" style="aspect-ratio:480/' + HS211 + '"><div class="awd63-glamour-panel"><img src="' + posterOf(pack.repGigId63) + '" alt="《' + ((typeof titled525==="function"?titled525(glamRep208):glamRep208)) + '》作品圖" onerror="this.remove()"/>' /* v20a211 B1：glamour overlay 高跟 HS211（CSS 480/432 留做短 viewport 後備）。v528 J3：檔未齊之前缺檔刪 img（panel 留獎盃 cap），唔留破圖 */
         + '<div class="cap">' + iconHtml112("🏆") + ' 得獎<br/>' + (wonCat.label || "") + "：《" + glamRep208 + "》</div></div></div>"; /* v20a166 B1：海報＋cap 入右邊 44% 暗 panel，overlay 左邊透明留位畀燕尾服 canvas */
     }
     /* v20a181：M4 walkup GIF 退役——行上台改由 canvas 畫（walkup beat 內阿偉用 px east 幀由台側行到中央，
@@ -43532,7 +43556,7 @@ function awards63InviteBitHtml(pack){
   if(!pack || !pack.repWork62) return "";
   let poster = "";
   try{ poster = (typeof poster59Path === "function" && pack.repGigId63) ? poster59Path(pack.repGigId63) : ""; }catch(_e){}
-  const img = poster ? '<img class="awd63-invite-poster" src="' + poster + '" alt="《' + ((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62)) + '》作品圖"/>' : "";
+  const img = poster ? '<img class="awd63-invite-poster" src="' + poster + '" alt="《' + ((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62)) + '》作品圖" onerror="this.remove()"/>' : ""; /* v528 J3：缺檔刪 img，唔留破圖 */
   /* v525 A2：同屆提名名單標明屬邊格（focus 格獎名）；觀禮請柬有代表作嗰陣唔出呢份名單——
      嗰份係別人角逐嘅獎，列出嚟會扮到自己有份。 */
   let felTxt = "";
@@ -44982,7 +45006,7 @@ function renderMorningPaperHtml(edition){
   /* 相片：有 imgKey 先出（NEWS82_IMGS 無字場景圖），浮動左嵌喺欄入面，黑白半調。 */
   const capHead216 = capFor216(e);
   const headImg = (e.imgKey && NEWS82_IMGS && NEWS82_IMGS[e.imgKey])
-    ? `<figure class="np214-photowrap"><div class="np214-photo"><img src="${NEWS82_IMGS[e.imgKey]}" alt=""></div>${capHead216 ? `<figcaption class="np214-caption"><b>${esc(capHead216)}</b></figcaption>` : ""}</figure>` : "";
+    ? `<figure class="np214-photowrap"><div class="np214-photo"><img src="${NEWS82_IMGS[e.imgKey]}" alt="" onerror="this.closest('figure').remove()"></div>${capHead216 ? `<figcaption class="np214-caption"><b>${esc(capHead216)}</b></figcaption>` : ""}</figure>` : ""; /* v528 J3：缺檔嗰陣成個 figure 撤走，唔留破圖／空框 */
   /* WF3：世界事件主新聞——無字場景圖＋三段正文；副題（dek）＋正文分開出。
      非世界事件：dek 得一段，唔拆兩次——只做兩欄內文首段（lead），唔另出副題行。 */
   const dekStrip = (e.worldId && e.dek) ? `<p class="np214-dek">${esc(e.dek)}</p>` : "";
@@ -45034,7 +45058,7 @@ function renderMorningPaperHtml(edition){
     return `<article class="np214-short">
       <p class="np214-kicker">${esc(s.paperName||"")}</p>
       <h4>${esc(s.headline||"")}</h4>
-      ${(s.imgKey && NEWS82_IMGS && NEWS82_IMGS[s.imgKey])?`<img class="np214-short-img" src="${NEWS82_IMGS[s.imgKey]}" alt="">`:""}
+      ${(s.imgKey && NEWS82_IMGS && NEWS82_IMGS[s.imgKey])?`<img class="np214-short-img" src="${NEWS82_IMGS[s.imgKey]}" alt="" onerror="this.remove()">`:""}
       ${capShort216?`<p class="np214-caption"><b>${esc(capShort216)}</b></p>`:""}
       ${s.dek?`<p>${esc(s.dek)}</p>`:""}
     </article>`;
@@ -45057,7 +45081,7 @@ function renderMorningPaperHtml(edition){
     <p class="np214-kicker">同版短訊</p>
     <h3 class="${headClass216(p2HeadRaw216)}">${headRich216(p2HeadRaw216)}</h3>
     ${p2Dek216 ? `<p class="np214-dek">${esc(p2Dek216)}。</p>` : ""}
-    ${(firstShort216 && firstShort216.imgKey && NEWS82_IMGS && NEWS82_IMGS[firstShort216.imgKey])?`<img class="np214-short-img" src="${NEWS82_IMGS[firstShort216.imgKey]}" alt="">${capLead216?`<p class="np214-caption"><b>${esc(capLead216)}</b></p>`:""}`:""}
+    ${(firstShort216 && firstShort216.imgKey && NEWS82_IMGS && NEWS82_IMGS[firstShort216.imgKey])?`<img class="np214-short-img" src="${NEWS82_IMGS[firstShort216.imgKey]}" alt="" onerror="this.remove()">${capLead216?`<p class="np214-caption"><b>${esc(capLead216)}</b></p>`:""}`:""}
     <div class="np214-layout"><div class="np214-maincol np214-clearfix">
       <div class="np214-shorts">${shorts}</div>
       ${(typeof np214Page2Ads214==="function") ? np214Page2Ads214() : ""}

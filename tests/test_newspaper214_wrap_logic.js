@@ -131,11 +131,11 @@ function saveQ(){}
   const n3 = enqueueNewspaperFromWrap(wrapSh('gig_1991_film_110', '男主角', '電影'), wrapPack(2, '電影'), { persist:false });
   ok('B06_anon_still_paper', !!n3 && n3.fameDelta===0, n3 && String(n3.fameDelta));
   ok('B07_anon_keeps_yiming', !!n3 && ((n3.headline||'')+(n3.dek||'')).indexOf('一名臨記')>=0, n3 && (n3.headline||''));
-  ok('B08_B3_anon_no_photo_yet', !!n3 && n3.imgKey==='', n3 && JSON.stringify(n3.imgKey));
+  ok('B08_J3_anon_poster_key', !!n3 && n3.imgKey==='np214_poster_1991_film_110', n3 && JSON.stringify(n3.imgKey));
   resetQ(); S.fame = 20;
   const n4 = enqueueNewspaperFromWrap(wrapSh('gig_1992_rec_107', '專輯主唱', '唱片通告'), wrapPack(2, '唱片通告'), { persist:false });
-  ok('B09_named_no_poster_no_img', !!n4 && n4.imgKey==='', n4 && JSON.stringify(n4.imgKey));
-  ok('B10_B3_named_no_poster_yet', !!n1 && n1.imgKey==='', n1 && JSON.stringify(n1.imgKey));
+  ok('B09_J3_named_poster_key', !!n4 && n4.imgKey==='np214_poster_1992_rec_107', n4 && JSON.stringify(n4.imgKey));
+  ok('B10_J3_named_poster_key', !!n1 && n1.imgKey==='np214_poster_1991_film_109', n1 && JSON.stringify(n1.imgKey));
 
   // ---- (c) 空隊列唔出晨報 ----
   resetQ(); S.fame = 20; S.dayIndex = 2;
@@ -152,13 +152,13 @@ function saveQ(){}
   const edC = pullDueNewspaperEdition();
   ok('C05_named_due_day8', !!edC && String(edC.headline||'').indexOf('處境劇')>=0, edC && edC.headline);
 
-  // ---- (d) 海報 helper（B3 中期：poster59Path stub → 一律 null，D-12 先恢復） ----
+  // ---- (d) 海報 helper（v528 J3：poster59Path 接檔案路徑 → 回 {key, src}，key 註冊入 NEWS82_IMGS；無效 id 先回 null） ----
   const p1 = np214WrapPoster214('gig_1991_film_109');
-  ok('D01_B3_no_poster_yet', p1===null, p1 && JSON.stringify(p1));
-  ok('D02_B3_no_key_registered', NEWS82_IMGS['np214_poster_1991_film_109']===undefined);
-  ok('D03_B3_old_poster59_slot_also_null', np214WrapPoster214('gig_1991_film_110')===null);
-  ok('D04_no_poster_null', np214WrapPoster214('gig_1990_ad_112')===null && np214WrapPoster214('gig_no_such')===null && np214WrapPoster214('')===null && np214WrapPoster214(null)===null);
-  ok('D05_no_key_collision', NEWS82_IMGS.E1==='data:image/webp;base64,FAKEE1' && NEWS82_IMGS['np214_poster_1991_film_109']===undefined);
+  ok('D01_J3_poster_key_src', !!p1 && p1.key==='np214_poster_1991_film_109' && p1.src==='assets/posters/poster-gig_1991_film_109.webp', p1 && JSON.stringify(p1));
+  ok('D02_J3_key_registered_path', NEWS82_IMGS['np214_poster_1991_film_109']==='assets/posters/poster-gig_1991_film_109.webp');
+  ok('D03_J3_old_poster59_slot_now_path', (()=>{const p=np214WrapPoster214('gig_1991_film_110'); return !!p && p.key==='np214_poster_1991_film_110' && p.src==='assets/posters/poster-gig_1991_film_110.webp';})());
+  ok('D04_J3_invalid_id_null_only', np214WrapPoster214('gig_1990_ad_112')!==null && np214WrapPoster214('gig_no_such')!==null && np214WrapPoster214('')===null && np214WrapPoster214(null)===null);
+  ok('D05_no_key_collision', NEWS82_IMGS.E1==='data:image/webp;base64,FAKEE1' && NEWS82_IMGS['np214_poster_1991_film_109']==='assets/posters/poster-gig_1991_film_109.webp');
 
   // ---- (e) WF3／story 渲染 ----
   const worldEd = { headline:'E1頭條', dek:'', paras:['世界第一段。','世界第二段。','世界第三段。'], imgKey:'E1', worldId:'E1', shorts:[], fameDelta:0, dateLabel:'1990年1月1日 星期一', paperName:'娛樂版' };

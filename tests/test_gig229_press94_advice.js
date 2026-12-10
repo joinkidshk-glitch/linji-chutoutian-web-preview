@@ -4,7 +4,7 @@
 //   逐張驗新庫 323 張（mtv 41 張逐張定分類，唔成批預設）；舊數據（無 category）行返文字／scale 層。
 //   v252：替身守門行先——9 張作品 roleLabel／title 有「替身」照樣 base（press94RoleClass 註解原文明寫）。
 // A9 合約（v90 規則沿用）：接通告頁面唔出成品海報／主演名；完成後場合（殺青／作品牆／頒獎／結局）
-//   保留海報位。B3 將 poster59Path 轉咗 stub（回 ""，D-12 出圖批先恢復）——呢批唔恢復海報圖。
+//   保留海報位。v528 J3 將 poster59Path 接檔案路徑（assets/posters/poster-<gigId>.webp）；檔未出靠 onerror 降級，唔出破圖。
 // Q6 合約（支線補完 Q6，用戶 2026-11-15 21:43）：憑 S.flags.chungAdviceHeld229 旗，下一次文藝片試鏡
 //   多一句鍾楚凝嘅忠告做提示；效果就係呢句提示本身，唔加數字加成；用一次即清。
 //   文藝片＝genre 文藝＋電影／電視劇＋category 作品。派發層照舊（ENC79_BEATS chung_farewell），
@@ -132,7 +132,7 @@ const wall = segFn('function worksWallEntries59');
 ok('A9_wall_keeps_poster_slot', wall.includes('poster59Path') && wall.includes('leadStar59Of'));
 const wrapPoster = segFn('function np214WrapPoster214');
 ok('A9_np214_wrap_guarded', wrapPoster.includes('if(!src) return null'));
-ok('A9_poster59Path_stub_empty', /function poster59Path\(gigId\)\{\s*\/\*[\s\S]*?\*\/\s*return "";\s*\}/.test(html), 'B3 stub 未恢復（D-12 出圖批先恢復）為預期');
+ok('A9_poster59Path_file_path', html.includes('return "assets/posters/poster-" + gigId + ".webp";') && /function poster59Path\(gigId\)\{/.test(html), 'J3：poster59Path 接檔案路徑（assets/posters/poster-<gigId>.webp）');
 // 完成後場合有海報位（就算而家係空圖位都唔可以爛版）：workCard59Html 有 CSS 卡降級，冇裸 <img src="">
 const workCard = segFn('function workCard59Html');
 ok('A9_workcard_css_fallback', workCard.includes('work-csscard59') && !workCard.includes('<img class="work-poster59" src=""'));

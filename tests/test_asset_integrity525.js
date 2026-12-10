@@ -191,15 +191,15 @@ const EXEMPT_NO_ART_STARS = ['kong_siying', 'shum_yingsuet', 'wu_meilam', 'hon_s
   ok('作品：入牆作品 203 部', works.length === 203, '實數 ' + works.length);
   ok('作品：203 部全部有 posterBrief', withBrief.length === works.length, withBrief.length + '/' + works.length);
   const fnSrc = extractFn('poster59Path');
-  const hardEmpty = /return\s+""\s*;/.test(fnSrc) && !/return\s+[^";][^;]*;/.test(fnSrc.replace(/return\s+""\s*;/g, ''));
-  // 已知資產債豁免：poster59Path 寫死回空，全族 203 部 0 圖（波 3／4 分層出圖）
-  ok('作品：poster59Path 寫死回空被偵測到（全族缺失，唔准當健康）', hardEmpty, hardEmpty ? 'return "" 全族 203 部' : fnSrc.slice(0, 120));
-  if (!hardEmpty) {
-    // 將來修好嗰陣：每部作品要有真實檔案，唔准回空
-    const empty = works.filter(g => !poster59PathLive(g.id));
-    ok('作品：poster59Path 已接圖（無回空）', empty.length === 0, empty.slice(0, 5).map(g => g.id).join(','));
-  }
-  function poster59PathLive() { return false; } // 寫死回空模式下唔會行到
+  // v528 J3：寫死回空已修好——接檔案路徑 assets/posters/poster-<gigId>.webp（接線驗收；
+  // 磁碟實存 0／203 係 P-A 出圖批嘅事，唔喺呢度扮覆蓋率）。偵測：所有 return 都係 "" 先叫寫死回空。
+  const returns528 = [...fnSrc.matchAll(/return\s+([^;]+);/g)].map(m => m[1].trim());
+  const hardEmpty = returns528.length > 0 && returns528.every(r => r === '""');
+  ok('作品：poster59Path 唔再寫死回空（v528 J3 已接線）', !hardEmpty, fnSrc.slice(0, 120));
+  const poster59PathLive = new Function('gigId', fnSrc.slice(fnSrc.indexOf('{') + 1, fnSrc.lastIndexOf('}')));
+  const empty = works.filter(g => !poster59PathLive(g.id));
+  ok('作品：poster59Path 已接圖（203 部全部非空）', empty.length === 0, empty.slice(0, 5).map(g => g.id).join(','));
+  ok('作品：poster59Path 無效 id 回空（唔 crash）', poster59PathLive('') === '' && poster59PathLive(null) === '' && poster59PathLive(123) === '');
 })();
 
 /* ================= (5) 結局圖：ENDING410 17 格 ================= */

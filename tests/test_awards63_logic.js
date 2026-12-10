@@ -2,15 +2,16 @@
 // (1) fellows 衍生：只讀嗰年嗰格新庫通告嘅真陣容——電影／電視／廣告讀 cast 四角、
 //     唱片讀 singer、新人獎讀 singer（混合）、最佳司儀讀 host；按片酬序、每星一部、
 //     唔用冇 sprite 嘅主演（程天諾唔入 POSTER59_STAR_IDS）；彭少祺 sprite 已接線，
-//     唔再排除。D-12 之前 poster59Path 一律回空，fellows 全部 poster:''。
+//     唔再排除。v528 J3 起 poster59Path 接檔案路徑，fellows poster 係 poster-<gigId>.webp
+//     （檔未齊之前顯示層 onerror 降級）。
 // (2) 玩家自己殺青過嘅作品唔會變對手；年份係顯示年，唔再 +2。
 // (3) 唔夠 3 個唔兜底（D-v2-2）：池抽（AWARDS63_POOL＋AWARDS63_TIER_WEIGHT＋
 //     awards63WeightedPick）同高俊傑特別名額（v20a178）一併刪除，唔留 dormant——
 //     候選唔夠 3 個就回少過 3 個，assigned 永遠 false；格分流由 catId 經
 //     awards63CatSlot 決定（leadM／leadF／supportM／supportF／singer／newcomer／host）。
-// (4) beats：入圍揭曉唱出得主星名＋作品；得獎＋有海報先有 glamour beat——D-12 之前冇海報，
-//     得獎一律冇 glamour、全長約 11.5 秒（v20a160-m4：加 walkup 2200ms）；入圍落選有
-//     comfort 安慰 beat（v20a147，reveal 之後、out 之前）；旁聽行埋宣佈弧約 9.6 秒，
+// (4) beats：入圍揭曉唱出得主星名＋作品；得獎＋有海報先有 glamour beat——v528 J3 起
+//     poster59Path 回路徑，得獎有 glamour（檔未齊嗰陣 panel 只留獎盃 cap，onerror 刪 img）；
+//     入圍落選有 comfort 安慰 beat（v20a147，reveal 之後、out 之前）；旁聽行埋宣佈弧約 9.6 秒，
 //     唱名／揭曉唔寫阿偉（v20a147）。
 // (5) focus cat 揀啱（won 優先 won cat、nominated 揀 nominated cat）。
 // (6) 確定性：同一輸入兩次呼叫結果一致；舊 signature（唔傳 gender／catId）＝傳 ""；
@@ -78,7 +79,7 @@ ok('按片酬序：廖炳星《笑匠出山》居首', fl[0] && fl[0].star === '
 ok('廖炳星只出現一次（每星一部，取最高 pay 嗰部）', fl.filter(f=>f.star==='廖炳星').length === 1);
 ok('第三位係麥震東《鐵血拳手》', fl[2] && fl[2].star === '麥震東' && fl[2].title === '鐵血拳手' && fl[2].gigId === 'gig_1990_film_103');
 ok('fellows assigned 一律 false（冇第二輪，唔再有 assigned=true）', fl.every(f=>f.assigned === false));
-ok('D-12 之前 fellows 全部冇海報（poster59Path 回空）', fl.every(f=>f.poster === ''));
+ok('J3 fellows 海報接檔案路徑（唔再回空）', fl.every(f=>f.poster === 'assets/posters/poster-' + f.gigId + '.webp'));
 
 let flAd = awards63Fellows(CER_AD, 1990);
 ok('廣告 fellows：彭少祺 sprite 已接線，唔再排除（《守望相助》居首）',
@@ -172,14 +173,18 @@ const packWonTop = { displayName:'維港影藝獎', bestOutcome:'won', repWork62
   categories:[{ label:'最佳電影', outcome:'won', repWorkTitle:'雪山劍客', fellows63:[], winner63:null }] };
 const beatsWT = awards62CeremonyBeats(packWonTop);
 const totalWT = beatsWT.reduce((a,b)=>a+b.ms,0);
-ok('得獎＋D-12 之前冇海報 → 冇 glamour、全長約 11.5 秒（walkup 2200ms，9350＋2200＝11550）', !beatsWT.some(b=>b.id==='glamour') && totalWT >= 11000 && totalWT <= 12000);
+ok('得獎＋有海報路徑 → 有 glamour beat、全長約 13.35 秒（walkup 2200ms＋glamour 1800ms，11550＋1800＝13350）', beatsWT.some(b=>b.id==='glamour') && beatsWT.find(b=>b.id==='glamour').ms === 1800 && totalWT >= 13000 && totalWT <= 14000);
 ok('得獎＋冇海報都有 walkup beat（reveal 之後）', !!beatsWT.find(b=>b.id==='walkup') && beatsWT.find(b=>b.id==='walkup').ms === 2200);
 
 const packWonNoPoster = { displayName:'維港影藝獎', bestOutcome:'won', repWork62:'大排檔笑話', repGigId63:'gig_1990_film_101',
   categories:[{ label:'最佳電影', outcome:'won', repWorkTitle:'大排檔笑話', fellows63:[], winner63:null }] };
 const beatsWN = awards62CeremonyBeats(packWonNoPoster);
 const totalWN = beatsWN.reduce((a,b)=>a+b.ms,0);
-ok('得獎＋另一部作品都係冇 glamour、全長約 11.5 秒', !beatsWN.some(b=>b.id==='glamour') && totalWN >= 11000 && totalWN <= 12000);
+ok('得獎＋另一部作品都有 glamour（路徑唔分作品）', beatsWN.some(b=>b.id==='glamour') && totalWN >= 13000 && totalWN <= 14000);
+const packWonNoRep = { displayName:'維港影藝獎', bestOutcome:'won', repWork62:'雪山劍客', repGigId63:'',
+  categories:[{ label:'最佳電影', outcome:'won', repWorkTitle:'雪山劍客', fellows63:[], winner63:null }] };
+const beatsWNR = awards62CeremonyBeats(packWonNoRep);
+ok('得獎＋無代表作 id → 冇 glamour（poster59Path 回空）', !beatsWNR.some(b=>b.id==='glamour'));
 
 const beatsGal = awards62CeremonyBeats({ displayName:'海港廣告獎', bestOutcome:'gallery', categories:[] });
 const totalGal = beatsGal.reduce((a,b)=>a+b.ms,0);

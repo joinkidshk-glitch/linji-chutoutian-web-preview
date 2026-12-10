@@ -77,7 +77,7 @@ for fn in ['function jobs72SectionHtml()', 'function jobs72GoBoard()', 'function
            'function inv72Html()', 'function renderInvPane()']:
     ok('存在 ' + fn, fn in src)
 i_rw = src.find('function renderWorksPane(){')
-rw = src[i_rw:i_rw + 900] if i_rw >= 0 else ''
+rw = src[i_rw:i_rw + 2000] if i_rw >= 0 else ''  # v528 J3：renderWorksPane 加咗 <details class="works-jobs528"> 包拍攝簿（＋7 行），導航綁定推後，窗口 900→2000（檢查原意不變）
 ok('作品頁＝拍攝簿段＋作品牆（jobs72SectionHtml＋worksWallHtml59）',
    'jobs72SectionHtml()' in rw and 'worksWallHtml59()' in rw)
 ok('作品頁綁返拍攝簿導航掣', 'jobs72-goboard' in rw and 'jobs72-goloc' in rw and 'jobs72GoBoard()' in rw and 'jobs72GoLoc()' in rw)
