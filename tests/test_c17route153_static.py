@@ -90,21 +90,20 @@ ok('B2：舊註解「開場旁白唔郁，繼續冇人」已拎走', '開場旁�
 ok('B2：render 旁白註解已更新（開場旁白由 B2 預告下一位講者）',
    '由 v20a153 B2 預告下一位講者企台' in src)
 
-# --- B3：進度頁 1–20 順序（v20a191 改版：插入幕唔再排尾扮第 18／19／20 幕） ---
-# v191 顯示次序跟 ORDER165（N6、N6F、N18、N19、N7–N17）；內部 n 保留
-# （N6F=20、N18=18、N19=19）供 far-merge／逐項揭曉邏輯用，行為同 v153 一致。
-# 反證更新：喺 v153 index 上行，新 B3 斷言要乾淨 FAIL（舊排法 N17、N18、N19、N6F）。
-m = re.search(r'const order71 = \[(.*?)\];', src, re.S)
-pairs = re.findall(r'\[\s*"([^"]+)"\s*,\s*(\d+)\s*\]', m.group(1)) if m else []
-ok('B3：order71 抽到 20 項', len(pairs) == 20)
-ok('B3：顯示次序跟播次序（N6、N6F、N18、N19、N7–N17）',
-   [i for i, _ in pairs] == ['N%d' % n for n in range(1, 7)] + ['N6F', 'N18', 'N19'] + ['N7', 'N9', 'N10', 'N11', 'N8', 'N14', 'N16', 'N13', 'N12', 'N15', 'N17'])
-ok('B3：內部 n 保留 1–20（供 far-merge／逐項邏輯用，唔係顯示幕號）',
-   sorted(int(n) for _, n in pairs) == list(range(1, 21)))
-ok('B3：插入幕逐項跟幕號唔跟行 index（lastDetailN71 規則）',
-   'lastDetailN71' in src and 'lastDetailN71 >= (r.n|0) - 1' in src)
+# --- B3：進度頁幕號序（v525 A1 改版：order71 已拎走，顯示＝幕號序，第 6 幕一格） ---
+# v525 A1：prog71Rows 直出 N1–N5、合併第 6 幕、N18、N19、N7–N17；內部 n 用真幕號
+# （N18／N19 唔佔順序號）；播次序留畀 ORDER165，顯示唔再抄佢。
+ok('B3：order71 已拎走（顯示唔再抄播次序）', 'const order71' not in src)
+ok('B3：prog71Rows 幕號序（N1–N5、合併第 6 幕、N18、N19、N7–N17）',
+   src.index('["N1","N2","N3","N4","N5"]') < src.index('rows.push({ id:"N6", n:6')
+   and src.index('rows.push({ id:"N6", n:6') < src.index('push71("N18", 0)')
+   and src.index('push71("N18", 0)') < src.index('push71("N19", 0)')
+   and src.index('push71("N19", 0)') < src.index('for(let n=7; n<=17; n++) push71("N"+n, n)'))
+ok('B3：合併第 6 幕一格（merged:true）', 'merged:true, routeId:mRoute' in src)
+ok('B3：插入幕逐項跟同一條時序（detailSet71，最近兩幕未完成）',
+   'detailSet71' in src and 'let fullLeft = 2' in src and 'lastDetailN71' not in src)
 ok('B3：舊行-index 規則已拎走', 'lastDetailIdx71' not in src)
-ok('B3：遠幕合併行唔會印倒轉區間（farNs 空嗰陣跳過）', 'if(!farNs.length) return;' in src)
+ok('B3：遠幕合併預先計（farEmit71／farSkip71，唔再逐幕印）', 'farEmit71' in src and 'farSkip71' in src and 'if(!farNs.length) return;' not in src)
 
 print('FAILURES: ' + ' | '.join(fails) if fails else 'ALL PASS')
 sys.exit(1 if fails else 0)

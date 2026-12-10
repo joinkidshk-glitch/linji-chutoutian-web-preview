@@ -97,8 +97,8 @@ ok('N1 no confirmStartSchedule flag anywhere (閘旗標隨閘刪走)',
    'confirmStartSchedule' not in html)
 ok('N1 rest card executes directly (執行掣行 goSchedule，冇中間 modal)',
    'lab.indexOf("開始今日行程")>=0' in fn_rest and 'goScheduleAsk' not in fn_rest)
-ok('N1 consequence wording on buttons (休息並過日／開始今日行程／開始拍攝／開始工作)',
-   all(s in html for s in ['"休息並過日"', '"開始今日行程"', '"開始拍攝"', '"開始工作"']))
+ok('N1 consequence wording on buttons (休息並過日／開始今日行程／開始拍攝／前往試鏡；v525 C3：「開始工作」改「前往試鏡」)',
+   all(s in html for s in ['"休息並過日"', '"開始今日行程"', '"開始拍攝"', '"前往試鏡"']))
 ok('N1 old confirm title gone (開始今日行程？唔再出現喺玩家面)',
    '<h3>開始今日行程？</h3>' not in html)
 

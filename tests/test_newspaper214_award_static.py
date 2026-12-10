@@ -5,7 +5,7 @@
 - 相片：兩張 webp 灰階細檔喺 assets/story/newspaper/；晨報 enqueueNewspaperFromAward 傳 imgKey
 - 術語：RW-7 起「碟市／臨記席」唔可以再喺 EXACT key／玩家面字串出現，只可以留喺 /* */ 註解（T07/T08 會攞走註解再掃）；
   「夜半靈異主題曲主唱」v20a243 已隨 TEXTFIX55_GIG_SUB 一併刪除，唔可以出現喺 index.html 任何位置
-- presentAwardResult 唔再叫 toast；「收下這晚」＋awardSheet 保留
+- presentAwardResult 唔再叫 toast；「收起報紙」＋awardSheet 保留；結果報紙之前有「翌日早上」過場（v525 A3）
 - 舊守衛：SAVE key／?v=／softRev 不變；content/*.json 冇改過；enqueueNewspaperFromWrap／press94* 唔郁
 反證：pristine main f58f19c 冇 np214AwardPhoto214／冇 np214- 版式 → FAIL。
 用法：python3 tests/test_newspaper214_award_static.py [path-to-index.html]
@@ -141,7 +141,7 @@ ok('T10_no_bad_worktitle_in_awards188', '夜半靈異主題曲主唱' not in awd
 # ---- (5) presentAwardResult：唔再 toast ----
 pres = seg('function presentAwardResult(', 'function presentAwardInvite(')
 ok('A01_no_toast', 'toast(' not in strip_comments(pres))
-ok('A02_keep_button', '收下這晚' in pres and 'awardSheet:true' in pres)
+ok('A02_keep_button', '收起報紙' in pres and 'awardSheet:true' in pres and '翌日早上' in pres)  # v525 A3：掣改「收起報紙」，加翌日早上過場
 
 # ---- (6) 紅線 ----
 ok('X01_save_key', html.count('starVolunteer_map_v19w') == 10)

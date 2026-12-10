@@ -1,10 +1,10 @@
-// v343 crisis 頁首年份測試：CONTRA98_WHEN_FIX 表值 1989→1990，頁首顯示 1992。
+// v343 crisis 頁首年份測試：CONTRA98_WHEN_FIX 表值 1989→1990，載入後 when＝1992。
 // 背景：drive-342 實駕發現 R_choi_crisis 頁首「主線 · 1991冬」、R_hiu_crisis 1991秋
 //（期望 1992）。根因：CONTRA98_WHEN_FIX（載入時 contra98FixNodeWhen，行喺 years66Walk
-// 之前）覆寫節點 when/eraTag 做 1989 舊曆值 → walk／顯示 +2 → 1991；v342 改嘅 JSON
-// when（1990）俾表冚住完全無效。v342 沙盒用 soft 路徑（spPlayerMeta_softSeasonFrom，
-// 讀 when）推算出 1992，同 live 路徑（spPlayerMeta 讀 eraTag 優先）唔同——今次抽
-// live 真函數 spPlayerMeta 行完整載入路徑，唔齋推算。
+// 之前）覆寫節點 when/eraTag 做 1989 舊曆值 → walk → 1991；v342 改嘅 JSON
+// when（1990）俾表冚住完全無效。
+// v525 B3：頁首唔再顯示設計年份——今次驗 when 本身＝1992（載入鏈正確），頁首＝感情線·名＋
+// 實際播放日期（本測試 S.dayIndex＝1000、START＝1990-03-07 → 1992 年 12 月）。
 // 用法：node tests/test_r343_crisis_year_fix.js
 const fs = require('fs');
 const path = require('path');
@@ -61,10 +61,9 @@ const SRC = [
   extractConst('CONTRA98_WHEN_FIX'),
   extractConst('CLEAN100_WHEN_FIX'),
   extractFn('function contra98FixNodeWhen'),
-  // 頁首 live 路徑（spPlayerMeta）＋ soft 路徑（對照）
-  extractFn('function spSoftSeasonChar'),
-  extractFn('function spSoftLane'),
-  extractFn('function spSoftSeasonLine'),
+  // 頁首 live 路徑（spPlayerMeta）＋ soft 路徑（對照；v525 B3：同一 storyHeaderFact525 來源）
+  extractConst('STORY_HEADER_GIRL525'),
+  extractFn('function storyHeaderFact525'),
   extractFn('function spPlayerMeta_softSeasonFrom'),
   extractFn('function spPlayerMeta(node, pack, label)'),
 ].join('\n')
@@ -101,11 +100,11 @@ function loadPacks(){
 
 const nodes = loadPacks();
 const EXPECT = {
-  R_choi_crisis: '主線 · 1992冬',
-  R_hiu_crisis:  '主線 · 1992秋',
-  R_lan_crisis:  '主線 · 1992秋',
-  R_xu_push2:    '主線 · 1992秋',
-  R_xu_crisis:   '主線 · 1992秋',
+  R_choi_crisis: '感情線 · 周采兒 · 1992 年 12 月',
+  R_hiu_crisis:  '感情線 · 林曉晴 · 1992 年 12 月',
+  R_lan_crisis:  '感情線 · 藍若曦 · 1992 年 12 月',
+  R_xu_push2:    '感情線 · 徐寶珊 · 1992 年 12 月',
+  R_xu_crisis:   '感情線 · 徐寶珊 · 1992 年 12 月',
 };
 Object.keys(EXPECT).forEach(id => {
   const n = nodes[id];
@@ -119,14 +118,15 @@ ok('R_hiu_crisis runtime when＝1992秋（walk 後）', nodes.R_hiu_crisis && no
 ok('R_choi_crisis runtime eraTag＝era_1990_winter_gossip（walk 唔掂）', nodes.R_choi_crisis && nodes.R_choi_crisis.eraTag === 'era_1990_winter_gossip');
 ok('R_hiu_crisis runtime eraTag＝era_1990_autumn_anni（walk 唔掂）', nodes.R_hiu_crisis && nodes.R_hiu_crisis.eraTag === 'era_1990_autumn_anni');
 
-/* ---- 反證：表值還原 1989 → 頁首跌返 1991（證明測試捉到原 bug）---- */
+/* ---- 反證：表值還原 1989 → 載入後 when 跌返 1991（證明測試捉到原 bug；頁首本身唔讀 when，維持分類＋實際日期）---- */
 const savedChoi = CONTRA98_WHEN_FIX.R_choi_crisis;
 const savedHiu = CONTRA98_WHEN_FIX.R_hiu_crisis;
 CONTRA98_WHEN_FIX.R_choi_crisis = ['1989冬', 'era_1989_winter_gossip'];
 CONTRA98_WHEN_FIX.R_hiu_crisis = ['1989秋', 'era_1989_autumn_anni'];
 const oldNodes = loadPacks();
-ok('反證：舊表值 R_choi_crisis 頁首＝1991冬（原 bug 重現）', spPlayerMeta(oldNodes.R_choi_crisis) === '主線 · 1991冬');
-ok('反證：舊表值 R_hiu_crisis 頁首＝1991秋（原 bug 重現）', spPlayerMeta(oldNodes.R_hiu_crisis) === '主線 · 1991秋');
+ok('反證：舊表值 R_choi_crisis when＝1991冬（原 bug 重現）', oldNodes.R_choi_crisis.when === '1991冬');
+ok('反證：舊表值 R_hiu_crisis when＝1991秋（原 bug 重現）', oldNodes.R_hiu_crisis.when === '1991秋');
+ok('反證：舊表值頁首仍＝分類＋實際日期（唔跟 when 跌）', spPlayerMeta(oldNodes.R_choi_crisis) === '感情線 · 周采兒 · 1992 年 12 月');
 CONTRA98_WHEN_FIX.R_choi_crisis = savedChoi;
 CONTRA98_WHEN_FIX.R_hiu_crisis = savedHiu;
 

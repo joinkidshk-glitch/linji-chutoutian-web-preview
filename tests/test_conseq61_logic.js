@@ -137,7 +137,7 @@ eval(["isForcedGig392","day392YearMonth","end392SelDeriveStats","careerStats392S
  "exposure392Of","activity392Of","isLowActivity392",
  "duty392GigById","backstageDuties392Of",
  "forcedCredit392ReplayWraps","forcedCredit392Of","forcedCredit392CounterCredit",
- "endingAward392TvSupport","endingAward392WonLabel"]
+ "endingAwardFact","endingAward392TvSupport","endingAward392WonLabel"]
  .map(n => extractFn(n)).join("\n"));
 eval(extractFn("resolveEnding410"));
 eval(extractFn("endingEsc410"));

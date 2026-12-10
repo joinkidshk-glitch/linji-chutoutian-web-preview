@@ -39,6 +39,16 @@ ok('doAudition 唔再即場 scheduleShoot', 'scheduleShoot(' not in da)
 ok('doAudition 有上限閘', 'AUD91_CAP' in da and '等緊消息' in da)
 ok('doAudition 試鏡日文案係等消息', '回去等消息' in da)
 
+# ---- v525 C4 試鏡時序 ----
+ok('C4 等消息口徑 helper 在位', 'function aud91WaitLine525' in html and 'function aud91Remaining525' in html and 'function aud91WaitWhen525' in html)
+ok('C4 doAudition 讀尚餘口徑（唔再讀試鏡日口徑）', 'aud91WaitLine525(rec)' in da and 'aud91WaitPhrase(rec.wait).replace' not in da)
+ok('C4 doAudition 交代試鏡日已完＋尚餘 0 講回音今日到', '試鏡已於' in da and '回音今日到' in html)
+ok('C4 排程試鏡路讀尚餘口徑（dayIndex+1）', 'aud91WaitLine525(rec91, (S.dayIndex|0)+1)' in html)
+ok('C4 手帳 hint 共用尚餘講法', 'aud91WaitWhen525(left)' in html)
+ok('C4 首次落選唔再截走成卡', 'return false' in seg('function presentAudFailSettlement', 'function maybeShowTutToast') and 'setTutMask(true)' not in seg('function presentAudFailSettlement', 'function maybeShowTutToast'))
+ok('C4 首次落選教學句併入來電卡', '_failTut525' in html and 'audFailTutLine525()' in html)
+ok('C4 呈現層映射「系統」講者（JSON 唔改）', 'e.speaker==="系統"' in html)
+
 # ---- 公佈呈現接線 ----
 ok('公佈呈現函數在位', 'function aud91PresentDue' in html and 'function aud91PresentOne' in html)
 ok('簽約金三成', 'Math.round(pay*0.3)' in html and 'shoot.signedPaid = signPay' in html)

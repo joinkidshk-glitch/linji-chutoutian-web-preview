@@ -83,11 +83,14 @@ EXPECTED["shadow_female"] = ["助導阿玲", "場務姐姐", "服裝助手", "�
 EXPECTED["shadow_male"] = ["副導演", "副導", "處境劇副導", "電影組副導", "助導", "助導阿森",
                            "場務", "後台場務", "老場務", "場務大佬根叔", "導演", "選角導演",
                            "導演陸志明", "監製", "監製周世昌", "藍父", "院線助理", "唱片公司職員",
-                           "武指", "周刊編輯", "週刊記者", "高俊傑", "老臨記昌叔",
+                           "武指", "周刊編輯", "週刊記者", "老臨記昌叔",
                            "茶餐廳伙記", "酒廊伙記", "編劇阿昌", "保安"]
+# v525 D：高俊傑唔再係剪影——SP_SPEAKER_LEGACY 重複鍵已修，佢有 8/8 全身圖，解去 ko_chunkit 有面
+EXPECTED["ko_chunkit"] = ["高俊傑"]
 ALL38 = [d for v in EXPECTED.values() for d in v]
-ck("對照表 38 名（27 男＋9 女＋1 老年＋1 老臨記）", len(ALL38) == 38
-   and len(EXPECTED["shadow_male"]) == 27 and len(EXPECTED["shadow_female"]) == 9)
+ck("對照表 38 名（26 男影＋9 女影＋1 老年＋1 老臨記＋1 高俊傑有面）", len(ALL38) == 38
+   and len(EXPECTED["shadow_male"]) == 26 and len(EXPECTED["shadow_female"]) == 9
+   and len(EXPECTED["ko_chunkit"]) == 1)
 
 # ---------- ① 逐名解像 ----------
 FB = os.path.join(ROOT, "assets", "story", "fullbody")
@@ -103,8 +106,12 @@ def check_mapping(leg, gz, fb_dir):
                 probs.append(f"GAZE 缺 {sid}（{d}）")
                 continue
             stem = "shadow_male" if sid == "generic_cinema_asst" else sid
-            for fn in ([f"{stem}_base.webp"] if sid == "crew_laolinji" else
-                       [f"{stem}_base.webp", f"{stem}_dim_base.webp", f"{stem}_halo.png"]):
+            # 影要 base＋_dim＋halo 三件；有面角色（老臨記／高俊傑）淨要 base
+            if sid.startswith("shadow_"):
+                want = [f"{stem}_base.webp", f"{stem}_dim_base.webp", f"{stem}_halo.png"]
+            else:
+                want = [f"{stem}_base.webp"]
+            for fn in want:
                 if not os.path.isfile(os.path.join(fb_dir, fn)):
                     probs.append(f"缺檔 {fn}（{d}）")
     if leg.get("週刊編輯") != "shadow_male":

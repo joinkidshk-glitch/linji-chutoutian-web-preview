@@ -35,6 +35,7 @@ function extractFn(decl){
 /* ---- Bug 1：抽 live 真函數渲染請柬 ---- */
 var awards213DateLabel = function(d){ return '9月1日（星期日）'; };
 var awards213DateLabelShort = function(d){ return '9月1日'; };
+var awards525FullDateLabel525 = function(d){ return '1991年9月1日（星期日）'; }; /* v525 A3：請柬全日期行用呢個 helper */
 var awardsCeremonyById = function(id){ return id ? { id:id } : null; };
 var awards63InviteBitHtml = function(pack){ return ''; };
 var awards62GateLineHtml = function(pack){ return ''; };
@@ -56,8 +57,9 @@ const nominee = {
 const outNominee = renderAwardInviteHtml(nominee);
 ok('Bug1: nominee 請柬唔含 /* 註解字面', !outNominee.includes('/*'));
 ok('Bug1: nominee 請柬唔含 v20a218 註解文字', !outNominee.includes('v20a218'));
-ok('Bug1: 出席安排行照常出（k213 分支唔受影響）', outNominee.includes('典禮於當晚收工後舉行。'));
-ok('Bug1: 典禮夜行照常出', outNominee.includes('典禮夜：9月1日（星期日）'));
+ok('Bug1: 出席安排行照常出（k213 分支唔受影響）', outNominee.includes('典禮夜：1991年9月1日（星期日）晚上，收工後舉行。')); /* v525 A3：日期行連年份＋晚上 */
+ok('Bug1: 典禮夜行照常出', outNominee.includes('典禮夜：1991年9月1日（星期日）晚上，收工後舉行。'));
+ok('Bug1: 成本行照常出（k213 分支）', outNominee.includes('出席不佔日間行程，不收費；典禮日照常工作，收工後出席。')); /* v525 A3 */
 
 const gallery = Object.assign({}, nominee, { tier:'gallery', tierLabel:'旁聽席' });
 const outGallery = renderAwardInviteHtml(gallery);
@@ -69,7 +71,7 @@ ok('Bug1: 空 pack 標題跌返預設', outEmpty.includes('頒獎夜請柬'));
 
 const synth = Object.assign({}, nominee, { ceremonyId: null });
 const outSynth = renderAwardInviteHtml(synth);
-ok('Bug1: 合成 pack（冇 ceremonyId）唔出出席安排行', !outSynth.includes('典禮於當晚收工後舉行'));
+ok('Bug1: 合成 pack（冇 ceremonyId）唔出成本行', !outSynth.includes('出席不佔日間行程')); /* v525 A3：成本行 k213 閘；日期行本身只睇 stamp，合成 pack 有 stamp 照出 */
 ok('Bug1: 合成 pack 唔含 /* 註解字面', !outSynth.includes('/*'));
 
 // 註解內容保留（移出做 JS 註解，唔係刪走）

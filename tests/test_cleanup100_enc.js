@@ -78,6 +78,7 @@ eval([
   extractConst('ENC79_FIRST_ALT98'), extractFn('contra98EncFirstLocSwap'),
   extractFn('enc79BuildScript'),
   extractFn('endingFlag410'), extractFn('end95StoryDone'), extractFn('end95Awards'),
+  extractFn('endingAwardFact'),
   extractFn('endingCareerScene410'), extractFn('endingRomanceScene410'), extractFn('endingExodusScene410'),
   extractFn('hosp96VisitNote'),
   extractConst('GIG_SEASON_SPAN88'),

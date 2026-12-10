@@ -145,6 +145,7 @@ const SRC = [
   extractFn('function forcedCredit392ReplayWraps'),
   extractFn('function forcedCredit392Of'),
   extractFn('function forcedCredit392CounterCredit'),
+  extractFn('function endingAwardFact'),
   extractFn('function endingAward392TvSupport'),
   extractFn('function endingAward392WonLabel'),
   extractFn('function resolveEnding410'),

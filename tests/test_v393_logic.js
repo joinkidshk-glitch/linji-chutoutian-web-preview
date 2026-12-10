@@ -63,7 +63,7 @@ const FN_LIST = ['function dateObj','function calendarSeason','function dualTrac
   'function exposure392Of','function activity392Of','function isLowActivity392',
   'function duty392GigById','function backstageDuties392Of',
   'function forcedCredit392ReplayWraps','function forcedCredit392Of','function forcedCredit392CounterCredit',
-  'function endingAward392TvSupport','function endingAward392WonLabel',
+  'function endingAwardFact','function endingAward392TvSupport','function endingAward392WonLabel', // v525 B1：薄包裝新依賴
   'function resolveEnding410','function endingEveOptions410','function endingEsc410','function endingCareerScene410','function endingSummaryHtml410'];
 const CONST_LIST = ['ENDING410_CAREER_NAMES','ENDING410_T','ENDING_NEG_TAGS410','ENDING410_BACKSTAGE_KEYS','ENDING410_EXODUS_NAME_FALLBACK',
   'ENDING410_NPC_NAMES','ENDING95_T','END95_TYPE_MEDIUM','END95_LEAD_SCALES','END95_STRONG_LEAD','END95_GENRE_TYPE_NAMES',
@@ -350,10 +350,10 @@ function R(save){ S = save; return resolveEnding410(S); }
   const scene = (awardsLog) => { S = baseSave({ awardsLog: awardsLog || [] }); return endingCareerScene410({ career: 'E2', adjPicked: {} }); };
   ok('E2 文案：0 勝／0 提名 → 只出主文，唔提最佳男配角', !scene([]).includes('最佳男配角'));
   ok('E2 文案：舊檔欠紀錄（awardsLog 缺失）→ 只出主文', (()=>{ S = baseSave({}); delete S.awardsLog; return !endingCareerScene410({ career: 'E2', adjPicked: {} }).includes('最佳男配角'); })());
-  ok('E2 文案：只有該獎提名 → 出提名句', scene([{ medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'nominated', repTitle: '某劇' }] }]).includes('入圍了電視台最佳男配角'));
-  ok('E2 文案：贏得該獎 → 出得獎句', scene([{ medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'won', repTitle: '某劇' }] }]).includes('拿下了電視台最佳男配角'));
-  ok('E2 文案：只贏其他獎 → 唔出電視台最佳男配角句', !scene([{ medium: 'film', categories: [{ id: 'cat_film_support_m', outcome: 'won', repTitle: '某片' }] }]).includes('電視台最佳男配角'));
-  ok('E2 文案：同一獎既有提名又有勝出 → 只顯示勝出句', (()=>{ const s = scene([{ medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'nominated', repTitle: '某劇' }] }, { medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'won', repTitle: '某劇' }] }]); return s.includes('拿下了電視台最佳男配角') && !s.includes('入圍了電視台最佳男配角'); })());
+  ok('E2 文案：只有該獎提名 → 出提名句', scene([{ medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'nominated', repTitle: '某劇' }] }]).includes('入圍了「最佳男配角」')); // v525 B1：獎名經 endingAwardFact＋A2 查表（「最佳男配角」），場次／年份由 factWhen525 帶
+  ok('E2 文案：贏得該獎 → 出得獎句', scene([{ medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'won', repTitle: '某劇' }] }]).includes('拿下了「最佳男配角」')); // v525 B1：同上
+  ok('E2 文案：只贏其他獎 → 唔出電視台最佳男配角句', !scene([{ medium: 'film', categories: [{ id: 'cat_film_support_m', outcome: 'won', repTitle: '某片' }] }]).includes('最佳男配角'));
+  ok('E2 文案：同一獎既有提名又有勝出 → 只顯示勝出句', (()=>{ const s = scene([{ medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'nominated', repTitle: '某劇' }] }, { medium: 'tv', categories: [{ id: 'cat_tv_support_m', outcome: 'won', repTitle: '某劇' }] }]); return s.includes('拿下了「最佳男配角」') && !s.includes('入圍了「最佳男配角」'); })());
   ok('E2 文案：主文係甘草敘事（有「金牌甘草」／穩字）', scene([]).includes('甘草'));
   /* E1 同樣寫死獎名已修：贏電視台最佳男配角以外嘅獎 → E1 場景唔寫最佳男配角 */
   S = baseSave({ awardsLog: [{ medium: 'film', categories: [{ id: 'cat_film_lead_m', outcome: 'won', repTitle: '某片' }] }] });

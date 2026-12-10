@@ -104,10 +104,9 @@ const SRC = [
   extractConst('YEARS66_SKIP_KEYS'),
   extractConst('YEARS66_YEAR_KEYS'),
   extractFn('function years66Walk'),
-  // 頁首季節行（spPlayerMeta_softSeasonFrom 依賴）
-  extractFn('function spSoftSeasonChar'),
-  extractFn('function spSoftLane'),
-  extractFn('function spSoftSeasonLine'),
+  // 頁首行（v525 B3：storyHeaderFact525 單一來源；舊 soft helper 已刪）
+  extractConst('STORY_HEADER_GIRL525'),
+  extractFn('function storyHeaderFact525'),
   extractFn('function spPlayerMeta_softSeasonFrom'),
 ].join('\n')
  .replace('const STORY_GATE_3Y =', 'var STORY_GATE_3Y =')
@@ -228,18 +227,22 @@ LINES.forEach(({key, meet})=>{
   ok('choi push1：N5 spin 旗在 → offer＋入列（cafe_cha）', storyNodeLocId(n) === "cafe_cha" && StoryOC.hasPlayerOffer(n, null) && (oc.open||[]).some(r=>r.id==="R_choi_push1"));
 }
 
-/* ---- (3) crisis 頁首年份：source 1990 → walk 後顯示 1992，唔出 1993 ---- */
+/* ---- (3) crisis 年份：source 1990 → walk 後 when＝1992（v525 B3：頁首唔再顯示設計年份） ---- */
 {
   const crisisIds = ["R_lan_crisis", "R_xu_push2", "R_xu_crisis", "R_hiu_crisis", "R_choi_crisis"];
+  const GIRL342 = { lan: '藍若曦', xu: '徐寶珊', hiu: '林曉晴', choi: '周采兒' };
   crisisIds.forEach(id=>{
     const raw = StoryOC.findNodeRaw(id);
     ok(id + ' source when 1990 開頭', /^1990/.test(String(raw.when||"")));
     const walked = years66Walk(JSON.parse(JSON.stringify(raw)), null);
+    ok(id + ' walk 後 when 1992 開頭、唔出 1993', /^1992/.test(String(walked.when||"")) && !/1993/.test(String(walked.when||"")));
+    /* 頁首＝感情線·女角名＋實際日期（本測試 S.dayIndex 設做 1992-06-01、START＝1990-03-07 → 1992 年 6 月）；設計年份唔直出 */
     const line = spPlayerMeta_softSeasonFrom(walked, {});
-    ok(id + ' 頁首顯示 1992（' + line + '）', /1992/.test(line) && !/1993/.test(line));
+    const want = '感情線 · ' + GIRL342[id.split('_')[1]] + ' · 1992 年 6 月';
+    ok(id + ' 頁首＝' + want + '（' + line + '）', line === want);
   });
   const choi = years66Walk(JSON.parse(JSON.stringify(StoryOC.findNodeRaw("R_choi_crisis"))), null);
-  ok('R_choi_crisis 頁首＝1992冬', spPlayerMeta_softSeasonFrom(choi, {}) === "主線 · 1992冬");
+  ok('R_choi_crisis 頁首＝感情線 · 周采兒 · 1992 年 6 月', spPlayerMeta_softSeasonFrom(choi, {}) === "感情線 · 周采兒 · 1992 年 6 月");
 }
 
 console.log('TOTAL ' + pass + ' PASS ' + fail + ' FAIL');

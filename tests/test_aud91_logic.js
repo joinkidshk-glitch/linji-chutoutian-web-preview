@@ -91,6 +91,8 @@ const FNS = ['R','clamp','statHardMax','apply','bumpNpc','planMeta','isGigWrappe
   'weekNumNow','stampWeekPlan37','writeTodayPlan','clearJobFromPlans',
   'shootBandFor','resolveRoleScale','shootWeekdayOk','shootWeekdaySet0','isFreePlanSlot','isMapDay','isRecordGig','shootWeekdayLabel','gigScheduleVerb','displayDateObj','isCriticalPlanDay','planDayWouldWrap','enrollCourse','fameFloor','canAudition','chance','rollAuditionPay','chanceVarianceNote','payContractNote','doAudition',
   'aud91Ensure','aud91PendingOf','aud91WaitDays','aud91WaitPhrase','aud91CreatePending','aud91LogPush','aud91DueList','aud91PendingHint','aud91PresentDue','aud91PresentOne','payWrapNote','shootPendingLine38',
+  /* v525 C4：doAudition 行真尚餘口徑（唔再 typeof 後備舊口徑） */
+  'aud91Remaining525','aud91WaitWhen525','aud91WaitLine525','aud91RevealDate525',
   /* v20a202：resolvePlannedDay 而家靠呢啲 helper 出去向行＋dismiss 提示 */
   'esc202','nextDayLabel202','dayEndNextLine202','storyResultDestLine202','settledDateObj396','fmtShortDate396','dayResDateLine396','dayResHead454']; /* v454：日結標題 helper */ /* v396：afterDayRes／afterDayModal／休息卡靠呢三個 helper 出日結日期行 */ /* v392：dayEndDismissNote202 已刪（dismiss 提示機制隨 v392 ① 廢止） */
 /* v20a112 ICONS112：被抽函數調用 iconHtml112，沙盒要一併載入對照＋helper。 */
@@ -143,6 +145,7 @@ const L91 = { id: 'tvb_longmen', name: '星河電視台' };
   Math.random = realRandom;
   const body = __modals.map(m => m.body).join('\n');
   ok('B 試鏡當日只講等消息（冇揭曉）', body.indexOf('等消息') >= 0 && body.indexOf('獲聘！') < 0 && body.indexOf('未獲錄用') < 0);
+  ok('B v525 C4 等消息卡用尚餘口徑（確實開會日，唔再講翻日前口徑）', body.indexOf('開會') >= 0 && body.indexOf('明日應該就有回音') < 0);
   ok('B pending 已寫入（ok 定死・片酬定死・公佈日＝試鏡日＋等待）',
     (S.pendingAud || []).length === 1 && S.pendingAud[0].ok === true && S.pendingAud[0].pay === 900 &&
     S.pendingAud[0].revealDay === S.pendingAud[0].audDay + S.pendingAud[0].wait);

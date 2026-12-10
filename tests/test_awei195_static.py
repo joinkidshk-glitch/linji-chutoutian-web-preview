@@ -64,14 +64,17 @@ if "function enc195BackfillTierMax(" not in html_text:
     print("AWEI195 STATIC: %d FAIL" % len(fails))
     sys.exit(1)
 
-# ---- S1 ----
-stem = fn_body(html_lines, "function dlg106AweiStem(")
-ok("S1 dlg106AweiStem 在位", stem is not None)
+# ---- S1（v525 D：tier 計法由 dlg106AweiStem 抽咗去 dlg106AweiTierStem，行為不變） ----
+stem = fn_body(html_lines, "function dlg106AweiTierStem(")
+ok("S1 dlg106AweiTierStem 在位", stem is not None)
 if stem:
     ok("S1 stem 讀 playerTierMax", "playerTierMax" in stem)
     ok("S1 stem 取 max(即時, 最高紀錄)", "Math.max" in stem and "enc79PlayerTier" in stem)
     ok("S1 stem 懶回填（enc195EnsureTierMax）", "enc195EnsureTierMax" in stem)
     ok("S1 stem 仲有 s3／s2 分支", "awi_s3" in stem and "awi_s2" in stem)
+stem_main = fn_body(html_lines, "function dlg106AweiStem(")
+ok("S1 dlg106AweiStem 委派 dlg106AweiTierStem（唔自立第二套 tier 計法）",
+   stem_main is not None and "dlg106AweiTierStem()" in stem_main)
 
 # ---- S2 ----
 for fn in ["enc195TierFromAllYears", "enc195BackfillTierMax",

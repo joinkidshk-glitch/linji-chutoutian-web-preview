@@ -100,11 +100,13 @@ ok('H speaker 關海媚已刪 (v297)', 'kwan_hoimei: { artId:"char_kwan", portra
 ok('H speaker 唔再用稱號display (v151)', 'display:"當紅花旦"' not in html)
 ok('H 海港廣播 desc 電台交代', '海港電台的錄音室' in html)
 
-# (3b) B-11 自檢夾具：seed/calendar 四條期望值已對返 START 1990；when 分支 p3when 維持 1988（節點自帶年份）
-ok('B11 dualSeedChrome 1990', '"支線 · 1990春"' in html and 'dualSeedChrome' in html)
-ok('B11 dualNoSeed 1990', '"支線 · 1990夏"' in html)
-ok('B11 choiAutumnCal 1990', '"支線 · 1990秋"' in html)
-ok('B11 p3when 維持1988（when自帶年份）', '"主線 · 1988秋"' in html)
+# (3b) B-11 自檢夾具（v525 B3 重寫）：舊 seed/calendar/when 分支期望值隨 spSoftLane 等 helper 一併刪除；
+# 新 selfCheck（spPlayerMeta_softSeasonSelfCheck）只驗分類＋委派一致，唔再出季節標籤。
+# 「支線 · 1990夏／春」兩句仲喺 dualMeetSyncWire（playerMeta 寫入，已無讀者），唔係頁首，唔再釘。
+ok('B11 selfCheck 驗感情線分類', '"感情線 · 林曉晴"' in html and '"感情線 · 藍若曦"' in html)
+ok('B11 selfCheck 驗委派一致', 'softDelegates' in html and 'liveDelegates' in html)
+ok('B11 舊自檢夾具標識已刪', 'dualSeedChrome' not in html and 'choiAutumnCal' not in html and 'p3when' not in html and 'dualNoSeed' not in html)
+ok('B11 舊季節標籤唔再喺自檢夾具', '"主線 · 1988秋"' not in html and '"支線 · 1990秋"' not in html)
 
 # (4) A-09
 i5 = html.find('"E5", day:532')

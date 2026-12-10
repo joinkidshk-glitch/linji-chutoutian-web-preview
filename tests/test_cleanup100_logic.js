@@ -1,8 +1,8 @@
 // v20a100 CLEAN100 邏輯測試：矛盾審計清理包——
 //   (1) A-04：CLEAN100_WHEN_FIX 經 contra98FixNodeWhen＋真 years66Walk 後，
-//       N2／N3 頁首（真 spPlayerMeta）＝「主線 · 1990冬」；N1 不受影響；
-//   (2) A-05/A-06：spPlayerMeta 對 N5／A-06 五節點用當下曆法（day 0→1990冬、day 75→1990春、
-//       R_xu_meet day 800→1992春）；一般節點唔受影響（用返 eraTag 路徑）；
+//       N2／N3 when 改冬；頁首（v525 B3 storyHeaderFact525）唔再讀 when／eraTag，一律分類＋實際日期；
+//   (2) A-05/A-06：spPlayerMeta 對所有節點用實際播放日期（day 0→1990 年 1 月、day 75→1990 年 3 月、
+//       R_xu_meet day 800→感情線 · 徐寶珊 · 1992 年 3 月、A_fong_crisis→人物線）；eraTag 路徑已刪；
 //   (3) A-12：JSON pack 嘅 N18/N19 pacing.weekMin＝48／61，經 walk＋
 //       storyWeekStamp 出「第 48 週／第 61 週」；其他 WF1 節點 weekMin 原封；
 //   (4) B-03：content/story_detail_romance_lan_xu.json R_lan_push1 冇 stats.music、主抉擇 stage:1；
@@ -71,7 +71,7 @@ eval([
   extractConst('CONTRA98_WHEN_FIX'), extractConst('CLEAN100_WHEN_FIX'), extractFn('contra98FixNodeWhen'),
   extractConst('GIG_SEASON_SPAN88'),
   extractFn('calendarSeason'),
-  extractFn('spSoftSeasonChar'), extractFn('spPlayerMeta'),
+  extractConst('STORY_HEADER_GIRL525'), extractFn('storyHeaderFact525'), extractFn('spPlayerMeta'),
   extractFn('storyWeekStamp'),
   extractConst('NEWS82_EVENTS'), extractFn('ensureNews82'), extractFn('news82Tick'),
   extractFn('enc79PresenceP'),
@@ -87,22 +87,22 @@ const nC2 = mainPack.nodes.find(n => n.id === 'N2'), nC3 = mainPack.nodes.find(n
 ok('A04 N2 when 已改冬', nC2.when.indexOf('冬') >= 0 && nC2.eraTag.indexOf('winter') >= 0);
 ok('A04 N3 when 已改冬', nC3.when.indexOf('冬') >= 0 && nC3.eraTag.indexOf('winter') >= 0);
 C.years66Walk(mainPack, null);
-ok('A04 N2 頁首 1990冬', C.spPlayerMeta(nC2) === '主線 · 1990冬');
-ok('A04 N3 頁首 1990冬', C.spPlayerMeta(nC3) === '主線 · 1990冬');
+ok('A04 N2 頁首＝主線 · 1990 年 1 月（唔讀 when／eraTag）', C.spPlayerMeta(nC2) === '主線 · 1990 年 1 月');
+ok('A04 N3 頁首＝主線 · 1990 年 1 月（唔讀 when／eraTag）', C.spPlayerMeta(nC3) === '主線 · 1990 年 1 月');
 const nC1 = mainPack.nodes.find(n => n.id === 'N1');
-ok('A04 N1 頁首不受影響', C.spPlayerMeta(nC1) === '主線 · 1990冬');
+ok('A04 N1 頁首＝主線 · 1990 年 1 月', C.spPlayerMeta(nC1) === '主線 · 1990 年 1 月');
 
 /* (2) A-05/A-06 */
 S.dayIndex = 0;
-ok('A05 N5 day0 頁首 1990冬', C.spPlayerMeta({ id: 'N5', when: '1988秋 / W9-10', eraTag: 'era_1988_autumn_unitdrama' }) === '主線 · 1990冬');
-S.dayIndex = 75; /* 1990-03-17 春 */
-ok('A05 N5 春日頁首 1990春', C.spPlayerMeta({ id: 'N5', when: '1988秋 / W9-10', eraTag: 'era_1988_autumn_unitdrama' }) === '主線 · 1990春');
-S.dayIndex = 800; /* 1992-03-11 春 */
-ok('A06 R_xu_meet 頁首 1992春', C.spPlayerMeta({ id: 'R_xu_meet', when: '1992春', eraTag: 'era_1992_spring' }) === '主線 · 1992春');
-ok('A06 A_fong_crisis 頁首跟曆法', C.spPlayerMeta({ id: 'A_fong_crisis', when: '1992夏', eraTag: 'era_1992_summer' }) === '主線 · 1992春');
-S.dayIndex = 75; /* 春：一般節點唔應該跟曆法轉季 */
+ok('A05 N5 day0 頁首 1990 年 1 月', C.spPlayerMeta({ id: 'N5', when: '1988秋 / W9-10', eraTag: 'era_1988_autumn_unitdrama' }) === '主線 · 1990 年 1 月');
+S.dayIndex = 75; /* 1990-03-17 */
+ok('A05 N5 day75 頁首 1990 年 3 月', C.spPlayerMeta({ id: 'N5', when: '1988秋 / W9-10', eraTag: 'era_1988_autumn_unitdrama' }) === '主線 · 1990 年 3 月');
+S.dayIndex = 800; /* 1992-03-11 */
+ok('A06 R_xu_meet 頁首＝感情線 · 徐寶珊 · 1992 年 3 月', C.spPlayerMeta({ id: 'R_xu_meet', when: '1992春', eraTag: 'era_1992_spring' }) === '感情線 · 徐寶珊 · 1992 年 3 月');
+ok('A06 A_fong_crisis 頁首＝人物線 · 1992 年 3 月', C.spPlayerMeta({ id: 'A_fong_crisis', when: '1992夏', eraTag: 'era_1992_summer' }) === '人物線 · 1992 年 3 月');
+S.dayIndex = 75; /* 一般節點一樣用實際日期，唔再行 eraTag 路徑 */
 const other = C.spPlayerMeta({ id: 'N10', when: '1988冬 / W40', eraTag: 'era_1988_winter_unitdrama' });
-ok('A06 一般節點行返舊路徑', other === '主線 · 1990冬');
+ok('A06 一般節點頁首＝主線 · 1990 年 3 月', other === '主線 · 1990 年 3 月');
 S.dayIndex = 0;
 
 /* (3) A-12（v20a234：WF1 內嵌表已刪，N18/N19 由 JSON pack 直出） */

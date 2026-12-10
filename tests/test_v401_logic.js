@@ -48,11 +48,12 @@ function extractConst(name) {
 const FN_NAMES = ["fmtNewspaperDate", "newspaperEsc", "newspaperFullName214",
   "awardsCatsSorted184", "awards63FocusCat", "awards63FellowsHtml",
   "awardWinner149", "awardWinLine149", "np214AwardPhoto214", "renderAwardResultHtml",
+  "awardsTruth525", "awardsAwardCopy525", "awardsAwardLabel525",
   "textfix55Walk", "textfix55Str", "textfix55Note", "textfix55Label",
   "iconHtml112", "postShootDisplayTitle", "renderPostShootRewardHtml"];
 const CONST_NAMES = ["START", "NP214_AWARD_PHOTOS_214",
   "TEXTFIX55_EXACT", "TEXTFIX55_PHRASES", "TEXTFIX57_EXACT", "TEXTFIX57_PHRASES",
-  "TEXTFIX55_SKIP_KEYS", "TEXTFIX55_NOTE_EXACT", "TEXTFIX55_OPTS_SIMPLE", "EMOJI_ICON112"];
+  "TEXTFIX55_SKIP_KEYS", "TEXTFIX55_NOTE_EXACT", "TEXTFIX55_OPTS_SIMPLE", "EMOJI_ICON112", "AWARDS188_CATEGORIES"];
 const missing = [];
 for (const n of FN_NAMES) if (!extractFn(n)) missing.push(n);
 for (const n of CONST_NAMES) if (!extractConst(n)) missing.push(n);

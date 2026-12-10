@@ -55,8 +55,10 @@ ok('B N17 hook 次序不變（applyChoice 先、hook 後）',
    pick.find('StoryOC.applyChoice(n, choice)') < pick.find('ending410AfterEveChoice(n, choice, result)'))
 ok('B 故事後果提示 helper 已定義', 'function storyChoiceConsequence236(n, choice){' in html)
 ok('B N17 前夕加不可更改提示', '去留決定一旦落定，不可更改。' in html)
-ok('B 無選項「完成這一節」唔加確認（得一個出口、無實質抉擇）',
-   'confirmChoice236' not in block_between('完成這一節', 'StoryOC.applyChoice(_sess.node, fake)'))
+ok('B 無選項 finishEmptyNode525 唔加確認（得一個出口、無實質抉擇）',
+   'function finishEmptyNode525(){' in html and 'confirmChoice236' not in fn_block('function finishEmptyNode525(){'))
+ok('B 舊「完成這一節」掣／紙面 fallback 已刪（v525 B4）',
+   'label:"完成這一節"' not in html and 'data-sp="finish-empty"' not in html)
 ok('B resolveEnding410 唔郁（入面冇 confirmChoice236）',
    'confirmChoice236' not in block_between('function resolveEnding410', '/* 前夕抉擇選項生成'))
 

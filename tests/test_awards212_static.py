@@ -57,8 +57,8 @@ chk('B1：後格排除已贏組合，揀第一位未贏過嘅提名人',
     'fellows.find(f=> f && !used212[key212(f)] && !usedTitle212[f.title || ""])' in night_fn)
 chk('B1：fallback 沿用 fellows[0]（唔死局）',
     'winner = fellows[0]' in night_fn)
-chk('B1：玩家格 won 得主 null 唔入 used、winner63 豁免（預先登記）',
-    'focusPc212' in night_fn and 'winner63' in night_fn)
+chk('B1：玩家格 won 得主 null 唔入 used、winner63 豁免（預先登記全部玩家格，v525 A2：唔止 focus 格）',
+    'pc212.winner63' in night_fn and 'pc212.outcome === "nominated"' in night_fn)
 chk('B1：懸念句四句輪換（SUSPENSE212，第一格沿用舊句；v20a218 C-C1 加第四句）',
     'SUSPENSE212' in beats_fn and 'SUSPENSE212[ci % SUSPENSE212.length]' in beats_fn and
     '"得獎者是……"' in beats_fn and '"今晚這個獎，屬於……"' in beats_fn and

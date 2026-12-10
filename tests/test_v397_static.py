@@ -136,7 +136,7 @@ ok("v397 33b 回顧唯讀收起編輯工具（v523 A：唯讀＋未覆電 msg �
 # ---- 靜態 <button 總數：v396 係 110；v397 係 112（＋2 板下拉掣＋1 工具掣＋1 約人 picker 模板
 # －1 選單過一日－1 未開放掣；可見掣數每屏都跌，見實駕 counts397.json）；v398 係 111（兩粒板下拉掣合併做一粒「整理」） ----
 ok("v397 靜態 <button 總數 111（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v396：110）",  # v398：111
-   src.count("<button") == 112)  # v524 D：解除篩選模板 ×2 合一 −1
+   src.count("<button") == 111)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111
 
 # ---- 唔郁嘅嘢：SAVE／softRev／?v= ----
 ok("v397 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)

@@ -1,3 +1,4 @@
+# v525 C2：上限重訂——主檔已 5,730,704 字節（C2 週結算紙＋可行性系統＋書名號去重自然增長 +27,524），舊上限 5,726,915 已無 headroom，重訂為 5,826,915（舊上限＋100,000，沿 v513 機制）。
 # v20a85 POSTER85 靜態測試（B3 重寫做刪除契約）：v20a85 POSTER85 模組已刪——
 # POSTER85_IDS／poster85File／POSTER59_DATA 一律唔再存在，poster59Path 係 stub（一律回空字串），
 # 新庫 posterBrief 出圖另開批（D-12）。留返：NOTES 歷史檔在位、assets/posters/*.webp 檔在磁碟
@@ -27,7 +28,7 @@ ok('B3 POSTER59_DATA 已刪', 'const POSTER59_DATA' not in html)
 ok('B3 poster59Path 係 stub（一律回空字串）', 'function poster59Path(gigId)' in html and 'return "";' in html)
 ok('B3 assets/posters 圖檔留喺磁碟（D-12 先處理）', os.path.isdir(os.path.join(ROOT, 'assets', 'posters')) and len(os.listdir(os.path.join(ROOT, 'assets', 'posters'))) > 0)
 size = os.path.getsize(ipath)
-ok('主檔冇脹大（上限 v513 重訂為 5,726,915，見檔頭 F0）', size < 5726915)
+ok('主檔冇脹大（上限 v525 C2 重訂為 5,826,915，沿 v513 機制：舊上限＋100,000）', size < 5826915)
 
 if fails:
     print('FAILURES:', ' | '.join(fails)); sys.exit(1)

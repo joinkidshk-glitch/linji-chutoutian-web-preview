@@ -51,11 +51,13 @@ var refreshMoneyHud = function(){};
 var softPreviewOn = function(){ return false; };
 eval("var START = { y:1990, m:3, d:7 };");
 for(const c of ['STAT_LABEL','STAT_MAX','STRESS_MAX','LOCS','COURSE_DEFS','TRAIN75_SPEC']) eval(extractConst(c).replace('const '+c+' =', 'var '+c+' ='));
-for(const c of ['CALIB60_FAME_BANDS','CALIB60_ATTR_BANDS','CALIB60_SCALED_KEYS','CALIB60_NODE_WINDOWS','CALIB60_NODE_TITLES']) eval(extractConst(c).replace('const '+c+' =', 'var '+c+' ='));
+for(const c of ['CALIB60_FAME_BANDS','CALIB60_ATTR_BANDS','CALIB60_SCALED_KEYS','CALIB60_NODE_WINDOWS','CALIB60_NODE_TITLES','STORY_TRUTH_HARD_END','SPINE95_REQUIRED','STORY_GATE_3Y']) eval(extractConst(c).replace('const '+c+' =', 'var '+c+' ='));
 const FNS = ['R','clamp','statHardMax','dualTrackNumbers','syncDualTracks','apply',
   'calib60BandScale','calib60ScaleFor','calib60BankedGain','calib60FameGain','calib60ScaleDelta','applyCalib60',
   'calib60YearOfWeek','weekNumNow','livingCostWeekNum','livingCostBand','livingCostRoll','livingCostEstimate','takeSoftBridgePay',
   'calib60SeasonIdx','calib60NowSeasonIdx','calib60NodeTitle','calib60MissedScan','normalizeSaveObj',
+  'end95StoryDone','storyNodeTruthDateFmt','storyNodeTruthDayIndex','storyNodeTruthSeasonSpan','storyNodeTruthWindowFor',
+  'storyNodeTruthWindows','storyNodeTruthRouteHeld','storyNodeTruth','storyNodeTruthE1Lost','storyNodeTruthDeadlineLine','storyNodeTruthScan',
   'defaultWeekPlan','lowestStatTrain400','fameFloor','gigMissingReqGaps','courseForStatKey','preferredLocForTrainTarget','bestTrainJumpForGig'];
 for(const f of FNS) eval(extractFn(f));
 Math.random = function(){ return 0; };
@@ -191,34 +193,44 @@ S = baseSave(); S.dayIndex = 7 * 30; S.fame = 250;
 const bp3 = takeSoftBridgePay(3600);
 ok('散工正薪：fame 250 → ×0.75 = 2700', bp3.pay === 2700 && bp3.stipend === false);
 
-/* ================= (4) 節點漏失 ================= */
+/* ================= (4) 節點漏失（v525 A1：truth 取代舊 calib60Missed 語義） =================
+   舊制（冬索引跳季＋永不覆核）喺每年 1 月將嗰年春／夏／秋節點成批誤登記；新制只認 truth：
+   編排時窗已過但下一年同季仲有窗口＝recoverable，唔入 missed；得返真・最後機會過咗先 unreachable。
+   （以下 DAY() 用本檔 START 樁 1990-03-07 計，truth 日期函數同源，口徑一致。） */
 const DAY = (y, m, d)=> Math.round((Date.UTC(y, m-1, d) - Date.UTC(1990, 2, 7)) / 864e5);
 function missState(dayIndex, done){
   return { dayIndex, story: { done: done || {} }, flags: {} };
 }
 let ms = missState(DAY(1991, 10, 15));
+ok('1991 秋中：N7 recoverable（下次 1992 夏），唔係已錯過', storyNodeTruth('N7', ms).state === 'recoverable');
+ok('1991 秋中：N6 永遠唔 unreachable（無季節閘）', storyNodeTruth('N6', ms).state !== 'unreachable');
+ok('1991 秋中：N18／N19 recoverable（下一年同季仲有窗口）', storyNodeTruth('N18', ms).state === 'recoverable' && storyNodeTruth('N19', ms).state === 'recoverable');
+ok('1991 秋中：N8（夏／秋窗進行中）／N9（秋窗進行中）upcoming', storyNodeTruth('N8', ms).state === 'upcoming' && storyNodeTruth('N9', ms).state === 'upcoming');
+ok('1991 秋中：E1 未失去', storyNodeTruthE1Lost(ms) === false);
+ms.calib60Missed = { N7: { title: '暴雨救場', whenLabel: '1991 年夏', week: 80 }, N6: { title: '飯堂閒角', whenLabel: '1990 年', week: 80 } };
 let newly = calib60MissedScan(ms);
-const newlyIds = newly.map(x => x.id).sort();
-/* v20a80 WF1 改版：補幕 N18（1990 冬窗）／N19（1991 春窗）喺 1991 秋中同樣已過窗，一併登記漏失 */
-ok('1991 秋中：N6（1990 窗）＋N7（夏窗）＋N18／N19（WF1 補幕窗）登記漏失', newlyIds.join() === 'N18,N19,N6,N7');
-ok('漏失紀錄帶標題＋時期（唔劇透）', ms.calib60Missed.N7.title === '暴雨救場' && ms.calib60Missed.N7.whenLabel === '1991 年夏');
-ok('N8（夏／秋窗）秋未完窗唔登記', !ms.calib60Missed.N8);
-ok('N9（秋窗）身處秋季唔登記', !ms.calib60Missed.N9);
+ok('1991 秋中掃描：零新 unreachable、舊假紀錄清走', newly.length === 0 && Object.keys(ms.calib60Missed).length === 0);
+ok('1991 秋中掃描：recoverable 轉變只報一次（N7／N18／N19）', (newly.recoverable || []).map(x => x.id).sort().join() === 'N18,N19,N7');
+ok('1991 秋中掃描：第二次掃描唔重複報', (calib60MissedScan(ms).recoverable || []).length === 0 && calib60MissedScan(ms).length === 0);
 ms.story.done.N7 = true;
-calib60MissedScan(ms);
-ok('其後完成 → 自動除名', !ms.calib60Missed.N7 && !!ms.calib60Missed.N6);
+ok('N7 完成 → done，唔再係 recoverable', storyNodeTruth('N7', ms).state === 'done');
 let ms2 = missState(DAY(1991, 6, 1));
-calib60MissedScan(ms2);
-ok('1991 夏初：得 N6 過窗，N7 未', !!ms2.calib60Missed.N6 && !ms2.calib60Missed.N7);
+ok('1991 夏初：N6 upcoming、N7 夏窗進行中 upcoming、零登記', storyNodeTruth('N6', ms2).state === 'upcoming' && storyNodeTruth('N7', ms2).state === 'upcoming' && calib60MissedScan(ms2).length === 0);
 let ms3 = missState(DAY(1993, 3, 15)); ms3.ending410 = { kind: 'E1' };
-calib60MissedScan(ms3);
-ok('已收科（ending410）→ N17 唔登記', !ms3.calib60Missed.N17);
+ok('已收科（ending410）→ N17 唔 unreachable（backstop）', storyNodeTruth('N17', ms3).state !== 'unreachable');
+ok('1993-03-15：N7 真 unreachable，最後機會 1992-08-31', storyNodeTruth('N7', ms3).state === 'unreachable' && storyNodeTruthDateFmt(storyNodeTruth('N7', ms3).lastDay) === '1992年8月31日');
+ok('1993-03-15：N15 unreachable（前置鏈已斷）', storyNodeTruth('N15', ms3).state === 'unreachable' && storyNodeTruth('N15', ms3).reason === 'prereq');
 let ms4 = missState(DAY(1993, 3, 15));
-calib60MissedScan(ms4);
-ok('未收科過 1992 冬 → N17 登記', !!ms4.calib60Missed.N17);
+ok('未收科過 1992 冬 → N15 unreachable、N17 照樣唔 unreachable', storyNodeTruth('N15', ms4).state === 'unreachable' && storyNodeTruth('N17', ms4).state !== 'unreachable');
+let ms5 = missState(DAY(1992, 9, 1), { N5: true });
+ok('1992-09-01：N7 unreachable（最後機會 1992-08-31）', storyNodeTruth('N7', ms5).state === 'unreachable' && storyNodeTruthDateFmt(storyNodeTruth('N7', ms5).lastDay) === '1992年8月31日');
+ok('1992-09-01：N8 跟 N7 unreachable（前置傳播）', storyNodeTruth('N8', ms5).state === 'unreachable' && storyNodeTruth('N8', ms5).reason === 'prereq');
+ok('1992-09-01：E1 真失去', storyNodeTruthE1Lost(ms5) === true);
+let newly5 = calib60MissedScan(ms5);
+ok('1992-09-01 掃描：N7 新登記 unreachable', newly5.map(x => x.id).indexOf('N7') >= 0);
 const oldSave = { dayIndex: DAY(1991, 10, 15), story: { done: { N6: true } }, stress: 50, fame: 10, stage: 5, acting: 5, industryCreditDelta: 0 };
 const normed = normalizeSaveObj(JSON.parse(JSON.stringify(oldSave)));
-ok('舊檔 normalize 靜靜補登：N7 入回憶、N6（已完成）唔入', !!normed.calib60Missed && !!normed.calib60Missed.N7 && !normed.calib60Missed.N6);
+ok('舊檔 normalize：N7 唔入 missed（recoverable，唔係已錯過）、N6（已完成）唔入', !!normed.calib60Missed && !normed.calib60Missed.N7 && !normed.calib60Missed.N6);
 
 /* ================= (5) 聲樂 ================= */
 function planState(dayIndex, enrolled, trainCount){

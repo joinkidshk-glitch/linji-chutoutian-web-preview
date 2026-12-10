@@ -435,7 +435,7 @@ function makeEl(){
     'defaultWeekPlan','lockShootsIntoDraft','placeShootOnPlan','previewShootPlacement','confirmPlaceShoot',
     'weekNumNow','stampWeekPlan37','writeTodayPlan','clearJobFromPlans',
     'shootBandFor','resolveRoleScale','shootWeekdayOk','shootWeekdaySet0','isFreePlanSlot','isMapDay','isRecordGig','shootWeekdayLabel','gigScheduleVerb','displayDateObj','isCriticalPlanDay','planDayWouldWrap','enrollCourse','fameFloor','canAudition','chance','rollAuditionPay','chanceVarianceNote','payContractNote','doAudition',
-    'aud91Ensure','aud91PendingOf','aud91WaitDays','aud91WaitPhrase','aud91CreatePending','aud91LogPush','aud91DueList','aud91PendingHint','aud91PresentDue','aud91PresentOne','settledDateObj396','fmtShortDate396','dayResDateLine396','dayResHead454']; /* v396：resolvePlannedDay→afterDayRes 靠呢三個 helper 出日結日期行 */
+    'aud91Ensure','aud91PendingOf','aud91WaitDays','aud91WaitPhrase','aud91CreatePending','aud91LogPush','aud91DueList','aud91PendingHint','aud91PresentDue','aud91PresentOne','wrapReturnBand525','settledDateObj396','fmtShortDate396','dayResDateLine396','dayResHead454']  /* v525 C1：aud91PresentOne 獲聘結算行改讀 wrapReturnBand525 回報帶，沙盒一併抽入 */; /* v396：resolvePlannedDay→afterDayRes 靠呢三個 helper 出日結日期行 */
   eval(extractConst('AUD91_CAP').replace('const AUD91_CAP =', 'var AUD91_CAP ='));
   eval("var _aud91Presenting = false;");
   /* v20a112 ICONS112：被抽函數調用 iconHtml112，沙盒要一併載入對照＋helper。 */
@@ -487,7 +487,7 @@ function makeEl(){
      v241b 更正：該句只喺已刪嘅 inline EVENTS_ZH_HK fallback 出現過；live 行 JSON pack，
      獲聘 modal 講明餘額「殺青當日才入帳」＋聲望／人氣「殺青嗰日先結算」——斷言跟 live 句。 */
   ok('seg3 獲聘對話有講明餘額「殺青當日才入帳」', hireBody.indexOf('殺青當日結算') >= 0);
-  ok('seg3 獲聘對話聲望 +5／人氣 +17（同 shoot record 同源）', hireBody.indexOf('聲望 +5') >= 0 && hireBody.indexOf('人氣 +17') >= 0);
+  ok('seg3 獲聘對話講回報帶唔寫 +N（v525 C1：fame 5→一般、pop 17→中，同 shoot record 同源）', hireBody.indexOf('聲望回報：一般') >= 0 && hireBody.indexOf('人氣回報：中') >= 0 && hireBody.indexOf('聲望 +5') < 0 && hireBody.indexOf('人氣 +17') < 0);
   ok('seg3 獲聘嗰刻聲望未入帳（S.fame 仍 17）', S.fame === 17 && S.popularity === 10);
   ok('seg3 v91 簽約金 270 公佈嗰刻已入帳（900 嘅三成）', S.money === 5270);
   const shoot = (S.shoots || [])[0];

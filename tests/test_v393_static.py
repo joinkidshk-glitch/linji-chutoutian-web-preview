@@ -118,8 +118,8 @@ ok("fame <= 40" in fn_body("isLowActivity392") and "total <= 2" in fn_body("isLo
    "低投入＝fame≤40 且活動 ≤2 宗")
 
 # ---- (9) E2／E1 文案：按紀錄插入獎項句 ----
-ok("endingAward392TvSupport" in fn_body("endingCareerScene410"), "E2 文案讀 awardsLog 憑據")
-ok("endingAward392WonLabel" in fn_body("endingCareerScene410"), "E1 文案讀得獎 label")
+ok("endingAwardFact" in fn_body("endingCareerScene410"), "E2 文案讀 awardsLog 憑據")  # v525 B1：獎項句改經 endingAwardFact（舊薄包裝名唔再喺場景入面）
+ok("endingAwardFact" in fn_body("endingCareerScene410"), "E1 文案讀得獎 label")  # v525 B1：同上
 ok("function endingAward392TvSupport" in src and "cat_tv_support_m" in fn_body("endingAward392TvSupport"),
    "電視台最佳男配角類別 cat_tv_support_m")
 

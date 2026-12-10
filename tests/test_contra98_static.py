@@ -19,7 +19,8 @@ def ok(name, cond):
     if not cond: fails.append(name)
 
 # 一、A-01/A-02/A-03
-ok('A-03: N1 頁首硬編碼改「冬」', ') || 1990)+"冬"' in src and ') || 1990)+"春"' not in src)
+# v525 B3：N1 頁首改行 storyHeaderFact525 單一來源（分類＋實際日期）；舊「冬」硬編碼已刪。
+ok('A-03: N1 頁首行 storyHeaderFact525 單一來源', 'function storyHeaderFact525' in src and ') || 1990)+"冬"' not in src and ') || 1990)+"春"' not in src)
 # v20a219：表加 R_tang_meet_stub 衞生行（22→23）；hiu／choi／xu 結局由冬改秋，winter_finale 11→8。
 # v20a242：表加 R_lan_crisis／R_lan_ending 兩行（LAN 覆寫表已刪，JSON when 係顯示值，walk 後會越界；23→25）。
 # v20a268：表刪 R_vera_ending／R_vera_crisis／R_tang_push2／R_tang_crisis 四行（節點數據已唔存在；25→21），winter_finale 8→7。

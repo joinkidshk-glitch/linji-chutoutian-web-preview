@@ -3,7 +3,7 @@
 # B1：wf4TryLocEvent 有強制播 pending（story165CanPlay）嗰陣 defer，唔計 locTries；boss01 定義唔郁。
 # C1：storyMapHintHtml／refreshMapHintStory 宣告＋export＋呼叫點全部冇晒；
 #     storyMainProgressLine 保留＋仲行共用幕號。
-# C2：鎖住插入行（prog71-insert）＋遠幕按段合併（segOf198／farLbl198）；舊 guard／舊「–17」模板冇晒；
+# C2：鎖住插入行（prog71-insert）＋遠幕按段合併（v525 A1：farEmit71／farSkip71 預先計）；舊 guard／舊「–17」模板冇晒；
 #     路線條件唔再寫死「行電視線」。
 # C3：場景頂 head 經 storySettingStripRoute198 剝走路線名；節點 setting 資料本身唔郁。
 # 反證：喺 pristine（v191）index 上行，B1／N2／N3 新斷言要乾淨 FAIL（唔 crash）；
@@ -107,13 +107,13 @@ ok('N1：「三處同一來源」註解已更正（唔再話地圖提示係第�
 rp = func_body(src, 'renderProgressPane71')
 ok('N2：鎖住插入行出獨立行（prog71-insert 標記）', 'prog71-insert' in rp)
 ok('N2：舊 guard 已拎走（唔再 skip 鎖住插入幕）', 'if(storyActIsInsert(r.id)) return;' not in rp)
-ok('N2：遠幕合併按段計（segOf198）', 'segOf198' in rp)
-ok('N2：合併區間用段內首末（farLbl198），唔再寫死「–17」',
-   'farLbl198' in rp and '"第 \'+loN+\'–17 幕"' not in rp)
+ok('N2：遠幕合併按段預先計（farEmit71／farSkip71）', 'farEmit71' in rp and 'farSkip71' in rp and 'segOf198' not in rp)
+ok('N2：合併區間用段內首末（farLbl），唔再寫死「–17」',
+   'farLbl' in rp and 'const loN = chunk[0], hiN = chunk[chunk.length-1];' in rp and '"第 \'+loN+\'–17 幕"' not in rp)
 ok('N2：得返一幕嗰陣印單幕（唔印「第 17–17 幕」）', 'loN===hiN' in rp)
-ok('N2：插入行截斷遠幕段（farMerged105 重置）', 'if(storyActIsInsert(r.id)) farMerged105 = false;' in rp)
-ok('N2：遠幕合併 fallback 保留（farNs 空嗰陣跳過）', 'if(!farNs.length) return;' in rp)
-ok('N2：逐項揭曉閾值邏輯保留（lastDetailN71）', 'lastDetailN71 >= (r.n|0) - 1' in rp)
+ok('N2：插入行截斷遠幕段（番外行獨立出，唔吞入主線區間）', 'if(storyActIsInsert(seg[k].id))' in rp)
+ok('N2：遠幕合併只出非空段（舊 farNs fallback 已拎走）', 'if(!farNs.length) return;' not in rp and 'farEmit71[i] = outs;' in rp)
+ok('N2：逐項揭曉用 detailSet71（最近兩幕，fullLeft = 2）', 'detailSet71' in rp and 'let fullLeft = 2' in rp and 'lastDetailN71' not in rp)
 ok('N2：路線條件跟 token 分返電視線／電影線（唔再寫死）',
    'route_film' in func_body(src, 'prog71GateItems')
    and 'text:(tok.indexOf("route_film")>=0 ? "行電影線" : "行電視線")' in func_body(src, 'prog71GateItems'))

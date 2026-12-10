@@ -1,13 +1,15 @@
 // v20a98 CONTRA98 邏輯測試：劇情矛盾修復——
 //   (1) A-01/A-02：支線 P4/P5 共 21 節點經 contra98FixNodeWhen＋真 years66Walk 後，
-//       用真 spPlayerMeta 計頁首標籤：年份按表（危機 1991、其餘 1992）＋季節按表（冬 10／秋 11），冇 1993/1994；
-//       三個支線 pack 全部節點頁首年份 ≤1992（全域守門）；
+//       節點 when 本身＝顯示值（危機 1992、其餘 1992，stub 1991）＋季節按表（冬 10／秋 11），冇 1993/1994；
+//       頁首（v525 B3 storyHeaderFact525）唔再讀 when／eraTag：分類由 id 定死（R_＝感情線·名、A_＝人物線），
+//       時間＝實際播放日期（本測試 S 未定義→dayIndex 0→1990 年 1 月）；
+//       三個支線 pack 全部節點 when 年份 ≤1992（全域守門）；
 //       （v20a152：R_tang_ending 已刪，23→22；v20a219：加 R_tang_meet_stub 衞生行，22→23；
 //        v20a242：加 R_lan_crisis／R_lan_ending 兩行（LAN 表已刪），23→25；
 //        v20a268：刪 R_vera_ending／R_vera_crisis 兩行（Vera 節點由 JSON 刪除）＋
 //        刪 R_tang_push2／R_tang_crisis 兩行（節點數據只喺已刪嘅 romance_tang.json，fixer 輸入從來冇呢個 pack），25→21；
 //        全域守門唔再讀 romance_tang.json——檔已刪，見 test_tang152_static.py §6。）
-//   (2) A-03：spPlayerMeta('N1') 出「主線 · 1990冬」；
+//   (2) A-03：spPlayerMeta('N1') 出「主線 · 1990 年 1 月」（v525 B3：實際播放日期，唔再係設計季節「1990冬」）；
 //   (3) B-01：contra98PrepareNode——對方 commit 已立時 HE choice 換坦白差一步變體（只寫自己 BE 旗、原節點不變）；
 //       冇旗／自己已 commit／非目標節點 → null（零改動）；
 //   (4) C-02/C-03：ENC79_FIRST_ALT98 齊 12 星；contra98EncFirstLocSwap 只喺 at 地點生效、
@@ -55,7 +57,8 @@ eval([
   extractConst('YEARS66_SKIP_KEYS'), extractConst('YEARS66_YEAR_KEYS'),
   extractFn('years66ShiftYear'), extractFn('years66ShiftText'), extractFn('years66Walk'),
   extractConst('CONTRA98_WHEN_FIX'), extractConst('CLEAN100_WHEN_FIX'), extractFn('contra98FixNodeWhen'), /* v20a100：contra98FixNodeWhen 兼讀 CLEAN100_WHEN_FIX（N2/N3），抽取要帶埋 */
-  extractFn('spSoftSeasonChar'), extractFn('spPlayerMeta_softSeason'), extractFn('spPlayerMeta'),
+  extractConst('STORY_HEADER_GIRL525'), extractFn('storyHeaderFact525'),
+  extractFn('spPlayerMeta_softSeason'), extractFn('spPlayerMeta'),
   extractFn('contra98PrepareNode'),
   extractConst('ENC79_FIRST_ALT98'), extractFn('contra98EncFirstLocSwap'),
   'globalThis.__C98 = { CONTRA98_WHEN_FIX, contra98FixNodeWhen, years66Walk, spPlayerMeta, contra98PrepareNode, ENC79_FIRST_ALT98, contra98EncFirstLocSwap };',
@@ -86,35 +89,46 @@ const WANT_YEAR98 = { R_tang_meet_stub: 1991 };
 const WANT_SEASON98 = { A_hakfan_ending: '冬', A_tsijun_ending: '冬', A_fong_ending: '冬', A_tong_ending: '冬',
   A_ho_ending: '冬', A_gao_ending: '冬', A_lei_ending: '冬',
   A_ko_ending: '冬', A_ho_crisis: '冬', R_choi_crisis: '冬' };
-let badYear = [], badSeason = [];
+let badYear = [], badSeason = [], badLane = [];
+const GIRL98 = { hiu:'林曉晴', choi:'周采兒', lan:'藍若曦', xu:'徐寶珊', yip:'葉敏芝', so:'蘇芷茵' };
 for(const id of fixIds){
   const n = __nodeMap[id];
   if(!n){ badYear.push(id + ':missing'); continue; }
-  const meta = meta98(n, null, '');
+  /* when 本身＝顯示值（v525 B3 之前頁首讀佢，而家頁首唔讀，但 when 仍係開閘／內容依據） */
   const wy = WANT_YEAR98[id] || 1992, ws = WANT_SEASON98[id] || '秋';
-  if(meta.indexOf(String(wy)) < 0 || /199[3-9]|20\d\d/.test(meta)) badYear.push(id + ':' + meta);
-  if(meta.indexOf(wy + ws) < 0) badSeason.push(id + ':' + meta + ' want ' + wy + ws);
+  if(String(n.when||'') !== (wy + ws)) badYear.push(id + ':when=' + n.when + ' want ' + wy + ws);
+  if(/199[3-9]|20\d\d/.test(String(n.when||''))) badYear.push(id + ':when-over=' + n.when);
+  if(String(n.when||'').indexOf(String(ws)) < 0) badSeason.push(id + ':when=' + n.when + ' want-season ' + ws);
+  /* 頁首：分類由 id 定死＋實際日期（S 未定義→1990 年 1 月），唔讀 when／eraTag */
+  const meta = meta98(n, null, '');
+  const lane = /^R_/.test(id) ? ('感情線 · ' + (GIRL98[id.split('_')[1]] || '')) : '人物線';
+  const wantMeta = (lane.replace(/ · $/, '') + ' · 1990 年 1 月');
+  if(meta !== wantMeta) badLane.push(id + ':' + meta + ' want ' + wantMeta);
+  if(/199[3-9]|20\d\d|era_/.test(meta)) badYear.push(id + ':meta-leak=' + meta);
 }
-ok('A-01/A-02: 21 節點頁首年份正確（crisis 1992、stub 1991、其餘 1992；冇 1993/1994）', badYear.length === 0);
+ok('A-01/A-02: 21 節點 when＝顯示值（危機 1992、其餘 1992；stub 1991；冇 1993/1994）', badYear.length === 0);
 if(badYear.length) console.log('   badYear:', badYear.join(' | '));
 ok('A-01/A-02: 21 節點季節正確（冬 10／秋 11，按表）', badSeason.length === 0);
 if(badSeason.length) console.log('   badSeason:', badSeason.join(' | '));
-/* 全域守門：三個支線 pack 全部節點頁首年份唔過 1992。
+ok('A-01/A-02: 21 節點頁首分類＋實際日期正確（R_感情線·名／A_人物線，唔讀 when／eraTag）', badLane.length === 0);
+if(badLane.length) console.log('   badLane:', badLane.join(' | '));
+/* 全域守門（v525 B3）：三個支線 pack 全部節點 when 年份唔過 1992（頁首年份係實際播放日，另由 storyHeaderFact525 保證唔出 1993/1994）。
    豁免（已逐項查證，唔係漏網）：*_stub ——index 有 supersede 過濾（/stub/+/tang/ 或 supersededBy 唔出街）。
    （v20a268：R_tang_ending 豁免已刪——romance_tang.json 成檔刪除，節點數據已唔存在；CONTRA98 嗰行早喺 v152 刪咗。
    v20a242：R_lan_* 豁免已刪——LAN 覆寫表已刪，crisis／ending 經 CONTRA98_WHEN_FIX 新行入表，行返正常守門。） */
 let overYear = [];
 packs.forEach(p => (p.nodes || []).forEach(n => {
   if(/_stub$/.test(n.id)) return;
+  const m = String(n.when || '').match(/(19|20)\d\d/);
+  if(m && Number(m[0]) > 1992) overYear.push(n.id + ':when=' + n.when);
   const meta = meta98(n, null, '');
-  const m = meta && meta.match(/(19|20)\d\d/);
-  if(m && Number(m[0]) > 1992) overYear.push(n.id + ':' + meta);
+  if(/199[3-9]|20\d\d/.test(meta)) overYear.push(n.id + ':meta=' + meta);
 }));
-ok('A: 三個支線 pack 全部節點頁首年份 ≤1992', overYear.length === 0);
+ok('A: 三個支線 pack 全部節點 when 年份 ≤1992、頁首無 1993/1994', overYear.length === 0);
 if(overYear.length) console.log('   overYear:', overYear.slice(0, 8).join(' | '));
 
 /* ---- (2) A-03 ---- */
-ok('A-03: N1 頁首係「主線 · 1990冬」', meta98({ id: 'N1' }, null, '') === '主線 · 1990冬');
+ok('A-03: N1 頁首係「主線 · 1990 年 1 月」', meta98({ id: 'N1' }, null, '') === '主線 · 1990 年 1 月');
 
 /* ---- (3) B-01 ---- */
 function fakeEnding(id, heId){

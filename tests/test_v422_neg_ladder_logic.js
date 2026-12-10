@@ -70,7 +70,7 @@ const FN_LIST = ['function dateObj','function calendarSeason','function dualTrac
   'function exposure392Of','function activity392Of','function isLowActivity392', // v20a393 曝光／活動量
   'function duty392GigById','function backstageDuties392Of', // v20a393 幕後職務
   'function forcedCredit392ReplayWraps','function forcedCredit392Of','function forcedCredit392CounterCredit', // v20a393 對照信用
-  'function endingAward392TvSupport','function endingAward392WonLabel', // v20a393 獎項句憑據
+  'function endingAwardFact','function endingAward392TvSupport','function endingAward392WonLabel', // v20a393 獎項句憑據
   'function resolveEnding410','function endingEveOptions410','function endingEsc410','function endingCareerScene410','function endingSummaryHtml410'];
 const CONST_LIST = ['ENDING410_CAREER_NAMES','ENDING410_T','ENDING_NEG_TAGS410','ENDING410_BACKSTAGE_KEYS','ENDING410_EXODUS_NAME_FALLBACK',
   'ENDING410_NPC_NAMES','ENDING95_T','END95_TYPE_MEDIUM','END95_LEAD_SCALES','END95_STRONG_LEAD','END95_GENRE_TYPE_NAMES',

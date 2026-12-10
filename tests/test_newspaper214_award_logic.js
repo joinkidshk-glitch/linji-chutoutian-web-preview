@@ -48,10 +48,11 @@ function extractConst(name) {
 const FN_NAMES = ["fmtNewspaperDate", "newspaperEsc", "newspaperFullName214",
   "awardsCatsSorted184", "awards63FocusCat", "awards63FellowsHtml",
   "awardWinner149", "awardWinLine149", "np214AwardPhoto214", "renderAwardResultHtml",
+  "awardsTruth525", "awardsAwardCopy525", "awardsAwardLabel525",
   "textfix55Walk", "textfix55Str", "textfix55Note", "textfix55Label"];
 const CONST_NAMES = ["START", "NP214_AWARD_PHOTOS_214",
   "TEXTFIX55_EXACT", "TEXTFIX55_PHRASES", "TEXTFIX57_EXACT", "TEXTFIX57_PHRASES",
-  "TEXTFIX55_SKIP_KEYS", "TEXTFIX55_NOTE_EXACT", "TEXTFIX55_OPTS_SIMPLE"];
+  "TEXTFIX55_SKIP_KEYS", "TEXTFIX55_NOTE_EXACT", "TEXTFIX55_OPTS_SIMPLE", "AWARDS188_CATEGORIES"];
 const missing = [];
 for (const n of FN_NAMES) if (!extractFn(n)) missing.push(n);
 for (const n of CONST_NAMES) if (!extractConst(n)) missing.push(n);
@@ -133,7 +134,7 @@ const outGalOther = renderAwardResultHtml(galOtherPack);
 // ---- (a) 報紙版式 ----
 ok("a1 報頭係維港日報＋英文報名", outNom.includes("維港日報") && outNom.includes("VICTORIA HARBOUR DAILY"));
 ok("a2 日期係典禮日＋1（1990年6月2日 星期六）", outNom.includes("1990年6月2日 星期六"));
-ok("a3 大標題係 pack.press.headline", outNom.includes("金碟夜新人輩出"));
+ok("a3 大標題按三態生成（v525 A2：入圍講獎名＋得主，唔再用 pack.press 隨機模板）", outNom.includes("陳偉翔入圍最佳新人獎，獎座歸駱家聲"));
 ok("a4 副題係 pack.press.dek", outNom.includes("星河金碟夜結束。"));
 ok("a5 主文兩欄＋右直欄影視娛樂", outNom.includes("np214-body2") && outNom.includes("影視娛樂"));
 ok("a6 兩版（第一版＋第二版切換）", outNom.includes("第一版") && outNom.includes("第二版"));
@@ -151,7 +152,7 @@ ok("b4 安慰行在位（何生差少少啫）", outNom.includes("差少少啫�
 ok("b5 代表作行在位（冬日暖歌賀歲合唱）", outNom.includes("冬日暖歌賀歲合唱"));
 ok("b6 weakHint 診斷在位", outNom.includes("歌藝未夠穩。"));
 ok("b7 聲望／信用行逐字保留", outNom.includes("幕前聲望 +1 · 業內信用 +2"));
-ok("b8 獎項 label 卡題一次＋版眉一次（最佳新人獎）", count(outNom, "入圍 · 最佳新人獎") === 1 && count(outNom, "最佳新人獎") === 2); /* v493 UI91：第二版版眉交代獎項類別 */
+ok("b8 獎項 label 出四次（大標＋卡題＋同屆提名獎名＋第二版版眉，見 f3）", count(outNom, "最佳新人獎") === 4); /* v525 A2：大標＋同屆提名行各加一次獎名 */
 // ---- (c) v211 意圖 ----
 ok("c1 metric 第二版用真實得主數據（駱家聲憑《熱浪之夏》奪獎）",
   outNom.includes("駱家聲憑《熱浪之夏》奪獎"));
@@ -232,6 +233,6 @@ ok("e3 RW-7: current strings carry new terms, no old terms", cleanedNew.inviteDe
 // ---- (f) 報紙路徑零 🏆／零術語 ----
 ok("f1 渲染結果零 🏆", !outNom.includes("🏆") && !outWon.includes("🏆") && !outGal.includes("🏆") && !outGalOther.includes("🏆"));
 ok("f2 渲染結果零碟市／臨記席", !outNom.includes("碟市") && !outNom.includes("臨記席") && !outWon.includes("碟市"));
-ok("f3 圖說唔寫獎項 label（最佳新人獎只出卡題＋版眉，見 b8）", count(outNom, "最佳新人獎") === 2);
+ok("f3 圖說唔寫獎項 label（最佳新人獎只出大標＋卡題＋同屆提名獎名＋版眉，見 b8）", count(outNom, "最佳新人獎") === 4);
 console.log(`\n${total - fails}/${total} passed`);
 if (fails) process.exit(1);

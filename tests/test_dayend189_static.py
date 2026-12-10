@@ -36,8 +36,8 @@ ok('soft schedule button still runs goRunSchedule (v404 掣名：休息並過日
    'label:(String(nextId||"")==="rest" ? "休息並過日" : "執行今日行程"), role:"p", on:goRunSchedule' in fn)
 
 # ---- 2：forced／map 分支唔郁 ----
-ok('forced branch names the work (v404：開始拍攝／開始工作 on goRunSchedule)',
-   'label:(String(nextId||"").indexOf("shoot:")===0 ? "開始拍攝" : "開始工作"), role:"p", on:goRunSchedule' in fn)
+ok('forced branch names the work (v404：開始拍攝／前往試鏡 on goRunSchedule；v525 C3：「開始工作」改「前往試鏡」)',
+   'label:(String(nextId||"").indexOf("shoot:")===0 ? "開始拍攝" : "前往試鏡"), role:"p", on:goRunSchedule' in fn)
 ok('map branch unchanged (v20a4 comment + 返回地圖 on goRunSchedule)',
    'v20a4' in fn and 'label:"返回地圖", role:"p", on: (typeof goRunSchedule==="function") ? goRunSchedule' in fn)
 ok('ended branch unchanged (回家結算 on goRunSchedule)',

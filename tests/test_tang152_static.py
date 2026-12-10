@@ -1,3 +1,5 @@
+# v525 B2 resync：index.html 淨 +206 行（57453→57659）；釘行 difflib 映射逐字核實；見 qa525/resync525b2b.py。
+# v525 A1 resync：index.html 淨 +302 行（56751→57053，storyNodeTruth 五態＋進度幕號序／合併第 6 幕／揭曉統一規則）；釘行 difflib 映射逐字核實；見 qa525/resync525a1.py。
 # v524 驗收 resync：index.html 淨 +4 行（56733→56737，結算收高到行界/巧遇提示 meet 閘同源）；釘行 difflib 映射逐字核實；見 qa524/resync524e.py。
 # v524 D resync：index.html 淨 -181 行（56914→56733，通告欄直排卡/刪舊CSS/板頭兩行/捲動還原）；釘行 difflib 映射逐字核實，travel 呼叫點重新盤點；見 qa524/resync524d.py。
 # v524 C resync：index.html 淨 -5 行（56919→56914，meet閘/encStage524/缺圖暫停/tuck60）；釘行 difflib 映射逐字核實，travel 呼叫點重新盤點；見 qa524/resync524c.py。
@@ -211,8 +213,9 @@ ok('刪線：DengLine 程式碼引用清零（只剩註解提及，註解入面�
 # v20a235 resync：index.html 淨 −24 行（N17 前夕刪三選項）；3 個釘行按 difflib 映射重寫（normaliseTangStub152 15610→15586、stub 呼叫行 15733→15709；HELD 10053 唔郁），內容逐字核實純漂移。
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表；刪除區間舊 L6597–6735／7559–7579／15085–15092）；3 個釘行按段重算（HELD 9358→9212，−146；normaliseTangStub152 14973→14830，−143；stub 呼叫行 15096→14952，−144），內容逐字核實純漂移。
 # --- 4. 載入機制：stub 正規化（v20a358：push mock 過濾連 mock 一齊刪，見 §3） ---
-ok('機制：normaliseTangStub152 函數在位', lines()[19577].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實
-ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[19702].strip().startswith('try{ normaliseTangStub152(rom2);'))
+# v525D resync：index.html 淨 +14 行（dlg106AweiTierStem 新函數＋12／dlg106Candidates fallback＋6／dlg106AweiStem 委派 −4；插入點舊 L14084–14205）；其後釘行各 +14，內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
+ok('機制：normaliseTangStub152 函數在位', lines()[19779].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
+ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[19968].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
 ok('機制：stub 新 synopsis＝純公事（排片聯絡）；舊開閘句只剩 v152 註解引文 1 次',
    '交換電話方便日後排片聯絡。' in src and src.count('正式開線需同時滿足') == 1
    and '交換聯絡與否' not in src)
@@ -270,7 +273,10 @@ ok('seed：push-ready 種子留返（播排片閘 flag_tang_open＋rel_tang 2，
 
 # --- 7. 角色／NPC 層留返 ---
 ok('留角：tang_laiping 角色登記仲喺度', '"tang_laiping": {' in src and 'tang_laiping: { artId:"char_tang_opt"' in src)
-ok('留角：R_tang_meet 仲喺無季節閘名單', '"R_tang_meet","R_xu_meet"' in src)
+# v525 B3：舊頁首「無季節閘名單」（spPlayerMeta 內 ["N5",...,"R_tang_meet","R_xu_meet"]）隨舊頁首一併刪除——
+# 嗰個名單純粹係頁首邏輯（呢批節點冇季節閘，頁首用當下曆法）；新頁首 storyHeaderFact525 對全部節點
+# 一律出分類＋實際播放日期，名單嘅目的已經包含在內（見 test_story_header525_logic.js）。
+ok('留角：R_tang_meet 無季節閘名單已隨舊頁首刪除（新頁首一律實際日期）', '"R_tang_meet","R_xu_meet"' not in src and 'function storyHeaderFact525' in src)
 
 print('FAILURES: ' + ' | '.join(fails) if fails else 'ALL PASS')
 sys.exit(1 if fails else 0)

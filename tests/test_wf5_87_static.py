@@ -33,11 +33,12 @@ ok("chai_repay 用新讀法", 'enc87StoryFlag("flag_side_film")' in idx)
 # F1 標記
 ok("getFlag alias 註記", "前綴 alias" in idx)
 
-# F3 標記
-ok("LIVE 補季節", "由同一來源字串補返季節" in idx)
-ok("soft 年份跟 when", "年份跟節點 when" in idx)
-ok("F3d 標籤短路只保留 N1", "標籤短路只保留 N1 本人" in idx)
-ok("p3when 期望已更新", '"主線 · 1988秋"' in idx)
+# F3 標記（v525 B3：頁首改行 storyHeaderFact525 單一來源；舊 eraTag／when／seed 季節邏輯已刪）
+ok("storyHeaderFact525 單一來源", "function storyHeaderFact525" in idx)
+ok("LIVE 唔讀 eraTag", "唔再讀 eraTag" in idx)
+ok("soft 路徑同一來源", "soft 路徑同步" in idx)
+ok("舊 soft helper 已刪", "function spSoftLane" not in idx and "function spSoftSeasonChar" not in idx and "function dualMeetChromePrefersSeed" not in idx)
+ok("selfCheck 驗感情線分類", '"感情線 · 林曉晴"' in idx)
 
 # 變體覆寫標記＋call site
 ok("WF5 覆寫表", "const WF5_VARIANT_OVERRIDES87" in idx)

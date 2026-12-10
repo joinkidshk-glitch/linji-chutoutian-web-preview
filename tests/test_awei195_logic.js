@@ -62,7 +62,7 @@ const TF_SRC = html.slice(tfA, tfB);
 const CONSTS = ['GIG_REQ_KEYS88'];
 const FNS = ['normalizeGigRecord', 'boardNotePlayerOk',
   'looksLikeEraId', 'humanizeEraId', 'leadStar59Of',
-  'enc79PlayerTier', 'dlg106AweiStem',
+  'enc79PlayerTier', 'dlg106AweiStem', 'dlg106AweiTierStem',
   'enc195TierFromAllYears', 'enc195BackfillTierMax', 'enc195EnsureTierMax', 'enc195RecordTierMax',
   'normalizeSaveObj'];
 const tryConst = c => { const s = extractConst(c); return s.replace('const ' + c, 'var ' + c); };

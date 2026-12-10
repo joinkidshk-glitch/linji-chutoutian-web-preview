@@ -138,7 +138,7 @@ ok('N2：nominee 分支唔受影響（音樂入圍門檻行照出；v453 門檻�
 /* ---- C3＋C4：結果卡／請柬呈現層 ---- */
 eval(extractConst('EMOJI_ICON112').replace('const EMOJI_ICON112 =', 'var EMOJI_ICON112 ='));
 eval(extractFn('iconHtml112'));
-for(const f of ['awardsCatsSorted184', 'awards63FocusCat', 'awards63FellowsHtml', 'awardWinner149', 'awardWinLine149', 'renderAwardResultHtml', 'renderAwardInviteHtml'])
+for(const f of ['awardsCatsSorted184', 'awards63FocusCat', 'awards63FellowsHtml', 'awardWinner149', 'awardWinLine149', 'renderAwardResultHtml', 'renderAwardInviteHtml', 'awardsTruth525', 'awardsAwardCopy525', 'awardsAwardLabel525'])
   eval(extractFn(f));
 function count(hay, needle){ return hay.split(needle).length - 1; }
 const FEL = [

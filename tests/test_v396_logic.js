@@ -43,7 +43,7 @@ ok('exp 一屋人實駕數 $57（低數值 66%）', Math.round(board392ExpDaily(
 let displayDateObj = () => new Date(1990, 0, 19);
 eval(extractFn(src, 'function settledDateObj396(){'));
 eval(extractFn(src, 'function fmtShortDate396(d){'));
-eval(extractFn(src, 'function dayResDateLine396(firstLabel, doneFull){'));
+eval(extractFn(src, 'function dayResDateLine396(firstLabel, doneFull, ceremonyTonight){')); /* v525 A3：加第 3 參數（典禮日例外） */
 ok('fmtShortDate 1990-01-19（五）', fmtShortDate396(new Date(1990, 0, 19)) === '1月19日（五）');
 ok('fmtShortDate 1990-01-18（四）', fmtShortDate396(new Date(1990, 0, 18)) === '1月18日（四）');
 ok('fmtShortDate 1990-01-21（日）', fmtShortDate396(new Date(1990, 0, 21)) === '1月21日（日）');

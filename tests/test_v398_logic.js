@@ -86,7 +86,7 @@ eval(extractFn(src, 'function np214AwardPhoto214('));
   ok('35c 廣告賞：圖說照舊講廣告賞（唔改文案）',
      !!ad && ad.caption.indexOf('維港街招・年度廣告賞') >= 0 && ad.caption.indexOf('新春團圓') >= 0);
   const music = np214AwardPhoto214({ displayName: '星河金碟夜', bestOutcome: 'nominated', repWork62: '冬暖' });
-  ok('35c 金碟夜：cropBanner=false（橫額本身對口，唔裁）', !!music && music.cropBanner === false);
+  ok('35c 金碟夜：cropBanner=true（一律裁橫額，v525 A2：1991/92 金碟夜都裁）', !!music && music.cropBanner === true);
   const adAfter = np214AwardPhoto214({ displayName: '維港街招・年度廣告賞', bestOutcome: 'nominated', repWork62: '新春團圓' }, { aftermath: true });
   ok('35c 廣告賞散場版：一樣裁橫額', !!adAfter && adAfter.cropBanner === true);
 }

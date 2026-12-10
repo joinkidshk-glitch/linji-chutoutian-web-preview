@@ -75,7 +75,7 @@ ok("v396 通告欄 6 粒排序／篩選掣保留（唔減功能）",
 ok("v396 日結日期 helper 存在：settledDateObj396／fmtShortDate396／dayResDateLine396",
    "function settledDateObj396(){" in src
    and "function fmtShortDate396(d){" in src
-   and "function dayResDateLine396(firstLabel, doneFull){" in src)
+   and "function dayResDateLine396(firstLabel, doneFull, ceremonyTonight){" in src)  # v525 A3：加第 3 參數（典禮日例外）)
 ok("v396 日結日期標示：結算日同下一日分開標",
    "結算：" in src and "今日：" in src)
 ok("v396 日結日期標示：完成日標籤",
@@ -85,10 +85,10 @@ ok("v396 40 號確認卡用 day-res 底部＋淺遮罩",
 ok("v396 日結漸變補返 !important（#mask.on 嘅 .72 !important 一直蓋住佢）",
    "linear-gradient(180deg, rgba(0,0,0,.10) 0, rgba(0,0,0,.10) 48px, rgba(0,0,0,.42) 48px) !important" in src)
 ok("v396 40 號卡日期用 dayResDateLine396（結算）",
-   'dayResDateLine396("結算")' in src)
+   'dayResDateLine396("結算", null' in src)  # v525 A3：休息卡傳典禮夜例外
 ok("v396 afterDayModal／afterDayRes 日期用 dayResDateLine396（完成日）",
-   'dayResDateLine396("完成日", opts.dayDone)' in src
-   and 'dayResDateLine396("完成日", dayDone)' in src)
+   'dayResDateLine396("完成日", opts.dayDone,' in src
+   and 'dayResDateLine396("完成日", dayDone,' in src)  # v525 A3：傳典禮夜例外
 
 # ---- (5) Modal 開住時卸載背景地圖互動層 ----
 ok("v396 背景卸載用 display:none（visibility:hidden 唔減 COUNT_JS）",
@@ -127,7 +127,7 @@ ok("v396 禮品店唔用 gift-pick-name（gift185 禁區）",
 # v397 係 112（＋2 板下拉掣＋1 工具掣＋1 約人 picker 模板－1 選單過一日－1 未開放掣；
 # 可見掣數每屏都跌，見實駕 counts397.json） ----
 ok("v398 靜態 <button 總數 111（v425 UI27：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112）",
-   src.count("<button") == 112)  # v524 D：解除篩選模板 ×2 合一（分層／細板共用 filterTag524）−1
+   src.count("<button") == 111)  # v524 D：解除篩選模板 ×2 合一（分層／細板共用 filterTag524）−1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111
 
 # ---- 唔郁嘅嘢：SAVE／softRev／?v= ----
 ok("v396 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)

@@ -75,10 +75,10 @@ ok("v398 venue99 重疊修復唔郁（紅棉／金禧淨距）",
    "top:calc(24% + 30px)" in src)
 
 # ---- (3) 35c 相片橫額＋P2 lead 淡出 ----
-ok("v398 非金碟夜典禮裁橫額（cropBanner 旗＋渲染 class）",
+ok("v398 一律裁橫額（v525 A2：金碟夜都裁，唔再燒死「1990」字樣；cropBanner 旗＋渲染 class）",
    "cropBanner398" in src and "cropBanner: cropBanner398" in src
    and "np214-photo-cropbanner" in src
-   and 'indexOf("金碟夜") < 0' in src)
+   and 'const cropBanner398 = true' in src)
 ok("v398 裁橫額 CSS（鎖 520/550、貼底，燕尾服／獎座留低）",
    ".np214-photo.np214-photo-cropbanner{\n  aspect-ratio:520/550;" in src
    and "object-position:center bottom;" in src)
@@ -149,7 +149,7 @@ ok("v398 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in sr
 ok("v398 softRev 不變 s107", 'SOFT_REV = "s107"' in src)
 ok("v398 ?v= 不變 v=20a10", "v=20a10" in src)
 ok("v398 靜態 <button 總數 111（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
-   src.count("<button") == 112)  # v524 D：解除篩選模板 ×2 合一 −1
+   src.count("<button") == 111)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111
 
 print(f"\n{total[0] - len(fails)}/{total[0]} passed")
 sys.exit(1 if fails else 0)

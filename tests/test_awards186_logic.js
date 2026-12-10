@@ -41,8 +41,9 @@ function extractConst(name){
 let resultSrc;
 try{
   eval(extractConst('EMOJI_ICON112').replace('const EMOJI_ICON112 =', 'var EMOJI_ICON112 ='));
+  eval(extractConst('AWARDS188_CATEGORIES').replace('const AWARDS188_CATEGORIES =', 'var AWARDS188_CATEGORIES ='));
   eval(extractFn('iconHtml112'));
-  for(const f of ['awardsCatsSorted184', 'awards63FocusCat', 'awards63FellowsHtml', 'awardWinner149', 'awardWinLine149', 'renderAwardResultHtml'])
+  for(const f of ['awardsCatsSorted184', 'awards63FocusCat', 'awards63FellowsHtml', 'awardWinner149', 'awardWinLine149', 'renderAwardResultHtml', 'awardsTruth525', 'awardsAwardCopy525', 'awardsAwardLabel525'])
     eval(extractFn(f));
 }catch(e){
   console.log('FAIL v186 結果卡函數抽唔到（' + e.message + '，pristine 預期）');

@@ -83,6 +83,21 @@ function buildSrc(){
     extractFn('function storyHintPack'),
     extractFn('function storyNodeLocId'),
     extractFn('function esc59'),
+    extractFn('function end95StoryDone('),
+    extractFn('function storyNodeTruthDateFmt('),
+    extractFn('function storyNodeTruthDayIndex('),
+    extractFn('function storyNodeTruthSeasonSpan('),
+    extractFn('function storyNodeTruthWindowFor('),
+    extractFn('function storyNodeTruthWindows('),
+    extractFn('function storyNodeTruthRouteHeld('),
+    extractFn('function storyNodeTruth('),
+    extractFn('function storyNodeTruthE1Lost('),
+    extractFn('function storyNodeTruthDeadlineLine('),
+    extractFn('function storyNodeTruthScan('),
+    extractFn('function calib60MissedScan('),
+    extractFn('function season371WindowDays('),
+    extractFn('function season371List('),
+    extractFn('function season371LineText('),
     extractFn('function calib60NodeTitle'),
     extractFn('function storyMainProgressLine'),
     /* v191：storyActLabel／storyActIsInsert 係新 dependency——pristine 冇呢兩個函數嗰陣
@@ -101,6 +116,8 @@ function buildSrc(){
     extractConst('STORY_HINT_SOFT'),
     extractConst('STORY_TITLE_SOFT'),
     extractConst('CALIB60_NODE_WINDOWS'),
+    extractConst('STORY_TRUTH_HARD_END'),
+    extractConst('SPINE95_REQUIRED'),
     extractConst('CALIB60_NODE_TITLES'),
     extractConst('LOCS'),
     extractIIFE('const BehaviorGate = (function(){'),
@@ -112,6 +129,8 @@ function buildSrc(){
    .replace('const STORY_HINT_SOFT =', 'var STORY_HINT_SOFT =')
    .replace('const STORY_TITLE_SOFT =', 'var STORY_TITLE_SOFT =')
    .replace('const CALIB60_NODE_WINDOWS =', 'var CALIB60_NODE_WINDOWS =')
+   .replace('const STORY_TRUTH_HARD_END =', 'var STORY_TRUTH_HARD_END =')
+   .replace('const SPINE95_REQUIRED =', 'var SPINE95_REQUIRED =')
    .replace('const CALIB60_NODE_TITLES =', 'var CALIB60_NODE_TITLES =')
    .replace('const LOCS =', 'var LOCS =')
    .replace('const BehaviorGate =', 'var BehaviorGate =')
@@ -237,9 +256,11 @@ function sentenceChecks(tag, line){
   ok('B1：防劇透——遠幕主幹冇標題（v198：N18 前置句提及〈筆記本〉除外，嗰句係解鎖條件唔係劇透）', b1.indexOf('記數簿') < 0 && b1.indexOf('第 6 幕・電視線〈角落那張枱〉') < 0);
   /* v20a105 S-45：遠幕 boilerplate 合併做一行「第 X–17 幕…逐幕揭曉」，唔再逐幕重複
      v20a198 C2：鎖住插入行截斷遠幕段，按段合併兩行「第 4–6 幕」＋「第 7–17 幕」。 */
-  ok('B1：防劇透——遠幕按段合併兩行', b1.indexOf('第 4–6 幕') >= 0 && b1.indexOf('第 7–17 幕') >= 0 && b1.indexOf('完成前面幕數後逐幕揭曉') >= 0 && b1.indexOf('完成前面嘅幕之後，呢幕嘅標題同條件會逐項列出') < 0);
-  ok('B1：v198——鎖住插入幕見到（N6F／N18／N19 標題＋解鎖條件）', b1.indexOf('角落那張枱') >= 0 && b1.indexOf('上岸路') >= 0 && b1.indexOf('賭枱邊') >= 0 && b1.indexOf('先完成番外・1990 冬〈上岸路〉') >= 0);
-  ok('B1：v198——N6F 鎖行講啱條件（行電影線）', b1.indexOf('行電影線') >= 0 && b1.indexOf('行電視線') < 0);
+  /* v525 A1：揭曉一條規則行晒——最近兩幕未完成先出逐項（N2／N3），再遠合併；番外唔豁免，遠幕先唔揭曉。
+     新局遠幕三行按時序：第 4–6 幕／番外／第 7–17 幕；第 6 幕／番外全名唔揭曉。 */
+  ok('B1：防劇透——遠幕按段合併三行（第 4–6 幕／番外／第 7–17 幕）', b1.indexOf('第 4–6 幕') >= 0 && b1.indexOf('番外') >= 0 && b1.indexOf('第 7–17 幕') >= 0 && b1.indexOf('第 4–6 幕') < b1.indexOf('番外') && b1.indexOf('番外') < b1.indexOf('第 7–17 幕') && b1.indexOf('完成前面幕數後逐幕揭曉') >= 0 && b1.indexOf('完成前面嘅幕之後，呢幕嘅標題同條件會逐項列出') < 0);
+  ok('B1：v525——第 6 幕／番外遠幕唔揭曉全名', b1.indexOf('角落那張枱') < 0 && b1.indexOf('上岸路') < 0 && b1.indexOf('賭枱邊') < 0 && b1.indexOf('先完成番外・1990 冬〈上岸路〉') < 0);
+  ok('B1：v525——遠幕唔揭曉路線條件', b1.indexOf('行電影線') < 0 && b1.indexOf('行電視線') < 0);
   ok('B1：成頁冇舊年份', b1.indexOf('1988') < 0 && b1.indexOf('1989') < 0);
   ok('B1：成頁冇關海媚個名', b1.indexOf('關海媚') < 0);
 
@@ -255,23 +276,35 @@ function sentenceChecks(tag, line){
   ok('B2：已完成幕數正確（✓ 已完成 ×5）', (b2.match(/✓ 已完成/g) || []).length === 5);
   ok('B2：第 6 幕逐項——電視線已達標（✓）', /<li class="ok">✓ 行電視線<\/li>/.test(b2));
   ok('B2：第 6 幕逐項——週數未達連即時進度（第 15 週・現在第 13 週）', /<li class="no">○ 到第 15 週（現在第 13 週）<\/li>/.test(b2));
+  /* v525 A1：最近兩幕未完成計入同一條時序（番外唔豁免）——第 2 個逐項名額係番外 N18（1990 冬），唔係第 7 幕；第 7 幕起遠幕合併。 */
   ok('B2：第 7 幕逐項——前置 N5 已達標（✓）', /<li class="ok">✓ 先完成第 5 幕〈筆記本〉<\/li>/.test(b2));
-  ok('B2：第 7 幕逐項——信用已達標連即時進度', /<li class="ok">✓ 業內信用多於 20（目前 \d+）<\/li>/.test(b2)); // v419：非對白改書面語「目前」
-  ok('B2：第 7 幕逐項——時間條件未到（1991 年或以後・夏季）', b2.indexOf('時間條件未到：1991 年或以後・夏季') >= 0);
+  ok('B2：番外 N18 佔第二個逐項名額（前置＋週數＋時間條件）', b2.indexOf('番外・1990 冬') >= 0 && b2.indexOf('上岸路') >= 0 && /<li class="no">○ 到第 48 週（現在第 13 週）<\/li>/.test(b2) && b2.indexOf('時間條件未到：1990 年或以後・冬季') >= 0);
+  ok('B2：第 7 幕遠幕合併，唔出標題／條件', b2.indexOf('第 7–17 幕') >= 0 && b2.indexOf('暴雨救場') < 0 && b2.indexOf('業內信用多於 20') < 0);
   ok('B2：防劇透——第 8 幕起冇標題', b2.indexOf('卡座') < 0 && b2.indexOf('酒廊') < 0);
 
-  /* ---- B3：進度頁・錯過登記 ---- */
+  /* ---- B3：進度頁・假錯過登記唔信（v525 A1） ---- */
   const done14 = {};
   for(let n = 1; n <= 14; n++) done14[C2N210['C' + n]] = true;
   delete done14.N12;
   loadGame(freshSave({
     dayIndex: 800, fame: 60, industryCreditDelta: 40,
-    calib60Missed: { N12: { title: '墊', whenLabel: '1992 年春', week: 118 } },  /* v20a254：SOFT N12 高危替身→墊（live calib60MissedScan 經 calib60NodeTitle→JSON 亦係「墊」） */
+    calib60Missed: { N12: { title: '墊', whenLabel: '1992 年春', week: 118 } },  /* 舊假紀錄：1992 年 3 月 N12 春／夏窗進行中，truth 係已開放，唔係已錯過 */
     story: { done: done14, flags: {}, rel: {}, routes: { route_tv: true }, phase: 'P3', gigCount: 40 },
   }));
   const b3 = pane71();
-  ok('B3：第 15 幕顯示已錯過＋時窗標籤', b3.indexOf('墊') >= 0 && b3.indexOf('已錯過') >= 0 && b3.indexOf('1992 年春') >= 0);
+  ok('B3：舊假錯過登記唔信——N12 顯示已開放，唔係已錯過', b3.indexOf('墊') >= 0 && b3.indexOf('已開放') >= 0 && b3.indexOf('已錯過') < 0);
+  ok('B3：期限欄寫真日期（1992年3月1日至1992年8月31日）', b3.indexOf('1992年3月1日至1992年8月31日') >= 0);
   ok('B3：成頁冇舊年份', b3.indexOf('1988') < 0 && b3.indexOf('1989') < 0);
+  /* ---- B3b：真 unreachable——1992 年 9 月 1 日、N7 未做：第 7 幕已錯過＋真最後日期＋E1 失去句 ---- */
+  loadGame(freshSave({
+    dayIndex: 974, fame: 60, industryCreditDelta: 40,
+    story: { done: { N1: true, N2: true, N3: true, N4: true, N5: true }, flags: {}, rel: {}, routes: { route_tv: true }, phase: 'P3', gigCount: 40 },
+  }));
+  const b3b = pane71();
+  ok('B3b：N7 真 unreachable——顯示已錯過＋真最後日期', b3b.indexOf('暴雨') >= 0 && b3b.indexOf('已錯過') >= 0 && b3b.indexOf('最後機會已於 1992年8月31日 過去') >= 0);
+  ok('B3b：E1 真失去句只喺呢度出', b3b.indexOf('天王接班需要走完整條主線，本輪已無法達成該結局') >= 0);
+  ok('B3b：N8 跟前置 unreachable（原因交代）', b3b.indexOf('已無法補回，這一幕亦無法開啟') >= 0);
+  ok('B3b：成頁冇舊年份', b3b.indexOf('1988') < 0 && b3b.indexOf('1989') < 0);
 })();
 
 /* ================= 段二：gate-off fallback ================= */

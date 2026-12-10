@@ -214,12 +214,29 @@ ok('(C1) storyMainProgressLine 仲行共用幕號', html.indexOf('storyActLabel(
       extractFn('function prog71StubItems'),
       extractFn('function prog71Rows'),
       extractFn('function renderProgressPane71'),
+      extractFn('function end95StoryDone'),
+      extractFn('function storyNodeTruthDateFmt('),
+      extractFn('function storyNodeTruthDayIndex('),
+      extractFn('function storyNodeTruthSeasonSpan('),
+      extractFn('function storyNodeTruthWindowFor('),
+      extractFn('function storyNodeTruthWindows('),
+      extractFn('function storyNodeTruthRouteHeld('),
+      extractFn('function storyNodeTruth('),
+      extractFn('function storyNodeTruthE1Lost('),
+      extractFn('function storyNodeTruthDeadlineLine('),
+      extractFn('function storyNodeTruthScan('),
+      extractFn('function calib60MissedScan('),
+      extractFn('function season371WindowDays('),
+      extractFn('function season371List('),
+      extractFn('function season371LineText('),
       extractConst('STORY_GATE_3Y'),
       extractConst('STORY_LOC_SOFT'),
       extractConst('STORY_HINT_SOFT'),
       extractConst('STORY_TITLE_SOFT'),
       extractConst('CALIB60_NODE_WINDOWS'),
       extractConst('CALIB60_NODE_TITLES'),
+      extractConst('STORY_TRUTH_HARD_END'),
+      extractConst('SPINE95_REQUIRED'),
       extractConst('LOCS'),
       extractIIFE('const BehaviorGate = (function(){'),
       extractIIFE('const StoryOC = (()=>{'),
@@ -239,6 +256,8 @@ ok('(C1) storyMainProgressLine 仲行共用幕號', html.indexOf('storyActLabel(
      .replace('const STORY_TITLE_SOFT =', 'var STORY_TITLE_SOFT =')
      .replace('const CALIB60_NODE_WINDOWS =', 'var CALIB60_NODE_WINDOWS =')
      .replace('const CALIB60_NODE_TITLES =', 'var CALIB60_NODE_TITLES =')
+     .replace('const STORY_TRUTH_HARD_END =', 'var STORY_TRUTH_HARD_END =')
+     .replace('const SPINE95_REQUIRED =', 'var SPINE95_REQUIRED =')
      .replace('const LOCS =', 'var LOCS =')
      .replace('const BehaviorGate =', 'var BehaviorGate =')
      .replace('const StoryOC =', 'var StoryOC =');
@@ -311,20 +330,21 @@ ok('(C1) storyMainProgressLine 仲行共用幕號', html.indexOf('storyActLabel(
   ok('(C2) N18 鎖住行見到（番外・1990 冬〈上岸路〉＋未開放）', paneA.indexOf('番外・1990 冬') >= 0 && paneA.indexOf('上岸路') >= 0 && paneA.indexOf('未開放') >= 0);
   ok('(C2) N18 鎖行講明解鎖條件（先完成 N5＋到第 48 週＋時窗）', paneA.indexOf('先完成第 5 幕〈筆記本〉') >= 0 && paneA.indexOf('到第 48 週（現在第 15 週）') >= 0 && paneA.indexOf('時間條件未到：1990 年或以後・冬季') >= 0);
   ok('(C2) N19 鎖住行見到＋前置句在位（玩家面終於驗到）', paneA.indexOf('番外・1991 春') >= 0 && paneA.indexOf('賭枱邊') >= 0 && paneA.indexOf('先完成番外・1990 冬〈上岸路〉') >= 0);
-  ok('(C2) N19 鎖行喺 N18 行之後、N7 行之前（次序跟播次序）', paneA.indexOf('番外・1990 冬') < paneA.indexOf('番外・1991 春') && paneA.indexOf('番外・1991 春') < paneA.indexOf('第 7 幕'));
-  ok('(C2) 第 7 幕緊貼插入行之後搵得到', paneA.indexOf('第 7 幕') >= 0 && paneA.indexOf('番外・1991 春') < paneA.indexOf('第 7 幕'));
-  ok('(C2) 合併行仲係「第 8–17 幕」（插入行之後先合併）', paneA.indexOf('第 8–17 幕') >= 0);
+  /* v525 A1：最近兩幕未完成計入同一條時序（番外唔豁免）——N18／N19 係兩個逐項名額，第 7 幕起遠幕合併，唔再有獨立第 7 幕行。 */
+  ok('(C2) N19 鎖行喺 N18 行之後、遠幕合併行之前（幕號序）', paneA.indexOf('番外・1990 冬') < paneA.indexOf('番外・1991 春') && paneA.indexOf('番外・1991 春') < paneA.indexOf('第 7–17 幕'));
+  ok('(C2) 第 7 幕收咗入遠幕合併行（唔再有獨立第 7 幕行）', paneA.indexOf('第 7–17 幕') >= 0 && paneA.indexOf('第 7 幕<') < 0);
+  ok('(C2) 合併行係「第 7–17 幕」（插入行之後先合併）', paneA.indexOf('第 7–17 幕') >= 0 && paneA.indexOf('第 8–17 幕') < 0);
   noBadNumbers('(C2) Case A 進度頁', paneA);
 
   /* ---- C2：新遊戲——遠幕按段合併＋插入行常駐 ---- */
   loadGame(freshSave());
   const paneFresh = pane71();
   if(DEBUG) console.log('paneFresh198:', paneFresh);
-  ok('(C2) 新遊戲遠幕按段合併：「第 4–6 幕」＋「第 7–17 幕」', paneFresh.indexOf('第 4–6 幕') >= 0 && paneFresh.indexOf('第 7–17 幕') >= 0);
+  /* v525 A1：新遊戲遠幕三行按時序：第 4–6 幕／番外／第 7–17 幕；第 6 幕／番外全名唔揭曉。 */
+  ok('(C2) 新遊戲遠幕按段合併三行：「第 4–6 幕」＋「番外」＋「第 7–17 幕」', paneFresh.indexOf('第 4–6 幕') >= 0 && paneFresh.indexOf('番外') >= 0 && paneFresh.indexOf('第 7–17 幕') >= 0 && paneFresh.indexOf('第 4–6 幕') < paneFresh.indexOf('番外') && paneFresh.indexOf('番外') < paneFresh.indexOf('第 7–17 幕'));
   ok('(C2) 新遊戲唔再印舊合併行「第 4–17 幕」', paneFresh.indexOf('第 4–17 幕') < 0);
-  ok('(C2) 新遊戲插入行之後緊貼「第 7–17 幕」合併行（N7 本身收咗入合併行，唔會走失）', paneFresh.indexOf('番外・1991 春') < paneFresh.indexOf('第 7–17 幕') && paneFresh.indexOf('第 4–6 幕') < paneFresh.indexOf('番外・1990 冬'));
-  ok('(C2) 新遊戲一路數到 17（1、2、3、4–6、插入行、7、7–17）', paneFresh.indexOf('第 1 幕') >= 0 && paneFresh.indexOf('第 2 幕') >= 0 && paneFresh.indexOf('第 3 幕') >= 0);
-  ok('(C2) 新遊戲 N6F 鎖行講啱條件（行電影線）', paneFresh.indexOf('行電影線') >= 0 && paneFresh.indexOf('行電視線') < 0);
+  ok('(C2) 新遊戲一路數到 17（1、2、3、4–6、番外、7–17）', paneFresh.indexOf('第 1 幕') >= 0 && paneFresh.indexOf('第 2 幕') >= 0 && paneFresh.indexOf('第 3 幕') >= 0 && paneFresh.indexOf('第 4–6 幕') >= 0 && paneFresh.indexOf('番外') >= 0 && paneFresh.indexOf('第 7–17 幕') >= 0);
+  ok('(C2) 新遊戲第 6 幕／番外全名唔揭曉、路線條件唔出', paneFresh.indexOf('角落那張枱') < 0 && paneFresh.indexOf('上岸路') < 0 && paneFresh.indexOf('賭枱邊') < 0 && paneFresh.indexOf('行電影線') < 0 && paneFresh.indexOf('行電視線') < 0);
   noBadNumbers('(C2) 新遊戲進度頁', paneFresh);
 
   /* v20a210 C2N210：種子舊 C id 按對照表改做 N id（換位：C8→N9／C11→N8／C12→N14／C13→N16／C14→N13／C15→N12／C16→N15） */

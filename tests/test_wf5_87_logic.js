@@ -97,54 +97,54 @@ function loadPack(f) { return JSON.parse(fs.readFileSync(path.join(ROOT, 'conten
   ok('F1 反向：flag_ 旗接通裸名查詢', getFlag('tang_open') === true);
 })();
 
-/* ================= F3：標籤衍生 ================= */
+/* ================= F3：標籤衍生（v525 B3 重寫） ================= */
+/* v525 B3 P1-29：spPlayerMeta／soft 路徑全部改行 storyHeaderFact525 單一來源——
+   分類由 id 定死（N*／closeup39／F4_／G4_＝主線；R_／CMT_＝感情線·女角名；A_＝人物線），
+   時間＝實際播放日期（START＋S.dayIndex）。eraTag／when／seed／calendar／playerMeta 一律唔再影響頁首；
+   舊 helper（spSoftLane／spSoftSeasonChar／spSoftSeasonLine／dualMeetChromePrefersSeed）已刪；
+   F3d 強制播短路問題隨舊函數一併消失（新函數根本無短路分支）。 */
 (function () {
-  const names = ['spSoftSeasonChar(raw)', 'spSoftLane(node)', 'spSoftSeasonLine(ch, node)', 'dualMeetChromePrefersSeed(node)', 'spPlayerMeta_softSeasonFrom(node, src)', 'spPlayerMeta(node, pack, label)', 'spPlayerMeta_softSeasonSelfCheck()'];
+  const names = ['storyHeaderFact525(node, pack, label)', 'spPlayerMeta_softSeasonFrom(node, src)', 'spPlayerMeta(node, pack, label)', 'spPlayerMeta_softSeasonSelfCheck()'];
   const srcs = names.map(n => extractFn('function ' + n));
-  ok('F3 標籤函數齊', srcs.every(Boolean));
+  const girl = extractConst('STORY_HEADER_GIRL525');
+  ok('F3 標籤函數齊', srcs.every(Boolean) && !!girl);
   const shift = extractFn('function years66ShiftYear');
   ok('F3 years66ShiftYear 抽到', !!shift);
-  if (!srcs.every(Boolean) || !shift) return;
-  const env = new Function('START', 'BehaviorGate', 'spIsForcedStory',
+  if (!srcs.every(Boolean) || !shift || !girl) return;
+  const S = { dayIndex: 0 };
+  const env = new Function('START', 'S', 'BehaviorGate',
     'const YEARS66_SHIFT = 2, YEARS66_OLD_MIN = 1988, YEARS66_OLD_MAX = 1992;\n' +
-    shift + '\n' + srcs.join('\n') +
+    shift + '\nconst STORY_HEADER_GIRL525 = ' + girl + ';\n' + srcs.join('\n') +
     '\nreturn { spPlayerMeta, spPlayerMeta_softSeasonFrom, spPlayerMeta_softSeasonSelfCheck };'
-  )({ y: 1990 }, { featureFlag_softBehaviorGatePreview: () => false }, () => false);
+  )({ y: 1990, m: 1, d: 1 }, S, { featureFlag_softBehaviorGatePreview: () => false });
   const LIVE = (node) => env.spPlayerMeta(node, null, null);
   const SOFT = (node) => env.spPlayerMeta_softSeasonFrom(node, {});
-  /* LIVE：年份＋季節齊（修前：夏／冬節點得裸年份） */
-  ok('F3 LIVE N10 = 1991冬', LIVE({ id: 'N10', eraTag: 'era_1989_winter_pressure', when: '1991冬' }) === '主線 · 1991冬');
-  ok('F3 LIVE N16 = 1992冬', LIVE({ id: 'N16', eraTag: 'era_1990_winter_newyear', when: '1992冬' }) === '主線 · 1992冬');
-  ok('F3 LIVE N7 = 1991夏', LIVE({ id: 'N7', eraTag: 'era_1989_summer_action', when: '1991夏' }) === '主線 · 1991夏');
-  ok('F3 LIVE N13 = 1992夏', LIVE({ id: 'N13', eraTag: 'era_1990_summer_war', when: '1992夏' }) === '主線 · 1992夏');
-  ok('F3 LIVE N9 = 1991秋', LIVE({ id: 'N9', eraTag: 'era_1989_autumn_commercial', when: '1991秋' }) === '主線 · 1991秋');
-  ok('F3 LIVE N12 = 1992春', LIVE({ id: 'N12', eraTag: 'era_1990_spring_action', when: '1992春' }) === '主線 · 1992春');
-  ok('F3 LIVE N6 全年冇季節', LIVE({ id: 'N6', eraTag: 'era_1988_canteen', when: '1990' }) === '主線 · 1990');
-  ok('F3 LIVE N18 = 1990冬', LIVE({ id: 'N18', eraTag: 'era_1988_winter_agency', when: '1990冬' }) === '主線 · 1990冬');
-  /* v20a98 CONTRA98 A-03：標籤格式（主線 · YYYY季）不變，但季節跟返開局曆法——
-     START=1990-01-01・冬、開始按鈕寫「1990 年冬」、JAN67 已將 N1 when 改「1990冬」；
-     原期望「春」係 v67 一月開局改版漏改嗰行硬編碼，屬硬矛盾，已修正為「冬」。 */
-  ok('F3 LIVE N1 批准標籤不變', LIVE({ id: 'N1' }) === '主線 · 1990冬');
-  /* F3d：forced session（進度頁「播呢幕」force 播）唔准再短路標籤——修前任何節點都變 1990春 */
-  const envF = new Function('START', 'BehaviorGate', 'spIsForcedStory',
-    'const YEARS66_SHIFT = 2, YEARS66_OLD_MIN = 1988, YEARS66_OLD_MAX = 1992;\n' +
-    shift + '\n' + srcs.join('\n') +
-    '\nreturn { spPlayerMeta };'
-  )({ y: 1990 }, { featureFlag_softBehaviorGatePreview: () => false }, () => true);
-  ok('F3d forced 播 N10 仍標 1991冬', envF.spPlayerMeta({ id: 'N10', eraTag: 'era_1989_winter_pressure', when: '1991冬' }, null, null) === '主線 · 1991冬');
-  ok('F3d forced 播 N1 仍標 1990冬', envF.spPlayerMeta({ id: 'N1' }, null, null) === '主線 · 1990冬'); /* v20a98 CONTRA98 A-03 同上 */
-  /* soft：年份跟節點 when（修前一律 1990） */
-  ok('F3 soft N10 = 1991冬', SOFT({ id: 'N10', when: '1991冬', eraTag: 'era_1989_winter_pressure' }) === '主線 · 1991冬');
-  ok('F3 soft N16 = 1992冬', SOFT({ id: 'N16', when: '1992冬', eraTag: 'era_1990_winter_newyear' }) === '主線 · 1992冬');
-  ok('F3 soft N12 = 1992春', SOFT({ id: 'N12', when: '1992春', eraTag: 'era_1990_spring_action' }) === '主線 · 1992春');
-  ok('F3 soft N19 = 1991春', SOFT({ id: 'N19', when: '1991春', eraTag: 'era_1989_spring_gamble' }) === '主線 · 1991春');
-  ok('F3 soft N18 = 1990冬', SOFT({ id: 'N18', when: '1990冬', eraTag: 'era_1988_winter_agency' }) === '主線 · 1990冬');
-  /* 內置 selfCheck：唔准有新失敗（dual* 四項係 1988 stub 世界嘅舊文字期望，修前修後同樣在列） */
+  /* LIVE：分類＋實際日期（dayIndex 0 → 1990 年 1 月），唔讀 eraTag／when */
+  ok('F3 LIVE N10 = 主線 · 1990 年 1 月', LIVE({ id: 'N10', eraTag: 'era_1989_winter_pressure', when: '1991冬' }) === '主線 · 1990 年 1 月');
+  ok('F3 LIVE N16 = 主線 · 1990 年 1 月', LIVE({ id: 'N16', eraTag: 'era_1990_winter_newyear', when: '1992冬' }) === '主線 · 1990 年 1 月');
+  ok('F3 LIVE N7 = 主線 · 1990 年 1 月', LIVE({ id: 'N7', eraTag: 'era_1989_summer_action', when: '1991夏' }) === '主線 · 1990 年 1 月');
+  ok('F3 LIVE N1 = 主線 · 1990 年 1 月', LIVE({ id: 'N1' }) === '主線 · 1990 年 1 月');
+  ok('F3 LIVE closeup39 = 主線 · 1990 年 1 月', LIVE({ id: 'closeup39' }) === '主線 · 1990 年 1 月');
+  ok('F3 LIVE R_hiu_push1 = 感情線 · 林曉晴 · 1990 年 1 月', LIVE({ id: 'R_hiu_push1' }) === '感情線 · 林曉晴 · 1990 年 1 月');
+  ok('F3 LIVE R_choi_meet = 感情線 · 周采兒 · 1990 年 1 月', LIVE({ id: 'R_choi_meet' }) === '感情線 · 周采兒 · 1990 年 1 月');
+  ok('F3 LIVE CMT_lan_commit = 感情線 · 藍若曦 · 1990 年 1 月', LIVE({ id: 'CMT_lan_commit' }) === '感情線 · 藍若曦 · 1990 年 1 月');
+  ok('F3 LIVE A_tsijun_crisis = 人物線 · 1990 年 1 月', LIVE({ id: 'A_tsijun_crisis' }) === '人物線 · 1990 年 1 月');
+  ok('F3 LIVE F4_stay_mind = 主線 · 1990 年 1 月', LIVE({ id: 'F4_stay_mind' }) === '主線 · 1990 年 1 月');
+  /* LIVE：日期跟 dayIndex 走（N14 同屏矛盾嗰日 1992-06-02＝day 883；d744 R_hiu_push1＝1992-01-15） */
+  S.dayIndex = 883;
+  ok('F3 LIVE N14 day883 = 主線 · 1992 年 6 月（唔係 eraTag 1992春）', LIVE({ id: 'N14', eraTag: 'era_1990_spring_music', when: '1990夏末' }) === '主線 · 1992 年 6 月');
+  ok('F3 LIVE R_hiu_push1 day883 = 感情線 · 林曉晴 · 1992 年 6 月', LIVE({ id: 'R_hiu_push1' }) === '感情線 · 林曉晴 · 1992 年 6 月');
+  S.dayIndex = 744;
+  ok('F3 LIVE R_hiu_push1 day744 = 感情線 · 林曉晴 · 1992 年 1 月', LIVE({ id: 'R_hiu_push1' }) === '感情線 · 林曉晴 · 1992 年 1 月');
+  S.dayIndex = 0;
+  /* soft：同一事實來源，seed／calendar／playerMeta 唔再影響 */
+  ok('F3 soft N10 = 主線 · 1990 年 1 月', SOFT({ id: 'N10', when: '1991冬', eraTag: 'era_1989_winter_pressure' }) === '主線 · 1990 年 1 月');
+  ok('F3 soft R_choi_meet seed 春都係實際日期', env.spPlayerMeta_softSeasonFrom({ id: 'R_choi_meet', playerMeta: '主線 · 1988夏' }, { seedSeason: 'spring', preferSeedSeason: true }) === '感情線 · 周采兒 · 1990 年 1 月');
+  /* 內置 selfCheck：零失敗 */
   const chk = env.spPlayerMeta_softSeasonSelfCheck();
-  const knownStale = ['dualSeedChrome', 'dualNoSeed', 'choiSpringCal', 'choiAutumnCal'];
-  const newFails = (chk.fails || []).filter(f => !knownStale.some(k => f.indexOf(k) === 0));
-  ok('F3 selfCheck 冇新失敗（實際 fails: ' + (chk.fails || []).join(',') + '）', newFails.length === 0);
+  ok('F3 selfCheck 全過（fails: ' + (chk.fails || []).join(',') + '）', chk.ok && (chk.fails || []).length === 0);
 })();
+
 
 /* ================= 變體覆寫 ================= */
 (function () {

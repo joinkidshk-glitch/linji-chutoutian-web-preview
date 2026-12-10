@@ -120,15 +120,15 @@ const keep = normalizeSaveObj(JSON.parse(JSON.stringify(freshLike)));
 ok('新檔（已打戳）：reviews／wrapHistory 原封不動',
   keep.conseq61.reviews[1990] && keep.conseq61.reviews[1990].dual === 88 && keep.wrapHistory[0].year === 1990);
 
-/* ================= (7) spPlayerMeta eraTag 顯示唔漏舊年份 ================= */
+/* ================= (7) spPlayerMeta 唔讀 eraTag／when（v525 B3） ================= */
 var BehaviorGate = { featureFlag_softBehaviorGatePreview: function(){ return false; } };
-var spIsForcedStory = function(){ return false; };
-eval(extractFn('spSoftLane'));
+eval(extractConst('STORY_HEADER_GIRL525').replace('const STORY_HEADER_GIRL525 =', 'var STORY_HEADER_GIRL525 ='));
+eval(extractFn('storyHeaderFact525'));
 eval(extractFn('spPlayerMeta'));
-ok('spPlayerMeta：eraTag 舊曆編碼顯示 +2（era_1988 → 主線 · 1990）',
-  spPlayerMeta({ id: 'R_TEST', eraTag: 'era_1988_spring', title: '' }, null, '') === '主線 · 1990');
-ok('spPlayerMeta：when 已 walk 時唔雙重移（1991夏 → 主線 · 1991）',
-  spPlayerMeta({ id: 'R_TEST2', when: '1991夏', title: '' }, null, '') === '主線 · 1991');
+ok('spPlayerMeta：eraTag 舊曆編碼唔再直出（era_1988 → 感情線 · 1990 年 1 月）',
+  spPlayerMeta({ id: 'R_TEST', eraTag: 'era_1988_spring', title: '' }, null, '') === '感情線 · 1990 年 1 月');
+ok('spPlayerMeta：when 已 walk 都唔直出（1991夏 → 感情線 · 1990 年 1 月）',
+  spPlayerMeta({ id: 'R_TEST2', when: '1991夏', title: '' }, null, '') === '感情線 · 1990 年 1 月');
 
 console.log(fails.length ? ('\nFAILURES: ' + fails.length + ' -> ' + fails.join(' | ')) : '\nALL PASS');
 process.exit(fails.length ? 1 : 0);

@@ -99,7 +99,7 @@ for(const f of ['awardsCalendarYear', 'awardsEditionYear', 'awardsCeremonies',
   'ensureAwardsFlags', 'ensureAwardQueue', 'queueAwardInvite',
   'restorePendingAward136', 'awardsSeasonMatches', 'awardsWeekOk',
   'awards213DateObj', 'awards213DateLabel', 'awards213DateLabelShort',
-  'awards213CeremonyDay', 'awards213NightLabel', 'awards213CeremonyDayForPack',
+  'awards525FullDateLabel525', 'awards213CeremonyDay', 'awards213NightLabel', 'awards213CeremonyDayForPack',
   'awards213Booked', 'awards213HasBooked', 'awards213Book', 'awards213ClearBooked',
   'awards213BookedForDay', 'awards213DueBooked', 'awards213PlayDecision',
   'awards213PlayBookedEvening', 'awards213EveningThen',
@@ -300,8 +300,10 @@ ok('5：冇 override 嗰陣照舊（enqueuedDay＝今日 152、publishDay＝153�
 /* ---- 6. 請柬文案：有 stamp 寫實日期，冇 stamp 跌返「今晚」 ---- */
 reset();
 const galInvite = renderAwardInviteHtml(musicPack(true));
-ok('6：有 stamp 請柬有「典禮夜：6月1日（星期五）」行',
-  galInvite.indexOf('典禮夜：6月1日（星期五）') >= 0);
+ok('6：有 stamp 請柬有「典禮夜：1990年6月1日（星期五）晚上，收工後舉行。」行', /* v525 A3：請柬日期行連年份＋晚上 */
+  galInvite.indexOf('典禮夜：1990年6月1日（星期五）晚上，收工後舉行。') >= 0);
+ok('6：有 stamp 請柬講明成本（出席不佔日間行程，不收費）', /* v525 A3 */
+  galInvite.indexOf('出席不佔日間行程，不收費；典禮日照常工作，收工後出席。') >= 0);
 ok('6：有 stamp gallery 獎項行寫實日期（6月1日獎項），唔再寫「今晚獎項」',
   galInvite.indexOf('6月1日獎項：最佳男歌手、最佳女歌手、最佳新人獎（觀禮）') >= 0 &&
   galInvite.indexOf('今晚獎項') < 0);

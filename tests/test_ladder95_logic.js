@@ -70,7 +70,7 @@ const FN_LIST = ['function dateObj','function calendarSeason','function dualTrac
   'function exposure392Of','function activity392Of','function isLowActivity392', // v20a393 曝光／活動量
   'function duty392GigById','function backstageDuties392Of', // v20a393 幕後職務
   'function forcedCredit392ReplayWraps','function forcedCredit392Of','function forcedCredit392CounterCredit', // v20a393 對照信用
-  'function endingAward392TvSupport','function endingAward392WonLabel', // v20a393 獎項句憑據
+  'function endingAwardFact','function endingAward392TvSupport','function endingAward392WonLabel', // v20a393 獎項句憑據
   'function resolveEnding410','function endingEveOptions410','function endingEsc410','function endingCareerScene410','function endingSummaryHtml410'];
 const CONST_LIST = ['ENDING410_CAREER_NAMES','ENDING410_T','ENDING_NEG_TAGS410','ENDING410_BACKSTAGE_KEYS','ENDING410_EXODUS_NAME_FALLBACK',
   'ENDING410_NPC_NAMES','ENDING95_T','END95_TYPE_MEDIUM','END95_LEAD_SCALES','END95_STRONG_LEAD','END95_GENRE_TYPE_NAMES',
@@ -161,7 +161,7 @@ const SPINE95_DONE = { N1:true, N2:true, N3:true, N4:true, N5:true, N6:true, N7:
   const r = R(st);
   ok('弧2 近乎完美弧：雙軌 405 → E1 天王接班', r.career === 'E1' && r.snapshot.dual === 405);
   ok('弧2：質性閘齊全（獎／五媒介擔正組合／脊骨行完）', r.ladder95.hasWin === true && r.ladder95.leadMedia.length === 5 && r.ladder95.spine95.done === true && r.ladder95.chains.join() === 'B');
-  ok('弧2：E1 差邊瓣＝不差嗰句', r.gaps95.length === 1 && /不差/.test(r.gaps95[0]));
+  ok('弧2：E1 差邊瓣＝敘事收口一句（v525 B2：唔再硬塞「你不差」判定清單）', r.gaps95.length === 1 && /三年前你站在佈景後面等一句對白/.test(r.gaps95[0]) && !/不差/.test(r.gaps95[0]));
 }
 
 /* E1 邊界：雙軌 350＋全閘 → E1；349＋全閘 → SS＋差距句 */

@@ -86,6 +86,21 @@ function buildSrc(){
     extractFn('function storyHintPack'),
     extractFn('function storyNodeLocId'),
     extractFn('function esc59'),
+    extractFn('function end95StoryDone('),
+    extractFn('function storyNodeTruthDateFmt('),
+    extractFn('function storyNodeTruthDayIndex('),
+    extractFn('function storyNodeTruthSeasonSpan('),
+    extractFn('function storyNodeTruthWindowFor('),
+    extractFn('function storyNodeTruthWindows('),
+    extractFn('function storyNodeTruthRouteHeld('),
+    extractFn('function storyNodeTruth('),
+    extractFn('function storyNodeTruthE1Lost('),
+    extractFn('function storyNodeTruthDeadlineLine('),
+    extractFn('function storyNodeTruthScan('),
+    extractFn('function calib60MissedScan('),
+    extractFn('function season371WindowDays('),
+    extractFn('function season371List('),
+    extractFn('function season371LineText('),
     extractFn('function calib60NodeTitle'),
     extractFn('function storyMainProgressLine'),
     extractFn('function storyActLabel'),
@@ -102,6 +117,8 @@ function buildSrc(){
     extractConst('STORY_HINT_SOFT'),
     extractConst('STORY_TITLE_SOFT'),
     extractConst('CALIB60_NODE_WINDOWS'),
+    extractConst('STORY_TRUTH_HARD_END'),
+    extractConst('SPINE95_REQUIRED'),
     extractConst('CALIB60_NODE_TITLES'),
     extractConst('LOCS'),
     extractIIFE('const BehaviorGate = (function(){'),
@@ -113,6 +130,8 @@ function buildSrc(){
    .replace('const STORY_HINT_SOFT =', 'var STORY_HINT_SOFT =')
    .replace('const STORY_TITLE_SOFT =', 'var STORY_TITLE_SOFT =')
    .replace('const CALIB60_NODE_WINDOWS =', 'var CALIB60_NODE_WINDOWS =')
+   .replace('const STORY_TRUTH_HARD_END =', 'var STORY_TRUTH_HARD_END =')
+   .replace('const SPINE95_REQUIRED =', 'var SPINE95_REQUIRED =')
    .replace('const CALIB60_NODE_TITLES =', 'var CALIB60_NODE_TITLES =')
    .replace('const LOCS =', 'var LOCS =')
    .replace('const BehaviorGate =', 'var BehaviorGate =')
@@ -185,24 +204,26 @@ function freshSave(over){
     story: { done: { N1: true, N2: true, N3: true, N4: true, N5: true }, flags: {}, rel: {}, routes: { route_film: true }, phase: 'P2', gigCount: 12 },
   }));
   const rowsA = prog71Rows();
-  ok('(b) prog71Rows 行次序跟播次序（N6、N6F、N18、N19、N7…）',
-    rowsA.map(r=>r.id).join(',') === ['N1','N2','N3','N4','N5','N6','N6F','N18','N19','N7','N9','N10','N11','N8','N14','N16','N13','N12','N15','N17'].join(','));
-  ok('(b) 每一行 label 都等於 storyActLabel(id)（同一來源）',
-    rowsA.length === 20 && rowsA.every(r=>r.label === storyActLabel(r.id)));
+  /* v525 A1：顯示次序＝幕號序（1–17，第 6 幕一格，番外插喺第 6 幕同第 7 幕之間），共 19 行；合併第 6 幕用路線標籤。 */
+  ok('(b) prog71Rows 行次序＝幕號序（N1–N6、N18、N19、N7–N17）',
+    rowsA.map(r=>r.id).join(',') === ['N1','N2','N3','N4','N5','N6','N18','N19','N7','N8','N9','N10','N11','N12','N13','N14','N15','N16','N17'].join(','));
+  ok('(b) 每一行 label 都等於 storyActLabel(id)（同一來源），除咗合併第 6 幕用路線標籤',
+    rowsA.length === 19 && rowsA.every(r=>r.id==='N6' ? r.label==='第 6 幕・電影線' : r.label === storyActLabel(r.id)));
   const paneA = pane71();
   if(DEBUG) console.log('paneA:', paneA);
   ok('(a) N6F 開放行係「第 6 幕・電影線：角落那張枱」', paneA.indexOf('第 6 幕・電影線') >= 0 && paneA.indexOf('角落那張枱') >= 0 && paneA.indexOf('已開放') >= 0);
-  ok('(a) N6 行係「第 6 幕・電視線」（對稱，唔係齋「第 6 幕」）', paneA.indexOf('第 6 幕・電視線') >= 0);
-  ok('(a) N6 行喺 N6F 行之前', paneA.indexOf('第 6 幕・電視線') < paneA.indexOf('第 6 幕・電影線'));
+  /* v525 A1：第 6 幕永遠一格——路線已定（電影線）只出自己條線，電視線行唔存在。 */
+  ok('(a) 第 6 幕只得一格：電影線在位、電視線行唔存在', paneA.indexOf('第 6 幕・電影線') >= 0 && paneA.indexOf('第 6 幕・電視線') < 0);
   noBadNumbers('(a) Case A 進度頁', paneA);
   ok('(c) v198：鎖住插入幕出獨立鎖定行（N18／N19 標題見到＋有解鎖條件）', paneA.indexOf('番外・1990 冬') >= 0 && paneA.indexOf('上岸路') >= 0 && paneA.indexOf('到第 48 週') >= 0
     && paneA.indexOf('番外・1991 春') >= 0 && paneA.indexOf('賭枱邊') >= 0 && paneA.indexOf('先完成番外・1990 冬〈上岸路〉') >= 0);
-  ok('(c) v198：鎖住插入行喺 N6F 行之後、N7 行之前', paneA.indexOf('第 6 幕・電影線') < paneA.indexOf('番外・1990 冬')
-    && paneA.indexOf('番外・1991 春') < paneA.indexOf('第 7 幕'));
+  /* v525 A1：最近兩幕未完成計入同一條時序（番外唔豁免）——N18／N19 係兩個逐項名額，第 7 幕起遠幕合併。 */
+  ok('(c) v525：番外逐項行喺電影線行之後、遠幕合併行之前', paneA.indexOf('第 6 幕・電影線') < paneA.indexOf('番外・1990 冬')
+    && paneA.indexOf('番外・1991 春') < paneA.indexOf('第 7–17 幕'));
   ok('(c) v198：鎖住插入行帶 prog71-insert 標記', paneA.indexOf('prog71-row locked prog71-insert') >= 0);
-  ok('(c) 遠幕合併行仲喺度、區間啱（第 8–17 幕）', paneA.indexOf('第 8–17 幕') >= 0 && paneA.indexOf('完成前面幕數後逐幕揭曉') >= 0);
-  ok('(c) 合併行喺逐項行之後（唔會提早印喺 N7 上面）', paneA.indexOf('先完成第 5 幕〈筆記本〉') >= 0
-    && paneA.indexOf('先完成第 5 幕〈筆記本〉') < paneA.indexOf('第 8–17 幕'));
+  ok('(c) 遠幕合併行仲喺度、區間啱（第 7–17 幕）', paneA.indexOf('第 7–17 幕') >= 0 && paneA.indexOf('完成前面幕數後逐幕揭曉') >= 0);
+  ok('(c) 合併行喺逐項行之後（唔會提早印喺第 7 幕上面）', paneA.indexOf('先完成第 5 幕〈筆記本〉') >= 0
+    && paneA.indexOf('先完成第 5 幕〈筆記本〉') < paneA.indexOf('第 7–17 幕'));
 
   /* ---- (d) 舊存檔：N6F 已經 done（調查報告用戶狀態） ---- */
   loadGame(freshSave({
@@ -211,10 +232,10 @@ function freshSave(over){
   }));
   const paneD = pane71();
   if(DEBUG) console.log('paneD:', paneD);
+  /* v525 A1：第 6 幕一格——完成後同一格寫「另一條線不適用於本輪」，唔再有並排電視線行。 */
   ok('(d) 舊存檔 N6F done 行係「第 6 幕・電影線 ✓ 已完成」', paneD.indexOf('第 6 幕・電影線') >= 0 && paneD.indexOf('✓ 已完成') >= 0);
-  ok('(d) N6F done 行喺 N7 行之前', paneD.indexOf('第 6 幕・電影線') < paneD.indexOf('第 7 幕'));
-  ok('(d) N6 未開放行喺 N6F done 行之前（雙生並排，對得返）', paneD.indexOf('第 6 幕・電視線') >= 0
-    && paneD.indexOf('第 6 幕・電視線') < paneD.indexOf('第 6 幕・電影線'));
+  ok('(d) 完成後加「另一條線不適用於本輪」', paneD.indexOf('另一條線不適用於本輪') >= 0);
+  ok('(d) 唔適用路線唔再出獨立行（第 6 幕・電視線唔存在）', paneD.indexOf('第 6 幕・電視線') < 0);
   noBadNumbers('(d) 舊存檔進度頁', paneD);
 
   /* ---- (a) N18 已開放（1990 冬、TV 線）——番外行喺 N6 同 N7 之間 ---- */
@@ -228,7 +249,8 @@ function freshSave(over){
   ok('(a) N18 行喺 N6 行之後、N7 行之前', paneC18.indexOf('第 6 幕・電視線') < paneC18.indexOf('番外・1990 冬')
     && paneC18.indexOf('番外・1990 冬') < paneC18.indexOf('第 7 幕'));
   ok('(a) v198：N19 鎖住都出獨立行（賭枱邊見到＋前置句在位）', paneC18.indexOf('賭枱邊') >= 0 && paneC18.indexOf('先完成番外・1990 冬〈上岸路〉') >= 0);
-  ok('(a) v198：N6F 鎖住行講啱條件（行電影線，唔係行電視線）', paneC18.indexOf('行電影線') >= 0 && paneC18.indexOf('行電視線') < 0);
+  /* v525 A1：路線已定（電視線）只出自己條線——電影線條件句唔存在，開放行本身亦唔寫路線條件。 */
+  ok('(a) v525：電影線條件句唔存在（行電影線／行電視線都唔出）', paneC18.indexOf('行電影線') < 0 && paneC18.indexOf('行電視線') < 0);
   noBadNumbers('(a) N18 開放進度頁', paneC18);
 
   /* ---- (e) 前置句：N19 前置 N18 用番外標籤 ---- */
@@ -256,12 +278,12 @@ function freshSave(over){
   loadGame(freshSave());
   const paneFresh = pane71();
   if(DEBUG) console.log('paneFresh:', paneFresh);
-  ok('(c) v198：新遊戲遠幕按段合併兩行「第 4–6 幕」＋「第 7–17 幕」', paneFresh.indexOf('第 4–6 幕') >= 0 && paneFresh.indexOf('第 7–17 幕') >= 0 && paneFresh.indexOf('完成前面幕數後逐幕揭曉') >= 0);
-  ok('(c) v198：第一合併行喺插入行之前、第二合併行喺插入行之後', paneFresh.indexOf('第 4–6 幕') < paneFresh.indexOf('番外・1990 冬') && paneFresh.indexOf('番外・1991 春') < paneFresh.indexOf('第 7–17 幕'));
-  ok('(c) v198：新遊戲唔再印舊合併行「第 4–17 幕」', paneFresh.indexOf('第 4–17 幕') < 0);
+  /* v525 A1：新遊戲遠幕三行按時序：第 4–6 幕／番外／第 7–17 幕；第 6 幕／番外全名唔揭曉。 */
+  ok('(c) v525：新遊戲遠幕按段合併三行「第 4–6 幕」＋「番外」＋「第 7–17 幕」', paneFresh.indexOf('第 4–6 幕') >= 0 && paneFresh.indexOf('番外') >= 0 && paneFresh.indexOf('第 7–17 幕') >= 0 && paneFresh.indexOf('第 4–6 幕') < paneFresh.indexOf('番外') && paneFresh.indexOf('番外') < paneFresh.indexOf('第 7–17 幕') && paneFresh.indexOf('完成前面幕數後逐幕揭曉') >= 0);
+  ok('(c) v525：新遊戲唔再印舊合併行「第 4–17 幕」', paneFresh.indexOf('第 4–17 幕') < 0);
   ok('(c) 新遊戲冇倒轉區間', paneFresh.indexOf('第 18–17 幕') < 0 && paneFresh.indexOf('第 20–17 幕') < 0);
-  ok('(c) v198：新遊戲鎖住插入幕標題見到（N6F／N18／N19）', paneFresh.indexOf('角落那張枱') >= 0 && paneFresh.indexOf('上岸路') >= 0 && paneFresh.indexOf('賭枱邊') >= 0);
-  ok('(c) v198：新遊戲 N6F 鎖行講啱條件（行電影線）', paneFresh.indexOf('行電影線') >= 0 && paneFresh.indexOf('行電視線') < 0);
+  ok('(c) v525：新遊戲第 6 幕／番外全名唔揭曉', paneFresh.indexOf('角落那張枱') < 0 && paneFresh.indexOf('上岸路') < 0 && paneFresh.indexOf('賭枱邊') < 0);
+  ok('(c) v525：新遊戲遠幕唔揭曉路線條件', paneFresh.indexOf('行電影線') < 0 && paneFresh.indexOf('行電視線') < 0);
   ok('(c) 新遊戲 N6 電視線行唔見（防劇透維持；N6／N6F 同標題，改驗路線行）', paneFresh.indexOf('第 6 幕・電視線') < 0);
   noBadNumbers('(c) 新遊戲進度頁', paneFresh);
 })();

@@ -61,7 +61,7 @@ const FN_LIST = ['function dateObj','function calendarSeason','function dualTrac
   'function exposure392Of','function activity392Of','function isLowActivity392',
   'function duty392GigById','function backstageDuties392Of',
   'function forcedCredit392ReplayWraps','function forcedCredit392Of','function forcedCredit392CounterCredit',
-  'function endingAward392TvSupport','function endingAward392WonLabel',
+  'function endingAwardFact','function endingAward392TvSupport','function endingAward392WonLabel', // v525 B1：薄包裝新依賴
   'function resolveEnding410','function endingEveOptions410','function endingEsc410','function endingCareerScene410','function endingSummaryHtml410',
   'function ending361FloorExempt','function conseq61State','function conseq61DualOf','function conseq61SettleEval'];
 const CONST_LIST = ['ENDING410_CAREER_NAMES','ENDING410_T','ENDING_NEG_TAGS410','ENDING410_BACKSTAGE_KEYS','ENDING410_EXODUS_NAME_FALLBACK',

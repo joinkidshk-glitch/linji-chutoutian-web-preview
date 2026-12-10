@@ -93,7 +93,7 @@ chk('3：報紙 publishDay 照舊 day+1（兩條路徑都係）', paper_fn.count
 chk('3：冇 override 嗰陣照用 S.dayIndex', '((S && (S.dayIndex|0)) || 0)' in paper_fn)
 
 # --- 4. 請柬文案寫實日期 ---
-chk('4：請柬加「典禮夜：日期」行', '典禮夜：${awards213DateLabel(pack.ceremonyDay213)}' in invite_fn)
+chk('4：請柬加「典禮夜：全日期＋晚上，收工後舉行」行（v525 A3）', '典禮夜：${awards525FullDateLabel525(pack.ceremonyDay213)}晚上，收工後舉行。' in invite_fn)
 chk('4：gallery 獎項行有 stamp 寫實日期', 'awards213DateLabelShort(pack.ceremonyDay213) + "獎項："' in invite_fn)
 chk('4：gallery 獎項行冇 stamp 跌返「今晚獎項：」（舊測試逐字期望唔郁）',
     '"今晚獎項："' in invite_fn)
@@ -103,13 +103,13 @@ chk('4：閘句冇 stamp 跌返「今晚席位：觀禮。」', '"今晚席位�
 # --- 6. v20a218 C-B1/B2：請柬講明預約＋撳出席有 toast＋三處顯示已預約／今晚 ---
 paint_fn = slice_fn('paintBar')
 sync_fn = slice_fn('syncDateChrome')
-chk('6：請柬寫明典禮安排（典禮夜收工之後先播，v454 去「出席後」時序混淆）', '典禮於當晚收工後舉行' in invite_fn)
+chk('6：請柬講明成本（出席不佔日間行程，不收費；典禮日照常工作，收工後出席。）（v525 A3）', '出席不佔日間行程，不收費；典禮日照常工作，收工後出席。' in invite_fn)
 chk('6：撳出席有「已預約席位」toast（同推辭邊對稱）', '已預約席位' in present_fn)
 chk('6：共用提示 helper awards213MapCue213 在位（只限出席，推辭唔出）',
     'function awards213MapCue213()' in src and 'b.decision !== "attend"' in src)
 chk('6：地圖提示行顯示預約／今晚', 'awards213MapCue213()' in paint_fn and 'awardLine218' in paint_fn)
 chk('6：屋企日期卡顯示預約／今晚', 'awards213MapCue213()' in sync_fn)
-chk('6：典禮日日結板加「今晚」提示', 'awards213MapCue213()' in plan_fn and 'awardCue218' in plan_fn)
+chk('6：典禮日日結板加「今晚」提示（經 awards525TonightCue213，只限收工嗰刻；v525 A3）', 'awards525TonightCue213()' in plan_fn and 'awardCue218' in plan_fn)
 chk('6：C1 金碟夜「年終」→「年中」', '唱片年中有金碟夜' in src)
 chk('6：C4 comfort 只喺最後一個入圍格出一次', 'lastNomIdx147' in src and 'ci === lastNomIdx147' in src)
 

@@ -48,9 +48,11 @@ var START = null;
 eval(extractConst('START').replace('const START =', 'var START =')); START = START || null;
 /* START 係 const 物件：extractConst 回傳 const 宣告，改 var 後直接攞 */
 try{ eval('START = (typeof START!=="undefined") ? START : null;'); }catch(_e){}
-for(const c of ['STAT_LABEL','LOCS','COURSE_DEFS','TRAIN_BY_TYPE','COURSE_ENROLL_EXTRA','STORY_LOC_SOFT','CALIB60_NODE_WINDOWS','CALIB60_NODE_TITLES'])
+for(const c of ['STAT_LABEL','LOCS','COURSE_DEFS','TRAIN_BY_TYPE','COURSE_ENROLL_EXTRA','STORY_LOC_SOFT','CALIB60_NODE_WINDOWS','CALIB60_NODE_TITLES','STORY_GATE_3Y','STORY_TRUTH_HARD_END'])
   eval(extractConst(c).replace('const ' + c + ' =', 'var ' + c + ' ='));
-for(const f of ['applyTrainLesson','calib60SeasonIdx','calib60NowSeasonIdx','calib60NodeTitle'])
+for(const f of ['applyTrainLesson','calib60SeasonIdx','calib60NowSeasonIdx','calib60NodeTitle',
+  'storyNodeTruthDateFmt','storyNodeTruthDayIndex','storyNodeTruthSeasonSpan','storyNodeTruthWindowFor',
+  'storyNodeTruthWindows','storyNodeTruthRouteHeld','storyNodeTruth','storyNodeTruthDeadlineLine'])
   eval(extractFn(f));
 /* prefs 真函數（指南／organizer 衍生要行真 loadPrefs/savePrefs/setPref） */
 for(const c of ['PREFS_KEY']) eval(extractConst(c).replace('const ' + c + ' =', 'var ' + c + ' ='));
@@ -189,7 +191,8 @@ ok('要事比對：gig matcher 認得「接通告：」掣',
 S = { dayIndex: 365 + 181, trainCount:{}, enrolled:{}, favorDueSettled:{}, shoots:[], board:{}, story:{ done:{} }, calib60Missed:{} }; /* 1991-07-01 夏 */
 _favorDebt = null;
 urg = ux68LocUrgent(LOCS.find(l=>l.id === 'film_harbour'));
-ok('要事：N7 時窗尾喺 film_harbour 出提示', urg.notes.some(n=>n.indexOf('的時限到本季末') >= 0));
+/* v525 A1：地點提示改行共用句式生成器（storyNodeTruthDeadlineLine）——寫真日期＋下次窗口，唔再寫「的時限到本季末」。 */
+ok('要事：N7 時窗尾喺 film_harbour 出提示（真日期＋仍可補回）', urg.notes.some(n=>n.indexOf('1991年6月1日至1991年8月31日') >= 0 && n.indexOf('仍可補回') >= 0));
 urg = ux68LocUrgent(LOCS.find(l=>l.id === 'cafe_cha'));
 ok('要事：N7 提示唔會喺 cafe_cha 出', !urg.notes.some(n=>n.indexOf('時窗') >= 0));
 

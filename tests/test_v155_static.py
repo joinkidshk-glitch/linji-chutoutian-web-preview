@@ -2,7 +2,8 @@
 # v431 UI33 resync：index.html 淨 +25 行（54009→54034）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；文字釘跟 v431 文案更新；見 qa431/resync431.py。
 # v397 resync：金禧錨點 top:24%→calc(24% + 30px)（venue99 相疊修正）；見 qa397/resync397.py。
 # -*- coding: utf-8 -*-
-# v20a191：order71 顯示次序跟播次序（N6、N6F、N18、N19、N7–N17），唔再排尾扮第 18／19／20 幕；內部 n 保留。
+# v525 A1：order71 已拎走——顯示次序＝幕號序（prog71Rows 直出：N1–N5、合併第 6 幕、N18／N19、N7–N17），
+# 內部 n 用真幕號；播次序留畀 ORDER165。
 # v20a155 靜態測試：v142 review B1＋B2＋B3。
 # 反證：喺 pristine main（e08a070／v148）index 上行，B1／B2／B3 斷言會乾淨 FAIL，唔會 crash。
 # 用法：python3 tests/test_v155_static.py [path-to-index.html]
@@ -18,8 +19,11 @@ def ok(name, cond):
 # --- 基線不變 ---
 ok('SAVE key／softRev／?v= 不變', 'starVolunteer_map_v19w' in src and 's107' in src and 'v20a10' in src)
 ok('content pack JSON（B3：舊 pack 已刪，新庫 gigs_new.json 係唯一來源）', 'content/gigs_new.json' in src and 'content/gigs_1988.json' not in src and 'story_detail_n1_to_n17.json' in src)
-ok('幕次序跟播次序（v191：N6F／N18／N19 跟 N6，唔再排尾扮第 18／19／20 幕）',
-   'const order71 = [["N1",1],["N2",2],["N3",3],["N4",4],["N5",5],["N6",6],["N6F",20],["N18",18],["N19",19],["N7",7],["N9",8],["N10",9],["N11",10],["N8",11],["N14",12],["N16",13],["N13",14],["N12",15],["N15",16],["N17",17]];' in src)
+ok('幕次序＝幕號序（v525 A1：order71 已拎走，第 6 幕一格，番外插喺第 6 幕同第 7 幕之間）',
+   'const order71' not in src and 'merged:true, routeId:mRoute' in src
+   and src.index('["N1","N2","N3","N4","N5"]') < src.index('rows.push({ id:"N6", n:6')
+   and src.index('rows.push({ id:"N6", n:6') < src.index('push71("N18", 0)')
+   and src.index('push71("N19", 0)') < src.index('for(let n=7; n<=17; n++) push71("N"+n, n)'))
 ok('機制說明一字唔郁',
    '逐幕列出開放條件與阿偉目前的進度：✓ 是已達標，○ 是未達。完成一幕，之後的幕會逐漸揭曉。' in src)
 ok('寄語卡文案／樣式唔郁',

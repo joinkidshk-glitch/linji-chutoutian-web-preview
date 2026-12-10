@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # v20a191 靜態測試：N6F 幕號問題——A 進度頁唔再將插入幕排做第 20 幕＋B 場景頂加幕號。
 # A：storyActLabel 係唯一幕號來源（N6／N6F 路線雙生、對稱後綴；N18／N19 時間錨番外）；
-#    order71 顯示次序跟播次序 ORDER165，內部 n 保留供 far-merge／逐項揭曉邏輯用；
+#    v525 A1：order71 已拎走——顯示次序＝幕號序（prog71Rows 直出），內部 n 用真幕號；
+#    播次序留畀 ORDER165，顯示唔再抄佢。
 #    進度頁四行模板＋前置句＋地圖下一幕提示全部行共用 label。
 # B：StoryPlay 開場 head 加幕號行（storyActLabel＋prog71Title），只限主線幕；
 #    .sp-act191 樣式在位。
@@ -76,22 +77,28 @@ ok('A：storyActIsInsert 只認 N6F／N18／N19', 'function storyActIsInsert(id)
    and 'return id==="N6F" || id==="N18" || id==="N19";' in src)
 
 # --- A：進度頁次序＋行模板 ---
-m = re.search(r'const order71 = \[(.*?)\];', src, re.S)
-pairs = re.findall(r'\[\s*"([^"]+)"\s*,\s*(\d+)\s*\]', m.group(1)) if m else []
-ok('A：order71 抽到 20 項', len(pairs) == 20)
-ok('A：order71 顯示次序跟播次序（N6、N6F、N18、N19、N7–N17）',
-   [i for i, _ in pairs] == ['N%d' % n for n in range(1, 7)] + ['N6F', 'N18', 'N19'] + ['N7', 'N9', 'N10', 'N11', 'N8', 'N14', 'N16', 'N13', 'N12', 'N15', 'N17'])
-ok('A：order71 內部 n 保留 1–20（供 far-merge／逐項邏輯用，唔係顯示幕號）',
-   sorted(int(n) for _, n in pairs) == list(range(1, 21)))
+# --- A：進度頁次序＋行模板（v525 A1：order71 已拎走，prog71Rows 直出幕號序） ---
+rows_body = func_body_braces(src, 'prog71Rows')
+ok('A：order71 已拎走（顯示唔再抄播次序 ORDER165）', 'const order71' not in src)
+ok('A：prog71Rows 幕號序（N1–N5、合併第 6 幕、N18、N19、N7–N17）',
+   rows_body.index('["N1","N2","N3","N4","N5"]') < rows_body.index('rows.push({ id:"N6", n:6')
+   and rows_body.index('rows.push({ id:"N6", n:6') < rows_body.index('push71("N18", 0)')
+   and rows_body.index('push71("N18", 0)') < rows_body.index('push71("N19", 0)')
+   and rows_body.index('push71("N19", 0)') < rows_body.index('for(let n=7; n<=17; n++) push71("N"+n, n)'))
+ok('A：合併第 6 幕一格（merged:true、路線未定寫二選一）',
+   'merged:true, routeId:mRoute' in rows_body and '第 6 幕・電視線／電影線二選一' in rows_body)
 ok('A：prog71Rows 行帶 label（storyActLabel 來源）', 'label:storyActLabel(id)' in src)
+ok('A：prog71Rows 內部 n 用真幕號（N18／N19 唔佔順序號）',
+   'push71("N18", 0)' in rows_body and 'push71("N19", 0)' in rows_body)
 rp = func_body(src, 'renderProgressPane71')
 ok('A：進度頁五行模板用 r.label（唔再寫死「第 "+r.n+" 幕」）',
    rp.count('r.label || ("第 "+r.n+" 幕")') == 5 and "'第 '+r.n+' 幕'" not in rp)
-ok('A：v20a198 C2——鎖住插入幕出獨立行（舊 skip guard 已拎走，遠幕按段合併）',
-   'if(storyActIsInsert(r.id)) return;' not in rp and 'prog71-insert' in rp and 'segOf198' in rp)
-ok('A：遠幕合併 fallback 保留（farNs 空嗰陣跳過）', 'if(!farNs.length) return;' in rp)
-ok('A：逐項揭曉閾值邏輯保留（lastDetailN71）',
-   'lastDetailN71 >= (r.n|0) - 1' in rp and 'lastDetailN71' in rp)
+ok('A：v20a198 C2——舊 segOf198／skip guard 已拎走，插入幕只喺逐項行出 prog71-insert',
+   'if(storyActIsInsert(r.id)) return;' not in rp and 'prog71-insert' in rp and 'segOf198' not in rp)
+ok('A：遠幕合併預先計（farEmit71／farSkip71，按段分組唔吞番外）',
+   'farEmit71' in rp and 'farSkip71' in rp and 'if(!farNs.length) return;' not in rp)
+ok('A：逐項揭曉用 detailSet71（最近兩幕，fullLeft = 2）',
+   'detailSet71' in rp and 'let fullLeft = 2' in rp and 'lastDetailN71' not in rp)
 ok('A：v153 B3 原意已處理（播呢幕掣 v165 已拎走，註解有交代）',
    'v20a191 supersedes v20a153 B3' in src and 'v165 拎走咗' in src)
 

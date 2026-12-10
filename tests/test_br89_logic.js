@@ -122,13 +122,14 @@ try{
   const ca = n.choices.find(c=>c.id==='N6F_a'), cb = n.choices.find(c=>c.id==='N6F_b');
   ok('N3 抉擇對稱 N6（接＝wealth 1／唔接＝零）', ca.effects.stats.wealth===1 && Object.keys(cb.effects.stats).length===0 && ca.effects.flags[0]==='flag_studio_follow' && cb.effects.flags[0]==='flag_studio_roam');
   ok('N4 內嵌表＋注入器已刪（v20a250）', html.indexOf('const STORY_SPINE_NODES_BR89')<0 && html.indexOf('function applyStoryBr89Nodes89(')<0 && html.indexOf('applyStoryBr89Nodes89()')<0);
-  ok('N5 進度頁有 N6F＋JSON 節點有 playerHint（soft 表 N6F 條目已刪）', html.indexOf('["N6F",20]')>=0 && !!n.playerHint && html.indexOf('N6F: { playerHint:')<0);
+  /* v525 A1：order71 已拎走，第 6 幕一格——進度頁經合併行出 N6F（merged:true＋routeId），唔再有獨立 ["N6F",20] 行。 */
+  ok('N5 進度頁有 N6F（合併第 6 幕 routeId）＋JSON 節點有 playerHint（soft 表 N6F 條目已刪）', html.indexOf('merged:true, routeId:mRoute')>=0 && html.indexOf('isDone71("N6F")')>=0 && !!n.playerHint && html.indexOf('N6F: { playerHint:')<0);
   ok('N6 N5 nextHint 已改兩線並陳', html.indexOf('走電影線有「片場跟班」')>=0 && html.indexOf('行電視線先有；係處境劇班底')<0);
 }catch(e){ ok('C N6F 抽取/執行 ('+e.message+')', false); }
 
 /* ================= (D) 結局呈現回收 ================= */
 try{
-  const src = extractConst('ENDING410_NPC_NAMES') + '\n' + extractFn('endingFlag410') + '\n' + extractFn('endingInserts410') + '\n' + extractFn('endingRomanceScene410');
+  const src = extractConst('ENDING410_NPC_NAMES') + '\n' + extractFn('endingFlag410') + '\n' + extractFn('endingInserts410') + '\n' + extractFn('endingAwardFact') + '\n' + extractFn('endingRomanceScene410');
   const mk = (S)=> new Function('S', src + '\nreturn { endingInserts410, endingRomanceScene410 };')(S);
   const baseS = ()=>({ npcs:{}, fame:10, story:{ flags:{}, done:{} }, flags:{}, mockCredits:[], mockDebts:[] });
   const favor = { openDebts:[], heldList:[], exodusNames:[], settled:0, creditsHeld:0 };

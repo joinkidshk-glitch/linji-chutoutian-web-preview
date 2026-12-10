@@ -4,6 +4,7 @@
 # (2) 格次序：配角先、主角後、男主角壓軸；music 新人獎→女歌手→男歌手。
 # (3) beat 規格：catTitle 1200、nominee 2000、suspense 1400、reveal 2100；open／out 成晚一次；
 #     enter 只限玩家格之前一次；walkup／glamour／comfort 只限玩家格。
+# v525 A2：玩家格改認 isPlayer（唔止 focus 格）＋推辭／觀禮閘；enter 喺第一格玩家格之前。
 # (4) 逐位宣佈：nominee beat 有 nomineeIdx／slotIdx，卡片只出已宣佈嗰啲（syncCards 閘）；
 #     舞台逐格重建唔拆 stage（guard 唔見空隙）；跳過掣 finish() 成晚完。
 # (5) 邊界：fellows 空 → 通用提名 beat＋揭曉 fallback；全表空／冇 ceremonyId → 跌返舊單格。
@@ -64,9 +65,9 @@ chk('提名人 beat（nominee 2000）', 'id: "nominee", ms: 2000' in beats_fn)
 chk('懸念 1400／揭曉 2100', 'id: "suspense", ms: 1400' in beats_fn and 'id: "reveal", ms: 2100' in beats_fn)
 chk('open／out 成晚一次（多格分支各推一次）',
     beats_fn.count('id: "open"') >= 1 and 'id: "out", ms: 500' in beats_fn)
-chk('enter 只限玩家格之前一次', 'ci === focusIdx208' in beats_fn and 'id: "enter", ms: 1750' in beats_fn)
-chk('walkup／glamour／comfort 只限玩家格（isFocus 閘）',
-    'nc.isFocus && best === "won"' in beats_fn and 'nc.isFocus && best === "nominated"' in beats_fn)
+chk('enter 只限玩家格之前一次', 'ci === firstPlayerIdx208' in beats_fn and 'id: "enter", ms: 1750' in beats_fn)
+chk('walkup／glamour／comfort 只限玩家格（isPlayer 閘）',
+    'nc.isPlayer && best !== "gallery" && nc.outcome === "won"' in beats_fn and 'nc.isPlayer && best !== "gallery" && nc.outcome === "nominated"' in beats_fn)
 chk('舊 names 快閃 beat 唔喺多格分支出現',
     'id: "names"' not in beats_fn.split('if(night208 && night208.length){')[1].split('let focus = null;')[0]
     if 'if(night208 && night208.length){' in beats_fn and 'let focus = null;' in beats_fn else False)
