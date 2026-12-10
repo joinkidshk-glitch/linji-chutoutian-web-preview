@@ -16041,6 +16041,10 @@ const StoryPlay = (()=>{
   function showResult(node, choice, result){
     try{ spAutoStop362(); }catch(_e){}
     const notes = playerNotes(result);
+    /* v528 J5 B-R1：CMT commit 抉擇結算加收束紙（定格句＋手帳提示）。 */
+    let c528 = null;
+    try{ const m528 = /^CMT_(hiu|choi|lan|xu|yip|so)_commit$/.exec((node && node.id) || ""); if(m528 && choice && choice.effects && (choice.effects.flags || []).indexOf("flag_" + m528[1] + "_commit") >= 0) c528 = m528[1]; }catch(_e528){}
+    const CLOSE528 = { hiu:"<p>天台嗰陣風，由嗰晚起，係兩個人一齊吹。</p>", choi:"<p>嗰杯奶茶飲完，佢哋坐慣嗰張枱，由嗰晚起多咗一個人嘅位。</p>", lan:"<p>嗰半首歌唱完，下一首，佢哋一齊揀。</p>", xu:"<p>嗰份禮物唔再係還禮，係佢哋之間第一份唔使計數嘅嘢。</p>", yip:"<p>企邊呢家嘢，嗰晚之後，佢哋企埋一邊。</p>", so:"<p>嗰盒錄音帶錄好咗，之後每一首，第一個聽嘅人都係你。</p>" };
     /* v525 B4：無選項版結算——fake label 係內部 id，永不顯示；唔出「你的選擇」／進度數字。v526 E8 D2-7：系統味 fallback 已刪，有選項版同無選項版看齊，零 notes 就唔出影響 list。 */
     const isEmpty525 = (choice && choice.label === "__empty525__");
     /* v369 UI369：關係變化行視覺強調（手寫旁註式），令玩家一眼知推進咗；文字不變。 */
@@ -16106,7 +16110,7 @@ const StoryPlay = (()=>{
       <p>已完成「${esc(node.title||"劇情")}」</p>
       <p>你的選擇<br><b>${esc(choice.label||choice.id)}</b></p>
       ${notes.length ? `<p class="sp-impact492">劇情影響</p><ul>${lis}</ul>` : ""}${dualExplain34}
-      ${nextHtml}
+      ${c528 ? `<div class="sp-commit-close528">${CLOSE528[c528]}<div class="sp-next-step">手帳感情線已更新——之後去邊，睇手帳「下一步」。</div></div>` : ""}${nextHtml}
     </div>`;
     const flushPendingB01 = ()=>{
       try{
@@ -18501,6 +18505,8 @@ function endingCareerScene410(rec){
     }
   }
 }
+/* v528 J5 B-R2／B-R4：六線 commit 收束句（天台／奶茶／半首歌／禮物／企邊／錄音帶），六句互不重複；B-R1 收束紙共用。結局段唔再綁「埋單那晚」——兩路 commit 都喺 1992 秋，來源亦分唔到。 */
+/* v528 J5 B-R2：六句收束句改 inline 寫入 endingRomanceScene410 各 return＋showResult 本地 CLOSE528——抽出函數測試會獨立 eval 函數，唔可以靠外部 const。 */
 function endingRomanceScene410(rec){
   const r = rec.romance || { line: null, kind: "solo" };
   const highCareer = (rec.career==="E1" || rec.career==="E2");
@@ -18519,23 +18525,23 @@ function endingRomanceScene410(rec){
         const label525 = fact525.label ? "「" + fact525.label + "」" : "";
         const rep525 = fact525.repTitle ? "，憑的是《" + ((typeof titled525==="function"?titled525(fact525.repTitle):fact525.repTitle)) + "》" : "";
         const seat525 = fact525.skipped ? "那晚你沒有到場，獎座由大會轉交事務所。" : "那個獎座如今放在事務所。";
-        return "<p>後台走廊，林曉晴站在側邊望著你笑：「由片場嗰杯涼茶開始，我就知你唔同。」你想起" + when525 + "贏回來的" + label525 + rep525 + "——" + seat525 + "記者把咪遞過來那陣，你第一時間望回她那邊。三年了，那一步，你們終於走到了。那晚之後，你們正式成為情侶。</p>";
+        return "<p>後台走廊，林曉晴站在側邊望著你笑：「由片場嗰杯涼茶開始，我就知你唔同。」你想起" + when525 + "贏回來的" + label525 + rep525 + "——" + seat525 + "記者把咪遞過來那陣，你第一時間望回她那邊。三年了，那一步，你們終於走到了。那晚之後，你們正式成為情侶。</p>" + "<p>天台嗰陣風，由嗰晚起，係兩個人一齊吹。</p>";
       }
-      return "<p>後台走廊，林曉晴站在側邊望著你笑：「由片場嗰杯涼茶開始，我就知你唔同。」那個獎座如今放在事務所——三年來你贏回來的，行內人都記得。記者把咪遞過來那陣，你第一時間望回她那邊。三年了，那一步，你們終於走到了。那晚之後，你們正式成為情侶。</p>";
+      return "<p>後台走廊，林曉晴站在側邊望著你笑：「由片場嗰杯涼茶開始，我就知你唔同。」那個獎座如今放在事務所——三年來你贏回來的，行內人都記得。記者把咪遞過來那陣，你第一時間望回她那邊。三年了，那一步，你們終於走到了。那晚之後，你們正式成為情侶。</p>" + "<p>天台嗰陣風，由嗰晚起，係兩個人一齊吹。</p>";
     }
-    return "<p>後台走廊，林曉晴剛剛下台，妝容未卸，望著你笑：「由片場嗰杯涼茶開始，我就知你唔同。」你整晚在側邊幫忙看位、遞水——不出聲的那種站法，她全部記得。三年了，那一步，你們終於走到了。那晚之後，你們正式成為情侶。</p>";
+    return "<p>後台走廊，林曉晴剛剛下台，妝容未卸，望著你笑：「由片場嗰杯涼茶開始，我就知你唔同。」你整晚在側邊幫忙看位、遞水——不出聲的那種站法，她全部記得。三年了，那一步，你們終於走到了。那晚之後，你們正式成為情侶。</p>" + "<p>天台嗰陣風，由嗰晚起，係兩個人一齊吹。</p>";
   }
   if(r.kind==="commit" && r.line==="choi")
-    return "<p>埋單那晚，你們沒有去什麼大地方——金龍茶餐廳，你們坐慣的那張枱。周采兒收起記者證，那晚她不是來訪問你，是來陪你吃頓飯。</p><p>「我寫過咁多人沉浮，」她說，「寫到你嗰陣，我先知咩叫唔捨得落筆。」整個故事由茶餐廳開始，在茶餐廳收尾——恰好圓滿。那晚之後，你們正式成為情侶。</p>";
+    return "<p>嗰晚，你們沒有去什麼大地方——金龍茶餐廳，你們坐慣的那張枱。周采兒收起記者證，那晚她不是來訪問你，是來陪你吃頓飯。</p><p>「我寫過咁多人沉浮，」她說，「寫到你嗰陣，我先知咩叫唔捨得落筆。」整個故事由茶餐廳開始，在茶餐廳收尾——恰好圓滿。那晚之後，你們正式成為情侶。</p>" + "<p>嗰杯奶茶飲完，佢哋坐慣嗰張枱，由嗰晚起多咗一個人嘅位。</p>";
   /* v20a376 FIX376-5：補齊藍／徐／葉／蘇 commit 場景（舊版只有曉晴／采兒，四線 HE 跌返單身文案，同總結行自相矛盾——第三輪評估 U1）。HE＝正式成為情侶。 */
   if(r.kind==="commit" && r.line==="lan")
-    return "<p>埋單那晚，錄音室熄滅了大半燈光，藍若曦站在咪前，把那半首歌唱完——三年來，她由按通告牌的人，站成了台上的人。你在玻璃那邊聽著，沒有出聲。</p><p>她推門出來，望著你笑：「以後我企出嚟嗰陣，你要喺台下。」那晚之後，你們正式成為情侶——她站出去，你站在她看得見的位置。</p>";
+    return "<p>嗰晚，錄音室熄滅了大半燈光，藍若曦站在咪前，把那半首歌唱完——三年來，她由按通告牌的人，站成了台上的人。你在玻璃那邊聽著，沒有出聲。</p><p>她推門出來，望著你笑：「以後我企出嚟嗰陣，你要喺台下。」那晚之後，你們正式成為情侶——她站出去，你站在她看得見的位置。</p>" + "<p>嗰半首歌唱完，下一首，佢哋一齊揀。</p>";
   if(r.kind==="commit" && r.line==="xu")
-    return "<p>埋單那晚，中環廣告大堂只剩你們兩個人。徐寶珊把那份禮物推回你面前，說這次不算還禮，算開始。</p><p>「我唔要你還，」她說，「我要你企喺我呢邊。」門那邊和門這邊，站的位置不同——那晚之後，你們正式成為情侶，站到了同一邊。</p>";
+    return "<p>嗰晚，中環廣告大堂只剩你們兩個人。徐寶珊把那份禮物推回你面前，說這次不算還禮，算開始。</p><p>「我唔要你還，」她說，「我要你企喺我呢邊。」門那邊和門這邊，站的位置不同——那晚之後，你們正式成為情侶，站到了同一邊。</p>" + "<p>嗰份禮物唔再係還禮，係佢哋之間第一份唔使計數嘅嘢。</p>";
   if(r.kind==="commit" && r.line==="yip")
-    return "<p>埋單那晚，選美後台的燈還未熄，葉敏芝卸了妝，站在走廊等你。她說這三年，她學懂的第一件事，是站邊要站得明。</p><p>「我企你嗰邊，」她說，「以後都係。」那晚之後，你們正式成為情侶——她站你那邊，你沒有再讓她一個人站。</p>";
+    return "<p>嗰晚，選美後台的燈還未熄，葉敏芝卸了妝，站在走廊等你。她說這三年，她學懂的第一件事，是站邊要站得明。</p><p>「我企你嗰邊，」她說，「以後都係。」那晚之後，你們正式成為情侶——她站你那邊，你沒有再讓她一個人站。</p>" + "<p>企邊呢家嘢，嗰晚之後，佢哋企埋一邊。</p>";
   if(r.kind==="commit" && r.line==="so")
-    return "<p>埋單那晚，灣仔唱片大堂，蘇芷茵抱著那盒錄好的帶，站在你慣常等她的那個位置。她說這三年，她最怕的不是沒人找她，是沒人當她是演員。</p><p>「你當我係演員，」她說，「咁我都當你係自己人。」那晚之後，你們正式成為情侶——她轉型那首歌，第一個聽的人是你。</p>";
+    return "<p>嗰晚，灣仔唱片大堂，蘇芷茵抱著那盒錄好的帶，站在你慣常等她的那個位置。她說這三年，她最怕的不是沒人找她，是沒人當她是演員。</p><p>「你當我係演員，」她說，「咁我都當你係自己人。」那晚之後，你們正式成為情侶——她轉型那首歌，第一個聽的人是你。</p>" + "<p>嗰盒錄音帶錄好咗，之後每一首，第一個聽嘅人都係你。</p>";
   /* v20a89 BR89：半線結局呈現按玩家喺差一步嗰幕嘅 he/be 抉擇分版（審計 #5）——
      以前無論嗰幕點揀，結局頁都係同一段；而家 be＝親手放下版、he＝留有餘地版、
      冇去到嗰幕＝原版。判定（邊條線做 almost）完全唔郁，只分呈現文字。 */
@@ -28101,7 +28107,7 @@ function enterHome(summary, editable, initialTab){
   if(typeof ending78Locked==="function" && ending78Locked()) editable = false;
   closeSheet(); closeModal();
   /* v20a159 ROM159：排他鎖／軟提示待發通知（入屋嗰刻彈一次）。 */
-  try{ if(typeof rom159FlushNotices==="function") rom159FlushNotices(); }catch(_e){}
+  try{ if(typeof rom159FlushNotices==="function") rom159FlushNotices(true); }catch(_e){}
   // v18l: surface overdue drops queued during tickDay
   try{
     const drops = takeShootDropNotes();
@@ -35159,12 +35165,29 @@ function rom159CheckLock(relKey, next){
     rom159EnsureLock();
   }catch(_e){}
 }
-function rom159FlushNotices(){
+/* v528 J5 B-R3：commit 已可用嗰陣入屋提示一次（沿用 rom159FlushNotices 入屋路徑，唔新開通知系統；來源用現成 romance422TailClue）。去搵佢＝先經 book70ExitHome 返地圖再開返正確地點（travelFree）——唔經呢步，地點 sheet 會開喺手帳 view 之下，玩家見唔到；遲啲再算＝零副作用，每線只出一次。 */
+function rom528CommitNotice(st, fromHome){
+  try{
+    if(!fromHome || !st || typeof romance422TailClue!=="function" || typeof rom159LockedWho!=="function") return false;
+    if(typeof isStoryPlayActive==="function" && isStoryPlayActive()) return false;
+    try{ const mask=document.getElementById("mask"); if(mask && mask.classList && mask.classList.contains("on")) return false; }catch(_e){}
+    const who = rom159LockedWho();
+    if(!who || st.commitNote528===who) return false;
+    const clue = romance422TailClue(who);
+    if(!clue || clue.kind!=="commit" || !clue.loc) return false;
+    st.commitNote528 = who;
+    try{ saveQ(); }catch(_e){}
+    modal(`<h3>佢喺度等你</h3><p><b>${ROM159_WOMEN[who].name}</b>喺「${clue.locName}」等你，有話想說清楚。</p><p class="sub">去搵佢即刻去嗰度；遲啲再算，提示唔會再出。</p>`,
+      [{label:"去搵佢", role:"p", on:()=>{ try{ if(typeof book70ExitHome==="function") book70ExitHome(); }catch(_e){} try{ openLoc(clue.loc, {travelFree:true}); }catch(_e){} }}, {label:"遲啲再算", role:"g"}]);
+    return true;
+  }catch(_e){ return false; }
+}
+function rom159FlushNotices(fromHome528){
   try{
     if(typeof S==="undefined" || !S) return false;
     const st = rom159State();
     const n = st.pendingNotice;
-    if(!n || !n.who || !ROM159_WOMEN[n.who]) return false;
+    if(!n || !n.who || !ROM159_WOMEN[n.who]){ if(rom528CommitNotice(st, fromHome528)) return true; return false; }
     if(typeof isStoryPlayActive==="function" && isStoryPlayActive()) return false;
     try{
       const mask = document.getElementById("mask");
