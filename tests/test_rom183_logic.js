@@ -127,10 +127,10 @@ function baseSave(over){
   S = baseSave({ story: { done: {}, rel: { rel_hiu: 2, rel_choi: 0, rel_mei: 5 } } });
   ok('B1 rel 值讀 S.story.rel（hiu 2／choi 0／mei 5）',
     rom183RelVal183('hiu') === 2 && rom183RelVal183('choi') === 0 && rom183RelVal183('mei') === 5);
-  ok('B1 人脈行文案「感情：好感 2／7」',
-    rom183RelLine183('hiu') === '<div class="people-next">感情進度 2／7</div>');
+  ok('B1 人脈行文案「感情進度：漸漸熟絡」（v527 G5：rel 2 階段名，唔再報 X／7）',
+    rom183RelLine183('hiu') === '<div class="people-next">感情進度：漸漸熟絡</div>');
   ok('B1 非女角／空 key 唔出感情行', rom183RelLine183('') === '' && rom183RelLine183(null) === '');
-  ok('B1 v524 巧遇唔再出感情記帳（rom183RelText183 已刪，人脈頁行保留）', typeof rom183RelText183 === 'undefined' && rom183RelLine183('hiu').indexOf('感情進度 2／7') >= 0);
+  ok('B1 v524 巧遇唔再出感情記帳（rom183RelText183 已刪，人脈頁行保留）', typeof rom183RelText183 === 'undefined' && rom183RelLine183('hiu').indexOf('感情進度：漸漸熟絡') >= 0);
 })();
 
 /* ---------- B2：GiftShop IIFE 最愛獨立（抽真 IIFE，唔係 stub） ---------- */

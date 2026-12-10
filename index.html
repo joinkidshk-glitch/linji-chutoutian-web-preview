@@ -1394,6 +1394,12 @@ button.g, .start button.g{
 #mask.scene398{
   background: linear-gradient(180deg, rgba(0,0,0,.10) 0, rgba(0,0,0,.10) 48px, rgba(0,0,0,.42) 48px) !important;
 }
+/* v527 G3：劇情確認場景底——故事舞台本身播喺 #modal-inner 入面，modal() 一換內容即銷毀，
+   keepScene397 只能留低地圖，留唔到場景人物。pickChoice 撳選項嗰刻快照 .sp-stage（背景＋
+   人物＋語境籤），modal() 將快照掛喺 #mask 底層（.modal 之下、遮罩漸變之上）做全屏底；
+   取消／確定／關 modal 嗰陣即清，唔殘留去下一張卡。 */
+#mask .modal-scene527{ position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; max-height:none; display:block; }
+#mask .modal-scene527::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.10) 0, rgba(0,0,0,.10) 48px, rgba(0,0,0,.42) 48px); }
 .toast{
   z-index: 520 !important;
   aspect-ratio: auto !important;
@@ -2659,6 +2665,7 @@ body.day-res-open #mask.day-res{
 .story-play .sp-bg-layer.bg_loc_rec_star{background:linear-gradient(145deg,#2a3048 0%,#485070 45%,#e0d0b0 100%)}
 .story-play .sp-bg-layer.bg_loc_soft,.story-play .sp-bg-layer.bg_generic_interior{background:linear-gradient(160deg,#ebe2d4 0%,#d8cbb8 55%,#c9b8a0 100%)}
 .story-play .sp-bg-layer.bg_c1_tea_restaurant{background:linear-gradient(145deg,#4a3828 0%,#6a5040 40%,#d8c4a0 100%)}
+.story-play .sp-bg-layer.bg_wf4_home{background:linear-gradient(145deg,#4a5a48 0%,#7a8a6a 40%,#d8c8a0 100%)} /* v527 G1：N17_epi 屋企圖載入前底色 */
 .story-play .sp-bg-layer.has-photo{
   background-size:auto 145%;background-position:center 88%;background-repeat:no-repeat; /* v462 UI61：場景底圖放大裁走天花空白，人物企位對住門／告示板中段，構圖唔再墜底（切位錨定不變；GPT 首評仍指墜底，再加強裁切） */
 }
@@ -2710,6 +2717,7 @@ body.day-res-open #mask.day-res{
   background:rgba(247,241,230,.96);
 }
 .story-play .sp-plate .sp-speaker{margin:0 0 4px;font-weight:800;color:#4a2e10;font-size:.88rem}
+.story-play .sp-present527{margin:0 0 4px;font-weight:700;color:#7a4416;font-size:.8rem} /* v527 G1 A6：旁白句台上影講者名牌 */
 .story-play .sp-plate .sp-line{margin:0;white-space:pre-wrap;color:#2a2118;font-size:.9rem;line-height:1.5}
 .story-play .sp-plate-center .sp-line{font-size:.92rem;line-height:1.55;color:#2a2118}
 .story-play .sp-head{flex:0 0 auto;padding:0 2px}
@@ -4456,6 +4464,19 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 .wardrobe265-row .n{ font-weight:700; }
 .wardrobe265-row .h{ font-size:.82rem; color:#6b4f2a; }
 .wardrobe265-row button{ flex-shrink:0; min-height:44px; padding:4px 14px; } /* v20a378（U7）：36→44px 觸控下限 */
+/* v527 G6：衫圖縮圖＋試身預覽（有圖 4 件 c1／c4／c8／c10；其餘 8 件等資產票，標明唔係空白） */
+.costume-thumb527{width:54px;height:72px;object-fit:cover;object-position:top center;border:1px solid #a98d4f;border-radius:6px;background:#efe6cf;flex-shrink:0}
+.costume-missing527{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.68rem;line-height:1.35;color:#8a6a3b;border:1px dashed #a98d4f;background:repeating-linear-gradient(45deg,#f3ead2,#f3ead2 6px,#efe2c2 6px,#efe2c2 12px)}
+#clothing-shop265-list .act{display:flex;align-items:center;gap:10px}
+#clothing-shop265-list .act .cost{margin-left:auto}
+.costume-try527{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #a98d4f;border-radius:10px;background:#fbf4dd;margin:0 0 10px}
+.costume-try527 .t-name{font-weight:700}
+.costume-try527 .t-sub{font-size:.82rem;color:#6b4f2a}
+.costume-tryimg527{height:150px;width:auto;max-width:120px;object-fit:cover;object-position:top center;border:1px solid #a98d4f;border-radius:6px;background:#efe6cf;flex-shrink:0}
+.costume-tryimg527.costume-missing527{width:110px}
+.wardrobe265-row .wardrobe265-main{flex:1;min-width:0}
+.wardrobe265-eqline{display:flex;align-items:center;gap:8px}
+.costume-eq527{width:36px;height:48px}
 /* v20a102 FX102：行程像素動畫嵌日結板（拍攝/錄音/試鏡/訓練；造法同 rest-sleep-inline） */
 .act-fx102{
   margin:0 0 8px; display:flex; justify-content:center;
@@ -9546,7 +9567,7 @@ body:has(#v-map.view.on) .nb-fade440{ display:none !important; } /* v486 UI84：
 #app .gig-teaser{ padding-top:8px !important; padding-bottom:8px !important; }
 #mask .modal:has(.gig-board-list) #modal-btns{ margin-top:4px !important; padding-top:4px !important; padding-bottom:6px !important; }
 #home-pane-stats389 .stats-grid{ grid-template-columns:1fr !important; } /* v484 UI82：資料卡單欄帳目，數字右對齊，卡面唔再下半空白 */ #home-pane-stats389{ padding-bottom:28px !important; } /* v485 UI83：註腳下方留完整收尾空間，唔貼畫面下緣 */
-#home-pane-stats389 .stats-grid .stat:not(.stat-stress) .barline{ display:none !important; } /* v484 UI82：能力只留數字，唔再同條重複表達；壓力保留比例條 */
+#home-pane-stats389 .stats-grid .stat:not(.stat-stress) .barline{ display:block !important; } /* v527 F2：還原條形（推翻 v484 UI82 有意決定，用戶 2026-12-10 拍板方向 a）——七圍＋人氣條形可見，註腳 300 量尺真係見到；壓力條不變 */
 #home-pane-stats389 .stats-grid .stat{ padding:8px 2px !important; }
 /* 通告欄板頭收窄：狀態行單行、卡距收細，第三卡露出標籤 */
 .board-head392{ gap:2px 8px !important; }
@@ -10527,6 +10548,34 @@ const COSTUME265 = [
 ];
 const COSTUME265_MAX_PER_STAT = 4; /* R4：每圍有效加成上限 +4（單件最高 +3） */
 const COSTUME265_EXPRS = ["base","angry","sad","serious","shy","smile","surprise","think"];
+/* v527 G6：有全身圖嘅衫——c1／c4／c8／c10 各 8 表情已入庫；其餘 8 件 64 張等資產票，
+   到齊嗰陣將 id 加返入呢個表，店／衣櫃／候補鏈即刻跟住有圖，唔使改其他 code。 */
+const COSTUME265_ART_IDS = ["c1","c4","c8","c10"];
+function costume265HasArt(id){ try{ return (COSTUME265_ART_IDS||[]).indexOf(String(id||""))>=0; }catch(_e){ return false; } }
+/* v527 G6：衫縮圖——有圖出行 base 全身圖，缺圖行「全身圖製作中」佔位（唔留空白）。 */
+function costume527ThumbHtml(c, cls){
+  if(!c) return "";
+  const cl = cls || "costume-thumb527";
+  if(costume265HasArt(c.id)) return "<img class=\""+cl+"\" src=\"assets/story/fullbody/"+c.stem+"_base.webp\" alt=\"\">";
+  return "<div class=\""+cl+" costume-missing527\" role=\"img\" aria-label=\"全身圖製作中\">全身圖<br>製作中</div>";
+}
+/* v527 G6：試身預覽內文——揀中嗰件嘅圖＋名＋加成＋售價；未揀就講明撳一行試身。 */
+function costume527TryHtml(c){
+  if(!c) return "<div class=\"t-sub\">揀一行睇試身效果。</div>";
+  return costume527ThumbHtml(c, "costume-tryimg527")
+    + "<div><div class=\"t-name\">試身：" + c.name + "</div>"
+    + "<div class=\"t-sub\">" + c.cat + " · " + costume265BonusText(c) + "</div>"
+    + "<div class=\"t-sub\">售價 $" + (Number(c.price)||0).toLocaleString() + "</div></div>";
+}
+/* v527 G6：試身預覽重畫——有 id 就畫嗰件，冇就畫著緊嗰件（買完重開店嗰陣跟住變）。 */
+function costume527PaintTry(id){
+  try{
+    const box = document.getElementById("clothing-try527");
+    if(!box) return;
+    const c = costume265ById(id) || costume265EquippedDef();
+    box.innerHTML = costume527TryHtml(c);
+  }catch(_e){}
+}
 function costume265ById(id){ try{ return (COSTUME265||[]).find(c=>c && c.id===id) || null; }catch(_e){ return null; } }
 function costume265EnsureWardrobe(st){
   const s = st || (typeof S!=="undefined" ? S : null);
@@ -10695,6 +10744,7 @@ function openClothingShop265(L){
     const lockDisp468 = lock ? lock.replace(/級數 ≥ ([^（]+)（(\d+) 級）/,"須達$1級（$2 級）").replace(/^(聲望|歌藝|演技) ≥ /,"須達$1 ").replace(/＋(聲望|歌藝|演技) ≥ /g,"＋須達$1 ") : ""; /* v468 UI67：要求寫成「須達…」，唔用數學符號 */
     const why = has ? "已擁有" : (lock ? (`<span class="ward-lock415">${lockDisp468}</span>`) : (!afford ? "不夠錢" : "有售"));
     return `<div class="act ${disabled?"dim":""}" data-buy265="${c.id}" ${disabled?"data-disabled396=\"1\"":""} style="width:100%;margin:0 0 8px;text-align:left">
+      ${costume527ThumbHtml(c)}
       <div><div class="n">${c.name}</div>
       <div class="h">${costume265BonusText(c)}${lock?`<br>${why}`:` · ${why}`}</div></div>
       <div class="cost cost464 shop-cost464"><span class="shop-state464"></span><span class="ac-fee464">售價 $${(Number(c.price)||0).toLocaleString()}</span></div>
@@ -10704,6 +10754,7 @@ function openClothingShop265(L){
   modal(`<h3>花園街成衣店</h3>
     <p class="sub shop-sub417">旺角花園街 · <span class="nowrap426">購買不消耗天數</span><br><span class="nowrap426">服裝加成</span>只在試鏡時計算</p>
     <p>存款 <b class="gold">$${(S.money||0).toLocaleString()}</b></p>
+    <div id="clothing-try527" class="costume-try527"></div>
     <div id="clothing-shop265-list">${body}</div>`,[
       {label:"購買", role:"p", cls:"shop-buy396", stay:true, on:(btn)=>{
         const sel = document.querySelector("#clothing-shop265-list .act-sel396");
@@ -10725,6 +10776,7 @@ function openClothingShop265(L){
       }},
       {label:"關閉", role:"g", on:()=>{ if(L) openLoc(L.id, {travelFree:true}); }}
     ], {onDismiss:()=>{ if(L) openLoc(L.id, {travelFree:true}); }});
+  try{ costume527PaintTry(null); }catch(_e527){} /* v527 G6：試身預覽初畫（著緊嗰件） */
   const box = document.getElementById("clothing-shop265-list");
   try{ const mi471=document.getElementById("modal-inner"); const btns471=document.getElementById("modal-btns"); if(mi471 && btns471){ const hint471=document.createElement("p"); hint471.className="shop-scroll-hint471"; hint471.hidden=true; hint471.textContent="向上滑動查看其餘內容"; const reason471=document.createElement("p"); reason471.className="shop-reason471"; reason471.textContent="請先選擇一件服裝。"; reason471.dataset.base471="請先選擇一件服裝。"; btns471.before(hint471); btns471.before(reason471); const upd471=()=>{ const scrollable471=mi471.scrollHeight>mi471.clientHeight+4; const more471=scrollable471 && mi471.scrollTop+mi471.clientHeight<mi471.scrollHeight-4; hint471.hidden=true; reason471.textContent = reason471.dataset.base471; /* v496 UI94：捲讀提示交通用槽位單一顯示，原因行唔再併捲讀句，唔重複 */ }; mi471.addEventListener("scroll", upd471, {passive:true}); setTimeout(upd471, 120); } }catch(_sh471){}
   if(box){
@@ -10734,6 +10786,7 @@ function openClothingShop265(L){
         box.querySelectorAll(".act-sel396").forEach(r=>{ r.classList.remove("act-sel396"); const c=r.querySelector(".shop-state464"); if(c) c.textContent=""; });
         row.classList.add("act-sel396");
         const c=row.querySelector(".shop-state464"); if(c) c.textContent="已選取";
+        try{ costume527PaintTry(row.getAttribute("data-buy265")); }catch(_e527){} /* v527 G6：揀中即換試身預覽 */
         const buyBtn=document.querySelector("#modal-btns .shop-buy396");
         if(buyBtn){ const cc=costume265ById(row.getAttribute("data-buy265")); buyBtn.textContent="購買「"+((cc&&cc.name)||"")+"」"; buyBtn.classList.add("ready"); } /* v417：揀中先回復主掣狀態 */
         const reason471=document.querySelector(".shop-reason471"); if(reason471) reason471.hidden=true;
@@ -10759,10 +10812,11 @@ function renderWardrobe265(){
     const btn = isEq
       ? `<button type="button" class="paper" data-unequip265="1">除低</button>`
       : (has ? `<button type="button" class="paper" data-equip265="${c.id}">著上</button>` : "");
-    return `<div class="wardrobe265-row${isEq?" is-eq":""}"><div><div class="n">${c.name}</div><div class="h">${c.cat} · ${costume265BonusText(c)} · $${(Number(c.price)||0).toLocaleString()} · ${tag}${lock?(" <span class=\"ward-lock415\">・"+lock.replace(/級數 ≥ ([^（]+)（(\d+) 級）/,"須達$1級（$2 級）")+"</span>"):""}</div></div>${btn}</div>`; /* v415 batch3：未合要求獨立標示易掃讀 */
+    return `<div class="wardrobe265-row${isEq?" is-eq":""}">${costume527ThumbHtml(c)}<div class="wardrobe265-main"><div class="n">${c.name}</div><div class="h">${c.cat} · ${costume265BonusText(c)} · $${(Number(c.price)||0).toLocaleString()} · ${tag}${lock?(" <span class=\"ward-lock415\">・"+lock.replace(/級數 ≥ ([^（]+)（(\d+) 級）/,"須達$1級（$2 級）")+"</span>"):""}</div></div>${btn}</div>`; /* v415 batch3：未合要求獨立標示易掃讀 */
   }).join("");
+  const eqThumb527 = eq ? costume527ThumbHtml(eq, "costume-thumb527 costume-eq527") : ""; /* v527 G6：著緊嗰件即時換圖（有圖出行圖，缺圖行佔位） */
   box.innerHTML = `<h3 class="wardrobe265-h">衣櫃</h3>`
-    + `<p class="sub">現正穿着：<b>${eqName}</b>${eq?("（"+eqBonus+"）"):"（造型隨演員級別調整）"}</p>`
+    + `<div class="sub wardrobe265-eqline">${eqThumb527}<span>現正穿着：<b>${eqName}</b>${eq?("（"+eqBonus+"）"):"（造型隨演員級別調整）"}</span></div>`
     + `<p class="sub ward-intro417">更換服裝即時生效，不耗日、不另計到訪、不另收費。未購入的衣服可到花園街成衣店<span class="keep471">購買</span>；加成只在試鏡時計算，不會寫入能力值。</p>` /* v464 UI63：成本三義寫明，唔用含糊「免費」 */
     + rows;
   box.querySelectorAll("[data-equip265]").forEach(b=>{
@@ -10770,7 +10824,12 @@ function renderWardrobe265(){
       const id = b.getAttribute("data-equip265");
       if(costume265Equip(id)){
         try{ const img=document.getElementById("home-awi"); if(img && typeof bust109HeroSrc==="function"){ const h=bust109HeroSrc(); if(h) setHomeAwi433(img, h); } }catch(_e){} /* v433 UI34：換衫重掛缺圖後備 */
-        toast("換好衫");
+        /* v527 G6：缺圖衫換上嗰陣講明（同劇情第一次跌返共用每節一次旗，唔好每句彈）。 */
+        const cd527 = costume265ById(id);
+        if(cd527 && typeof costume265HasArt==="function" && !costume265HasArt(cd527.id)){
+          try{ if(typeof window!=="undefined") window.__costume527ArtNote = 1; }catch(_e527){}
+          toast("已換上「"+cd527.name+"」；全身圖製作中，劇情暫以階段造型示人。");
+        } else toast("換好衫");
       }
     });
   });
@@ -10948,6 +11007,26 @@ const STORY_LOC_SOFT = {
   R_yip_crisis: "tvb_longmen", R_yip_ending: "tvb_longmen",
   R_so_meet: "rec_wanchai", R_so_push1: "rec_wanchai", R_so_push2: "ad_central",
   R_so_crisis: "rec_wanchai", R_so_ending: "rec_wanchai",
+  /* v527 G1：A_* 對手／師傅線 40 節點補軟地點——之前零 entry，全部跌米色虛空。
+     星河電視台內景一律 tvb_longmen（同座；錄影廠／排練室／會議室真圖待 B7–B10 資產票，唔用錯座圖片扮）；
+     茶餐廳→cafe_cha、事務所→agency_ho、寫字樓→ad_central（B13 降級）、舊片場／貨倉／影展放映室→film_lion、影展酒會→tvb_harbour；
+     天台三節 SOFT 同樣 tvb_longmen，圖由 STORY_SCENE_OVERRIDE154 覆去 bg_154_rooftop。 */
+  A_ko_meet: "tvb_longmen", A_ko_push1: "tvb_longmen", A_ko_push2: "tvb_longmen",
+  A_ko_crisis: "tvb_longmen", A_ko_ending: "tvb_longmen",
+  A_hakfan_meet: "tvb_longmen", A_hakfan_push1: "tvb_longmen", A_hakfan_push2: "tvb_longmen",
+  A_hakfan_crisis: "tvb_longmen", A_hakfan_ending: "tvb_longmen",
+  A_tsijun_meet: "tvb_longmen", A_tsijun_push1: "tvb_longmen", A_tsijun_push2: "tvb_longmen",
+  A_tsijun_crisis: "film_lion", A_tsijun_ending: "tvb_harbour",
+  A_fong_meet: "cafe_cha", A_fong_push1: "tvb_longmen", A_fong_push2: "tvb_longmen",
+  A_fong_crisis: "tvb_longmen", A_fong_ending: "tvb_longmen",
+  A_tong_meet: "tvb_longmen", A_tong_push1: "tvb_longmen", A_tong_push2: "tvb_longmen",
+  A_tong_crisis: "tvb_longmen", A_tong_ending: "tvb_longmen",
+  A_ho_meet: "agency_ho", A_ho_push1: "agency_ho", A_ho_push2: "agency_ho",
+  A_ho_crisis: "agency_ho", A_ho_ending: "tvb_longmen",
+  A_gao_meet: "tvb_longmen", A_gao_push1: "tvb_longmen", A_gao_push2: "tvb_longmen",
+  A_gao_crisis: "ad_central", A_gao_ending: "tvb_longmen",
+  A_lei_meet: "cafe_cha", A_lei_push1: "tvb_longmen", A_lei_push2: "film_lion",
+  A_lei_crisis: "ad_central", A_lei_ending: "film_lion",
 };
 const STORY_HINT_SOFT = {
   /* fallback only — JSON 1.2.8 / N1 UI-test beat annotate + HINT_C6C10 優先 */
@@ -14206,7 +14285,9 @@ function bust109HeroSrc(){
   try{
     if(typeof costume265EquippedDef==="function"){
       const cd = costume265EquippedDef();
-      if(cd && cd.stem) return "assets/story/fullbody/"+cd.stem+"_base.webp";
+      /* v527 G6：著緊嘅衫未有圖嗰陣唔好開唔存在嘅路徑（頁頭每次重掛 1 次 404），
+         跌返階段 bust；有圖先行衫嘅 base 全身圖。 */
+      if(cd && cd.stem && (typeof costume265HasArt!=="function" || costume265HasArt(cd.id))) return "assets/story/fullbody/"+cd.stem+"_base.webp";
     }
   }catch(_e){}
   /* v20a109 BUST109：頁頭阿偉像跟成長級數（同 dlg106AweiStem 一條規則：tier 2→s2、3→s3，
@@ -14287,8 +14368,25 @@ function dlg106Candidates(speakerId, category){
     push("assets/story/fullbody/"+st+"_"+ex+".webp?v="+v);
     push("assets/story/fullbody/"+st+"_"+ex+".png?v="+v);
   };
-  if(expr!=="base") addStem(stem, expr);
-  addStem(stem, "base");
+  /* v527 G6：著緊嘅衫未有圖嗰陣，唔好再逐個試唔存在嘅路徑（每句 2–4 次 404），
+     直接跳去階段 stem；第一次咁樣跌返去嗰陣講一句（每節一次，唔好每句彈）。 */
+  var _skipCostume527 = false, _cd527 = null;
+  if(speakerId==="awi"){
+    try{ _cd527 = (typeof costume265EquippedDef==="function") ? costume265EquippedDef() : null; }catch(_e){}
+    if(_cd527 && _cd527.stem && _cd527.stem===stem && typeof costume265HasArt==="function"){
+      var _cid527 = _cd527.id || (String(_cd527.stem).indexOf("awi_c")===0 ? String(_cd527.stem).slice(4) : "");
+      _skipCostume527 = _cid527 ? !costume265HasArt(_cid527) : false;
+    }
+    if(_skipCostume527){
+      try{
+        if(typeof window!=="undefined" && !window.__costume527ArtNote && typeof toast==="function"){
+          window.__costume527ArtNote = 1;
+          toast("「"+(_cd527.name||"呢件衫")+"」全身圖製作中，劇情暫以階段造型示人。");
+        }
+      }catch(_e){}
+    }
+  }
+  if(!_skipCostume527){ if(expr!=="base") addStem(stem, expr); addStem(stem, "base"); }
   /* v525 D：fallback 先跟 tier 階段 stem（s2／s3，鏈尾保留 expr），缺圖先再降級去臨記期 awi；
      唔准跳過 tier stem 直寫 awi（舊 bug：s2／s3 成長造型被缺圖衫吞咗）。 */
   if(speakerId==="awi"){
@@ -14700,6 +14798,14 @@ try{ window.DLG109 = { SCALE:DLG109_HEIGHT_SCALE, scale:dlg109HeightScale, scale
 /**
  * WIRING_STORY_PLAY_v1 — 最小對白／choices 播放器（建基於 StoryOC）
  */
+/* v527 G4：不可逆警告句——確認層條件分支（鎖定／commit／BE 嗰個抉擇之前即場講），
+   仿 N17「去留決定一旦落定，不可更改。」句式；只加呈現，唔改任何門檻／旗／數值。
+   三路共用（劇情選項／送禮確認／約會回應），務求取消後零副作用。
+   注意：必須放 StoryPlay IIFE 外面嘅頂層作用域——送禮／約會嗰兩路喺 IIFE 外面，
+   放入面佢哋 typeof 會係 undefined 而跌返短句後備。 */
+const LOCK_WARN527 = "再行落去就會鎖定：邊個先到下一步，排他鎖就鎖邊個；鎖定之後唔可以轉。";
+const COMMIT_WARN527 = "一旦 commit 不可轉：正式成為情侶之後，唔可以再轉人；就算之後保持距離，都唔可以返轉頭追第二個。";
+const BE_WARN527 = "關係就此結束：揀咗呢一步，之後唔可以再追返，commit 亦唔會再出現。";
 const StoryPlay = (()=>{
   let _sess = null; /* { node, pack, label, beatIdx, lineIdx, mode } */
   /* v362 UI362：自動播放狀態＋上一個講者（人物入場動畫用）。 */
@@ -15068,7 +15174,16 @@ const StoryPlay = (()=>{
        兩節點都冇 locId，冇覆寫就會跌返 bg_generic_interior（灰色虛空）。 */
     const STORY_SCENE_OVERRIDE154 = {
       "R_hiu_ending":"bg_154_rooftop",
-      "CMT_hiu_commit":"bg_154_rooftop" /* v20a408 UI408-7：廠景天台 commit 場景同用天台全景圖 */
+      "CMT_hiu_commit":"bg_154_rooftop", /* v20a408 UI408-7：廠景天台 commit 場景同用天台全景圖 */
+      /* v527 G1：逐節點覆寫只改背景，唔郁 offer 地點（SOFT／locId 照舊）。
+         N17_epi 屋企飯枱→bg_wf4_home（圖已在）；天台三節→bg_154_rooftop；
+         R_xu_ending 商界晚宴後後台走廊／CMT_yip_commit 選美後台化妝間門口走廊→走廊降級。 */
+      "N17_epi":"bg_wf4_home",
+      "A_fong_push2":"bg_154_rooftop",
+      "A_tong_ending":"bg_154_rooftop",
+      "A_gao_ending":"bg_154_rooftop",
+      "R_xu_ending":"bg_loc_tvb_longmen",
+      "CMT_yip_commit":"bg_loc_tvb_longmen"
     };
     const nid154 = (node && (node.id || node.nodeId)) || "";
     if(nid154 && STORY_SCENE_OVERRIDE154[nid154]) return STORY_SCENE_OVERRIDE154[nid154];
@@ -15092,7 +15207,7 @@ const StoryPlay = (()=>{
   }
   function spBgClass(beat, node){
     const key = spResolveBgKey(beat, node);
-    if(/^bg_loc_/.test(key) || key==="bg_generic_interior" || /^bg_c1_/.test(key) || /^bg_154_/.test(key)) return key;
+    if(/^bg_loc_/.test(key) || key==="bg_generic_interior" || /^bg_c1_/.test(key) || /^bg_154_/.test(key) || /^bg_wf4_/.test(key)) return key; /* v527 G1：放行 bg_wf4_*（N17_epi 屋企圖；其餘 bg_159_* 約會場景唔入本票） */
     return "bg_generic_interior";
   }
   function spBgImageCandidates(bgKey){
@@ -15288,22 +15403,113 @@ const StoryPlay = (()=>{
     };
   }
 
+  /* v527 G2：在場人物讀節點 cast＋當前 beat 在場語義。
+     spBeatLines527：beat 文字行陣列（lines／line／text 三式）。
+     spCastIds527：cast 名 → id（經 spResolveSpeakerId），剔 extra_unknown、去重、保序。
+     spMention527：掃 beat 文字搵在場者——cast 全名、3 字人名後兩字簡稱、
+     「阿爸」→藍父（只限 cast 有藍父）、阿偉（玩家，cast 外都計）；回 [{id, voc, pos}]
+     按（行號，行內位置）排序；voc＝名後緊接 ，、！？：；＝直接點名（嗌緊嗰個人）。 */
+  function spBeatLines527(b){
+    b = b || {};
+    try{
+      if(Array.isArray(b.lines)) return b.lines.slice();
+      if(typeof b.line==="string") return [b.line];
+      if(typeof b.text==="string" && b.text) return [b.text];
+    }catch(_e){}
+    return [];
+  }
+  function spCastIds527(n){
+    const out = [];
+    try{
+      (Array.isArray(n && n.cast) ? n.cast : []).forEach(nm=>{
+        const id = spResolveSpeakerId({speaker:nm});
+        if(id && id!=="extra_unknown" && out.indexOf(id)<0) out.push(id);
+      });
+    }catch(_e){}
+    return out;
+  }
+  function spMention527(text, castNames){
+    /* text 可傳字串或行陣列；行陣列嗰陣按（行號，行內位置）排序——後面行嘅提及排後面，
+       唔係按成段 join 咗之後嘅首次出現位置（否則 N8 第 9 句旁白頭句嘅「葉敏芝」
+       會永遠排喺尾句嘅「阿偉」前面，尾句永遠出唔到葉敏芝＋阿偉）。 */
+    const parts = Array.isArray(text) ? text.map(x=>String(x==null?"":x)) : [String(text||"")];
+    const out = [];
+    if(!parts.join("")) return out;
+    const cand = [], seen = {};
+    const push = (s, id)=>{
+      if(!s || !id || id==="extra_unknown") return;
+      const k = s+"|"+id;
+      if(seen[k]) return;
+      seen[k] = 1;
+      cand.push([s, id]);
+    };
+    (Array.isArray(castNames) ? castNames : []).forEach(nm=>{
+      const id = spResolveSpeakerId({speaker:nm});
+      push(nm, id);
+      if(typeof nm==="string" && nm.length===3) push(nm.slice(1), id);
+    });
+    if((castNames||[]).indexOf("藍父")>=0) push("阿爸", spResolveSpeakerId({speaker:"藍父"}));
+    push("阿偉", "awi");
+    const found = {};
+    parts.forEach((t, li)=>{
+      cand.forEach(pr=>{
+        const p = t.indexOf(pr[0]);
+        if(p<0) return;
+        const after = t.charAt(p+pr[0].length);
+        const voc = (after==="，"||after==="、"||after==="！"||after==="？"||after==="："||after==="；");
+        const key = li*1000000 + p;
+        const ex = found[pr[1]];
+        if(!ex){ found[pr[1]] = {id:pr[1], voc:voc, pos:p, key:key}; }
+        else{
+          /* 同一人喺同一 beat 提幾次，以最遲嗰次計新近度（voc 任一次成立即計）——
+             否則 N8 第 9 句旁白頭句嘅「葉敏芝」會永遠排喺尾句嘅「阿偉」前面，
+             尾句永遠出唔到葉敏芝＋阿偉。 */
+          ex.voc = ex.voc || voc;
+          if(key>ex.key){ ex.key = key; ex.pos = p; }
+        }
+      });
+    });
+    Object.keys(found).forEach(k=>out.push(found[k]));
+    out.sort((a,b)=>a.key-b.key);
+    return out;
+  }
+
   /* v20a106 DLG106：由已播 beats 推「邊個上畫面」——講者＋最近一位另一方講者；
+     v527 G2：再讀節點 cast＋當前 beat 在場語義（講者＞被點名者＞cast 順序）；
      旁白句沿用上一組二人；功能 NPC（extra_unknown）唔佔全身位。 */
   function spDlgPairIds(cur){
     const n = _sess && _sess.node;
     if(!n) return [];
     const beats = n.beats || [];
+    const castNames = Array.isArray(n.cast) ? n.cast : [];
+    const castIds = spCastIds527(n);
     const lastIdx = cur.system ? cur.beatIdx - 1 : cur.beatIdx;
     const order = [];
-    for(let i=0;i<=lastIdx && i<beats.length;i++){
-      const b = beats[i] || {};
-      if(spIsSystemBeat(b)) continue;
-      const id = spResolveSpeakerId(b);
-      if(!id || id==="extra_unknown") continue;
+    const introduced = {};
+    const pushOrder527 = (id)=>{
+      if(!id || id==="extra_unknown") return;
       const at = order.indexOf(id);
       if(at>=0) order.splice(at,1);
       order.push(id);
+    };
+    for(let i=0;i<=lastIdx && i<beats.length;i++){
+      const b = beats[i] || {};
+      const men = spMention527(spBeatLines527(b), castNames);
+      if(spIsSystemBeat(b)){
+        /* v527 G2：旁白提及＝場面事實，直接入在場序——但開場旁白唔播種（order 空嗰陣唔入；
+           嗰陣由 B2 預告下一位講者，否則 N8 開場一句「那時他還不認識葉敏芝」會令葉敏芝
+           喺阿偉獨白嗰陣提早上畫、R_lan 開場一句「見到阿偉走過」會令阿偉霸住其後全部 beat、
+           擋走本應由「阿爸」補位嘅藍父）。唔計入 introduced，同上。 */
+        if(order.length) men.forEach(m=>pushOrder527(m.id));
+        continue;
+      }
+      const id = spResolveSpeakerId(b);
+      men.forEach(m=>{ introduced[m.id] = 1; });
+      if(!id || id==="extra_unknown") continue;
+      introduced[id] = 1;
+      pushOrder527(id);
+      /* v527 G2：直接點名（「采兒，而家…」）＝嗌緊嗰個人，佢就係聽者，排喺講者之後入序。 */
+      men.forEach(m=>{ if(m.voc && m.id!==id) pushOrder527(m.id); });
     }
     if(cur.system){
       /* v20a153 B2：開場旁白（之前未有講者）唔再空舞台——下一位講者預先企台
@@ -15322,6 +15528,19 @@ const StoryPlay = (()=>{
         }catch(_e){}
         return [];
       }
+      /* v527 G2：當前旁白句提及在場者（例：R_choi_crisis 第 3 句旁白講阿偉企喺采兒身邊），
+         佢入序，pair 即時反映——旁白唔係無人企台。讀到當前行為止（唔係淨係當前行、
+         亦唔係成個 beat）：N8 第 9 句旁白頭句講佳麗被記者逼埋牆、尾句先係
+         「葉敏芝向阿偉打了一個眼色」，讀成個 beat 會喺尾句嗰陣仲擺記者影、唔見葉敏芝；
+         淨讀當前行又會令 R_choi 第 3 句第 2 行（「他一定站在她身邊」，無名、只剩代詞）
+         嗰陣阿偉突然消失——累積到當前行，行內無名嗰陣上一行嘅人仲企喺度。 */
+      try{
+        const _b527 = cur.beat||{};
+        const _ls527 = spBeatLines527(_b527);
+        const _t527 = (typeof cur.lineIdx==="number" && _ls527.length)
+          ? _ls527.slice(0, Math.min(cur.lineIdx+1, _ls527.length)) : _ls527;
+        spMention527(_t527, castNames).forEach(m=>pushOrder527(m.id));
+      }catch(_e){}
       /* v20a119 DLG119：旁白句 pair 同樣去重（兩個講者同一影 asset → 單人影）。 */
       try{ if(typeof dlg119DedupePair==="function") return dlg119DedupePair(order.slice(-2)); }catch(_e){}
       return order.slice(-2);
@@ -15330,6 +15549,23 @@ const StoryPlay = (()=>{
     const pair = [];
     if(others.length) pair.push(others[others.length-1]);
     if(cur.speakerId) pair.push(cur.speakerId);
+    if(pair.length<2){
+      /* v527 G2：講者＞被點名者＞cast 順序——slot 空先補：先係本句非直接點名提及者
+         （例：R_lan_crisis「阿爸今日親自嚟等我收工」），再係已出場嘅 cast 成員
+         （保序；未出場者唔提早拉上台，例：N8 葉敏芝未出場前唔會喺阿偉獨白嗰陣出現）。 */
+      try{
+        const cm = spMention527(spBeatLines527(cur.beat||{}), castNames);
+        for(let _mi527=cm.length-1; _mi527>=0; _mi527--){
+          const m = cm[_mi527];
+          if(m.id!==cur.speakerId && pair.indexOf(m.id)<0){ pair.unshift(m.id); break; }
+        }
+        if(pair.length<2){
+          for(const cid of castIds){
+            if(cid!==cur.speakerId && pair.indexOf(cid)<0 && introduced[cid]){ pair.unshift(cid); break; }
+          }
+        }
+      }catch(_e){}
+    }
     /* v20a128 A3 D-1：開場單人步（例：N1 第 2–4 步得何生一人企右、左邊空）補阿偉
        左企位——阿偉係主角，呢幕入面佢有對白（即係在場聽緊），唔係獨角戲。
        只喺「pair 得一個人、唔係阿偉、阿偉喺呢節有對白」嗰陣補，唔會將阿偉
@@ -15398,6 +15634,45 @@ const StoryPlay = (()=>{
       return halo119 + `<img class="dlg106-char ${slot.pos}${slot.flip?" dlg106-flip":""}" src="${esc(cands[0])}" alt="" data-dlg-id="${esc(slot.id)}"${stem119?" data-dlg119-shadow=\"1\"":""} data-dlg-fallbacks="${esc(cands.slice(1).join("|"))}" draggable="false" style="--speaker-brightness:${bright};z-index:${z}" onload="try{window.__dlg108Fit&&window.__dlg108Fit(this)}catch(_e){}" onerror="try{window.__dlg106Err&&window.__dlg106Err(this)}catch(_e){}"/>`;
     }).join("");
     return html ? `<div class="dlg106-chars" aria-hidden="true">${html}</div>` : "";
+  }
+
+  /* v527 G1 A6：旁白句台上影講者名牌——影共用同一張全身圖，紙面無名就分唔出邊個喺台上。
+     對白句已有 .sp-speaker 名牌，唔使加；只補旁白模式：跟 spDlgPairIds 同一口徑（已播最後兩位不同講者，
+     同影去重；開場未有講者就預告下一位，沿用 v20a153 B2），回傳影講者嘅 beat.speaker 名。 */
+  function spShadowPresent527(cur){
+    try{
+      const n = _sess && _sess.node; if(!n || !cur || !cur.system) return [];
+      const beats = n.beats || [];
+      const order = []; const lastName = {};
+      for(let i=0;i<=cur.beatIdx-1 && i<beats.length;i++){
+        const b = beats[i] || {};
+        if(spIsSystemBeat(b)) continue;
+        const id = spResolveSpeakerId(b);
+        if(!id || id==="extra_unknown") continue;
+        const at = order.indexOf(id);
+        if(at>=0) order.splice(at,1);
+        order.push(id);
+        lastName[id] = spDisplayName(b, id);
+      }
+      let pick = order.slice(-2);
+      if(!pick.length){
+        for(let j=cur.beatIdx+1;j<beats.length;j++){
+          const nb = beats[j] || {};
+          if(spIsSystemBeat(nb)) continue;
+          const nid = spResolveSpeakerId(nb);
+          if(!nid || nid==="extra_unknown") continue;
+          pick = [nid]; lastName[nid] = spDisplayName(nb, nid); break;
+        }
+      }
+      try{ if(typeof dlg119DedupePair==="function") pick = dlg119DedupePair(pick); }catch(_d527){}
+      const out = [];
+      pick.forEach((id)=>{
+        if(typeof dlg119IsShadow!=="function" || !dlg119IsShadow(id)) return;
+        const nm = lastName[id] || "";
+        if(nm && out.indexOf(nm)<0) out.push(nm);
+      });
+      return out;
+    }catch(_e527){ return []; }
   }
 
   /* v525 B4：無選項節點單一完成流程——紙面 fallback、modal 掣、finish-empty handler
@@ -15550,7 +15825,7 @@ const StoryPlay = (()=>{
       }
       /* 逐字顯示期間框尺寸固定：以當前頁完整高度做 min-height 預留。 */
       const plate = lineEl.closest ? lineEl.closest(".sp-plate") : null;
-      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important"); if(plate){ if(pages.length>1) plate.dataset.page441="本句 "+(idx+1)+"/"+pages.length+(idx<pages.length-1?" ▸":""); /* v449 UI49：分頁係本句內續頁，唔再寫「末頁」同「下一句」打架；最後一頁唔出箭嘴 */ else delete plate.dataset.page441; } /* v441 UI42：分頁續讀提示 */
+      if(plate && plate.offsetHeight > 0) plate.style.setProperty("min-height", plate.offsetHeight + "px", "important"); if(plate){ if(pages.length>1 && idx<pages.length-1) plate.dataset.page441="▸"; /* v527 G5：分頁只留 ▸ 續頁提示，唔再寫句數座標；主掣已寫「繼續」 */ else delete plate.dataset.page441; } /* v441 UI42：分頁續讀提示 */
       try{ const pb492=document.querySelector("#mask.story-play-on #modal-btns button.p"); if(pb492){ let fin492=false; try{ const bs492=(_sess&&_sess.node&&_sess.node.beats)||[]; let tot492=0,cur492=0; bs492.forEach((b,i)=>{ const c492=(Array.isArray(b&&b.lines)?b.lines:(b&&b.line?[b.line]:(b&&typeof b.text==="string"&&b.text?[b.text]:[]))).length; tot492+=c492; if(i<((_sess&&_sess.beatIdx)|0)) cur492+=c492; }); cur492+=((_sess&&_sess.lineIdx)|0)+1; fin492=tot492>1&&cur492>=tot492; }catch(_f492){} pb492.textContent = (pages.length>1 && idx<pages.length-1) ? "繼續" : (fin492 ? "繼續" : "下一句"); } }catch(_pb492){} /* v492 UI90：本句仲有續頁嗰陣主掣寫「繼續」，唔再同「本句 n/m」打架 */
     }catch(_e){ try{ _spPage440.pages = null; }catch(_e2){} }
   }
@@ -15565,24 +15840,83 @@ const StoryPlay = (()=>{
     advance();
   }
 
-  /* v20a236 RECONFIRM236：抉擇後果提示——選項 effects.notes（經 playerNotes 過濾工程字眼）
-     ＋數值預覽（跟抉擇屏同一寫法：演技→業內信用提升／金錢→金錢增加）；N17 前夕加不可更改提示。 */
+  /* v527 G3：確認 consequence 同結算 notes 分家——確認框唔再預覽 effects.notes 全文
+     （218 條逐條審清單見 g3/notes_audit.md：A 結果敘述 214／B 後果預告 1／C 混合 3；
+     notes 留 showResult 先出，取消逐個睇答案即失效）。
+     確認框只講三樣：意圖（label 本身係標題）、數字代價（stats＋ripple 實際數字，仿
+     WF4 wf4FxLine236 範式，同 showResult／applyChoice 對數）、不可逆性（N17 通用句保留）。
+     例外：N17 無 showResult（行 ending410 呈現，唔讀 result.notes），notes 只喺確認框
+     見到，保留舊行為；N17_410_b 係全庫唯一 B 類預告，唔可以靜默刪走。 */
   function storyChoiceConsequence236(n, choice){
     const bits = [];
     try{
-      const rawNote = choice.effects && choice.effects.notes ? String(choice.effects.notes) : "";
-      if(rawNote){ let clean = playerNotes({ notes:[rawNote] }).join(""); const marker504="。確定後，"; const at504=clean.indexOf(marker504); if(at504>=0 && clean.slice(0,at504).indexOf(choice.label)>=0) clean="確定後，"+clean.slice(at504+marker504.length); else clean=clean.replace(/確定後，/g,""); if(clean) bits.push(esc(clean)); } /* v504 UI102：確認前只講確定後嘅後果，唔預述已答應；其餘後果句仍唔重複「確定後」 */
+      if(n && n.id==="N17"){
+        const rawNote = choice.effects && choice.effects.notes ? String(choice.effects.notes) : "";
+        if(rawNote){ let clean = playerNotes({ notes:[rawNote] }).join(""); const marker504="。確定後，"; const at504=clean.indexOf(marker504); if(at504>=0 && clean.slice(0,at504).indexOf(choice.label)>=0) clean="確定後，"+clean.slice(at504+marker504.length); else clean=clean.replace(/確定後，/g,""); if(clean) bits.push(esc(clean)); } /* v504 UI102：確認前只講確定後嘅後果，唔預述已答應；其餘後果句仍唔重複「確定後」 */
+      }
     }catch(_e){}
     try{
       const st = (choice.effects && choice.effects.stats) || {};
+      const rp = (choice.effects && choice.effects.ripple) || {};
+      /* v527 G3：數字代價——stats 實際數字（正負都出，唔再齋「將會增加」），ripple 併入
+         同一口徑（stressDelta→壓力、healthDelta→體能、creditDelta→業內信用；debtDelta
+         係人情債代價，獨立一句）。數值來源同 showResult／applyChoice 同源，確認同結算對數。
+         wealth 單位係錢（applyChoice：money += wealth×500）。rel 照 playerNotes 口徑
+         「同X的人情 ±N」；paceCap 封頂下結算同樣報原值，對數一致。未知 stats 鍵唔出
+         （showResult 嗰邊 playerNotes 同樣過濾，唔洩漏開發鍵）。 */
+      const num = {};
+      const addNum = (k, v)=>{ const nv = Number(v); if(nv) num[k] = (Number(num[k])||0) + nv; };
+      addNum("fame", st.fame); addNum("fame", st.stageVolume);
+      addNum("industryCredit", st.industryCredit); addNum("craft", st.craft);
+      addNum("wealth", st.wealth); addNum("standing", st.standing); addNum("stage", st.stage);
+      ["charm","iq","looks","vocal","popularity","acting","stress","stamina","money"].forEach(k=>{ addNum(k, st[k]); });
+      addNum("stress", rp.stressDelta); addNum("stamina", rp.healthDelta); addNum("industryCredit", rp.creditDelta);
+      const LABEL527 = { fame:"幕前聲望", industryCredit:"業內信用", craft:"演技", standing:"人氣", stage:"台風", charm:"魅力", iq:"智商", looks:"外貌", vocal:"歌藝", popularity:"人氣", acting:"演技", stress:"壓力", stamina:"體能" };
+      const ORDER527 = ["fame","industryCredit","craft","standing","stage","vocal","looks","charm","iq","acting","popularity","stress","stamina"];
       const prev = [];
-      if(Number(st.craft)>0) prev.push("業內信用將會提升");
-      if(Number(st.wealth)>0) prev.push("金錢將會增加");
-      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])>0){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?`${nm483}對你的好感度將會上升`:"對方對你的好感度將會上升"); /* v494 UI92：後果點明對象同今次互動嘅關係；v509 UI107 fix round：刪「今次與你互動的」（似系統紀錄），對象名已足夠 */ } }); /* v483 UI81：確認框講明好感後果，唔再淨係陳述結果 */
-      if(prev.length) bits.push(esc(prev.join("、")) + "。"); /* v498 UI96：後果直接陳述，唔再同劇情結果各起一次「確定後」 */
+      ORDER527.forEach(k=>{ if(num[k]) prev.push(LABEL527[k] + " " + (num[k]>0?"+":"") + num[k]); });
+      if(num.wealth) prev.push("金錢 " + (num.wealth>0?"+$":"−$") + Math.abs(num.wealth*500).toLocaleString());
+      Object.keys(st).forEach(k483=>{ if(/^rel_/.test(k483) && Number(st[k483])){ const nm483=(typeof relDisplayName==="function")?relDisplayName(k483):""; prev.push(nm483?("同"+nm483+"的人情 "+(Number(st[k483])>0?"+":"")+Number(st[k483])):"人情有變"); } });
+      if(prev.length) bits.push(esc("此選擇將會令" + prev.join("、") + "。"));
+      if(Number(rp.debtDelta)>0) bits.push("會欠何生一筆人情債。");
     }catch(_e){}
     if(n && n.id==="N17") bits.push("去留決定一旦落定，不可更改。");
+    /* v527 G4：不可逆條件分支——commit 優先於 BE，BE 優先於鎖定（R_*_ending HE 同時寫
+       commit 旗＋rel +3，單出 commit 句已講明排他，唔疊句）。commit 判 flags 尾 _commit
+       或 CMT_ 節點；BE 判 flags 尾 _be 或三支斷線旗（yip_be_route／so_played_safe／
+       choi_deny_romance——公關切割係 SPEC §2.5 定性嘅 crisis BE 分支，雖然 index.html
+       並無 code 讀取該旗）；鎖定判 rel_+正數經 rom159WouldLock527 預判會衝上 rel 5。 */
+    try{
+      const fl527 = (choice.effects && choice.effects.flags) || [];
+      const isCommit527 = fl527.some(f=>/_commit$/.test(String(f))) || (n && /^CMT_/.test(String(n.id||"")));
+      const isBe527 = fl527.some(f=>{ const s527=String(f); return /_be$/.test(s527) || s527==="flag_yip_be_route" || s527==="flag_so_played_safe" || s527==="flag_choi_deny_romance"; });
+      if(isCommit527) bits.push(COMMIT_WARN527);
+      else if(isBe527) bits.push(BE_WARN527);
+      else{
+        const st527 = (choice.effects && choice.effects.stats) || {};
+        let lock527 = false;
+        Object.keys(st527).forEach(k527=>{
+          if(!/^rel_/.test(k527) || !(Number(st527[k527])>0)) return;
+          try{ if(typeof rom159WouldLock527==="function" && rom159WouldLock527(k527, Number(st527[k527]), n && n.id)) lock527 = true; }catch(_e527){}
+        });
+        if(lock527) bits.push(LOCK_WARN527);
+      }
+    }catch(_e527){}
     return bits.length ? bits.join("<br>") : "此選擇將會即時生效。";
+  }
+
+  /* v527 G3：故事舞台快照（見 CSS .modal-scene527 註解）——只取 .sp-stage（背景＋人物＋
+     語境籤）；掣／id 剝走，免複製出可撳掣／重複 id。快照係靜態底，取消嗰陣 render() 會重畫
+     真舞台，確定嗰陣 showResult 會接管；本身唔留任何狀態。無舞台（非劇情路徑）回空字串。 */
+  function storyStageSceneHtml527(){
+    try{
+      const stage = document.querySelector("#story-play-root .sp-stage");
+      if(!stage) return "";
+      const clone = stage.cloneNode(true);
+      clone.querySelectorAll("button").forEach(e=>e.remove());
+      clone.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+      return clone.outerHTML || "";
+    }catch(_e){ return ""; }
   }
 
   function pickChoice(choiceId){
@@ -15601,6 +15935,7 @@ const StoryPlay = (()=>{
     confirmChoice236({
       choiceLabel: choice.label || choice.id,
       consequence: storyChoiceConsequence236(n, choice),
+      sceneHtml: storyStageSceneHtml527(), /* v527 G3：確認框開嗰陣場景＋人物認得出——舞台快照掛 #mask 底層，唔係黑場 */
       onConfirm: ()=>{
         const result = StoryOC.applyChoice(n, choice);
         /* v20a33 WEAVE_PHASE4_10：N17 前夕抉擇唔行通用結算——直接入結局呈現組裝（寫 S.ending410＋逐頁呈現） */
@@ -15636,9 +15971,9 @@ const StoryPlay = (()=>{
     /* gift_prefs displayName，另加經理人。未知鍵不回傳工程 id。 */
     const face = {
       tang:"鄧麗萍", hiu:"林曉晴", choi:"周采兒",
-      lan:"藍若曦", xu:"徐寶珊",
+      lan:"藍若曦", xu:"徐寶珊", yip:"葉敏芝", so:"蘇芷茵",
       ho:"何生", agency:"何生", agent:"何生"
-    };
+    }; /* v527 G3：補 yip／so（六線齊全；之前只靠 GIFT_PREFS，載入前跌返「人情有變」） */
     return face[k] || "";
   }
   function scrubRelTokens(s){
@@ -15897,6 +16232,8 @@ const StoryPlay = (()=>{
         /* v20a106 DLG106：旁白句若已有對話二人組，兩人齊落 0.6 留喺畫面（唔出名牌）；
            未有二人組（開場旁白）由 v20a153 B2 預告下一位講者企台（聽者暗態）。 */
         const charsNar106 = spDlgCharsHtml(cur, "narration");
+        const present527 = spShadowPresent527(cur); /* v527 G1 A6：旁白句台上影講者名牌 */
+        const presentHtml527 = present527.length ? `<div class="sp-present527">台上：${esc(present527.join("、"))}</div>` : "";
         stageBody = `<div class="sp-stage sp-mode-narration${charsNar106?" dlg106-on":""}" data-sp-kind="system">
           <div class="sp-bg-layer ${esc(bgClass)}" data-sp-bg-fallbacks="${bgDataS}" aria-hidden="true"></div>
           <div class="sp-bg-scrim" aria-hidden="true"></div>
@@ -15905,7 +16242,7 @@ const StoryPlay = (()=>{
           <div class="sp-fg424" aria-hidden="true"></div>
           <div class="sp-stage-inner">
             <div class="sp-plate sp-plate-narration105 dlg106-plate">
-              <div class="sp-line sp-narration">${esc(cur.text)}</div>
+              ${presentHtml527}<div class="sp-line sp-narration">${esc(cur.text)}</div>
             </div>
           </div>
         </div>`;
@@ -15951,17 +16288,8 @@ const StoryPlay = (()=>{
           </div>
         </div>`;
       }
-      /* v362 UI362：段落進度（第 X／Y 句）——跟 advance 同一 lines 計法。 */
-      const progHtml362 = (()=>{
-        try{
-          const countLines362 = (b)=>{ b=b||{}; return (Array.isArray(b.lines)?b.lines:(b.line?[b.line]:(typeof b.text==="string"&&b.text?[b.text]:[]))).length; };
-          const bs362 = n.beats||[];
-          let tot362 = 0, cur362 = 0;
-          bs362.forEach((b,i)=>{ const c = countLines362(b); tot362 += c; if(i < cur.beatIdx) cur362 += c; });
-          cur362 += (cur.lineIdx|0) + 1;
-          return tot362>1 ? `<div class="sp-prog362" aria-label="劇情進度">第 ${cur362}／${tot362} 節</div>` : ""; /* v476 UI74：節數講明，同「本句 n/m」分頁分開 */ /* v466 UI65：進度只出節點數，唔再以「句」計旁白整段；同「本句 n/m」分頁提示分開 */
-        }catch(_e){ return ""; }
-      })();
+      /* v527 G5：段落進度座標已刪——玩家面只留主掣「繼續」／「下一句」做進度提示；progHtml362 留空，樓下 v463 插入分支因空字串唔行。 */
+      const progHtml362 = "";
       /* v463 UI62（GPT 方案）：句數進度移入對白紙內右上，唔再喺牆面浮獨立標籤。 */
       if(progHtml362){
         const progInPlate463 = progHtml362.replace('class="sp-prog362"', 'class="sp-prog362 sp-prog463"');
@@ -16470,7 +16798,7 @@ function affProgressHtml(aff, gained){
     ? ` <span class="good">（+${gained}）</span>` : "";
   let nextBit="";
   if(next){
-    nextBit=`<span class="aff-next">下一步：再加 ${next.need} 點好感，即可「${next.label}」</span>`; /* v493 UI91：唔再用人情做前綴，免同人情債混淆 */
+    nextBit=`<span class="aff-next">下一步：再親近一些，即可「${next.label}」</span>`; /* v493 UI91：唔再用人情做前綴，免同人情債混淆 */ /* v527 G5：唔再報點數，只講方向＋下一階名 */
   } else {
     /* v20a22：通用池開晒唔好寫「已全開」——何生／采兒仲有情報階梯（內幕情報 60 先開），
        階梯資訊由 doTalk 附加嘅「關係階梯」句負責，呢度只講通用池，唔好打架。 */
@@ -26914,12 +27242,13 @@ function confirmChoice236(opts){
   const label = String(opts.choiceLabel||"");
   const consequence = String(opts.consequence||"");
   const onConfirm = opts.onConfirm, onCancel = opts.onCancel;
+  const clearScene527 = ()=>{ try{ document.querySelectorAll(".modal-scene527").forEach(e=>e.remove()); }catch(_e){} }; /* v527 G3：掣／遮罩退出嗰陣先清場景底，唔等 closeModal（確定後 showResult／取消後 render 會即刻重畫） */
   modal(`<div class="reconfirm236 ${String(opts.cls||"").replace(/[^a-zA-Z0-9_-]/g,"")}"><h3>${esc236(label)}</h3>
     ${consequence?`<p class="sub">${consequence}</p>`:""}
     ${consequence?"":`<p class="sub">確定後便會即時生效。</p>`}</div>`,[ /* v417：有後果說明就唔再疊通用句 */
-    {label:"取消", role:"g", cls:"confirm-back417", on:()=>{ if(typeof onCancel==="function") onCancel(); }}, /* v472 UI71：左掣用「取消」，同右掣「確定選擇」一對講明退出／提交 */
-    {label:opts.confirmLabel||"確定選擇", role:"p", on:()=>{ if(typeof onConfirm==="function") onConfirm(); }} /* v462 UI61：呼叫方傳入 confirmLabel 時確認掣寫明動作（如茶錢打聽「打聽消息」），其餘維持「確定選擇」 */
-  ], { onDismiss:()=>{ if(typeof onCancel==="function") onCancel(); }, scenePaper401: !!opts.scenePaper401 }); /* v20a401 UI401-1：scenePaper401 只由呼叫方傳入（醫院 46b），預設唔掛 */
+    {label:"取消", role:"g", cls:"confirm-back417", on:()=>{ clearScene527(); if(typeof onCancel==="function") onCancel(); }}, /* v472 UI71：左掣用「取消」，同右掣「確定選擇」一對講明退出／提交 */
+    {label:opts.confirmLabel||"確定選擇", role:"p", on:()=>{ clearScene527(); if(typeof onConfirm==="function") onConfirm(); }} /* v462 UI61：呼叫方傳入 confirmLabel 時確認掣寫明動作（如茶錢打聽「打聽消息」），其餘維持「確定選擇」 */
+  ], { onDismiss:()=>{ clearScene527(); if(typeof onCancel==="function") onCancel(); }, scenePaper401: !!opts.scenePaper401, keepScene397: opts.keepScene397 !== false, sceneHtml: opts.sceneHtml || "" }); /* v527 G3：確認框預設掛場景（keepScene397，遮罩改 scene398 漸變 dim），場景＋人物唔再被 .72 黑遮罩蓋住；劇情確認另有 sceneHtml 舞台快照做全屏底（見 modal-scene527）。醫院 scenePaper401 照傳（同樣掛 scene398）。呼叫方傳 keepScene397:false 可退出。v20a401 UI401-1：scenePaper401 只由呼叫方傳入（醫院 46b），預設唔掛 */
 }
 
 function tickDay(){
@@ -31119,6 +31448,7 @@ function fold408Schedule(){
 function modal(html, buttons, opts){
   opts=opts||{};
   _modalGen++;
+  try{ document.querySelectorAll(".modal-scene527").forEach(e527=>e527.remove()); }catch(_e527){} /* v527 G3：上一張確認嘅場景底唔殘留（新 modal 無 sceneHtml 嗰陣都要清，例如確認→結算） */
   // v17l: settlement/result modal open → close loc-sheet so 休息室／返地圖 not stacked under cream plate
   // v19z11：keepSheetContent 時只收起 sheet、唔掏空（通告欄關閉可還原）
   try{
@@ -31175,6 +31505,18 @@ function modal(html, buttons, opts){
      漸變 dim＋mask 掛 scene-paper401（實物紙卡語言，見 v401 CSS）；closeModal 清除。 */
   const scene401 = !!opts.scenePaper401;
   maskEl.classList.toggle("scene398", !!(opts.keepScene397 || scene401));
+  /* v527 G3：opts.sceneHtml（劇情確認舞台快照）掛 #mask 底層做全屏場景底，.modal 之下；
+     無 sceneHtml 唔掛（其餘確認照舊，只食 keepScene397 漸變 dim）。 */
+  if(opts.sceneHtml){
+    try{
+      const bd527 = document.createElement("div");
+      bd527.className = "modal-scene527 story-play sp-choices-layout";
+      bd527.setAttribute("aria-hidden", "true");
+      bd527.innerHTML = String(opts.sceneHtml);
+      const mdl527 = maskEl.querySelector(".modal");
+      if(mdl527) maskEl.insertBefore(bd527, mdl527); else maskEl.appendChild(bd527);
+    }catch(_e527b){}
+  }
   maskEl.classList.toggle("scene-paper401", scene401);
   /* v20a47：opts.paperSheet → #mask.paper-on（報紙實物化情境 class，純呈現；closeModal 清除） */
   maskEl.classList.toggle("paper-on", !!opts.paperSheet);
@@ -31280,6 +31622,7 @@ function closeModal(){
   try{ document.getElementById("mask").classList.remove("audition-confirm426"); }catch(_e){} /* v426 UI28 */
   try{ document.getElementById("mask").classList.remove("settle490"); }catch(_e){} /* v490 UI88 */
   try{ document.getElementById("mask").classList.remove("fold-shrink526"); }catch(_e){} /* v526 E1b：收高分支開關，closeModal 清除 */
+  try{ document.querySelectorAll(".modal-scene527").forEach(e527=>e527.remove()); }catch(_e527){} /* v527 G3：場景底唔殘留去下一張卡 */
   try{ document.querySelectorAll(".settle-footer524").forEach(e524=>e524.remove()); }catch(_e524){} try{ const _mi524=document.getElementById("modal-inner"); if(_mi524){ _mi524.style.removeProperty("max-height"); _mi524._fold524h=null; } }catch(_e524h){} /* v524 驗收：結算收高唔殘留去下一個彈窗 */
   try{ document.querySelectorAll(".modal-fixed-head526").forEach(e526=>e526.remove()); }catch(_e526){} /* v526 E6b：固定頁頭唔殘留去下一個彈窗 */
   try{ restoreMapLabels402(); }catch(_e402){} /* v20a402 UI402-1a：還原卡片避讓標籤 */
@@ -34650,6 +34993,37 @@ function rom159GainAllowed(relKey){
     return locked===who;
   }catch(_e){ return true; }
 }
+/* v527 G4：預判呢次 +rel 會唔會衝上排他鎖（rel 5）——純讀取，唔寫旗／唔 save。
+   劇情選項／送禮確認／約會回應三路共用，喺確認框即場警告。分段封頂跟 bumpRel 同一口徑：
+   push1 未完成封頂 3、push1 後 5、push2 後 6、crisis 後 7；完成緊嗰節本身計新段
+   （nodeId 字尾跟 applyChoice 嘅 paceCap405 推導：_push1→5、_push2→6、_crisis／
+   _ending→7、_meet→3）。已鎖／已 ≥5／加分凍結嗰啲一律 false。 */
+function rom159WouldLock527(relKey, delta, nodeId){
+  try{
+    const who = (typeof rom159RelKeyWho==="function") ? rom159RelKeyWho(relKey) : null;
+    if(!who || !(Number(delta)>0)) return false;
+    if(typeof S==="undefined" || !S) return false;
+    /* 只讀原始鎖旗，唔經 rom159LockedWho（嗰邊會行 rom159EnsureLock 靜默補鎖＋saveQ，
+       確認層預判唔可以有寫入副作用）。 */
+    const fl = S.flags || {};
+    if(fl.flag_romance_locked && fl.romance_locked_who) return false;
+    const cur = (typeof rom159RelOf==="function") ? rom159RelOf(who) : 0;
+    if(cur>=ROM159_LOCK_REL) return false;
+    let cap = 3;
+    try{
+      const done = (S.story && S.story.done) || {};
+      if(done["R_"+who+"_crisis"]) cap = 7;
+      else if(done["R_"+who+"_push2"]) cap = 6;
+      else if(done["R_"+who+"_push1"]) cap = 5;
+    }catch(_e){}
+    try{
+      const m = String(nodeId||"").match(/_(push1|push2|crisis|ending|meet)$/);
+      if(m) cap = Math.max(cap, m[1]==="push1"?5:(m[1]==="push2"?6:(m[1]==="meet"?3:7)));
+    }catch(_e){}
+    const next = (cur<cap) ? Math.min(cap, cur+Number(delta)) : cur;
+    return next>=ROM159_LOCK_REL;
+  }catch(_e){ return false; }
+}
 function rom159CheckLock(relKey, next){
   try{
     const who = rom159RelKeyWho(relKey);
@@ -34904,6 +35278,24 @@ function rom159TodayConflict(){
     return null;
   }catch(_e){ return null; }
 }
+/* v527 H1：約會二次確認——揀場後先經 confirmChoice236 講清費用＋耗一日＋撞期代價，確定後先扣錢；取消零副作用（錢／日子／約會次數唔郁），返揀場頁。 */
+function rom159DateConfirm527(who, spot, L, conf){
+  try{
+    const w = ROM159_WOMEN[who]; if(!w || !spot) return false;
+    const gate = rom159DateGate(who, spot);
+    if(!gate.ok){ toast(gate.reason||"暫時約不到"); return false; }
+    const cost = Number(spot.cost)||0;
+    const costLine = (typeof confirmCostLine525==="function")
+      ? confirmCostLine525({days:1, money:-cost, moneyLabel:"約會費用", note: conf ? ("撞期：今日原定"+(conf.kind==="shoot"?"拍攝":"試鏡")+"會延後") : undefined})
+      : ("需時 1 日 · 約會費用 $"+cost);
+    const consequence = costLine + "。確定後即扣款，約會用去一日，當日不能報名試鏡，也不能訓練。";
+    confirmChoice236({ choiceLabel:"約"+w.name+"出街 · "+spot.label, consequence:consequence, confirmLabel:"確定約會",
+      scenePaper401:true,
+      onConfirm:()=>{ rom159RunDate(who, spot, L); },
+      onCancel:()=>{ rom159OpenDatePicker(who, L); } });
+    return true;
+  }catch(_e){ return false; }
+}
 function rom159ConfirmDate(who, spot, L){
   try{
     const gate = rom159DateGate(who, spot);
@@ -34911,7 +35303,7 @@ function rom159ConfirmDate(who, spot, L){
     const conf = rom159TodayConflict();
     if(conf){
       modal(`<h3>撞期</h3><p>今日原本要${conf.kind==="shoot"?"拍攝":"試鏡"}：<b>${conf.title}</b>。去約會，即是那日不能開工，檔期會延後，限期那邊有壓力。</p><p class="sub">選擇陪她，事業那邊有代價；選擇事業，她那邊會冷淡些。</p>`,[
-        {label:"陪她去約會", role:"p", on:()=>rom159RunDate(who, spot, L)},
+        {label:"陪她去約會", role:"p", on:()=>rom159DateConfirm527(who, spot, L, conf)},
         {label:"先開工（好感 -1）", role:"g", on:()=>{
           try{ if(typeof StoryOC!=="undefined" && StoryOC.bumpRel) StoryOC.bumpRel(ROM159_WOMEN[who].relKey, -1); }catch(_e){}
           toast("你推掉了今次約會。");
@@ -34919,7 +35311,7 @@ function rom159ConfirmDate(who, spot, L){
       ]);
       return true;
     }
-    return rom159RunDate(who, spot, L);
+    return rom159DateConfirm527(who, spot, L, null);
   }catch(_e){ return false; }
 }
 function rom159RunDate(who, spot, L){
@@ -34927,8 +35319,9 @@ function rom159RunDate(who, spot, L){
     const w = ROM159_WOMEN[who]; if(!w || !spot) return false;
     const cost = Number(spot.cost)||0;
     if((typeof S==="undefined" || !S || (S.money||0) < cost)){ toast("銀包唔夠——呢度約會要 $" + cost + "，先去趕返兩個通告。"); return false; }
-    S.money = (S.money||0) - cost;
-    try{ if(typeof refreshMoneyHud==="function") refreshMoneyHud(); }catch(_e){}
+    /* v527 H1：扣款經 applyWithReceipt525（收據層；行為同舊直接扣款一致：apply 內 money clamp 0＋refreshMoneyHud，呢度已驗夠錢）。 */
+    if(typeof applyWithReceipt525==="function") applyWithReceipt525({money:-cost}, {kind:"date159", label:"約會 · "+w.name+"（"+spot.label+"）"});
+    else { S.money = (S.money||0) - cost; try{ if(typeof refreshMoneyHud==="function") refreshMoneyHud(); }catch(_e){} }
     const st = rom159State();
     st.dates = st.dates||{}; st.dates[who] = (Number(st.dates[who])||0)+1;
     st.dateWeekWho = who;
@@ -34965,20 +35358,31 @@ function rom159DateScene(who, spot, L, ended, summary){
       else { try{ runScheduleFromToday(); }catch(_e){ if(L){ try{ openLoc(L.id, {travelFree:true}); }catch(_e2){} } } }
     };
     const showResult = (delta, line)=>{
-      let nv = 0;
-      try{ if(typeof StoryOC!=="undefined" && StoryOC.getRel) nv = Number(StoryOC.getRel(w.relKey))||0; }catch(_e){}
-      const deltaTxt = delta>0 ? "好感 +1（目前 " + nv + "）" : (delta<0 ? "好感 -1（目前 " + nv + "）" : "好感 ±0");
+      const deltaTxt = delta>0 ? "你們更親近了。" : (delta<0 ? "她對你冷淡了些。" : "關係沒有變化。"); /* v527 G5：約會結果唔再報絕對值；撞頂嗰陣 delta 係 0，paceNote422 另行解釋上限 */
       const paceNote422 = (delta===0 && typeof romance422PaceCapped==="function" && romance422PaceCapped(who)) ? `<p class="sub">關係已到目前劇情階段的上限；下一步要靠劇情推進，單靠約會不會再增加。</p>` : "";
       modal(`<div class="date409"><h3>約會 · ${w.name}</h3>${bg407}${dlg379(line)}<p class="gold">${deltaTxt}</p>${paceNote422}${ended?`<p class="dayres-stamp397">一週完結</p>`:""}<p style="font-size:.75rem;color:var(--muted)">${fmtDate()} · 約會用去一日</p></div>`, /* v20a413 P7：結果屏同主屏同一紙面＋場景圖 */
         [{label: ended?"回家編排新一週行程":"關閉", role: ended?"p":"g", on:go}], {onDismiss: go, keepScene397:true}); /* v20a398 UI398-5：44 號約會結果卡用 scene 模式 */
     };
+    /* v20a378（B12）：rel 上限 7——顯示實際落數，撞頂唔再假報 +1。 */
+    const doGood527 = ()=>{
+      let b378 = 0; try{ b378 = Number(StoryOC.getRel(w.relKey))||0; }catch(_e){}
+      try{ if(typeof StoryOC!=="undefined" && StoryOC.bumpRel) StoryOC.bumpRel(w.relKey, 1); }catch(_e){}
+      let a378 = b378; try{ a378 = Number(StoryOC.getRel(w.relKey))||0; }catch(_e){}
+      showResult(a378-b378, spot.good.line);
+    };
     modal(`<div class="date409"><h3>約會 · ${w.name}（${spot.label}）</h3>${bg407}${dlg379(spot.intro)}<p class="sub">請選擇一句回應——回應合適，兩人可能更親近，但不會越過目前劇情階段的上限；回應不合適，她會變得冷淡。</p></div>`,[
       {label: spot.good.label, role:"g", cls:"date409-choice", on:()=>{ /* v20a409：兩回應同權重，取消金底預設 */
-        /* v20a378（B12）：rel 上限 7——顯示實際落數，撞頂唔再假報 +1。 */
-        let b378 = 0; try{ b378 = Number(StoryOC.getRel(w.relKey))||0; }catch(_e){}
-        try{ if(typeof StoryOC!=="undefined" && StoryOC.bumpRel) StoryOC.bumpRel(w.relKey, 1); }catch(_e){}
-        let a378 = b378; try{ a378 = Number(StoryOC.getRel(w.relKey))||0; }catch(_e){}
-        showResult(a378-b378, spot.good.line);
+        /* v527 G4：呢句回應會衝上 rel 5（排他鎖）嗰陣，先經確認框即場警告；取消返約會
+           場景，零副作用（未 bumpRel，金錢／日子早喺入場嗰陣已扣，唔重扣）。 */
+        let lock527 = false;
+        try{ lock527 = (typeof rom159WouldLock527==="function") && rom159WouldLock527(w.relKey, 1, null); }catch(_e){}
+        if(lock527 && typeof confirmChoice236==="function"){
+          confirmChoice236({ choiceLabel: spot.good.label, consequence: (typeof LOCK_WARN527!=="undefined" ? LOCK_WARN527 : "再行落去就會鎖定。"),
+            onConfirm: ()=>{ doGood527(); },
+            onCancel: ()=>{ try{ rom159DateScene(who, spot, L, ended, summary); }catch(_e){} } });
+          return;
+        }
+        doGood527();
       }},
       {label: spot.bad.label, role:"g", cls:"date409-choice", on:()=>{
         let b378 = 0; try{ b378 = Number(StoryOC.getRel(w.relKey))||0; }catch(_e){}
@@ -34999,6 +35403,7 @@ function rom159PeopleHtml(){
     const rows = Object.keys(ROM159_WOMEN).map(k=>{
       const w = ROM159_WOMEN[k];
       const rel = rom159RelOf(k);
+      const st527 = ["未相識","初相識","漸漸熟絡","好朋友","越嚟越近","心意已定","親密無間","心心相印"][Math.max(0,Math.min(7,rel||0))]; /* v527 G5：感情線行唔再報 rel 數字，階段名同人脈行 rom183RelLine183 同一套 */
       let met = rel>0;
       try{ if(!met && typeof GiftShop!=="undefined" && GiftShop.talkMetOk && GiftShop.talkMetOk(k)) met = true; }catch(_e){}
       try{ if(!met && w.meet && typeof StoryOC!=="undefined" && StoryOC.isDone && StoryOC.isDone(w.meet)) met = true; }catch(_e){}
@@ -35014,7 +35419,7 @@ function rom159PeopleHtml(){
       else if(locked===k) line = "心入面嗰位（已鎖定，唔可以轉）。";
       else if(locked) line = "佢知你心入面已經有人——關係唔會再親近落去。";
       else if(rel>=4) line = "你哋越嚟越近……再行落去，就要揀喇。";
-      else if(rel>0) line = "認識咗，關係 " + rel + "。";
+      else if(rel>0) line = "認識咗，" + st527 + "。";
       else line = "見過面，仲係普通朋友。";
       if(k==="so" && !met && typeof rom159SoMeetGate==="function" && !rom159SoMeetGate()){
         line = "未見過面。佢係已成名嘅女星——你而家仲係臨記，佢唔會同你講呢啲。"; /* v20a159 ROM159：蘇層級閘提示，唔靜默 */
@@ -35040,7 +35445,7 @@ function rom159PeopleHtml(){
       } else if(w.phase>1){
         extra = `<div class="people-next">呢條線 Phase ${w.phase} 先開（呢期未開約會／送禮分層）。</div>`;
       }
-      return `<div class="people-row" style="margin:6px 0"><span style="flex:1"><b>${w.name}</b> · 關係 ${rel}<br><span class="sub">${line}</span>${extra}</span></div>`;
+      return `<div class="people-row" style="margin:6px 0"><span style="flex:1"><b>${w.name}</b> · ${st527}<br><span class="sub">${line}</span>${extra}</span></div>`; /* v527 G5：行頭唔再報「關係 N」數字，只留階段名 */
     }).join("");
     const lockLine = locked
       ? `<p class="sub">排他鎖：你心入面已經係<b>${ROM159_WOMEN[locked].name}</b>。鎖定之後，一次遊戲只可以揀一個，唔可以轉；就算之後揀咗保持距離，都唔可以返轉頭追第二個。事業嗰邊唔受影響。</p>`
@@ -51208,11 +51613,11 @@ function rom176DoGiveStarGift(starId, itemId, L){
     const line = rom176StarReactionLine(starId, itemId, kind);
     const cap = (typeof enc79FavCap==="function") ? enc79FavCap() : 100;
     let deltaTxt;
-    if(applied>0) deltaTxt = "好感 +"+applied;
-    else if(applied<0) deltaTxt = "好感 "+applied;
-    else if(delta>0 && before>=cap) deltaTxt = "交情已到頂（+0）";
-    else if(delta>0) deltaTxt = "本週心領（+0）";
-    else deltaTxt = "好感 ±0";
+    if(applied>0) deltaTxt = "你們更親近了。";
+    else if(applied<0) deltaTxt = "交情冷淡了些。";
+    else if(delta>0 && before>=cap) deltaTxt = "交情已到頂，禮物心領了。";
+    else if(delta>0) deltaTxt = "本週心領，關係不變。";
+    else deltaTxt = "關係沒有變化。"; /* v527 G5：紅星送禮結果唔再報數字增減；到頂／週軟頂兩種零增益原因照舊分開講 */
     try{ paintBar(); }catch(_e){} try{ drawMap(); }catch(_e){}
     const lineHtml = /<p[\s>]/.test(String(line||"")) ? String(line) : "<p>"+(line||"")+"</p>";
     const go = ()=>{ if(L) openLoc(L.id, { encDone:true }); };
@@ -51425,7 +51830,7 @@ function rom183RelVal183(key){
   return 0;
 }
 function rom183RelLine183(rk){ /* B1：人脈頁女角行感情進度（淨顯示，讀 S.story.rel） */
-  try{ if(!rk) return ""; return '<div class="people-next">感情進度 '+rom183RelVal183(rk)+'／7</div>'; }catch(_e){ return ""; }
+  try{ if(!rk) return ""; const _st527=["未相識","初相識","漸漸熟絡","好朋友","越嚟越近","心意已定","親密無間","心心相印"]; const _v527=Math.max(0,Math.min(7,rom183RelVal183(rk)||0)); return '<div class="people-next">感情進度：'+_st527[_v527]+'</div>'; }catch(_e){ return ""; } /* v527 G5：rel 0–7 數字改階段名（0 未相識、4 越嚟越近呼應鎖定前軟提示、5 心意已定＝已鎖定、6 親密無間＝commit 門檻、7 心心相印），階段表 inline 以免測試單抽函數斷開 */
 }
 function rom183WhoLine183(L, npcId){ /* B3：地點板在場行——今日喺呢度撞過嘅女角優先 */
   try{
@@ -54805,7 +55210,7 @@ function doScout(L){
           topCard524 = ties524.filter(g=>board526SealEligible(g))[0] || null;
         }
         const tiesSeal526 = ties524.filter(g=> (typeof board526SealEligible==="function") ? board526SealEligible(g) : true);
-        topSealText524 = tiesSeal526.length>1 ? "並列最高片酬" : "可報名中總片酬最高";
+        topSealText524 = tiesSeal526.length>1 ? "合資格並列最高片酬" : "合資格通告中總片酬最高"; /* v527 F1：只宣稱合資格候選池內最高，唔再寫成全板最高 */
       }
     }catch(_e524){}
     const topOpt524 = g => (topCard524 && g===topCard524) ? topSealText524 : "";
@@ -55976,7 +56381,7 @@ function doTalk(npcId, L){
   let aff=affProgressHtml(affTotal, gained);
   try{
     const nt = (typeof npcNextTierHint==="function") ? npcNextTierHint(npcId, affTotal) : null;
-    if(nt) aff += `<span class="aff-next">關係階梯：再加 ${nt.need} 點好感便開到「${nt.label}」（門檻 ${nt.at}）</span>`;
+    if(nt) aff += `<span class="aff-next">關係階梯：再親近一些便開到「${nt.label}」</span>`; /* v527 G5：唔再報點數＋門檻數字，只講方向＋下一階名 */
   }catch(_nt){}
   let extra="";
   if(tip){
@@ -56926,11 +57331,34 @@ function openGiftPick(npcKey, L){
         const kindLine183 = kind183==="favorite" ? `<p class="sub">★ 最愛：他最喜歡這份禮物。</p>` : kind183==="liked" ? `<p class="sub">他頗喜歡這樣。</p>` : kind183==="dislike" ? `<p class="sub">他未必喜歡這樣，要想清楚。</p>` : "";
         /* v20a379（第四輪評估 P2-4）：好感已滿 7 嗰陣，確認前講明再送都唔會再升，唔好照食禮物＋一日先知。 */
         const relNow379 = (typeof rom183RelVal183==="function") ? rom183RelVal183(npcKey) : 0;
-        const capLine379 = relNow379 >= 7 ? `<p class="sub">好感已達上限（7／7）——再送都不會再升，禮物和日子照樣會用去。</p>` : ((typeof romance422PaceCapped==="function" && romance422PaceCapped(npcKey)) ? `<p class="sub">關係已到目前劇情階段的上限——再送都不會再升；下一步要靠劇情推進，禮物和日子照樣會用去。</p>` : "");
+        const capLine379 = relNow379 >= 7 ? `<p class="sub">關係已到頂——再送都不會再升，禮物和日子照樣會用去。</p>` : ((typeof romance422PaceCapped==="function" && romance422PaceCapped(npcKey)) ? `<p class="sub">關係已到目前劇情階段的上限——再送都不會再升；下一步要靠劇情推進，禮物和日子照樣會用去。</p>` : ""); /* v527 G5：上限句改講法唔刪防蝕功能——唔再報上限數字，但「再送都唔會再升＋禮物日子照用」警告保留 */
+        /* v527 G4：送禮鎖定預判——跟 calcDelta 同一條數（最愛 +3／喜歡 +2／普通 +1／
+           唔鍾意 -1，同一件第二次起正數減半），再扣每週軟頂剩額（3 − 本週已加，見 giveGift）。
+           預測會衝上 rel 5 嗰陣，確認框即場講明會鎖定；預測落 0 就唔出警告。 */
+        const lockLine527 = (()=>{
+          try{
+            if(typeof rom159WouldLock527!=="function" || typeof GiftShop==="undefined") return "";
+            const pref527 = (typeof GiftShop.prefFor==="function") ? (GiftShop.prefFor(npcKey)||{}) : {};
+            const rk527 = pref527.relKey || ("rel_"+npcKey);
+            const it527 = (typeof GiftShop.itemById==="function") ? (GiftShop.itemById(id)||{}) : {};
+            const dr527 = it527.deltaRel || { default:1, liked:2, disliked:-1 };
+            let d527 = kind183==="favorite" ? 3 : kind183==="liked" ? (Number(dr527.liked)||2) : kind183==="dislike" ? (Number(dr527.disliked)!=null?Number(dr527.disliked):-1) : (Number(dr527.default)||1);
+            const given527 = Number((((typeof S!=="undefined" && S && S.giftMeta)||{}).givenCount||{})[rk527+":"+id])||0;
+            if(given527>=1 && d527>0) d527 = Math.floor(d527/2);
+            if(d527>3) d527 = 3; if(d527<-1) d527 = -1;
+            if(d527>0){
+              const weekGain527 = Number((((typeof S!=="undefined" && S && S.giftMeta)||{}).weekGiftGain||{})[rk527])||0;
+              const room527 = Math.max(0, 3-weekGain527);
+              d527 = room527<=0 ? 0 : Math.min(d527, room527);
+            }
+            return rom159WouldLock527(rk527, d527, null) ? `<p class="sub">${(typeof LOCK_WARN527!=="undefined" ? LOCK_WARN527 : "再行落去就會鎖定。")}</p>` : "";
+          }catch(_e){ return ""; }
+        })();
         modal(`<h3>確認送禮</h3>
           <p>把「<b>${(it&&it.name)||id}</b>」送給 <b>${name}</b>？</p>
           ${kindLine183}
           ${capLine379}
+          ${lockLine527}
           <p class="sub">${giftConfirmCostLine()}</p>`,[
           {label:"取消", role:"g", on:()=>openGiftPick(npcKey, L)},
           {label:"送出", role:"p", on:()=>doGiveGift(npcKey, id, L)}
@@ -56955,7 +57383,7 @@ function doGiveGift(npcKey, itemId, L){
     ended = !!t.ended; summary = t.summary;
   }
   paintBar(); drawMap();
-  const deltaTxt = npcKey==="tang" ? "排片關係不變" : res.softcap ? "本週心領（+0）" : (res.delta>0?`好感 +${res.delta}`:(res.delta<0?`好感 ${res.delta}`:"好感 ±0"));
+  const deltaTxt = npcKey==="tang" ? "排片關係不變" : res.softcap ? "本週心領，關係不變。" : (res.delta>0?"你們更親近了。":(res.delta<0?"關係冷淡了些。":"關係沒有變化。")); /* v527 G5：送禮結果唔再報數字增減；tang 分支原封唔郁 */
   const go = ()=>{
     const back176 = (typeof rom176BackOpts==="function") ? rom176BackOpts() : {travelFree:true};
     if(ended) enterHome(summary, true);
@@ -57148,17 +57576,17 @@ function people72Html(){
     const next=affNextUnlock(v);
     let nextLine;
     if(next){
-      nextLine = `<div class="people-next">下一步：再加 ${next.need} 點好感，即可「${next.label}」</div>`; /* v493 UI91：前綴改下一步 */
+      nextLine = `<div class="people-next">下一步：再親近一些，即可「${next.label}」</div>`; /* v493 UI91：前綴改下一步 */ /* v527 G5：唔再報點數，只講方向＋下一階名 */
     } else {
       /* v20a22：通用池全開唔等於無嘢再開——何生／采兒仲有情報階梯（日常 25／內幕 60）。
          未過階梯就顯示下一階；過晒（或本身無階梯）先寫全開，唔好同新階梯顯示打架。 */
       const tierNext = (typeof npcNextTierHint==="function") ? npcNextTierHint(n.id, v) : null;
       const hasTier = !!((typeof NPC_TIER_LINES!=="undefined" && NPC_TIER_LINES) && NPC_TIER_LINES[n.id]);
       nextLine = tierNext
-        ? `<div class="people-next">傾談話題已全開 · 下一步：再加 ${tierNext.need} 點好感，即可「${tierNext.label}」</div>`
+        ? `<div class="people-next">傾談話題已全開 · 下一步：再親近一些，即可「${tierNext.label}」</div>` /* v527 G5：唔再報點數，只講方向＋下一階名 */
         : `<div class="people-next">人情：${hasTier ? "傾談話題同情報階梯已全開" : "傾談話題已全開"}</div>`;
     }
-    const rk176 = { colleague:"hiu", reporter:"choi", lan:"lan", xu:"xu" }[n.id] || ""; const rel183 = (typeof rom183RelLine183==="function") ? rom183RelLine183(rk176) : ""; /* v20a183 B1：感情進度行（讀 S.story.rel，淨顯示，鎖邏輯唔郁） */
+    const rk176 = { colleague:"hiu", reporter:"choi", lan:"lan", xu:"xu", yip:"yip", so:"so" }[n.id] || ""; const rel183 = (typeof rom183RelLine183==="function") ? rom183RelLine183(rk176) : ""; /* v20a183 B1：感情進度行（讀 S.story.rel，淨顯示，鎖邏輯唔郁） */ /* v527 G5：補返 yip／so——之前得 4 位女角有感情行，葉敏芝／蘇芷茵無，六線唔齊 */
     const home = (n.id==="agent") ? "agency_ho" : ((n.homes && n.homes[0]) || "");
     const homeName = (()=>{ try{ const L=LOCS.find(x=>x.id===home); return L?L.name:""; }catch(_e){ return ""; } })();
     const goBit = home

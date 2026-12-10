@@ -10,7 +10,7 @@ def ok(name, cond):
 
 # 1 board head: two-row grid, priority explicit, formula in menu, tighter bottom bar
 ok('板頭兩行 grid', 'grid-template-areas:"sum ctl" "state state" !important' in html)
-ok('最高片酬準則明示（v524 D：取消置頂例外，紅印陳述準則）', '可報名中總片酬最高' in html and '推介通告置頂' not in html)
+ok('最高片酬準則明示（v524 D：取消置頂例外，紅印陳述準則）', '合資格通告中總片酬最高' in html and '推介通告置頂' not in html) # v527 F1：印文只宣稱合資格候選池內最高
 ok('lead 唔再講推介置頂', '不耗日查看 · 推介置頂' not in html)
 ok('公式入口入選單', 'board-menu-note426' in html and '未達標通告按條件差距總和由小至大排列' in html)
 ok('板頭唔再掛公式 details', 'board-formula424"><summary>預期日薪如何計算</summary><span class="board-lead-formula415">預期日薪 ＝ 片酬 × 成功率 ÷ 日數</span></details>` : ""' not in html)

@@ -143,8 +143,13 @@ for _sig, _n, _label in [
         ("function openSettingsModal(", 1, "41 設定卡"),
         ("function presentAwardInvite(", 1, "35_invite 請柬")]:
     ok("v398 scene 模式：" + _label, fn_seg(_sig).count("keepScene397:true") == _n)
-ok("v398 reconfirm helper 唔郁（確認框唔入 scene 家族）",
-   "keepScene397" not in fn_seg("function confirmChoice236("))
+# v527 G3 取代 v398 舊設計：SPEC 批准 confirmChoice236 預設掛場景（keepScene397 預設 true，
+# 遮罩改 scene398 漸變 dim；劇情確認另有 sceneHtml 舞台快照做全屏底）。v398 釘「確認框唔入
+# scene 家族」係舊設計，已被取代，唔係靜默刪除。實駕證實 modal() 會換走 #modal-inner 內
+# 的故事舞台，故加 storyStageSceneHtml527＋.modal-scene527 底層；非劇情確認（買衫／買禮物／
+# 傾談／打聽）已驗證渲染正常、取消／確定後底層清零。證據：g3/shots/ 28 張截圖。
+ok("v527 G3 reconfirm 預設掛場景（取代 v398 舊釘：確認框唔入 scene 家族）",
+   "keepScene397: opts.keepScene397 !== false" in fn_seg("function confirmChoice236("))
 ok("v398 休息卡 scene 模式唔郁（已有 keepScene397）",
    "keepScene397:true" in fn_seg("function presentRestSleepDayEnd("))
 

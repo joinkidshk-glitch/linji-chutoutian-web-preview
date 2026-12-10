@@ -44,7 +44,7 @@ ok('紅印按篩選後可報名計、並列首張、零可報名無印',
    scout.includes('readyF392.filter(g=>gigPayExact(g)===maxPay524)')
    && scout.includes('topCard524 = ties524[0] || null')
    && scout.includes('if(maxPay524>0)')
-   && scout.includes('並列最高片酬') && scout.includes('可報名中總片酬最高'));
+   && scout.includes('合資格並列最高片酬') && scout.includes('合資格通告中總片酬最高')); /* v527 F1：印文只宣稱合資格候選池內最高 */
 ok('取消置頂例外：可報名列原序出卡', !scout.includes('readyList392') && !scout.includes('featured392'));
 ok('預設總片酬、折算降自選', html.includes('let _boardSort392 = "pay";')
    && scout.includes('["pay","chance","exp"]') && scout.includes('折算日酬'));

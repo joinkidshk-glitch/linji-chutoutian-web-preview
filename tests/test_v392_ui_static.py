@@ -75,7 +75,7 @@ ok("3 排序掣 data-sort392（v524 D：總片酬／獲聘機率／折算日酬�
     and 'let _boardSort392 = "pay";' in src and "折算日酬" in src and "總片酬" in src)
 ok("3 媒介篩選掣 data-filter392", "data-filter392" in src)
 ok("3 板頭 sticky 釘住", ".board-head392{ position:sticky; top:0;" in src)
-ok("3 最高片酬紅印（v524 D：取消置頂大卡，印章講準則）", "gt524-top-seal" in src and "可報名中總片酬最高" in src and "並列最高片酬" in src and "gt-featured" not in src)
+ok("3 最高片酬紅印（v524 D：取消置頂大卡，印章講準則）", "gt524-top-seal" in src and "合資格通告中總片酬最高" in src and "合資格並列最高片酬" in src and "gt-featured" not in src)  # v527 F1：印文只宣稱合資格候選池內最高
 ok("3 未達標組有「最接近」預覽行", "board-closest392" in src and "最接近：" in src)
 ok("3 短卡決策行（預計片酬｜工期｜獲聘機率）", "gt524-deal" in src and "預計片酬 <b>" in src and "獲聘約 " in src)
 ok("3 0 張可報名直寫「今日沒有可報名的通告」", "今日沒有可報名的通告。" in src)

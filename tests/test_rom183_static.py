@@ -1,3 +1,4 @@
+# v527 G4 resync 補遺：tang152 lines()[N]／text125 ls[N] 釘行按 difflib 映射重寫，內容逐字核實純漂移；reconfirm236 呼叫點 14→15（G4 約會好回應新確認）、rom183 flag_romance_locked 6→7（G4 helper 純讀取）；見 qa527/resync527_g4b.py。
 # v494 resync: index.html net lines (UI92); pins remapped via difflib, content verified pure drift; see qa493/resync493.py.
 # v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
@@ -64,11 +65,11 @@ ok('giveGift 回傳冇 costsDay:true 殘留', 'costsDay:true' not in nocomment) 
 
 # ---- B1：感情進度顯示（讀 S.story.rel，淨顯示） ----
 ppl = seg('function people72Html(){', 'function br89ArcStatusHtml')
-ok('B1 人脈頁女角行有感情進度行', 'rom183RelLine183(rk176)' in ppl and '感情進度 ' in html and '／7</div>' in seg('function rom183RelLine183', 'function rom183WhoLine183'))
+ok('B1 人脈頁女角行有感情進度行（v527 G5 階段名，唔再報 X／7）', 'rom183RelLine183(rk176)' in ppl and '感情進度：' in seg('function rom183RelLine183', 'function rom183WhoLine183') and '／7' not in seg('function rom183RelLine183', 'function rom183WhoLine183'))
 ok('B1 rel 讀 S.story.rel（唔讀 S.npcs）',
    'S.story.rel["rel_"+key]' in html or "S.story.rel['rel_'+key]" in html or 'S.story.rel' in seg('function rom183RelVal183', 'function rom183RelLine183'))
-ok('B1 v524 巧遇冇感情記帳、人脈頁有感情進度', 'rom183RelText183' not in html and '感情進度 ' in html)
-ok('B1 冇改鎖邏輯（flag_romance_locked 只喺 ROM159 鎖函數，B1 段零出現）', 'flag_romance_locked' not in ppl and html.count('flag_romance_locked') == 6)  # v20a159：Phase 1 引入鎖旗 6 處（rom159EnsureLock／GainAllowed），B1 只讀 rel 唔掂鎖
+ok('B1 v524 巧遇冇感情記帳、人脈頁有感情進度', 'rom183RelText183' not in html and '感情進度：' in html)
+ok('B1 冇改鎖邏輯（flag_romance_locked 只喺 ROM159 鎖函數，B1 段零出現）', 'flag_romance_locked' not in ppl and html.count('flag_romance_locked') == 7)  # v20a159：Phase 1 引入鎖旗 6 處（rom159EnsureLock／GainAllowed），B1 只讀 rel 唔掂鎖；v527 G4：rom159WouldLock527 純讀取原始鎖旗＋1 處（唔寫旗／唔改鎖邏輯）
 
 # ---- B2：最愛獨立標記 ----
 ok('B2 prefKind 最愛回 favorite', 'if((pref.favorites||[]).indexOf(itemId)>=0) return "favorite";' in html)

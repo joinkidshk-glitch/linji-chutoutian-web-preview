@@ -11,7 +11,7 @@ def ok(name, cond):
 # 1 board density: zero locked count hidden, priority wording unambiguous
 ok('零值未達標唔列', '${locked108.length?` · 未達標 ${locked108.length}`:""}' in html)
 ok('篩選零值未達標唔列', '${lockedF392.length?` · 未達標 ${lockedF392.length}`:""}' in html)
-ok('紅印措辭講明準則（v524 D）', '並列最高片酬' in html and '推介通告置頂' not in html)
+ok('紅印措辭講明準則（v524 D）', '合資格並列最高片酬' in html and '推介通告置頂' not in html) # v527 F1：印文只宣稱合資格候選池內最高
 ok('整卡可點、無逐卡詳情掣（v524 D）', 'gt-more416' not in html and 'role="button" tabindex="0"' in html)
 
 # 2 detail: sign-fee note in full-width basis, period label disambiguated

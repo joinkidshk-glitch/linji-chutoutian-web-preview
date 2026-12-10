@@ -42,10 +42,11 @@ ok('nodes[0-4] 係 N1-N5', [n.get('id') for n in nodes[:5]] == ['N1', 'N2', 'N3'
 #      v20a352 主線複檢 26 項玩家面矛盾修復（N6–N19 多節點文字＋N4／N5 各刪 1 重複拍＋N17_epi 加 1 回應拍；beats 數 N1-N5 改 [16,9,10,10,8]、行數改 [19,12,12,11,10]），sha 再重算） ---
 #      v20a353 主線複檢 8 項文風取捨修復（N6／N6F 旁白改場景內敘述＋closeup39／N11／N12_a／N17 措辭，僅文字），sha 再重算） ---
 #      v20a354 主線複檢餘下兩類修復（待潤飾 34 項＋resultBeats 13 項＋漏報 N6_b，N6–N19 多節點文字＋N13 beats[10] 改系統旁白，僅文字），sha 再重算） ---
+#      v527 G7 語言清理：nodes[5:] speaker「系統」→空字串＋journalCandidate 語言清理，sha 再重算） ---
 tail = json.dumps(nodes[5:], sort_keys=True, ensure_ascii=False)
 ok('nodes[5:] 同 v254 一致（N6F lockedHint 標題引用跟新標題；其餘同 v256）',
    hashlib.sha256(tail.encode('utf-8')).hexdigest()
-   == 'c5ba827c0731dd9042dd6b927954d05bcffffe9dbcf539b7af62f4c8c2a42d18')  # v494 UI92：N13 playerHint 書面語，sha 重算
+   == '1d6d8cfe7aa76210dadf5d535189fe5116f49f5349a9626e1cb9c3b009043f8c')  # v494 UI92：N13 playerHint 書面語，sha 重算；v527 G7：speaker 清理＋journalCandidate 清理，sha 重算
 
 # --- 標題／setting／synopsis 按設計 ---
 ok('標題 N1-N5 按設計（v250 新短詞標題：通告板／後巷／正中央／記數簿／筆記本）',
@@ -64,7 +65,7 @@ ok('synopsis 係設計首段（唔含「現行…」DEV 段落／N-code）',
 ok('beats 數 N1-N5', [len(n['beats']) for n in nodes[:5]] == [16, 9, 10, 10, 8])
 ok('beat 行數 N1-N5', [sum(len(b['lines']) for b in n['beats']) for n in nodes[:5]]
    == [19, 12, 12, 11, 10])
-ALLOWED_SPEAKERS = {'系統', '何生', '阿偉', '張子駿', '老臨記', '副導', '高俊傑', '周采兒'}
+ALLOWED_SPEAKERS = {'系統', '', '何生', '阿偉', '張子駿', '老臨記', '副導', '高俊傑', '周采兒'}  # v527 G7：系統旁白 speaker 改空字串，ALLOWED_SPEAKERS 加 ''
 ALLOWED_EMOTIONS = {'neutral', 'calm', 'tense', 'angry', 'warm', 'tired',
                     'smirk', 'worried', 'soft', 'firm'}
 for n in nodes[:5]:
@@ -75,10 +76,10 @@ for n in nodes[:5]:
        all(b.get('speaker') in ALLOWED_SPEAKERS and b.get('lines')
            and all(isinstance(x, str) and x.strip() for x in b['lines'])
            for b in beats))
-    ok('%s kind 對應講者（系統=system、阿偉=player、其餘=npc）' % n['id'],
-       all((b['kind'] == 'system') == (b['speaker'] == '系統') for b in beats)
+    ok('%s kind 對應講者（系統=system、阿偉=player、其餘=npc）' % n['id'],  # v527 G7：系統旁白 speaker「系統」→空字串
+       all((b['kind'] == 'system') == (b['speaker'] in ('系統', '')) for b in beats)
        and all((b['kind'] == 'player') == (b['speaker'] == '阿偉')
-               for b in beats if b['speaker'] != '系統'))
+               for b in beats if b['speaker'] not in ('系統', '')))
     ok('%s emotion（如有）只用十個值' % n['id'],
        all(b.get('emotion') in ALLOWED_EMOTIONS for b in beats if b.get('emotion')))
     ok('%s beats 無年份 1990／無 1989／無 N-code／無禁用詞' % n['id'],
@@ -92,8 +93,8 @@ ok('N1 phase P1', c1.get('phase') == 'P1')
 ok('N1 playerOffer 非空', bool((c1.get('playerOffer') or '').strip()))
 ok('N1 openConditions []', c1.get('openConditions') == [])
 ok('N1 pacing.weekMin 1', (c1.get('pacing') or {}).get('weekMin') == 1)
-ok('N1 講者只用何生／阿偉／張子駿／系統',
-   {b['speaker'] for b in c1['beats']} <= {'何生', '阿偉', '張子駿', '系統'})
+ok('N1 講者只用何生／阿偉／張子駿／系統（空字串）',  # v527 G7：系統旁白 speaker 改空字串，講者集合仍為四名
+   {b['speaker'] for b in c1['beats']} <= {'何生', '阿偉', '張子駿', ''})
 
 # --- N2-N5 閘唔郁 ---
 GATES = {

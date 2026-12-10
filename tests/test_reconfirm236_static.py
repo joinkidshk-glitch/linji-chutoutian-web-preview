@@ -1,3 +1,4 @@
+# v527 G4 resync 補遺：tang152 lines()[N]／text125 ls[N] 釘行按 difflib 映射重寫，內容逐字核實純漂移；reconfirm236 呼叫點 14→15（G4 約會好回應新確認）、rom183 flag_romance_locked 6→7（G4 helper 純讀取）；見 qa527/resync527_g4b.py。
 # v398 resync：35_invite 請柬加 keepScene397:true（日結卡家族統一場景背圖），onDismiss=skip 唔郁；見 qa398/resync398.py。
 # v20a236 reconfirm 靜態測試：共用確認 helper＋全部 10 個面接線＋唔准郁嘅嘢。
 # 用法：python3 tests/test_reconfirm236_static.py [path-to-index.html]
@@ -41,8 +42,8 @@ ok('A helper 掣序：取消／確定選擇（v472）', '"取消"' in helper and
 ok('A helper onDismiss 等同返去（行 onCancel）', 'onDismiss' in helper and 'onCancel' in helper)
 ok('A helper 選項原文有 esc', 'esc236' in helper and '&lt;' in helper)
 
-# 12 個呼叫點＋1 個定義＝13 次 'confirmChoice236('（pickChoice／WF4／還債×2／請柬×2／傾談×2／打聽／買禮物／治療／v265 買衫）
-ok('A 呼叫點齊 13 處（＋定義＝14）', html.count('confirmChoice236(') == 14)
+# 15 個呼叫點＋1 個定義＝16 次 'confirmChoice236('（pickChoice／WF4／還債×2／請柬×2／傾談×2／打聽／買禮物／治療／v265 買衫／v527 H1 約會／v527 G4 約會好回應）
+ok('A 呼叫點齊 15 處（＋定義＝16）', html.count('confirmChoice236(') == 16)  # ＋v527 H1 +19 註：H1 新增約會確認呼叫點；＋v527 G4：約會好回應加一處確認
 
 # ---- B. 故事側 ----
 pick = fn_block('function pickChoice(choiceId){')

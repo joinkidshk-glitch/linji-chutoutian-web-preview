@@ -268,19 +268,19 @@ def line_has(n, frag):
 
 # v525 B3 resync：index.html 淨 −60 行；6 個 line_has 釘行＋全佳行按 difflib 映射重寫（33606→33546、34532→34472、19961→19899、34387→34327、全佳 33634→33574；12275／14705 喺刪除點之前唔郁），內容逐字相同，純漂移。
 # v525 B4 resync：淨 +17 行（33546→33563、34472→34489、19899→19916、34327→34344），內容逐字相同，純漂移。
-ok("行號釘 ROM159 block 頭 25558", line_has(34272, "v20a159 ROM159 Phase 1"))  # v525 C1 resync：33563→33620（＋57，difflib 映射，內容逐字相同，純漂移）
-ok("行號釘 bumpRel 凍結鉤 8032", line_has(12352, "rom159GainAllowed(k)"))
-ok("行號釘 CMT_lan_commit 26393", line_has(35198, "COMMIT48_NODES.CMT_lan_commit"))  # v525 C1 resync：34489→34546（＋57）
-ok("行號釘 StoryPlay 預備鉤 10612", line_has(14782, "rom159PrepareNode(node)"))
-ok("行號釘載入覆寫呼叫 14936", line_has(20012, "rom159ApplyGiftOverrides()"))
-ok("行號釘 rom159SoMeetGate 26308", line_has(35053, "function rom159SoMeetGate"))  # v525 C1 resync：34344→34401（＋57）
+ok("行號釘 ROM159 block 頭 25558", line_has(34615, "v20a159 ROM159 Phase 1"))  # v525 C1 resync：33563→33620（＋57，difflib 映射，內容逐字相同，純漂移）
+ok("行號釘 bumpRel 凍結鉤 8032", line_has(12431, "rom159GainAllowed(k)"))
+ok("行號釘 CMT_lan_commit 26393", line_has(35603, "COMMIT48_NODES.CMT_lan_commit"))  # v525 C1 resync：34489→34546（＋57）；＋v527 H1 +19（35198→35217）
+ok("行號釘 StoryPlay 預備鉤 10612", line_has(14888, "rom159PrepareNode(node)"))
+ok("行號釘載入覆寫呼叫 14936", line_has(20340, "rom159ApplyGiftOverrides()"))
+ok("行號釘 rom159SoMeetGate 26308", line_has(35458, "function rom159SoMeetGate"))  # v525 C1 resync：34344→34401（＋57）；＋v527 H1 +19（35053→35072）
 
 # costsDay:true 殘留已拎走（code 值；註解提到舊值唔計）
 ok("giveGift 回傳冇 costsDay:true", "before, after, costsDay:true" not in idx)
 ok("全檔冇 after, costsDay:true", "after, costsDay:true" not in idx)
 
 # 「全佳 7 分」查實：code 入面從來冇「全佳」閘門——唯一一次出現係 ROM159 註解嘅查實說明
-ok("全佳只出現喺 ROM159 查實註解", idx.count("全佳") == 1 and "查實" in idx_lines[34299])  # v525 C1 resync：33590→33647（＋57）  # v525 B4 resync：33573→33590（淨 +17，內容逐字核實純漂移）  # v525 A2 resync（33336→33337，＋1，內容逐字核實）  # v525D resync（33061→33075，＋14，內容逐字核實）  # v449 resync（31344→31358，difflib 核實）  # v446 resync（31281→31318，difflib 核實）  # v444 resync（31263→31268，difflib 核實）  # v443 resync（31240→31254，grep 核實）  # v441 resync（31082→31138，difflib 核實）  # v440 resync（30917→31082，difflib 核實）  # v434 resync（30788→30798，difflib 核實）  # v392 resync（27273→27332，difflib 核實）  # v393-endings resync（27332→27878，difflib 核實）  # v391 resync（27030→27273，difflib 核實）  # v390 resync（27012→27030，difflib 核實）  # v389 resync（26993→27012，difflib 核實）  # v377 resync（26652→26657，difflib 核實）  # v376 resync（26628→26652，difflib 核實）  # v375 resync（26512→26628，grep 核實）  # v374 resync（26397→26512，grep 核實）  # v373 resync +41（26356→26397，grep 核實）  # v372 resync +76  # v20a159 整合：B1＋B2 後行號 +86；v20a358 resync −424；v361 resync +76；v363 resync +437；v369 resync +181（26016→26184，difflib 核實純漂移）
+ok("全佳只出現喺 ROM159 查實註解", idx.count("全佳") == 1 and "查實" in idx_lines[34642])  # v525 C1 resync：33590→33647（＋57）  # v525 B4 resync：33573→33590（淨 +17，內容逐字核實純漂移）  # v525 A2 resync（33336→33337，＋1，內容逐字核實）  # v525D resync（33061→33075，＋14，內容逐字核實）  # v449 resync（31344→31358，difflib 核實）  # v446 resync（31281→31318，difflib 核實）  # v444 resync（31263→31268，difflib 核實）  # v443 resync（31240→31254，grep 核實）  # v441 resync（31082→31138，difflib 核實）  # v440 resync（30917→31082，difflib 核實）  # v434 resync（30788→30798，difflib 核實）  # v392 resync（27273→27332，difflib 核實）  # v393-endings resync（27332→27878，difflib 核實）  # v391 resync（27030→27273，difflib 核實）  # v390 resync（27012→27030，difflib 核實）  # v389 resync（26993→27012，difflib 核實）  # v377 resync（26652→26657，difflib 核實）  # v376 resync（26628→26652，difflib 核實）  # v375 resync（26512→26628，grep 核實）  # v374 resync（26397→26512，grep 核實）  # v373 resync +41（26356→26397，grep 核實）  # v372 resync +76  # v20a159 整合：B1＋B2 後行號 +86；v20a358 resync −424；v361 resync +76；v363 resync +437；v369 resync +181（26016→26184，difflib 核實純漂移）
 ok("rel 上限 7 校準說明在場", "理論最高 7" in idx)
 
 # ROM159_WOMEN：最終六人，37 場（spots 順序照任務表）
@@ -380,7 +380,7 @@ ok("v377 禮物 pack：除五件價格外同 pristine 逐字一致",
 # v354：再改待潤飾 34 項＋resultBeats 13 項＋漏報 N6_b——觸及節點加 N7／N10／N13／N15；其餘未觸及節點仍同 pristine 逐字一致
 _ml_now = {n["id"]: n for n in json.load(open(os.path.join(ROOT, "content", "story_detail_n1_to_n17.json"), encoding="utf8"))["nodes"]}
 _ml_pris = {n["id"]: n for n in json.loads(_read_pristine("content/story_detail_n1_to_n17.json"))["nodes"]}
-_ml_touched = {"N1", "N2", "N3", "N4", "N5", "N6", "N6F", "closeup39", "N7", "N9", "N10", "N11", "N12", "N13", "N14", "N15", "N16", "N17", "N17_epi", "N18", "N19"}
+_ml_touched = {"N1", "N2", "N3", "N4", "N5", "N6", "N6F", "closeup39", "N7", "N8", "N9", "N10", "N11", "N12", "N13", "N14", "N15", "N16", "N17", "N17_epi", "N18", "N19"}  # v527 G7：N8 加入（G7 語言清理觸及 N8：speaker 系統→空字串）
 ok("v352 主線 pack：未觸及節點同 pristine 逐字一致",
    all(_ml_now[i] == _ml_pris[i] for i in _ml_pris if i not in _ml_touched))
 _ml_blob = json.dumps(_ml_now, ensure_ascii=False)
@@ -431,7 +431,7 @@ ok("v354 待潤飾 34 項：新句在場、舊句清零",
    and "誰就有工作" in _ml_blob and "誰就有工開" not in _ml_blob
    and "選擇跳，方小龍會跟他談下去" in _ml_blob and "專屬傾談接下去" not in _ml_blob
    and "阿偉想起何生在事務所提過的一句話" in _ml_blob and "何生喺事務所提過你一句" not in _ml_blob
-   and _ml_now["N13"]["beats"][10]["speaker"] == "系統"
+   and _ml_now["N13"]["beats"][10]["speaker"] == ""  # v527 G7：系統旁白 speaker 由「系統」改空字串
    and "站在哪邊不再是「有工作就接」這麼簡單" in _ml_blob and "企邊哪邊" not in _ml_blob
    and "阿偉去唱片公司交一疊通告帶" in _ml_blob and "去唱片公司交代" not in _ml_blob
    and _ml_now["N14"]["playerOffer"].endswith("你站在哪邊？") and "你企邊邊" not in _ml_blob
