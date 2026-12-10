@@ -9946,6 +9946,9 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
    .home 係 flex 欄，自動攞返約 150px。 */
 .home-shell-toggle526{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:15px; line-height:1; color:#6d5a3e; background:#e9dcbc; border:1px solid #cbb98d; border-radius:8px; cursor:pointer; user-select:none; z-index:2; }
 .home-shell-toggle526:focus-visible{ outline:2px solid #9D352B; outline-offset:1px; }
+/* v528 J8 B-S3 */
+#ending410-review528{ position:static; transform:none; width:auto; padding:0 10px; align-self:center; white-space:nowrap; }
+#ending410-review528[hidden]{ display:none; }
 #v-home.home-shell-collapsed526 .home-top{ display:none; }
 #v-home.home-shell-collapsed526 .memo141-row{ display:none; }
 #v-home.home-shell-collapsed526 #home-tabs{ padding-top:6px !important; }
@@ -10212,6 +10215,7 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
           <div class="tag141-string" aria-hidden="true"></div>
           <button type="button" class="tag141" id="home-back-map-tabs">返回地圖</button>
         </div>
+        <span class="home-shell-toggle526" id="ending410-review528" role="button" tabindex="0" hidden>重睇結局總結</span>
       </div>
       <!-- v20a389 UI389（用戶 2026-11-23 拍板）：手帳 5 組 11 子頁 → 4 組 7 子頁。
            行程（本週安排＋衣櫃；進度改內聯 badge 抽屜）／事業（作品＋獎項＋回憶；
@@ -23812,7 +23816,7 @@ function conseq61ResolveSickDay(id){
       c.sick = null;
       c.streak80 = 0;
     } else {
-      notes.push(`<span class="sick-rest494">休養中（尚有 ${c.sick.to - today} 日）</span><span class="var-note">不要偷偷開工，休息不足容易復發。</span>`);
+      notes.push(`<span class="sick-rest494">病程進度：第 ${dayNo}／共 ${c.sick.days} 日，尚有 ${c.sick.to - today} 日</span><span class="var-note">不要偷偷開工，休息不足容易復發。</span>`); /* v528 J8 B-K3 */
     }
     try{ saveQ(); }catch(_e){}
     /* v20a105 WEEK105 S-14：病假日記名（回顧顯示病假，唔係原本排程） */
@@ -26921,6 +26925,8 @@ function weekSettleHtml525(summary){
         base += `<div class="settle-sub"><span class="bad">病假尚餘 ${f525.remaining} 日——新一週編排期間，病假日照常休養，原定行程作廢。</span></div>`;
       }
     }catch(_e){}
+    /* v528 J8 B-K4 */
+    try{ let n528=0; const d528=(S.dayIndex|0); for(let k528=d528-7;k528<d528;k528++){ const e528=(S.execLog105||{})[k528]; if(e528&&e528.kinds&&e528.kinds.indexOf("sick")>=0) n528++; } if(n528>0) base+=`<div class="settle-sub settle-row484"><span>病假休養</span><span>${n528} 日</span></div>`; }catch(_e528){}
     return base;
   }catch(_e){ return ""; }
 }
@@ -28207,6 +28213,8 @@ function enterHome(summary, editable, initialTab){
   try{ if(editable && typeof weekSettleApplyRescue525==="function") weekSettleApplyRescue525(); }catch(_e){}
   try{ if(typeof planCatForId==="function") planCat = planCatForId(planDraft[planSelDay]); }catch(_e){}
   show("v-home");
+  /* v528 J8 B-S3 */
+  try{ const rb528=document.getElementById("ending410-review528"); if(rb528){ rb528.hidden=!S.ending410; rb528.onclick=()=>{ try{ showEndingSummary410(); }catch(_e){} }; rb528.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); rb528.click(); } }; } }catch(_e528){}
   const img=document.getElementById("home-awi");
   /* v20a265 COSTUME265：衫圖未入庫（另一工人平行生成）嗰陣 onerror 跌返階段 bust，唔出破圖。 */
   if(img){ const h109=(typeof bust109HeroSrc==="function") ? bust109HeroSrc() : ((typeof PORTRAITS!=="undefined" && PORTRAITS) ? PORTRAITS.hero_awi : ""); if(h109) setHomeAwi433(img, h109); } /* v433 UI34：後備鏈集中 setHomeAwi433 */
@@ -28260,7 +28268,7 @@ function enterHome(summary, editable, initialTab){
     }
   }catch(_pe253){}
   /* v20a6：允許呼叫方指定初始分頁（選單「狀態」→記數），避免先 plan 再 setTimeout 搶跑 */
-  const _homeTab = (initialTab && typeof initialTab==="string") ? initialTab : "plan";
+  const _homeTab = (initialTab && typeof initialTab==="string") ? initialTab : (S.ending410 ? "memory" : "plan"); /* v528 J8 B-S3 */
   /* v20a272：setHomeTab 加防禦——tab 切換失敗唔可以拖死成個入屋流程
      （renderNotebook／wireHome265／saveQ）。v267 殘留裸呼叫曾令 enterHome
      喺呢度掟錯，行程空白＋瞓覺／衣櫃無接線。 */
