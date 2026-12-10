@@ -1,4 +1,5 @@
 // v20a356 resync：支線複檢 (a) 類修復改咗 ENC 釘句（齊 wrap／駱 patron_cold／彭 finale_cold＋n17／程 e4／魏 heartCold／駱 heart label／彭 intel label／齊 choice GRANT key），釘句同步更新，邏輯斷言唔郁。
+// v528 J11：巧遇文案改寫——彭 n17 暖版第 2 句「頒獎禮後台」→「頒獎禮那晚」、兩選擇 label 去廟街（GRANT229／fav 關鍵字「雲吞麵」不變，邏輯斷言唔郁）。
 // v20a309 Q22 彭少祺 n17 brushed_off 冷版場面測試：
 //   (A) 數據：pang_n17_cold 存在（7 句＋2 choices），對白講距離、認返 heart 嗰晚裂痕、唔抄暖版句；旁白書面語
 //   (B) 分流：有 pang_brushed_off → 播冷版、唔播暖版；無旗 → 播暖版、唔播冷版；兩個選擇照出、授旗照落
@@ -117,7 +118,7 @@ function build(flags, fav){
 
 const WARM_LINES = [
   '阿偉！你嚟到啦，我喺後台咁多人入面，第一眼就見到你。',
-  '一九九二年年底頒獎禮後台，人頭湧湧，彭少祺穿著司儀禮服，手持咪牌，第一個走過來跟阿偉打招呼。',
+  '一九九二年年底，頒獎禮那晚，人頭湧湧，彭少祺穿著司儀禮服，手持咪牌，第一個走過來跟阿偉打招呼。',
   '記唔記得嗰陣喺大騷後台？你企喺後台門口嗰堆臨記入面，我叫你個名，你嚇到彈起。',
   '點會唔記得呀彭生，嗰日我返到屋企仲諗，點解你會記得我呢啲細角色。',
   '而家唔同晒啦，今晚你企到嚟呢度，係嘉賓席嗰邊入場㗎啦，我喺台上讀到你個名嗰陣，都替你驕傲。',
@@ -165,7 +166,7 @@ ok('B 無旗 → 播暖版（beat:pang_n17 7 句對白＋1 抉擇步，含第一
   'lineSegs=' + segSteps(warm, 'beat:pang_n17').filter(s => !s.choice).length);
 const warmChoice = choiceStep(warm, 'beat:pang_n17');
 ok('B 暖版兩個選擇照舊（label＋授旗唔郁）',
-  !!warmChoice && warmChoice.options[0].label === '去廟街吃一碗雲吞麵，陪他坐下' && JSON.stringify(warmChoice.options[0].flags) === JSON.stringify(['pang_noodle_night']) &&
+  !!warmChoice && warmChoice.options[0].label === '去吃一碗雲吞麵，陪他坐下' && JSON.stringify(warmChoice.options[0].flags) === JSON.stringify(['pang_noodle_night']) &&
   warmChoice.options[1].label === '趕着回家睡覺，明天還有工作' && JSON.stringify(warmChoice.options[1].flags) === JSON.stringify(['pang_early_night']));
 
 /* ---------- (C) 播完接駁 ---------- */
@@ -181,14 +182,14 @@ ok('C 冷版 n17 唔派暖線收尾獎勵（sideline280：缺 pang_listened，�
 /* ---------- (D) GRANT229＋fav 對位 ---------- */
 resetS(950);
 ok('D 冷版雲吞麵 label → GRANT229 照派 gig_1991_ad_107（同暖版一樣）',
-  grant229RecordFromEnc79('beat:pang_n17', '自己去廟街吃碗雲吞麵，坐下等他') === true && S.grant229Queue.some(q => q.gigId === 'gig_1991_ad_107'),
+  grant229RecordFromEnc79('beat:pang_n17', '自己去吃碗雲吞麵，坐下等他') === true && S.grant229Queue.some(q => q.gigId === 'gig_1991_ad_107'),
   'queue=' + JSON.stringify(S.grant229Queue.map(q => q.gigId)));
 resetS(950);
 ok('D 冷版返屋企瞓 label → GRANT229 照派 gig_1992_tv_301（同暖版一樣）',
   grant229RecordFromEnc79('beat:pang_n17', '趕着回家睡覺，明天還有工作') === true && S.grant229Queue.some(q => q.gigId === 'gig_1992_tv_301'),
   'queue=' + JSON.stringify(S.grant229Queue.map(q => q.gigId)));
 ok('D 冷版雲吞麵選擇 fav＋3（enc79ChoiceFx 同暖版一樣）',
-  enc79ChoiceFx('beat:pang_n17', '自己去廟街吃碗雲吞麵，坐下等他').fav === 3);
+  enc79ChoiceFx('beat:pang_n17', '自己去吃碗雲吞麵，坐下等他').fav === 3);
 ok('D 冷版返屋企瞓選擇 fav＋1（enc79ChoiceFx 同暖版一樣）',
   enc79ChoiceFx('beat:pang_n17', '趕着回家睡覺，明天還有工作').fav === 1);
 
@@ -207,7 +208,7 @@ ok('E 舊檔（fav／met＋頭兩幕已做＋brushed_off）唔 crash，照播冷
 ok('S 暖版 pang_n17 7 句逐字唔郁',
   JSON.stringify(D.beats.pang_n17.lines.map(l => l[1])) === JSON.stringify(WARM_LINES));
 ok('S 暖版 pang_n17 兩個選擇逐字唔郁',
-  D.beats.pang_n17.choices[0].label === '去廟街吃一碗雲吞麵，陪他坐下' && D.beats.pang_n17.choices[1].label === '趕着回家睡覺，明天還有工作' &&
+  D.beats.pang_n17.choices[0].label === '去吃一碗雲吞麵，陪他坐下' && D.beats.pang_n17.choices[1].label === '趕着回家睡覺，明天還有工作' &&
   D.beats.pang_n17.choices[0].lines[1][1] === '辛苦咩啫，今晚食碗麵，唔使講笑話，坐低慢慢講。');
 ok('S pang_n17 註冊閘唔郁（tier≥3＋1992 冬，無旗條件）',
   (() => { const w = beatOf('pang_siuki', 'pang_n17').when.toString(); return w.indexOf('1992') >= 0 && w.indexOf('冬') >= 0 && w.indexOf('brushed_off') < 0; })());

@@ -4,7 +4,7 @@
 # 二、B-01 prepare 鉤入 StoryPlay.start＋B-02 Vera 危機幕錄影措辭（打歌稿清走；
 # v20a268：R_vera_crisis 節點由 JSON 刪除、WF2 覆寫同步清走，兩句錄影版文案隨節點消失）
 # 三、C-01 N4 地點表 agency_ho＋兩句 hint 改事務所；C-04 GIG_EXACT 三條（兩 synopsis 值＋blurb）
-# 四、C-02 caller 傳 locId＋sightings 葉敏芝行改唱片公司舞蹈房
+# 四、C-02 caller 傳 locId＋sightings 葉敏芝行改唱片公司排練室（v528 J11：舞蹈房→排練室，locHint 保持 v487 中性化，只改房名）
 # 五、紅線守恆：SAVE key／softRev／?v= 不變
 # 反證：喺 v20a97 index 上行會 FAIL（冇 CONTRA98 標記、舊字眼仲喺度）。
 # 用法：python3 tests/test_contra98_static.py [path-to-index.html]
@@ -58,7 +58,7 @@ ok('C-04: GIG_EXACT 已刪', 'const TEXTFIX55_GIG_EXACT' not in src)
 ok('C-02: enc79BuildScript 收 locId', 'function enc79BuildScript(starId, forceFirst, locId)' in src)
 ok('C-02: caller 傳 locId', 'enc79BuildScript(starId, !wasMet, locId)' in src)
 ok('C-02: ENC79_FIRST_ALT98 表在位', 'const ENC79_FIRST_ALT98 = {' in src)
-ok('C-02: sightings 葉敏芝行改唱片公司舞蹈房', '在舞蹈房鏡前練舞' in src and 'locHint:"唱片公司舞蹈房"' in src)  # v487：distanceLook 地名中性化，locHint 不變
+ok('C-02: sightings 葉敏芝行改唱片公司排練室', '在排練室鏡前練舞' in src and 'locHint:"唱片公司排練室"' in src)  # v528 J11：舞蹈房→排練室（無對應 loc 地點名改寫）；v487 地名中性化維持，locHint 仍不寫明邊間唱片公司
 
 # 五、守恆
 ok('守恆: SAVE key 不變', 'starVolunteer_map_v19w' in src)
