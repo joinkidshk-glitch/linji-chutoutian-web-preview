@@ -136,10 +136,13 @@ print(f"  映射後：FREE {len(new_free)} 項（＋J5 L{NEW_FREE}）、COUNT {l
 # ---------- 3. 寫檔 ----------
 print("== 取代 ==")
 def sub_file(path, pairs):
-    """pairs：(regex, repl, 預期次數)。逐對 re.sub，每對 assert 次數。"""
+    """pairs：(regex, repl, 預期次數)。逐對 re.sub，每對 assert 次數。
+    注意：repl 一律經 lambda 傳入——re.sub 會解讀取代字串入面嘅 \n 做換行，
+    直接傳字串會將 html.count("\\n") 寫成真換行（v528 final resync 第一版中招，
+    gift185／tang171／tang173 SyntaxError）。"""
     s = open(path, encoding="utf-8").read()
     for pat, repl, want in pairs:
-        s2, n = re.subn(pat, repl, s)
+        s2, n = re.subn(pat, lambda m, r=repl: r, s)
         assert n == want, f"{path}：{pat[:70]!r} 取代 {n} 處，預期 {want} 處"
         s = s2
     if WRITE:
@@ -240,7 +243,7 @@ else:
          f"openLoc( 總數 63→64；DEF {DEF}、WRAP {WRAP}；見 qa528/resync528_final.py。\nFREE_LINES = {{", 1),
     ]
     for pat, repl, want in pairs:
-        s2, n = re.subn(pat, repl, s)
+        s2, n = re.subn(pat, lambda m, r=repl: r, s)
         assert n == want, f"{t114}：{pat[:60]!r} 取代 {n} 處，預期 {want} 處"
         s = s2
     if WRITE:
