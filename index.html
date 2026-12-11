@@ -17370,7 +17370,13 @@ function end95ClassifyWrap(gig, totalDays){
   const out = { medium: "", lead: false, tvLong: false, genre: "", backstage: false };
   if(!gig) return out;
   out.medium = END95_TYPE_MEDIUM[String(gig.type || "")] || "";
-  out.lead = end95IsLead(gig);
+  /* v529 F2：lead 欄位改讀 SPEC 2.9 窄定義（end229IsLead），同 leadStats229Of 同源——
+     舊寫法讀 end95IsLead（闊定義：film_second_lead／tv_lead／tv_second_lead／
+     music_lead／ad_lead／variety_host_lead scale 或「主角／男主／女主／主演／主唱／
+     擔正」字串都計），令 careerStats95.leadByMedium 比結局頁多計（v528 真玩：
+     《銅鑼灣》MV 男主角 mtv＋《櫥窗少年》廣告主角 ad_print 兩單）。
+     end95IsLead 本身唔郁——頒獎提名 awards188IsLead 仍用佢做「做過主角」判準。 */
+  out.lead = (typeof end229IsLead === "function") ? end229IsLead(gig) : end95IsLead(gig);
   if(out.medium === "tv" && out.lead){
     const sc = String(gig.resolvedScale || gig.roleScale || "");
     if(sc === "tv_lead_long" || (Number(totalDays) || 0) >= 15) out.tvLong = true;
@@ -17412,6 +17418,13 @@ function end95DeriveStats(st){
     const gig = h.gigId ? (gigs.find(x => x && x.id === h.gigId) || null) : null;
     let cls;
     if(gig) cls = end95ClassifyWrap(gig, h.totalDays);
+    else if((h.roleScale || h.roleLabel) && typeof end229ClassifyLead === "function"){
+      /* v529 F2：gig 搵唔到嗰陣跟 end229DeriveLeadStats 同款兜底（roleScale／roleLabel
+         衍生 SPEC 2.9 窄定義），唔再寫死 lead:false，否則兩計數器喺合成檔／舊檔會分叉。 */
+      const m229 = end229ClassifyLead({ type: h.type, roleLabel: h.roleLabel, roleScale: h.roleScale, title: h.title });
+      cls = { medium: m229 || END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: !!m229, tvLong: false, genre: "", backstage: false };
+      if(cls.medium === "tv" && cls.lead && (String(h.roleScale || "") === "tv_lead_long" || (Number(h.totalDays) || 0) >= 15)) cls.tvLong = true;
+    }
     else cls = { medium: END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: false, tvLong: false, genre: "", backstage: false };
     if(!cls.medium) cls.medium = END95_TYPE_MEDIUM[String(h.type || "")] || "";
     end95StatsAddOne(out, cls);
@@ -17429,6 +17442,15 @@ function careerStats95Of(st){
       if(cs[k] && typeof cs[k] === "object") Object.keys(out[k]).forEach(m => { out[k][m] = Number(cs[k][m]) || 0; });
     });
     ["tvLongLeads", "genreIdentified", "genreComedy", "genreAction", "backstageWorks"].forEach(k => { out[k] = Number(cs[k]) || 0; });
+    /* v529 F2：leadByMedium 一律以 SPEC 2.9 窄定義為準，單一來源 leadStats229Of——
+       舊檔存檔嘅 careerStats95.leadByMedium 係闊定義遺留值，讀取嗰陣直接覆寫，唔讀舊值；
+       新檔寫入點（end95AddWrap 經 end95ClassifyWrap）本身已經用窄定義，兩者一致。 */
+    try{
+      if(typeof leadStats229Of === "function"){
+        const l229 = leadStats229Of(s);
+        Object.keys(out.leadByMedium).forEach(m => { out.leadByMedium[m] = Number(l229.byMedium[m]) || 0; });
+      }
+    }catch(_e229){}
     return out;
   }
   return end95DeriveStats(s);
@@ -17464,8 +17486,10 @@ function end95AddWrap(Sref, gig, sh){
    寫入點 end229AddWrap（殺青結算、wrapHistory unshift 之前呼叫，跟 end95AddWrap 同一個
    呼叫點；未有計數器先以當刻 wrapHistory 衍生種子）；舊檔喺 normalizeSaveObj 載入嗰陣
    回填種子；判定唯讀經 leadStats229Of（冇存檔計數器就即場衍生，唔寫入）。
-   唔讀 careerStats95.leadByMedium——嗰個係舊闊定義（film_second_lead／tv_lead／
-   music_lead／ad_lead／「主演」都計），唔係 SPEC 2.9。===== */
+   v529 F2：careerStats95.leadByMedium 自此同呢個窄定義（end95ClassifyWrap 改讀
+   end229IsLead；careerStats95Of 讀取嗰陣以 leadStats229Of 覆寫舊檔遺留闊值），
+   兩計數器同源一致。舊闊定義只留喺 end95IsLead，供頒獎提名 awards188IsLead
+   做「做過主角」判準。===== */
 const END229_LEAD_MEDIUM = { "電影": "film", "電視劇": "tv", "唱片通告": "music", "唱片": "music", "綜藝": "variety", "廣告": "ad" };
 function end229IsLead(gig){
   if(!gig) return false;
@@ -17756,6 +17780,12 @@ function end392SelDeriveStats(st){
     if(gig && gig.duty392) return;
     let cls;
     if(gig) cls = end95ClassifyWrap(gig, h.totalDays);
+    else if((h.roleScale || h.roleLabel) && typeof end229ClassifyLead === "function"){
+      /* v529 F2：同 end95DeriveStats——gig 搵唔到嗰陣跟 end229DeriveLeadStats 同款兜底，唔寫死 lead:false。 */
+      const m229 = end229ClassifyLead({ type: h.type, roleLabel: h.roleLabel, roleScale: h.roleScale, title: h.title });
+      cls = { medium: m229 || END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: !!m229, tvLong: false, genre: "", backstage: false };
+      if(cls.medium === "tv" && cls.lead && (String(h.roleScale || "") === "tv_lead_long" || (Number(h.totalDays) || 0) >= 15)) cls.tvLong = true;
+    }
     else cls = { medium: END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: false, tvLong: false, genre: "", backstage: false };
     if(!cls.medium) cls.medium = END95_TYPE_MEDIUM[String(h.type || "")] || "";
     end95StatsAddOne(out, cls);
