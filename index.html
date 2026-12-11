@@ -4354,6 +4354,9 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 .ending410-scene h3{ color:#33241C; margin-top:0; }
 .ending410-scene p{ color:#33241C; font-size:.95rem; line-height:1.6; }
 .ending410-scene .sub{ color:#5C4738; }
+/* v530 E1 結局 CG：橫 4:3 天王獨照，全寬顯示，唔推走文字、唔遮字 */
+.ending410-scene .ending-cg-e1{ margin:12px 0 0; }
+.ending410-scene .ending-cg-e1 img{ width:100%; height:auto; display:block; }
 .ending410-title{ font-size:1.25rem; font-weight:900; margin:2px 0 6px; }
 /* v20a370 P3-15 C2：結局總結頁對比度（GPT 方案）——淺紙深墨，正文 ≥4.5:1 */
 .modal .ending410-title-card p{ color:#33241C; }
@@ -18371,7 +18374,8 @@ function endingCareerScene410(rec){
         ? "<p>何生在台下第一行，眼眶有點紅。他當年說過「呢個後生仔，第時唔得了」——那晚，全行都知道他沒有看錯人。聲望與信用，你兩樣都站得穩，負面那些印記，你甚少沾上。</p>"
         : "<p>何生當年說過「呢個後生仔，第時唔得了」——埋單這晚，全行都知道他沒有看錯人。聲望與信用，你兩樣都站得穩，負面那些印記，你甚少沾上。</p>";
       return awardP525 + heP525
-      + "<p>獎座不重。重的，是你走過來的那三年。</p>";
+      + "<p>獎座不重。重的，是你走過來的那三年。</p>"
+      + "<figure class=\"ending-cg-e1\"><img src=\"assets/story/ending/cg_e1_solo.webp\" alt=\"\"></figure>";
     }
     case "E2": {
       /* v525 B1：開場唔再用 hall 路線旗拼場次；電視男配句經 endingAwardFact 按

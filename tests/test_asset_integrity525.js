@@ -206,9 +206,11 @@ const EXEMPT_NO_ART_STARS = ['kong_siying', 'shum_yingsuet', 'wu_meilam', 'hon_s
 (function () {
   const keys = topKeysOf(extractConst('ENDING410_CAREER_NAMES'));
   ok('結局：事業格 17 格', keys.length === 17, keys.join(','));
-  // 已知資產債豁免：17 格全部純文字，0 圖（波 4 補圖；E3 三變體／E6 雙版共用與否等設計）
+  // v530：E1 一格有結局 CG（cg_e1_solo.webp，橫 4:3 天王獨照）；其餘 16 格仍純文字。
   const sceneSrc = extractFn('endingCareerScene410');
-  ok('結局：endingCareerScene410 無 <img>（缺圖現況顯式記錄，唔准扮有圖）', sceneSrc.indexOf('<img') < 0);
+  ok('結局：E1 有結局 CG（cg_e1_solo.webp）', sceneSrc.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0);
+  ok('結局：cg_e1_solo.webp 磁碟實存', fileExists('assets/story/ending/cg_e1_solo.webp'));
+  ok('結局：endingCareerScene410 只有一張 <img>（其餘 16 格仍無圖）', (sceneSrc.match(/<img/g) || []).length === 1);
 })();
 
 /* ================= (6) snapshot 紀律：本地 <script src> 全部在 git／磁碟 ================= */

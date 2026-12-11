@@ -131,6 +131,10 @@ const LOG_MULTI = [
   S = baseS([]);
   const e1n = endingCareerScene410({ career: 'E1' });
   ok('4：E1 舊檔無紀錄零獎名零場次', e1n.indexOf('最佳司儀') < 0 && e1n.indexOf('頒獎禮') < 0 && e1n.indexOf('天王這個稱號') >= 0);
+  /* v530：E1 一格有結局 CG（得獎／無獎兩版共用同一 return 尾段）；非 E1 格無圖 */
+  ok('4：E1 得獎版有結局 CG', e1.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0 && e1.indexOf('<figure class="ending-cg-e1">') >= 0);
+  ok('4：E1 無獎版同樣有結局 CG', e1n.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0);
+  ok('4：E1 結局 CG 在第三段之後', e1.indexOf('獎座不重') < e1.indexOf('cg_e1_solo.webp'));
 }
 
 /* ---- (5) E2：電視男配三態 ---- */
@@ -147,6 +151,8 @@ const LOG_MULTI = [
   S = baseS([]);
   const e2o = endingCareerScene410({ career: 'E2' });
   ok('5：E2 無憑據只出主文（無最佳男配角）', e2o.indexOf('最佳男配角') < 0 && e2o.indexOf('金牌甘草') >= 0);
+  /* v530：非 E1 格無結局 CG（E2 為代表） */
+  ok('5：E2 無結局 CG', e2w.indexOf('cg_e1_solo.webp') < 0 && e2o.indexOf('cg_e1_solo.webp') < 0);
 }
 
 /* ---- (6) CR／E0／SS／CK 加閘 ---- */
