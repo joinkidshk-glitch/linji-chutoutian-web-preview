@@ -143,6 +143,16 @@ const htmlFit = renderMorningPaperHtml(ed216({ headline: '《賀歲大鑊：廟�
 ok('R6e fitting 13-char first segment stays one nowrap span (no behaviour change)',
   htmlFit.indexOf('<span class="np214-nobreak"><span class="np214-nobreak red">《賀歲大鑊：廟街兄弟》</span><span class="red">殺青</span></span><br>') >= 0);
 
+/* R7 v529 RUMOR：晨報頭條傳聞段——有 rumorEcho 出「傳聞：」段（原句照登），無就唔出。
+   ed216 helper 經 Object.assign(extra) 傳 rumorEcho，唔使改 helper。 */
+const htmlRumor = renderMorningPaperHtml(ed216({ headline: '頭條', dek: '主文一句。',
+  rumorEcho: '聽講《街景臨記》殺青，場記話佢跟得齊。' }));
+ok('R7a rumorEcho renders paper-rumor paragraph', htmlRumor.indexOf('<p class="paper-rumor">傳聞：') >= 0);
+ok('R7b rumorEcho original sentence kept verbatim', htmlRumor.indexOf('聽講《街景臨記》殺青，場記話佢跟得齊。') >= 0);
+ok('R7c rumor paragraph comes after the dek lead', htmlRumor.indexOf('class="paper-rumor"') > htmlRumor.indexOf('class="np214-lead"'));
+const htmlNoRumor = renderMorningPaperHtml(ed216({ headline: '頭條', dek: '主文一句。' }));
+ok('R7d no rumorEcho means no paper-rumor paragraph', htmlNoRumor.indexOf('paper-rumor') < 0);
+
 /* R2：第二版真標題 */
 const htmlLong = renderMorningPaperHtml(ed216({ headline: '《錄音室拍板》錄音完成 準備派台',
   dek: '唱片《錄音室拍板》錄製完成，唱片公司趕工出貨，趕及檔期推出。',

@@ -4418,6 +4418,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 .paper-short p{ margin:0; font-size:.78rem; line-height:1.4; color:#3d3428; }
 .paper-fame{ margin:10px 0 0; font-weight:800; color:#1f7a5c; }
 .paper-fame-flat{ color:#6b5344; font-weight:700; }
+.paper-rumor{ margin:6px 0 0; font-size:.8rem; color:#6b5344; font-style:italic; } /* v529 RUMOR：傳聞段——細字斜體啡灰，唔搶頭條 */
 /* v20a82 WF3：報紙事件配圖（無字場景圖，圖包 content/news_images_v82.json 載入；冇圖包就唔出圖，版面照行） */
 .paper-img{ display:block; width:100%; height:auto; margin:0 0 10px; border:1px solid rgba(42,36,28,.5); }
 .paper-para{ margin:0 0 8px; font-size:.84rem; line-height:1.55; }
@@ -44062,7 +44063,7 @@ function newspaperWrapFaceLines(subject, angle){
      rumor 同舊行為逐字一致。只改呈現，唔改任何結算。 */
   if(nameTier!=="anon" && typeof wrapTrajNotePool49==="function"){
     const notePool49 = wrapTrajNotePool49();
-    if(notePool49.length) rumor += notePool49[Math.floor(Math.random()*notePool49.length)];
+    if(notePool49.length) rumor += _dekV35(notePool49); /* v529 RUMOR：軌跡筆記 hash 定版（作品＋角色），同一作品每次同一句 */
   }
   return { headline: headline, dek: dek, rumor: rumor, medium: medium, work: work, angle: (angle==="spotlight" ? "spotlight" : "steady"), nameTier: nameTier };
 }
@@ -45221,6 +45222,9 @@ function renderMorningPaperHtml(edition){
   const bodyParas = e.worldId
     ? (e.paras||[]).map((p,i)=>`<p${i===0 ? ' class="np214-lead"' : ""}>${esc(p)}</p>`).join("")
     : (e.dek ? `<p class="np214-lead">${esc(e.dek)}</p>` : "");
+  /* v529 RUMOR：晨報頭條傳聞段——dek 之後（非世界事件：lead 之後；世界事件：paras 之後）；
+     原句照登，前面加「傳聞：」標籤，唔會被誤讀做報紙正文。短訊列唔加。 */
+  const rumorHtml529 = String(e.rumorEcho||"").trim() ? `<p class="paper-rumor">傳聞：${esc(e.rumorEcho)}</p>` : "";
   /* v20a216 R3：第一版資料格——只用真數據（作品／媒介／角色），有先出、冇就唔出。
      媒介碼轉中文；作品名有就做格名。角色欄由 buildNewspaperEdition 經 wrapHistory 補。 */
   const mediumName216 = { film:"電影", tv:"電視劇", music:"唱片", ad:"廣告", any:"" }[String(e.medium||"")] || String(e.medium||"");
@@ -45309,6 +45313,7 @@ function renderMorningPaperHtml(edition){
       ${headImg}
       ${headImg ? factbox216 : ""}
       ${bodyParas ? `<div class="np214-body2"${(!e.worldId && dekLen216<80) ? ' style="column-count:1;"' : ""}>${bodyParas}</div>` : ""}
+      ${rumorHtml529}
       ${headImg ? "" : factbox216}
       ${fillerP1216}
       ${(!e.worldId && !headImg && typeof np214Page2Ads214==="function") ? np214Page2Ads214() : ""}<!-- v528 J6 N1：無相第一版用固定廣告格補版面；有相／世界事件唔郁 -->
@@ -45475,7 +45480,7 @@ function renderClippingsPane(){
       const paras = (c.paras && c.paras.length) ? c.paras.map(p=>`<p class="clip-para">${newspaperEsc(p)}</p>`).join("") : `<p>${newspaperEsc(c.dek||"")}</p>`;
       return `<article class="clip-card"><p class="clip-date">${newspaperEsc(c.dateLabel||"")} · ${newspaperEsc(c.paperName||"娛樂版")}${lab}</p><h4>${newspaperEsc(c.headline||"")}</h4>${img}${paras}</article>`;
     }
-    return `<article class="clip-card"><p class="clip-date">${newspaperEsc(c.dateLabel||"")} · ${newspaperEsc(c.paperName||"娛樂版")}${lab}</p><h4>${newspaperEsc(c.headline||"")}</h4><p>${newspaperEsc(c.dek||"")}</p>${extra}<p>${fameBit}</p></article>`;
+    return `<article class="clip-card"><p class="clip-date">${newspaperEsc(c.dateLabel||"")} · ${newspaperEsc(c.paperName||"娛樂版")}${lab}</p><h4>${newspaperEsc(c.headline||"")}</h4><p>${newspaperEsc(c.dek||"")}</p>${c.rumorEcho ? `<p class="paper-rumor">傳聞：${newspaperEsc(c.rumorEcho)}</p>` : ""}${extra}<p>${fameBit}</p></article>`;
   };
   const yearOf526 = (c)=>{
     const m526 = String((c && c.dateLabel) || "").match(/(\d{4})年/);

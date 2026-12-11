@@ -262,17 +262,25 @@ const BASE_RUMOR_ANON_PREFIX = '聽講《街景臨記》殺青，有個臨記做
 }
 {
   S = st({ fame:45, stage:20, acting:20, castingTags:[TAG.reliable, TAG.endure] });
+  const rFirst49 = newspaperWrapFaceLines(SUBJ, 'steady').rumor;
   const notes = new Set();
   let allOk = true;
   for(let i=0;i<80;i++){
     const r = newspaperWrapFaceLines(SUBJ, 'steady').rumor;
+    if(r!==rFirst49) allOk = false; /* v529 RUMOR：軌跡筆記 hash 定版——同一作品每次逐字相同 */
     if(!r.startsWith(BASE_RUMOR_PREFIX)) allOk = false;
     if(!BASE_RUMOR_TAILS.some(t=> r.includes(t))) allOk = false;
     const note = TRAJ_WRAP_NOTES49.support.find(n=> r.endsWith(n));
     if(!note) allOk = false; else notes.add(note);
   }
   ok('support wrap: rumor = fixed prefix + tail variant + support note (always appended)', allOk);
-  ok('support wrap: both notes appear over samples', notes.size===2);
+  ok('support wrap: same subject rumor is byte-identical over 80 calls (hash-pinned)', notes.size===1);
+  /* v529 RUMOR：兩款筆記唔再靠同一作品抽 80 次撞齊——hash 定版下同一作品永遠同一款；
+     橫跨唔同作品先至齊晒（hash 按作品＋角色，6 款作品實測兩款都有）。 */
+  const crossNotes49 = new Set(['街景臨記','屋邨風雲','大排檔一夜','電視劇金曲錄音','便利店短片','幽林魅影夜追逐']
+    .map(w=> newspaperWrapFaceLines({ gigId:'g49', work:w, role:'路人', type:'電影' }, 'steady').rumor)
+    .map(r=> TRAJ_WRAP_NOTES49.support.find(n=> r.endsWith(n))).filter(Boolean));
+  ok('support wrap: both notes appear across different works', crossNotes49.size===2);
 }
 {
   S = NULL_S;
