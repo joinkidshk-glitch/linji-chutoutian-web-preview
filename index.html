@@ -21540,15 +21540,15 @@ var worksJobsOpen528 = false;
 function worksWallHtml59(){
   const es = worksWallEntries59();
   if(!es.length){
-    /* v20a142 A2b：作品牆空狀態加示意畫框——未有作品都見到面牆係點樣。上面兩段
-       機制說明文字一字唔郁，淨係加畫框＋一句。 */
-    return '<div class="works-empty59"><h3>作品牆</h3><p>還未有作品入牆。有作品圖的製作，殺青之後，它的作品圖就會黐在這面牆上；沒有海報的製作（例如電視特輯），完成了只會記入拍攝簿，不會上牆。由臨記做到主角，整幅牆就是阿偉的履歷。</p><div class="works-frames142" aria-hidden="true"><div class="works-frame142">☆</div><div class="works-frame142">☆</div><div class="works-frame142">☆</div></div><p class="works-frames142-cap">完成作品後，它的作品圖會黐在這裡。</p></div>';
+    /* v20a142 A2b：作品牆空狀態加示意畫框——未有作品都見到面牆係點樣。
+       v529 F3：機制說明文案按實情重寫（有名製作先上牆、片名卡留位）。 */
+    return '<div class="works-empty59"><h3>作品牆</h3><p>還未有作品入牆。有名製作殺青之後就會上牆；作品圖繪製中，未有圖先以片名卡留位。臨記／散工等無名製作只記入拍攝簿，唔上牆。由臨記做到主角，整幅牆就是阿偉的履歷。</p><div class="works-frames142" aria-hidden="true"><div class="works-frame142">☆</div><div class="works-frame142">☆</div><div class="works-frame142">☆</div></div><p class="works-frames142-cap">完成作品後，片名卡會黐在這裡；有圖嗰陣先換真海報。</p></div>';
   }
   /* v526 E7：牆頂加媒介篩選＋年份／片名排序——卡片已有 data-type（媒介字串）同 year，唔使改數據；
      媒介用字串包含判斷（新庫 type 係「電影」／「電視劇」／「綜藝」／「唱片通告」／「廣告」）。 */
   const st526 = (typeof worksWall526!=="undefined" && worksWall526) ? worksWall526 : { type:"all", sort:"wrap" };
-  const typeOf526 = (t)=>{ const s = String(t||""); if(s.indexOf("電影")>=0) return "film"; if(s.indexOf("電視")>=0 || s.indexOf("綜藝")>=0) return "tv"; if(s.indexOf("唱片")>=0 || s.indexOf("音樂")>=0) return "music"; if(s.indexOf("廣告")>=0) return "ad"; return "other"; };
-  const counts526 = { all:es.length, film:0, tv:0, music:0, ad:0, other:0 };
+  const typeOf526 = (t)=>{ const s = String(t||""); if(s.indexOf("電影")>=0) return "film"; if(s.indexOf("綜藝")>=0) return "variety"; if(s.indexOf("電視")>=0) return "tv"; if(s.indexOf("唱片")>=0 || s.indexOf("音樂")>=0) return "music"; if(s.indexOf("廣告")>=0) return "ad"; return "other"; }; /* v529 F3：綜藝拆出獨立 variety bucket，唔再同電視劇共用 tv 桶。 */
+  const counts526 = { all:es.length, film:0, tv:0, variety:0, music:0, ad:0, other:0 };
   es.forEach(e=>{ counts526[typeOf526(e.type)]++; });
   const wonSet528 = (typeof worksWallWonTitles528==="function") ? worksWallWonTitles528() : {};
   const wonCount528 = es.filter(e=> wonSet528[String(e.work||"")]).length;
@@ -21564,18 +21564,20 @@ function worksWallHtml59(){
   else if(st526.sort==="yearAsc") list526 = list526.map((e,i)=>({ e:e, i:i })).sort((a,b)=>((a.e.year||9999)-(b.e.year||9999)) || (a.i-b.i)).map(x=>x.e);
   else if(st526.sort==="title") list526 = list526.slice().sort((a,b)=>String(a.work||"").localeCompare(String(b.work||""), "zh-HK"));
   const wonChip528 = '<button type="button" class="works-chip526' + (st526.won ? " on" : "") + '" data-works526-won="1" aria-pressed="' + (!!st526.won) + '">得獎 ' + wonCount528 + '</button>';
-  const nav526 = '<div class="works-nav526"><div class="works-navrow526"><input type="search" class="works-search528" data-works528-q placeholder="搜尋片名…" value="' + qEsc528 + '" aria-label="搜尋片名"></div><div class="works-navrow526">' + chip526("all","全部") + chip526("film","電影") + chip526("tv","電視") + chip526("music","唱片") + chip526("ad","廣告") + chip526("other","其他") + wonChip528 + '</div><div class="works-navrow526">' + sort526("wrap","殺青次序") + sort526("yearDesc","年份新→舊") + sort526("yearAsc","年份舊→新") + sort526("title","片名") + '</div></div>';
+  const nav526 = '<div class="works-nav526"><div class="works-navrow526"><input type="search" class="works-search528" data-works528-q placeholder="搜尋片名…" value="' + qEsc528 + '" aria-label="搜尋片名"></div><div class="works-navrow526">' + chip526("all","全部") + chip526("film","電影") + chip526("tv","電視") + chip526("variety","綜藝") + chip526("music","唱片") + chip526("ad","廣告") + chip526("other","其他") + wonChip528 + '</div><div class="works-navrow526">' + sort526("wrap","殺青次序") + sort526("yearDesc","年份新→舊") + sort526("yearAsc","年份舊→新") + sort526("title","片名") + '</div></div>';
   const head526 = '<h3 class="jobs72-h" style="margin-top:14px">作品牆 · ' + es.length + ' 部' + ((st526.type!=="all" || st526.sort!=="wrap" || st526.won || q528) ? ('（現顯示 ' + list526.length + ' 部）') : "") + '</h3>';
+  /* v529 F3：三數總帳行——牆＝殺青紀錄中有名製作子集；其餘＝臨記／散工等無名製作，只記入拍攝簿。 */
+  const histN529 = (typeof S !== "undefined" && S && Array.isArray(S.wrapHistory)) ? S.wrapHistory.length : 0;
+  const rest529 = Math.max(0, histN529 - es.length);
+  const total529 = '<p class="works-note59">作品牆 ' + es.length + ' 部 ＝ 拍攝簿 ' + histN529 + ' 部殺青紀錄中有名製作；其餘 ' + rest529 + ' 部係臨記／散工等，只記入拍攝簿。</p>';
   const wall526 = list526.length
     ? ('<div class="works-wall59">' + list526.map(workCard59Html).join("") + '</div>')
     : '<p class="works-note59">' + (q528 ? ('搜尋「' + qEsc528 + '」暫時未有作品入牆。') : (st526.won ? '暫時未有得獎作品入牆。' : '呢個媒介暫時未有作品入牆。轉返「全部」，就見到晒。')) + '</p>';
-  /* v528 J3 W2：誠實文案——舊句「做到主角就有圖」同現實相反（家下全部未出圖）。
-     兩態讀 poster59Path 非空比例（唔寫死）：0＝未出圖；>0＝繪製中，有圖先出真海報。 */
-  const withPoster528 = es.filter(e=>e.poster).length;
-  const note528 = (withPoster528 === 0)
-    ? '作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。'
-    : '作品圖繪製中，有圖的製作會出真海報，未有圖的先以片名卡留位。點擊海報卡可查看作品詳情。';
-  return head526 + nav526 + wall526
+  /* v529 F3：單一句 honest 文案——poster59Path 對任何有效 gigId 都回非空路徑，
+     withPoster 恆等 es.length，0 分支係死碼；現實 0 張海報存在，全部靠 onerror
+     降級做片名卡，唔再扮兩態。 */
+  const note528 = '作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。';
+  return head526 + total529 + nav526 + wall526
     + '<p class="works-note59">' + note528 + '</p>';
 }
 function renderWorksPane(){
@@ -21585,12 +21587,13 @@ function renderWorksPane(){
   if(!el) return;
   let jobsHtml = "";
   try{ jobsHtml = jobs72SectionHtml(); }catch(_e){ jobsHtml = ""; }
-  /* v528 J3：拍攝簿預設收合——只留「拍攝簿（N 部）」一行，撳開先展開；N＝拍攝簿列數。
-     jobsHtml 內重複嘅 <h3> 剝走（summary 已經係標題）。 */
+  /* v528 J3：拍攝簿預設收合——只留「拍攝簿（N 部殺青紀錄）」一行，撳開先展開；N＝殺青紀錄數
+     （wrapHistory 長度）。v529 F3：booked／shoots／pendingAud／aud91Log 係未獲聘／未開拍／等消息，
+     唔係「部」，唔再計入摘要數；內文五段照列（分段內容不變）。 */
   let jobsN528 = 0;
-  try{ jobsN528 = ((S.wrapHistory||[]).length + (S.booked||[]).length + (S.shoots||[]).length + (S.pendingAud||[]).length + (S.aud91Log||[]).length); }catch(_e528){}
+  try{ jobsN528 = (S.wrapHistory||[]).length; }catch(_e528){}
   const jobsInner528 = String(jobsHtml||"").replace('<h3 class="jobs72-h">拍攝簿</h3>', "");
-  el.innerHTML = worksWallHtml59() + '<details class="works-jobs528"' + (worksJobsOpen528 ? " open" : "") + '><summary>拍攝簿（' + jobsN528 + ' 部）</summary>' + jobsInner528 + '</details>'; /* v468 UI67：作品頁先見作品牆，拍攝簿履歷其後 */
+  el.innerHTML = worksWallHtml59() + '<details class="works-jobs528"' + (worksJobsOpen528 ? " open" : "") + '><summary>拍攝簿（' + jobsN528 + ' 部殺青紀錄）</summary>' + jobsInner528 + '</details>'; /* v468 UI67：作品頁先見作品牆，拍攝簿履歷其後 */
   const dt528 = el.querySelector(".works-jobs528");
   if(dt528) dt528.ontoggle = ()=>{ try{ worksJobsOpen528 = dt528.open; }catch(_e){} };
   const gb = el.querySelector(".jobs72-goboard");
@@ -58158,7 +58161,7 @@ function ensureWrapHistoryFromFlags(){
 /* v20a72 MENU72：拍攝簿內容產生器（原選單 modal 內容原封搬入手帳事業組
    「作品」頁頂部；拍攝中／已獲聘、待試鏡、已殺青履歷三段＋導航掣全部保留）。
    作品頁下半係 worksWallHtml59() 作品牆——兩者同源 wrapHistory：簿係全量
-   文字履歷（連散工＋評價），牆只收有名製作連海報；分段呈現，唔合併刪減。 */
+   文字履歷（連散工＋評價），牆只收有名製作（片名卡留位，等真海報）；分段呈現，唔合併刪減。 */
 function jobs72GoBoard(){
   try{ closeModal(); }catch(_e){}
   try{ if(typeof goToMapForBrowse==="function") goToMapForBrowse(); }catch(_e){}
@@ -58209,7 +58212,7 @@ function jobs72SectionHtml(){
     if(shootRemain(sh)>0) return true;
     return (S.weekPlan||[]).some(p=>p===("shoot:"+sh.id));
   });
-  const hist = (S.wrapHistory || []).slice(0, 12);
+  const hist = (S.wrapHistory || []); /* v529 F3：全列殺青紀錄，唔准靜默截斷（舊 slice(0,12) 令摘要數同內文對唔上）。 */
   /* v20a91 AUD91：等消息清單＋試鏡消息留底（何生通知） */
   const pend91 = (typeof aud91Ensure==="function") ? (S.pendingAud||[]) : [];
   const log91 = (typeof aud91Ensure==="function") ? (S.aud91Log||[]) : [];

@@ -38,12 +38,12 @@ ok('A2a 填補區塊 CSS 存在', '.prog71-next142{' in html)
 ok('A2a 填補區塊係虛線框（唔係實色佔位卡）', 'border:1px dashed' in html and '.prog71-next142' in html)
 ok('A2a 進度頁遠幕合併卡原文唔郁', '完成前面幕數後逐幕揭曉' in html)
 
-# --- A2b：作品牆空畫框；兩段機制說明一字唔郁 ---
-OLD_P = '還未有作品入牆。有作品圖的製作，殺青之後，它的作品圖就會黐在這面牆上；沒有海報的製作（例如電視特輯），完成了只會記入拍攝簿，不會上牆。由臨記做到主角，整幅牆就是阿偉的履歷。'
+# --- A2b：作品牆空畫框；v529 F3 重寫機制說明（舊文案係假話：上牆條件係有名，唔係有海報） ---
+OLD_P = '還未有作品入牆。有名製作殺青之後就會上牆；作品圖繪製中，未有圖先以片名卡留位。臨記／散工等無名製作只記入拍攝簿，唔上牆。由臨記做到主角，整幅牆就是阿偉的履歷。'
 ok('A2b 作品牆空狀態文案（RW-5 書面語）', OLD_P in html)
 ok('A2b 空狀態有示意畫框容器', 'works-frames142' in html)
 ok('A2b 示意畫框係 3 個', html.count('class="works-frame142"') == 3)
-ok('A2b 示意畫框有「黐在這裡」一句', '完成作品後，它的作品圖會黐在這裡' in html)
+ok('A2b 示意畫框有「黐在這裡」一句', '完成作品後，片名卡會黐在這裡；有圖嗰陣先換真海報。' in html)  # v529 F3：舊句「完成作品後，它的作品圖會黐在這裡」跟現實相反（未有圖先係片名卡）
 ok('A2b 畫框 CSS 存在（虛線金框＋3/4 比例）', '.works-frames142{' in html and 'aspect-ratio:3/4' in html)
 ok('A2b 空畫框只喺空狀態出現（有作品嗰陣唔出）', 'worksWallHtml59' in html and 'works-frames142' in html.split('worksWallHtml59')[1][:1500])
 

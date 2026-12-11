@@ -1,0 +1,284 @@
+{
+  "errors": [],
+  "checks": {
+    "新遊戲後 S 在位": {
+      "pass": true,
+      "extra": true
+    },
+    "播種組成齊（有名8＋entry／soft 對照＋無名1＋fallback1）": {
+      "pass": true,
+      "extra": {
+        "film": [
+          "gig_1990_film_101",
+          "gig_1990_film_102"
+        ],
+        "tv": [
+          "gig_1990_tv_101",
+          "gig_1990_tv_102"
+        ],
+        "variety": [
+          "gig_1990_variety_101",
+          "gig_1990_variety_102"
+        ],
+        "music": [
+          "gig_1990_rec_101"
+        ],
+        "ad": [
+          "gig_1990_ad_101"
+        ],
+        "entryTier": [
+          "gig_1990_film_204"
+        ],
+        "softBridge": [],
+        "unnamed": [
+          "gig_1990_ad_201:臨記通告"
+        ]
+      }
+    },
+    "讀檔後 wrapHistory 長度不變（ensureWrapHistory 無加料）": {
+      "pass": true,
+      "extra": 12
+    },
+    "手帳→作品頁開到": {
+      "pass": true,
+      "extra": null
+    },
+    "牆頭＝作品牆 · 9 部": {
+      "pass": true,
+      "extra": "作品牆 · 9 部"
+    },
+    "總帳行：牆 9＝簿 12 有名、其餘 3": {
+      "pass": true,
+      "extra": [
+        "作品牆 9 部 ＝ 拍攝簿 12 部殺青紀錄中有名製作；其餘 3 部係臨記／散工等，只記入拍攝簿。",
+        "作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。"
+      ]
+    },
+    "chips 數＝期望（綜藝獨立）": {
+      "pass": true,
+      "extra": {
+        "got": [
+          "全部 9",
+          "電影 3",
+          "電視 2",
+          "綜藝 2",
+          "唱片 1",
+          "廣告 1",
+          "其他 0",
+          "得獎 0"
+        ],
+        "exp": [
+          "全部 9",
+          "電影 3",
+          "電視 2",
+          "綜藝 2",
+          "唱片 1",
+          "廣告 1",
+          "其他 0",
+          "得獎 0"
+        ]
+      }
+    },
+    "拍攝簿摘要＝12 部殺青紀錄（舊口徑會係 15）": {
+      "pass": true,
+      "extra": "拍攝簿（12 部殺青紀錄）"
+    },
+    "腳註單一句 honest 文案": {
+      "pass": true,
+      "extra": [
+        "作品牆 9 部 ＝ 拍攝簿 12 部殺青紀錄中有名製作；其餘 3 部係臨記／散工等，只記入拍攝簿。",
+        "作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。"
+      ]
+    },
+    "無假話殘句": {
+      "pass": true,
+      "extra": null
+    },
+    "牆卡數＝9": {
+      "pass": true,
+      "extra": 9
+    },
+    "綜藝 chip 篩出 2 張": {
+      "pass": true,
+      "extra": 2
+    },
+    "電視 chip 篩出 2 張（綜藝已拆出）": {
+      "pass": true,
+      "extra": 2
+    },
+    "已殺青履歷全列 12 部（無 slice 截斷）": {
+      "pass": true,
+      "extra": 12
+    },
+    "空牆開到": {
+      "pass": true,
+      "extra": null
+    },
+    "空牆新文案（有名製作先上牆／片名卡留位）": {
+      "pass": true,
+      "extra": null
+    },
+    "空牆無假話殘句": {
+      "pass": true,
+      "extra": null
+    },
+    "pageerror 0（海報 404 除外，見 http404）": {
+      "pass": true,
+      "extra": []
+    },
+    "http404 全部係已知海報資產債（assets/posters/）": {
+      "pass": true,
+      "extra": [
+        "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_101.webp",
+        "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_102.webp",
+        "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_102.webp",
+        "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_101.webp",
+        "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_101.webp"
+      ]
+    }
+  },
+  "seed": {
+    "picked": {
+      "film": [
+        "gig_1990_film_101",
+        "gig_1990_film_102"
+      ],
+      "tv": [
+        "gig_1990_tv_101",
+        "gig_1990_tv_102"
+      ],
+      "variety": [
+        "gig_1990_variety_101",
+        "gig_1990_variety_102"
+      ],
+      "music": [
+        "gig_1990_rec_101"
+      ],
+      "ad": [
+        "gig_1990_ad_101"
+      ],
+      "entryTier": [
+        "gig_1990_film_204"
+      ],
+      "softBridge": [],
+      "unnamed": [
+        "gig_1990_ad_201:臨記通告"
+      ]
+    },
+    "histLen": 12,
+    "bookedLen": 1
+  },
+  "expected": {
+    "histLen": 12,
+    "wallLen": 9,
+    "rest": 3,
+    "counts": {
+      "all": 9,
+      "film": 3,
+      "tv": 2,
+      "variety": 2,
+      "music": 1,
+      "ad": 1,
+      "other": 0
+    },
+    "bookedLen": 1,
+    "pendLen": 0,
+    "logLen": 2
+  },
+  "http404": [
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_rec_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_ad_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_probe_999.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_ad_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_probe_999.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_rec_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_film_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_tv_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_variety_102.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_rec_101.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_probe_999.webp",
+    "http://127.0.0.1:8979/assets/posters/poster-gig_1990_ad_101.webp"
+  ],
+  "works": {
+    "txt": "作品牆 · 9 部\n\n作品牆 9 部 ＝ 拍攝簿 12 部殺青紀錄中有名製作；其餘 3 部係臨記／散工等，只記入拍攝簿。\n\n全部 9\n電影 3\n電視 2\n綜藝 2\n唱片 1\n廣告 1\n其他 0\n得獎 0\n殺青次序\n年份新→舊\n年份舊→新\n片名\n《梭哈》\n《梭哈》\n主演：陸柏言、鍾楚凝\n1990 年 · 阿偉：配角\n詳情 ›\n《老闆唔易做》\n《老闆唔易做》\n主演：廖炳星、胡美琳\n1990 年 · 阿偉：配角\n詳情 ›\n《歡樂街坊》\n《歡樂街坊》\n主演：廖炳星、胡美琳\n1990 年 · 阿偉：配角\n詳情 ›\n《街頭快跑》\n《街頭快跑》\n主演：麥震東、鍾楚凝\n1990 年 · 阿偉：配角\n詳情 ›\n《今夜歡笑》\n《今夜歡笑》\n1990 年 · 阿偉：配角\n詳情 ›\n《星聲歌唱大賽》\n《星聲歌唱大賽》\n主持：彭少祺\n1990 年 · 阿偉：配角\n詳情 ›\n《雨夜心聲》\n《雨夜心聲》\n主唱：沈映雪\n1990 年 · 阿偉：配角\n詳情 ›\n《凝脂》\n《凝脂》\n代言：沈映雪\n1990 年 · 阿偉：配角\n詳情 ›\n《探針假戲》\n《探針假戲》\n1990 年 · 阿偉：主角\n詳情 ›\n\n作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。\n\n拍攝簿（12 部殺青紀錄）",
+    "chips": [
+      "全部 9",
+      "電影 3",
+      "電視 2",
+      "綜藝 2",
+      "唱片 1",
+      "廣告 1",
+      "其他 0",
+      "得獎 0"
+    ],
+    "cardCount": 9,
+    "cards": [
+      "《梭哈》 | 《梭哈》 | 主演：陸柏言、鍾楚凝 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《老闆唔易做》 | 《老闆唔易做》 | 主演：廖炳星、胡美琳 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《歡樂街坊》 | 《歡樂街坊》 | 主演：廖炳星、胡美琳 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《街頭快跑》 | 《街頭快跑》 | 主演：麥震東、鍾楚凝 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《今夜歡笑》 | 《今夜歡笑》 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《星聲歌唱大賽》 | 《星聲歌唱大賽》 | 主持：彭少祺 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《雨夜心聲》 | 《雨夜心聲》 | 主唱：沈映雪 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《凝脂》 | 《凝脂》 | 代言：沈映雪 | 1990 年 · 阿偉：配角 | 詳情 ›",
+      "《探針假戲》 | 《探針假戲》 | 1990 年 · 阿偉：主角 | 詳情 ›"
+    ],
+    "summary": "拍攝簿（12 部殺青紀錄）",
+    "totalLine": [
+      "作品牆 9 部 ＝ 拍攝簿 12 部殺青紀錄中有名製作；其餘 3 部係臨記／散工等，只記入拍攝簿。",
+      "作品圖繪製中，殺青作品先以片名卡留位。點擊片名卡可查看作品詳情。"
+    ],
+    "histRowCount": 12,
+    "histRows": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "wallHead": "作品牆 · 9 部"
+  },
+  "works_filtered": {
+    "variety": 2,
+    "tv": 2,
+    "histRows": 12
+  },
+  "empty": {
+    "txt": "作品牆\n\n還未有作品入牆。有名製作殺青之後就會上牆；作品圖繪製中，未有圖先以片名卡留位。臨記／散工等無名製作只記入拍攝簿，唔上牆。由臨記做到主角，整幅牆就是阿偉的履歷。\n\n☆\n☆\n☆\n\n完成作品後，片名卡會黐在這裡；有圖嗰陣先換真海報。\n\n拍攝簿（0 部殺青紀錄）",
+    "chips": [],
+    "cardCount": 0,
+    "cards": [],
+    "summary": "拍攝簿（0 部殺青紀錄）",
+    "totalLine": [],
+    "histRowCount": 0,
+    "histRows": [],
+    "wallHead": ""
+  },
+  "allPass": true
+}
