@@ -80,4 +80,7 @@
 
 - 工作副本：`~/workspace/linji-work529-j10`，分支 `j10-g1-restore`，由常駐 clone clone。
 - 合併方式：常駐 clone `git fetch <副本路徑> j10-g1-restore` → `git merge --squash FETCH_HEAD`，一個乾淨 commit。
-- （待合併後補：main HEAD、Pages md5、副本已刪）
+- main HEAD：`eeb11f43`（2026-12-11 HKT；由 v528 `48b5be40` 前進一格）。
+- Push：`48b5be40..eeb11f43 main -> main`，經 gh_tunnel deploy key，一次成功。
+- Pages 核實：`curl https://joinkidshk-glitch.github.io/linji-chutoutian-web-preview/` md5 `73b8af7536405bc54d3fd5891a48e35a`，同本地 `index.html` 完全一致（主檔無郁，md5 同 v528 相同）。
+- 工作副本 `~/workspace/linji-work529-j10` 已刪。
