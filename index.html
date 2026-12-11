@@ -45100,6 +45100,39 @@ function renderMorningPaperHtml(edition){
      冇就用內置同一份名單；獎項動作詞係通用詞，唔係逐個標題硬編）。 */
   const headStars216 = (typeof PAPER_TOPIC_STARS!=="undefined" && Array.isArray(PAPER_TOPIC_STARS)) ? PAPER_TOPIC_STARS : ["陸柏言","麥震東","高俊傑","廖炳星","葉敏芝","魏詠男","程天諾","蘇芷茵"];
   const headWords216 = ["奪新人獎","奪獎","奪得","入圍","殺青","煞科","得獎","獲獎","開鏡","封王","稱王","問鼎"];
+  /* v529 F1：首段拆行——v493 令首段成組 nowrap，首段長過紙面內容闊（實測 268px，
+     J6 註）嗰陣尾字衝出紙邊被裁（F1：23 字首段 14px 實繪 322px，「角」字裁半）。
+     14px 已係字級底，再縮會細到睇唔到，故超容嗰陣喺頂層 token 邊界拆行：
+     逐個 token（書名／人名／紅詞 span 或 plain run）貪心打包，每行唔過容量
+     （內容闊 ÷ (字級＋字距)，CJK 實繪每字正好 1em＋字距）；單一 token 本身超容
+     就唔包 nobreak，任佢逐字斷。夠闊嗰陣輸出同 v493 一字不改。 */
+  const headSeg529 = (segHtml, tierCls) => {
+    const dims529 = { "np214-headline":[37,3], "np214-headline2":[30,2], "np214-headline3":[26,2], "np214-headline4":[22,1], "np214-headline5":[16,1], "np214-headline6":[14,0] }[tierCls] || [14,0];
+    const cap529 = Math.max(1, Math.floor(268 / (dims529[0] + dims529[1])));
+    const plain529 = h529 => String(h529).replace(/<[^>]*>/g, "").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    if(plain529(segHtml).length <= cap529) return '<span class="np214-nobreak">' + segHtml + '</span><br>';
+    const toks529 = [];
+    const parts529 = String(segHtml).match(/<\/?span[^>]*>|[^<>]+/g) || [];
+    let cur529 = "", depth529 = 0;
+    parts529.forEach(p529=>{
+      if(/^<span/i.test(p529)){ depth529++; cur529 += p529; }
+      else if(/^<\/span/i.test(p529)){ depth529--; cur529 += p529; if(depth529<=0){ toks529.push(cur529); cur529=""; depth529=0; } }
+      else if(depth529>0){ cur529 += p529; }
+      else { if(cur529){ toks529.push(cur529); cur529=""; } toks529.push(p529); }
+    });
+    if(cur529) toks529.push(cur529);
+    const lines529 = [];
+    let line529 = "", len529 = 0;
+    const flush529 = ()=>{ if(line529){ lines529.push({ h:line529, w:true }); line529=""; len529=0; } };
+    toks529.forEach(tk529=>{
+      const tl529 = plain529(tk529).length;
+      if(tl529 > cap529){ flush529(); lines529.push({ h:tk529, w:false }); return; }
+      if(len529>0 && len529+tl529 > cap529) flush529();
+      line529 += tk529; len529 += tl529;
+    });
+    flush529();
+    return lines529.map(l529=> l529.w ? '<span class="np214-nobreak">'+l529.h+'</span>' : l529.h).join("<br>") + "<br>";
+  };
   const headRich216 = raw => {
     let t = esc(raw);
     /* v493 UI91：長標題按兩段排（首段完整一行、次段另起一行），唔再喺詞中間自然斷 */
@@ -45112,7 +45145,7 @@ function renderMorningPaperHtml(edition){
     t = t.replace(/\u0002([^\u0002]*)\u0002/g, '<span class="red">$1</span>');
     t = t.replace(/\u0003([^\u0003]*)\u0003/g, '<span class="np214-nobreak">$1</span>');
     t = t.replace(/\u0001(\d+)\u0001/g, (m,i)=> '<span class="np214-nobreak red">'+books[+i]+'</span>');
-    t = t.replace(/^(.*?)\u0004/, '<span class="np214-nobreak">$1</span><br>'); /* v493 UI91：首段整組一行，唔再喺詞組之間斷 */
+    t = t.replace(/^(.*?)\u0004/, (m529, seg529)=> headSeg529(seg529, headClass216(raw))); /* v493 UI91＋v529 F1：首段夠闊就成組一行；超出行闊就喺 token 邊界拆行，唔裁字（headClass216 喺下面定義，呼叫嗰陣已初始化） */
     return t;
   };
   const headClass216 = raw => {
@@ -45120,7 +45153,8 @@ function renderMorningPaperHtml(edition){
        按原文計，首段 11 字實繪 12 字都仲用 26px，險過紙邊；首段（不換行整組）特長
        嗰陣再降兩級：13–16 字 16px、≥17 字 14px（實測紙面內容闊 268px、紙闊 310px；
        19 字首段 22px 實繪 437px 會切字，14px 先收到 280px 內）。無分段嘅長標題
-       （純中文可逐字斷行）唔郁，保 R1d。 */
+       （純中文可逐字斷行）唔郁，保 R1d。
+       v529 F1：14px 係底，首段 ≥20 字（14px 實繪 >268px）降級都救唔到，改由 headSeg529 拆行。 */
     const rendered493 = String(raw||"").replace(/阿偉/g, "陳偉翔");
     const n = rendered493.replace(/\s+/g,"").length;
     const segs493 = rendered493.trim().split(/\s+/).filter(Boolean);
@@ -45715,6 +45749,23 @@ function newspaperCheck(){
       headline:"陸柏言紅磡開唱未公佈，黃牛票價已經高企",
       dek:"唱片趕工出貨。", fameDelta:0, shorts:[] });
     if(htmlXXLong216.indexOf('class="np214-headline4"')<0) fails.push("r1_xlong_22px216");
+    /* R6 v529 F1：超長首段拆行唔裁字（F1：23 字首段 14px 實繪 322px，「角」字裁半；
+       14px 已係字級底，降級救唔到；首段照舊成組一行嗰陣先至係 bug）。 */
+    const htmlF1_529 = renderMorningPaperHtml({ paperName:"娛樂版",
+      dateLabel:"1992年12月24日 星期四", dayIndex:1088,
+      headline:"當紅小生阿偉於《賀歲大鑊：廟街兄弟》飾男配角 殺青見報",
+      dek:"電影組殺青。", clipLabel:"娛樂快報・影圈動態",
+      workTitle:"賀歲大鑊：廟街兄弟", medium:"film", fameDelta:1, shorts:[] });
+    const p1F1_529 = htmlF1_529.split('data-np214-page="2"')[0] || "";
+    if(p1F1_529.indexOf('class="np214-headline6"')<0) fails.push("r6_f1_tier6_529");
+    if(p1F1_529.indexOf('《賀歲大鑊：廟街兄弟》</span>飾男配角</span><br>')>=0) fails.push("r6_f1_single_span_529");
+    if(p1F1_529.indexOf('</span><br><span class="np214-nobreak">飾男配角</span><br>')<0) fails.push("r6_f1_split_529");
+    if(p1F1_529.indexOf('<span class="np214-nobreak">當紅小生<span class="np214-nobreak">陳偉翔</span>於<span class="np214-nobreak red">《賀歲大鑊：廟街兄弟》</span></span><br>')<0) fails.push("r6_f1_line1_529");
+    const htmlFit529 = renderMorningPaperHtml({ paperName:"娛樂版",
+      dateLabel:"1990年2月10日 星期六", dayIndex:40,
+      headline:"《賀歲大鑊：廟街兄弟》殺青 當紅小生阿偉飾演男配角",
+      dek:"電影組殺青。", workTitle:"賀歲大鑊：廟街兄弟", medium:"film", fameDelta:1, shorts:[] });
+    if(htmlFit529.indexOf('<span class="np214-nobreak"><span class="np214-nobreak red">《賀歲大鑊：廟街兄弟》</span><span class="red">殺青</span></span><br>')<0) fails.push("r6_fit_single_span_529");
     /* R2：第二版頭條唔係欄目名，係第一則短訊標題；得摺行就用頭版標題＋（續）。 */
     if(htmlLong216.indexOf('<h3 class="np214-headline2">同版短訊</h3>')>=0) fails.push("r2_hardcoded216");
     if(htmlLong216.indexOf('<span class="red">陸柏言</span>')<0) fails.push("r2_real_head216");

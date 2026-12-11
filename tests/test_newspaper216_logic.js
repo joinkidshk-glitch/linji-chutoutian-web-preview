@@ -4,6 +4,7 @@
 //   R2 第二版真標題（第一則短訊標題；得摺行用頭版標題＋「（續）」）
 //   R3 短正文填版（資料格真數據／第一版填充字／邊欄預告／第二版填充字三行）
 //   R5 晨報短訊書面語（花邊池 39 則＋world 短訊段＋推出短訊輸出）
+//   R6 v529 F1 超長首段拆行唔裁字（F1：23 字首段 14px 實繪 322px，「角」字裁半）
 //   R4 靜態部分（掣位 CSS）見 test_newspaper216_static.py；DOM 量度見 newspaperCheck＋實駕。
 // 用法：node tests/test_newspaper216_logic.js [path-to-index.html]
 // 反證：對 pristine main（v215，/tmp/pristine216_index.html）乾淨 FAIL——
@@ -118,6 +119,29 @@ out = renderMorningPaperHtml(ed216({ headline: '陸柏言紅磡開唱未公佈�
 ok('R1d 17-char headline drops to 26px', out.indexOf('class="np214-headline3"') >= 0);
 out = renderMorningPaperHtml(ed216({ headline: '陸柏言紅磡開唱未公佈，黃牛票價已經高企', dek: '唱片趕工出貨。' }));
 ok('R1d >18-char headline drops to 22px', out.indexOf('class="np214-headline4"') >= 0);
+
+/* R6 v529 F1：超長首段拆行唔裁字（F1：23 字首段 14px 實繪 322px，「角」字裁半；
+   14px 已係字級底，降級救唔到；首段照舊成組一行嗰陣先至係 bug） */
+const htmlF1 = renderMorningPaperHtml(ed216({ headline: '當紅小生阿偉於《賀歲大鑊：廟街兄弟》飾男配角 殺青見報',
+  dek: '電影組殺青。', clipLabel: '娛樂快報・影圈動態',
+  workTitle: '賀歲大鑊：廟街兄弟', medium: 'film', fameDelta: 1 }));
+const p1F1 = htmlF1.slice(0, htmlF1.indexOf('data-np214-page="2"'));
+ok('R6a F1 headline stays at 14px floor (tier 6)', p1F1.indexOf('class="np214-headline6"') >= 0);
+ok('R6b F1 first segment is NOT one nowrap span (old bug output gone)',
+  p1F1.indexOf('《賀歲大鑊：廟街兄弟》</span>飾男配角</span><br>') < 0);
+ok('R6c F1 first segment splits at token boundary (book line, then role line)',
+  p1F1.indexOf('<span class="np214-nobreak">當紅小生<span class="np214-nobreak">陳偉翔</span>於<span class="np214-nobreak red">《賀歲大鑊：廟街兄弟》</span></span><br>') >= 0
+  && p1F1.indexOf('</span><br><span class="np214-nobreak">飾男配角</span><br>') >= 0);
+const htmlTpl3 = renderMorningPaperHtml(ed216({ headline: '當紅小生阿偉拍畢《賀歲大鑊：廟街兄弟》 男配角收工見報',
+  dek: '電影組殺青。', clipLabel: '娛樂快報・影圈動態',
+  workTitle: '賀歲大鑊：廟街兄弟', medium: 'film', fameDelta: 1 }));
+const p1Tpl3 = htmlTpl3.slice(0, htmlTpl3.indexOf('data-np214-page="2"'));
+ok('R6d 20-char first segment also splits (book on its own line)',
+  p1Tpl3.indexOf('</span><br><span class="np214-nobreak"><span class="np214-nobreak red">《賀歲大鑊：廟街兄弟》</span></span><br>') >= 0);
+const htmlFit = renderMorningPaperHtml(ed216({ headline: '《賀歲大鑊：廟街兄弟》殺青 當紅小生阿偉飾演男配角',
+  dek: '電影組殺青。', workTitle: '賀歲大鑊：廟街兄弟', medium: 'film', fameDelta: 1 }));
+ok('R6e fitting 13-char first segment stays one nowrap span (no behaviour change)',
+  htmlFit.indexOf('<span class="np214-nobreak"><span class="np214-nobreak red">《賀歲大鑊：廟街兄弟》</span><span class="red">殺青</span></span><br>') >= 0);
 
 /* R2：第二版真標題 */
 const htmlLong = renderMorningPaperHtml(ed216({ headline: '《錄音室拍板》錄音完成 準備派台',
