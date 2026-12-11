@@ -53,9 +53,11 @@ for(const f of ['awardsAwardLabel525', 'endingAwardFact', 'endingAwardFactAny525
   'favorCreditCountsAsHeld', 'endingFavor410', 'endingFavorDisplay525', 'endingFavorDisplayOf525',
   'endingSpineTitle525', 'endingSpineIdsToTitles525', 'endingGapsText525',
   'end95BuildGaps', 'endingRumor525', 'endingEsc410',
-  'endingCareerScene410', 'endingSummaryHtml410']) eval(extractFn(f));
+  'endingCareerScene410', 'endingThreeYear528', 'endingSummaryHtml410']) eval(extractFn(f));
 
 let S = null;
+/* v532 F4：eff 口徑樁——演技著衫 +3，其餘同底數；總結七圍要讀 eff 唔係底數。 */
+function costume265EffStat(k){ return (Number(S && S[k])||0) + (k === 'acting' ? 3 : 0); }
 /* v522 真局人情：芬姐絕響、c7／c9／c15 未收、c13 已喺結局兌現（標示後狀態）。 */
 function creditsV522(){
   return [
@@ -121,8 +123,17 @@ function logMusicNom(){
     gaps95: ['天王這個稱號，你不差——獎、擔正、主線，樣樣齊全，數字也站得穩。',
              '主線還有一段未走完：N14、N16——只靠接工作，堆不出天王這個稱號。'],
     favorDisplay: fd };
+  Object.assign(S, { acting: 805, stage: 378, vocal: 76, looks: 81, charm: 141, iq: 127, stamina: 225 });
   const sum = endingSummaryHtml410();
   ok('2：總結頁未還 3 筆（唔再係快照 4 筆）', sum.indexOf('別人欠你而未還的人情 3 筆') >= 0 && sum.indexOf('別人欠你而未還的人情 4 筆') < 0);
+  ok('2：v532 F4 七圍 eff 值＋次序（演技 808=805+3 著衫加成／台風 378／歌藝 76／外貌 81）',
+    sum.indexOf('七圍：演技 808 · 台風 378 · 歌藝 76 · 外貌 81') >= 0);
+  ok('2：v532 F4 七圍次行（魅力 141／智商 127／體能 225，4+3 分行）',
+    sum.indexOf('魅力 141 · 智商 127 · 體能 225') >= 0
+    && sum.indexOf('外貌 81') < sum.indexOf('魅力 141'));
+  ok('2：v532 F4 七圍來源係 costume265EffStat（source 斷言）',
+    html.indexOf('costume265EffStat(p532[0])') >= 0
+    && html.indexOf('[["acting","演技"],["stage","台風"],["vocal","歌藝"],["looks","外貌"],["charm","魅力"],["iq","智商"],["stamina","體能"]]') >= 0);
   ok('2：來歷逐筆點名未還三人', sum.indexOf('外景組副導演') >= 0 && sum.indexOf('劇組場務') >= 0 && sum.indexOf('動作組武指') >= 0);
   ok('2：來歷點名埋單兌現（賀歲片場務組 1 筆在埋單那晚兌現）', sum.indexOf('賀歲片場務組') >= 0 && sum.indexOf('1 筆在埋單那晚兌現') >= 0);
   ok('2：來歷計絕響（芬姐 1 筆因離港成為絕響）', sum.indexOf('芬姐') >= 0 && sum.indexOf('1 筆因離港成為絕響') >= 0);

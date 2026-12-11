@@ -2609,7 +2609,7 @@ body.day-res-open #mask.day-res{
 .story-play.sp-choices-layout .sp-head h3{margin:0 0 2px;font-size:.9rem}
 .story-play.sp-choices-layout .sp-head .sp-setting{
   margin:0 0 2px;padding:4px 6px;font-size:.7rem;line-height:1.3;
-  max-height:2.6em;overflow:hidden;
+  max-height:calc(2.6em + 21px);overflow:hidden; /* v532：同上裁字根因 */
 }
 .story-play.sp-choices-layout .sp-choices{
   flex:0 0 auto;margin-top:auto;padding-top:2px;padding-bottom:2px;
@@ -4709,7 +4709,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 #mask.story-play-on .story-play .sp-head .sp-setting{
   margin:3px 0 0;padding:3px 7px;font-size:.68rem;line-height:1.35;color:rgba(248,239,219,.92);
   background:rgba(12,8,4,.32);border-radius:6px;
-  max-height:2.7em;overflow:hidden;
+  max-height:calc(2.7em + 21px);overflow:hidden; /* v532 N14：max-height 包埋上下 padding 20px＋1px 餘量，兩行唔裁 */
 }
 #mask.story-play-on .story-play .sp-progress{
   display:block;margin:2px 0 0;font-size:.66rem;color:rgba(245,234,210,.95) !important;
@@ -6163,7 +6163,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
    中間唔留深色底；plan pane 嘅 notebook 本身就係紙面，直接駁上。 */
 .hand141{ font-family:"Kaiti TC","STKaiti","KaiTi","Noto Serif CJK TC",serif; }
 /* --- (3) 備忘紙＋吊牌列（頂欄之下、tab 之上） --- */
-.memo141-row{ display:flex; align-items:flex-start; gap:10px; padding:2px 2px 0; margin:0 0 2px; position:relative; z-index:3; flex:0 0 auto; }
+.memo141-row{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px; padding:2px 2px 0; margin:0 0 2px; position:relative; z-index:3; flex:0 0 auto; } /* v532 F7：重睇掣可折行，備忘紙唔俾擠窄 */
 .memo141{ position:relative; flex:1 1 auto; min-width:0; background:linear-gradient(#f8f1dc,#f0e5c4); padding:14px 14px 10px; transform:rotate(-1.2deg); box-shadow:0 5px 12px rgba(0,0,0,.45); color:#3a2e22; }
 .memo141-tape{ position:absolute; top:-11px; left:50%; width:96px; height:22px; transform:translateX(-50%) rotate(1.6deg); background:linear-gradient(rgba(232,163,61,.5),rgba(232,163,61,.32)); clip-path:polygon(2% 0,98% 0,100% 50%,98% 100%,2% 100%,0 50%); box-shadow:0 1px 3px rgba(0,0,0,.25); }
 .memo141-line{ margin:0; font-size:16px; line-height:1.65; color:#3a2e22; filter:url(#inkSoft141); white-space:nowrap; }
@@ -6828,7 +6828,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 
 /* --- (3) 殺青蓋章：日結算標題旁紅印「已殺青」（只喺殺青嗰日出） --- */
 .wrap-stamp369{
-  display:inline-block; margin-left:8px; vertical-align:middle;
+  display:inline-block; margin:5px 0 0; vertical-align:middle; align-self:flex-start; transform-origin:0 50%; /* v532：flex column 標題會拉滿印章斜跨副題；align-self 收返貼字闊 */
   border:2px solid #9E2F2F; color:#9E2F2F; border-radius:4px;
   padding:1px 7px; font-size:.82rem; font-weight:900; letter-spacing:.14em;
   transform:rotate(-5deg); pointer-events:none;
@@ -9951,7 +9951,7 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
 .home-shell-toggle526{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:15px; line-height:1; color:#6d5a3e; background:#e9dcbc; border:1px solid #cbb98d; border-radius:8px; cursor:pointer; user-select:none; z-index:2; }
 .home-shell-toggle526:focus-visible{ outline:2px solid #9D352B; outline-offset:1px; }
 /* v528 J8 B-S3 */
-#ending410-review528{ position:static; transform:none; width:auto; padding:0 10px; align-self:center; white-space:nowrap; }
+#ending410-review528{ position:static; transform:none; width:auto; padding:0 10px; align-self:center; white-space:nowrap; flex:0 0 100%; margin-top:2px; } /* v532 F7：重睇掣獨佔下一行；原位擠窄備忘紙令「偉」印遮信用尾數 */
 #ending410-review528[hidden]{ display:none; }
 #v-home.home-shell-collapsed526 .home-top{ display:none; }
 #v-home.home-shell-collapsed526 .memo141-row{ display:none; }
@@ -19097,7 +19097,7 @@ function endingSummaryHtml410(){
       const MED528 = { film:"電影", tv:"電視劇", music:"唱片", variety:"綜藝", ad:"廣告" };
       const LEAD528 = { film:"電影", tv:"電視劇", music:"唱片", variety:"綜藝主持", ad:"廣告" };
       const parts528 = function(map, counts){ const ps=[]; ["film","tv","music","variety","ad"].forEach(function(k){ const v=(counts && (counts[k]|0))||0; if(v>0) ps.push(map[k]+" "+v); }); return ps.join(" · "); };
-      const lines528 = [];
+      const lines528 = []; /* v532 F4：結局總結補七圍（eff 口徑 costume265EffStat，舊抽取環境跌返 S 底數；次序演技／台風／歌藝／外貌／魅力／智商／體能，4+3 分行唔溢出紙面） */ if(typeof S!=="undefined" && S){ const st532=[["acting","演技"],["stage","台風"],["vocal","歌藝"],["looks","外貌"],["charm","魅力"],["iq","智商"],["stamina","體能"]].map(function(p532){ return p532[1]+" "+Math.round((typeof costume265EffStat==="function") ? (Number(costume265EffStat(p532[0]))||0) : (Number(S[p532[0]])||0)); }); lines528.push("七圍："+st532.slice(0,4).join(" · ")); lines528.push(st532.slice(4).join(" · ")); }
       const bm528 = parts528(MED528, t528.byMedium);
       lines528.push("殺青 " + (t528.total|0) + " 部" + (bm528 ? ("（" + bm528 + "）") : ""));
       if(((t528.wins|0) + (t528.noms|0)) === 0) lines528.push("獎項：未曾入圍");

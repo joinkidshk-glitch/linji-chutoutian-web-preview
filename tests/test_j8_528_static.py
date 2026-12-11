@@ -27,4 +27,11 @@ ok('B-K4：C3 尚餘行未郁', '病假尚餘 ${f525.remaining} 日' in html)
 ok('紅線：conseq61ResolveSickDay 判定未郁', 'function conseq61ResolveSickDay(id){' in html)
 ok('紅線：加速匯總函數未郁', 'function flushWeekAccelSummary(' in html)
 
+# v532 F7／印章／N14 副題：重睇掣折行唔擠備忘紙；已殺青印唔拉滿；副題 max-height 包 padding
+ok('v532 F7：memo 列可折行', '.memo141-row{ display:flex; flex-wrap:wrap;' in html)
+ok('v532 F7：重睇掣獨佔下一行', '#ending410-review528{' in html and 'flex:0 0 100%' in html)
+ok('v532 印章：已殺青印 align-self 收闊', '.wrap-stamp369{' in html and 'align-self:flex-start' in html)
+ok('v532 N14：開場副題兩行唔裁', 'max-height:calc(2.7em + 21px)' in html)
+ok('v532 N14：抉擇副題兩行唔裁', 'max-height:calc(2.6em + 21px)' in html)
+
 sys.exit(1 if fails else 0)
