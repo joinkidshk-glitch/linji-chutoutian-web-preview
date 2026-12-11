@@ -122,6 +122,29 @@ probs = check_mapping(legacy or {}, gaze or {}, FB)
 ck("38 名逐名解像全過（LEGACY→影 id／老臨記 id→GAZE 有鍵→磁碟檔存在）", not probs)
 if probs: info("解像問題：" + "；".join(probs[:10]))
 
+# ---------- v531 黑卡修復：8 名未映射顯示名 → 影 id ----------
+# 出處：N8 姐姐仔／N10 店員・珍姐・阿成（content/story_detail_n1_to_n17.json L2032／2060／2053；
+# 阿成一行同時覆蓋 index.html「阿成最後一更」內嵌 {sp:"阿成"}）／N11 江湖戲導演・警匪戲導演
+# （L2305／2312）／N14 唱片舖後生女（L2757／2764）／藍線排片部負責人
+# （content/story_detail_romance_lan_xu.json R_tang_meet_stub）。獨立於上面 38 名表，
+# 唔郁 38 名計數同盤點 CSV 對照。
+EXPECTED531 = {"shadow_female": ["姐姐仔", "珍姐", "唱片舖後生女"],
+               "shadow_male": ["店員", "阿成", "江湖戲導演", "警匪戲導演", "排片部負責人"]}
+probs531 = []
+for _sid, _names in EXPECTED531.items():
+    for _d in _names:
+        if (legacy or {}).get(_d) != _sid:
+            probs531.append(f"LEGACY[{_d}]={(legacy or {}).get(_d)}，預期 {_sid}")
+            continue
+        if _sid not in (gaze or {}):
+            probs531.append(f"GAZE 缺 {_sid}（{_d}）")
+            continue
+        for _fn in (f"{_sid}_base.webp", f"{_sid}_dim_base.webp", f"{_sid}_halo.png"):
+            if not os.path.isfile(os.path.join(FB, _fn)):
+                probs531.append(f"缺檔 {_fn}（{_d}）")
+ck("v531 黑卡 8 名逐名解像全過（LEGACY→影 id→GAZE 有鍵→磁碟檔存在）", not probs531)
+if probs531: info("v531 解像問題：" + "；".join(probs531[:10]))
+
 # 盤點 CSV 對照（如在場）：③級顯示名集必須同呢 38 名一致
 AUDIT_CSV = os.path.abspath(os.path.join(ROOT, "..", "linji-noportrait-audit", "speakers_by_display.csv"))
 if os.path.isfile(AUDIT_CSV):
