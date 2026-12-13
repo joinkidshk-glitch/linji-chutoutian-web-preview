@@ -42,7 +42,7 @@ function makeCtx(reviewsSrc){
   const src = "const START = " + extractConst("START") + ";\n"
     + "const CONSEQ61_REVIEWS = " + reviewsSrc + ";\n"
     + "const CONSEQ61_CFG = " + extractConst("CONSEQ61_CFG") + ";\n"
-    + ["calib60YearOfWeek", "conseq61State", "conseq61DualOf", "conseq61LegacyMark", "conseq61SettleEval"]
+    + ["calib60YearOfWeek", "conseq61State", "conseq61DualOf", "conseq61LegacyMark", "conseq61Drift421Eligible", "conseq61SettleEval"]
       .map(extractFn).join("\n");
   vm.runInContext(src, sb);
   return sb;

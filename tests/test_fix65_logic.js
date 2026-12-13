@@ -116,6 +116,7 @@ eval(extractConst("CONSEQ61_REVIEWS").replace("const CONSEQ61_REVIEWS =", "var C
 eval(extractConst("CONSEQ61_CFG").replace("const CONSEQ61_CFG =", "var CONSEQ61_CFG ="));
 eval(extractFn("conseq61State"));
 eval(extractFn("conseq61DualOf"));
+eval(extractFn("conseq61Drift421Eligible"));
 eval(extractFn("conseq61SettleEval"));
 function graceSave(money, weeksLeft){
   return { money: money, fame: 30, industryCredit: 20, shoots: [],

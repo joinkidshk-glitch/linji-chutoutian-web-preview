@@ -30,12 +30,12 @@ def fn_body(name):
 # ---- (1) 梯次序：v421 具體身份先判、SS 兜底（仍排 CR／E2 前） ----
 lad = fn_body("resolveEnding410")
 order = []
-for code in ['"E1"', '"E3"', '"FK"', '"TK"', '"SK"', '"GH"', '"CK"', '"AK"', '"E5"', '"E4"', '"CR"', '"SS"', '"E2"', '"ID"']:
+for code in ['"E1"', '"E3"', '"FK"', '"TK"', '"SK"', '"GH"', '"CK"', '"AK"', '"E5"', '"E4"', '"CR"', '"E2"', '"ID"', '"SS"']:
     idx = lad.find('career = ' + code)
     order.append((code, idx))
 ok(all(idx >= 0 for _, idx in order), "梯分支全部在位（E1/FK/TK/SK/GH/CK/AK/E3/E5/E4/ID/SS/CR/E2）")
 ok([c for c, _ in order] == [c for c, _ in sorted(order, key=lambda t: t[1])],
-   "梯次序＝E1→E3強→FK→TK→SK→GH→CK→AK→E5→E4→CR→SS→E2→ID（v448）")
+   "梯次序＝E1→E3強→FK→TK→SK→GH→CK→AK→E5→E4→CR→E2→ID→SS（v534）")
 
 # ---- 門檻表 ----
 for frag in ["crDualMin: 150", "e3StrongDuties: 4", "ghVarietyMin: 8",
@@ -55,8 +55,8 @@ ok("tvb_longmen" in fn_body("variety392EnsureBoard") and "tvb_kowloon" in fn_bod
    and "tvb_harbour" in fn_body("variety392EnsureBoard"), "板面保證只針對三個電視台板")
 
 # ---- (4) E4：v421 曝光型（曝光＋影視擔正皆 0，唔讀 net） ----
-ok("(lead229.byMedium.film||0)===0" in lad and "(lead229.byMedium.tv||0)===0" in lad,
-   "E4 要電影／電視擔正皆 0（v421 曝光型）")
+ok("(sel95.leadByMedium.film||0)===0" in lad and "(sel95.leadByMedium.tv||0)===0" in lad,
+   "E4 要自選電影／電視擔正皆 0（v534 自選口徑）")
 ok("expo392.count>=T95.e4ExposureMin" in lad and "expo392.months>=T95.e4ExposureMonths" in lad,
    "E4 要 ≥6 宗曝光＋橫跨 ≥3 個月")
 

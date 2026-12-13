@@ -63,6 +63,7 @@ eval([
   extractFn('function conseq61State(st)'),
   extractFn('function endingDual410(st)'),
   extractFn('function conseq61DualOf(st)'),
+  extractFn('function conseq61Drift421Eligible(st, d)'),
   extractFn('function conseq61SettleEval(st, weekJustEnded, weekEarnIn)'),
   extractFn('function stripSettleMoneyNoise(html)'),
   safeExtractFn('function presentSettleWarn345(summary)', 'function presentSettleWarn345(summary){}'),

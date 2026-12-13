@@ -1,3 +1,4 @@
+# v534 resync：index.html 淨 +32 行（59550→59582；E4／E0／ID 可達性）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa534/resync534.py。
 # v533 resync：index.html 淨 +30 行（CSS +1／helper +51／pin 分組 −14／drawMap +23／尾段 +21／手帳 +14／面板 −66）；6 個釘行按 difflib 映射重寫（10556→10557、20495→20496、51634→51730、51988→52084、53712→53808、53927→54023），內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
 # v530 E1CG resync：index.html 淨 +4 行（E1 結局 CG：CSS ＋3 @舊 L4357／E1 return ＋1 @舊 L18378）；6 個釘行按 difflib 映射重寫，內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁；見 qa530/resync530.py。
 # v526 final resync：index.html 淨 +190 行（58548→58738；E4 +105／E5 +4／E6 +81／E8 +0；舊檔以 E3 160cca13＋E7 patch 重建，difflib 對位）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526_final_resync/resync526_final.py。
@@ -249,11 +250,11 @@ ok('釘：NPCS lan 條目 L6152', line(10557).startswith('  lan:{ id:"lan", name
 # v525 B3 resync：index.html 淨 −60 行；5 個釘行按 difflib 映射重寫（19959→19897、50057→49997、50411→50351、52123→52063、52334→52274；10418 喺刪除點之前唔郁），內容逐字相同，純漂移。
 # v525 B4 resync：淨 +17 行（19897→19914、49997→50014、50351→50368、52063→52080、52274→52291；10418 喺插入點之前唔郁），內容逐字相同，純漂移。
 ok('釘：載入點 L31781（GIFT_REACT 賦值同行呼叫注入）',
-   'GIFT_REACT = giftReact' in line(20496) and 'rom176ApplyGiftOverrides()' in line(20496))
-ok('釘：ROM176 block 起點 L49750', line(51730).startswith('/* ===== v20a176 ROM176'))  # v525 C1 resync：50014→50083（＋69，difflib 映射，內容逐字相同，純漂移）；＋v527 H1 +19（50875→50894）
-ok('釘：rom176ApplyGiftOverrides 定義 L50104', line(52084).startswith('function rom176ApplyGiftOverrides()'))  # v525 C1 resync：50368→50437（＋69）；＋v527 H1 +19（51229→51248）
-ok('釘：addLocTalkGiftActs L51816', line(53808).startswith('function addLocTalkGiftActs(add, L, npcId)'))  # v525 C1 resync：52080→52149（＋69）；＋v527 H1 +19（52953→52972）
-ok('釘：openLoc rom176 攔截 L52027', 'rom176TryIntercept(id)' in line(54023))  # v525 C1 resync：52291→52360（＋69）；＋v527 H1 +19（53168→53187）
+   'GIFT_REACT = giftReact' in line(20517) and 'rom176ApplyGiftOverrides()' in line(20517))
+ok('釘：ROM176 block 起點 L49750', line(51762).startswith('/* ===== v20a176 ROM176'))  # v525 C1 resync：50014→50083（＋69，difflib 映射，內容逐字相同，純漂移）；＋v527 H1 +19（50875→50894）
+ok('釘：rom176ApplyGiftOverrides 定義 L50104', line(52116).startswith('function rom176ApplyGiftOverrides()'))  # v525 C1 resync：50368→50437（＋69）；＋v527 H1 +19（51229→51248）
+ok('釘：addLocTalkGiftActs L51816', line(53840).startswith('function addLocTalkGiftActs(add, L, npcId)'))  # v525 C1 resync：52080→52149（＋69）；＋v527 H1 +19（52953→52972）
+ok('釘：openLoc rom176 攔截 L52027', 'rom176TryIntercept(id)' in line(54055))  # v525 C1 resync：52291→52360（＋69）；＋v527 H1 +19（53168→53187）
 
 # v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫（31951 唔郁、55302→55442、55670→55810、56763→56903、56857→56997），核實純漂移。# v20a191 rebase 上 main b3db32f resync：v189 淨 +34 行＋v191 淨 +47 行，6 個釘行按段 +2／+9／+47 重算（6070→6072、31622→31631、53417→53464、53785→53832、54924→54971、55018→55065），difflib 對位核實純漂移。
 # v20a216 resync：釘行按 difflib 映射重寫（6322→6360、31951→31989、55442→55705、55810→56073、56903→57166、56997→57260；L6152／L31760 名唔郁），qa216/resync216.py 核實純漂移。

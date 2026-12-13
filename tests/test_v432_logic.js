@@ -63,7 +63,7 @@ const FN_LIST = ['function dateObj','function calendarSeason','function dualTrac
   'function forcedCredit392ReplayWraps','function forcedCredit392Of','function forcedCredit392CounterCredit',
   'function endingAwardFact','function endingAward392TvSupport','function endingAward392WonLabel', // v525 B1：薄包裝新依賴
   'function resolveEnding410','function endingEveOptions410','function endingEsc410','function endingCareerScene410','function endingSummaryHtml410',
-  'function ending361FloorExempt','function conseq61State','function conseq61DualOf','function conseq61SettleEval'];
+  'function ending361FloorExempt','function conseq61State','function conseq61DualOf','function conseq61Drift421Eligible','function conseq61SettleEval'];
 const CONST_LIST = ['ENDING410_CAREER_NAMES','ENDING410_T','ENDING_NEG_TAGS410','ENDING410_BACKSTAGE_KEYS','ENDING410_EXODUS_NAME_FALLBACK',
   'ENDING410_NPC_NAMES','ENDING95_T','END95_TYPE_MEDIUM','END95_LEAD_SCALES','END95_STRONG_LEAD','END95_GENRE_TYPE_NAMES',
   'END95_COMEDY_G','END95_ACTION_G','END95_COMEDY_KW','END95_ACTION_KW','ENDING410_ADJ_RUMOR','END229_LEAD_MEDIUM','SPINE95_REQUIRED',
@@ -117,8 +117,8 @@ const balanced = stats95({ total: 60, byMedium: { film: 15, tv: 15, music: 12, v
      合「有具體身份先過 SS」；SS 仍由領先 <+30 嘅高分局自然到達（下行 SS 指向局 +29）。 */
   ok('SS→CR 翻格交代：正常路線 374/504（+130）→ CR', R(arc(374, 504, { careerStats95: balanced })).career === 'CR');
   ok('SS：SS 指向局 276/305（+29，原落 ID）→ SS', R(arc(276, 305, { careerStats95: balanced })).career === 'SS');
-  ok('SS：聲望主導 dual 320（v421 落 ID）→ SS', R(arc(170, 150, { careerStats95: balanced })).career === 'SS');
-  ok('SS：覆驗 CR 第二局 205/223（+18 領先太薄）→ SS', R(arc(205, 223, { careerStats95: balanced })).career === 'SS');
+  ok('ID：聲望主導 dual 320 → ID（v534 聲望主導帶排 SS 前）', R(arc(170, 150, { careerStats95: balanced })).career === 'ID');
+  ok('ID：覆驗 CR 第二局 205/223（+18 領先太薄）→ ID（v534 lead≤20）', R(arc(205, 223, { careerStats95: balanced })).career === 'ID');
 }
 
 /* ============ (2) CR——信用明顯領先 +30＋雙軌≥150，排 SS 之前（v448） ============ */
@@ -142,14 +142,14 @@ const balanced = stats95({ total: 60, byMedium: { film: 15, tv: 15, music: 12, v
   ok('E2：覆驗 E2 守門局 139/155（+16、dual 294）→ E2', R(arc(139, 155, { careerStats95: balanced })).career === 'E2');
   ok('E2 守門：聲望主導 fame 75／credit 61（61<65）→ 唔入 E2（落 ID）', R(arc(75, 61, { careerStats95: balanced })).career === 'ID');
   ok('E2 邊界：fame 68／credit 61（61≥58 信用主導帶）→ E2', R(arc(68, 61, { careerStats95: balanced })).career === 'E2');
-  ok('E2 邊界：dual 300（fame 145／credit 155）→ SS', R(arc(145, 155, { careerStats95: balanced })).career === 'SS');
+  ok('E2 邊界：dual 300（fame 145／credit 155 lead+10）→ ID（v534）', R(arc(145, 155, { careerStats95: balanced })).career === 'ID');
 }
 
 /* ============ (4) ID——聲望型兜底，排 SS／CR／E2 之後 ============ */
 {
   ok('ID：fame 130／credit 85（dual 215）→ ID', R(arc(130, 85, { careerStats95: balanced })).career === 'ID');
   ok('ID：fame 65／credit 40（dual 105）→ ID', R(arc(65, 40, { careerStats95: balanced })).career === 'ID');
-  ok('ID 守門：dual 320 聲望主導 → SS 唔係 ID', R(arc(170, 150, { careerStats95: balanced })).career === 'SS');
+  ok('ID：dual 320 聲望主導 → ID（v534 唔再俾 SS 截）', R(arc(170, 150, { careerStats95: balanced })).career === 'ID');
   ok('ID：負標籤 2＋dual 400 聲望主導 → ID', R(arc(260, 140, { careerStats95: balanced, castingTags: ['八卦', '高冷'] })).career === 'ID');
   ok('ID：覆驗 ID 第一局 401/425（+24、負標籤 2、對照信用 274）→ ID', R(arc(401, 425, { careerStats95: balanced, castingTags: ['八卦', '高冷'], forcedCredit392: { direct: 16, fame: 260 } })).career === 'ID');
   ok('ID：覆驗 ID 第二局 377/390（+13、負標籤 2）→ ID', R(arc(377, 390, { careerStats95: balanced, castingTags: ['八卦', '高冷'], forcedCredit392: { direct: 16, fame: 260 } })).career === 'ID');

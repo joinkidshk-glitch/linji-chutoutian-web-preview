@@ -17332,7 +17332,7 @@ const ENDING95_T = {
   akDual: 180, akActionShare: 0.5, akStaminaLessons: 5,        /* AK 動作巨星（片種佔比＋武師班底子） */
   genreMinSample: 6,                                           /* 片種佔比最低可辨識樣本，防 1/1 刷格 */
   e4ExposureMin: 6, e4ExposureMonths: 3,                       /* E4 自選宣傳／偶像曝光下限（v20a393）：≥6 宗＋橫跨 ≥3 個月 */
-  idFame: 60, idCreditLo: 30, idCreditHi: 60, idNegMax: 2,     /* ID 人氣偶像：紅而未沉（同 E4 信用 <30 分家；v20a373 上限 54→60；v20a378 上限改跟聲望掛鈎 max(60, fame×0.9)——自然信用 fame 80–110 時 70–95，固定窗要刻意壓信用先入到） */
+  idFame: 60, idCreditLo: 30, idCreditHi: 60, idNegMax: 2, idLeadMax: 20, driftFinalDualMax: 240, /* v534：ID 聲望主導帶（信用領先 ≤20，CR 領先線 +30 之下、SS 均衡窗 21–29 之外）；drift 浮沉最終雙軌上限 240（低投入證據 163–183＋強制連鎖餘波，低於 E2 證據 261／SS 300） */     /* ID 人氣偶像：紅而未沉（同 E4 信用 <30 分家；v20a373 上限 54→60；v20a378 上限改跟聲望掛鈎 max(60, fame×0.9)——自然信用 fame 80–110 時 70–95，固定窗要刻意壓信用先入到） */
   crCredit: 55, crFameLo: 35, crDualMin: 150, crLeadMin: 30,    /* CR 實力派演員（v448：信用明顯領先 credit−fame≥+30＋雙軌≥150，排 SS 之前——v432 覆驗證 SS 排先令 CR 實際封頂 300、高雙軌實力派被 SS 截走；領先未達 +30 嘅高分局照落 SS） */
   e3StrongDuties: 4, e3StrongKinds: 2, e3StrongProductions: 3, /* E3 強幕後門檻（v432：職務≥4 宗＋≥2 種＋≥3 製作，排專長格之前判定） */
   e3BossFavor: 5                                               /* E3 製片老闆變體：人情總量（已清＋持有）門檻 */
@@ -17545,12 +17545,12 @@ function leadStats229Of(st){
    觸發與判定同源（end229ClassifyLead＋leadStats229Of），文案只講失去資格，不保證結局。 */
 function e474FirstLeadWarning(gig){
   try{
-    if(!gig || typeof end229ClassifyLead !== "function" || typeof leadStats229Of !== "function") return "";
+    if(!gig || typeof end229ClassifyLead !== "function" || typeof careerStats392SelOf !== "function") return "";
     const m474 = end229ClassifyLead(gig);
     if(m474 !== "film" && m474 !== "tv") return "";
-    const ls474 = leadStats229Of((typeof S !== "undefined") ? S : {});
-    if(((ls474.byMedium.film | 0) === 0) && ((ls474.byMedium.tv | 0) === 0)){
-      return "若獲聘並完成此通告，將失去靠曝光入格的資格：該格須未有電影或電視擔正。";
+    const ls474 = careerStats392SelOf((typeof S !== "undefined") ? S : {});
+    if(((ls474.leadByMedium.film | 0) === 0) && ((ls474.leadByMedium.tv | 0) === 0)){
+      return "若獲聘並完成此通告，將失去靠曝光入格的資格：該格須未有自選電影或電視擔正（劇組指派的擔正不計算在內）。";
     }
     return "";
   }catch(_e){ return ""; }
@@ -17807,6 +17807,15 @@ function careerStats392SelOf(st){
       if(cs[k] && typeof cs[k] === "object") Object.keys(out[k]).forEach(m => { out[k][m] = Number(cs[k][m]) || 0; });
     });
     ["tvLongLeads", "genreIdentified", "genreComedy", "genreAction", "backstageWorks"].forEach(k => { out[k] = Number(cs[k]) || 0; });
+    /* v534：自選擔正一律以 wrapHistory 即場衍生為準（窄定義＋剔強制）——舊檔存檔計數器
+       可能係 v529 前闊定義遺留值，E4 改讀自選擔正後唔可以俾舊闊值封死；履歷上限 240
+       冚得晒三年（真玩全弧約 124 部）。無履歷先用存檔值（合成檔／零殺青，保守）。 */
+    if(Array.isArray(s.wrapHistory) && s.wrapHistory.length){
+      try{
+        const der534 = end392SelDeriveStats(s);
+        Object.keys(out.leadByMedium).forEach(m => { out.leadByMedium[m] = Number(der534.leadByMedium[m]) || 0; });
+      }catch(_e534){}
+    }
     return out;
   }
   if(!Array.isArray(s.wrapHistory) || !s.wrapHistory.length){
@@ -18060,6 +18069,9 @@ function end95BuildGaps(ctx){
    E2 加信用主導守門；ID 移到 SS／CR／E2 之後做聲望型兜底；1991 評核地板 100→120（E7 拉近）；
    v448：CR 改信用明顯領先（credit−fame≥+30）並排 SS 之前；E2 加雙軌<300 對齊中段帶；ID 不變。
    ID／E2 加入 1992 兜底 floor 豁免（明確身份格）。
+   v534（E4／E0／ID 可達性）：新梯 E1→E3強幕後→FK→TK→SK→GH→CK→AK→E3→E5→E4→CR→E2→ID→SS→E0。
+   E4 擔正改讀自選口徑（齊鎮海支線即派電視男主角唔再封死曝光身份）；ID 加聲望主導帶
+   （信用領先 ≤20）排 SS 前，均衡 lead 21–29 留 SS；E0 drift 對照 fame＋最終雙軌 <240。
    E6 只認 opts.quit（"job"｜"leave"）主動入口，旗本身唔會令純函數自己入 E6。
    opts.exodus 可由前夕抉擇覆寫去留軸（"leave"）。回傳 {career, careerVariant, romance, exodus, title, reasons, snapshot}。 */
 function resolveEnding410(st, opts){
@@ -18138,7 +18150,10 @@ function resolveEnding410(st, opts){
      互斥（過 1990 地板要訓練，活動必然 >2），故以安全線標記做浮沉身份證據，免被 ID／CR／E2 截走。
      最終雙軌 ≥140 即唔再係浮沉，照正常判定派更好嗰格。 */
   const drift421Mark = !!(s.conseq61 && s.conseq61.reviews && s.conseq61.reviews[1991] && s.conseq61.reviews[1991].drift421);
-  const driftFinal421 = drift421Mark && sum < 140;
+  /* v534：上限 140→240——低投入真玩四局強制連鎖把雙軌推到 163–183（day778–812，
+     之後仲有主線餘波），140 令浮沉身份實際入唔到；240 低於 E2 證據 261 同 SS 300，
+     hea（838）／正常（960）無 drift 標記，唔會誤落。 */
+  const driftFinal421 = drift421Mark && sum < T95.driftFinalDualMax;
   let career = "E0", variant = "";
   if(fame>=T95.e1Fame && credit>=T95.e1Credit && sum>=T95.e1Dual && neg<=T95.e1NegMax && e1Qual95){
     career = "E1"; reasons.push("E1：聲望 "+fame+"≥"+T95.e1Fame+"、信用 "+credit+"≥"+T95.e1Credit+"、雙軌 "+sum+"≥"+T95.e1Dual+"、負標籤 "+neg+"≤"+T95.e1NegMax+"＋質性閘全齊（獎 "+awards95.wins+"／擔正組合 電影 "+(e1Lead422.film||0)+"・電視 "+(e1Lead422.tv||0)+"・唱片 "+(e1Lead422.music||0)+"・綜藝主持 "+(e1Lead422.variety||0)+"・廣告 "+(e1Lead422.ad||0)+"／主線脊骨已走完）");
@@ -18172,31 +18187,36 @@ function resolveEnding410(st, opts){
     reasons.push("E3：信用 "+credit+"≥聲望 "+fame+"−10（信用主導帶）＋信用≥"+T.e3Credit+"、幕後職務 "+duties392.total+" 宗（"+duties392.kinds.join("、")+"／"+duties392.productions.length+" 個製作）／導演 rel "+directorRel+"；變體＝"+variant+"（人情總量 "+((favor.settled|0)+(favor.creditsHeld|0))+"、電影 "+(stats95.byMedium.film|0)+"／電視 "+(stats95.byMedium.tv|0)+"）");
   } else if(credit>=fame-10 && (favor.settled + favor.creditsHeld)>=T.e5FavorTotal && agentRel>=T.e5AgentRel){
     career = "E5"; reasons.push("E5：信用 "+credit+"≥聲望 "+fame+"−10（信用主導帶）＋已清債 "+favor.settled+"＋持有債權 "+favor.creditsHeld+"≥"+T.e5FavorTotal+"、何生 rel "+agentRel+"≥"+T.e5AgentRel);
-  } else if(fame>=T.e4Fame && expo392.count>=T95.e4ExposureMin && expo392.months>=T95.e4ExposureMonths && (lead229.byMedium.film||0)===0 && (lead229.byMedium.tv||0)===0){
+  } else if(fame>=T.e4Fame && expo392.count>=T95.e4ExposureMin && expo392.months>=T95.e4ExposureMonths && (sel95.leadByMedium.film||0)===0 && (sel95.leadByMedium.tv||0)===0){
     /* v421 E4 曝光型：靠廣告／綜藝曝光紅起、冇電影／電視擔正——泡沫偶像嘅身份證據就係曝光本身，
        唔再讀 net（舊 net<45 同曝光≥6 時間上互斥，真玩近乎入唔到）。排 E3／E5 之後、ID 之前：
        幕後職務／人情網證據強過曝光先派；「冇擔正＋曝光達標」比 ID 聲望主導帶更具體，
        曝光路線真玩（fame 293／曝光 27 宗）曾被 ID 截走，故 E4 先判。 */
     career = "E4";
     variant = (favor.creditsHeld>=T.e4RescueCredits) ? "rescued" : "sunk";
-    reasons.push("E4：聲望 "+fame+"≥"+T.e4Fame+"、自選曝光 "+expo392.count+" 宗橫跨 "+expo392.months+" 個月、電影擔正 0／電視擔正 0（靠曝光紅起、未有影視擔正）；債權持有 "+favor.creditsHeld+" → "+(variant==="rescued"?"沉唔死版":"真沉版"));
+    reasons.push("E4：聲望 "+fame+"≥"+T.e4Fame+"、自選曝光 "+expo392.count+" 宗橫跨 "+expo392.months+" 個月、自選電影擔正 0／自選電視擔正 0（靠曝光紅起、未曾自選擔正影視；劇組指派電視擔正 "+(lead229.byMedium.tv||0)+" 宗不計算在內）；債權持有 "+favor.creditsHeld+" → "+(variant==="rescued"?"沉唔死版":"真沉版"));
   } else if(credit>=T95.crCredit && fame>=T95.crFameLo && credit-fame>=T95.crLeadMin && sum>=T95.crDualMin && !lowAct392 && !driftFinal421){
     /* v448 CR：信用明顯領先（credit−fame≥+30）＋雙軌≥150，排 SS 之前——實力派靠業內口碑
        明顯行先過聲望，係具體身份，合「有具體身份先過 SS」；v432 覆驗 CR 指向局 +68 曾被
        SS 封頂截走，領先太薄（+18）嘅高分局照落 SS，一線巨星屬合理落格。 */
     career = "CR"; reasons.push("CR 實力派演員：信用 "+credit+"≥"+T95.crCredit+"、聲望 "+fame+"≥"+T95.crFameLo+"、信用領先聲望 "+(credit-fame)+"≥"+T95.crLeadMin+"、雙軌 "+sum+"≥"+T95.crDualMin);
-  } else if(sum>=T95.ssDual && fame>=T95.ssFame && credit>=T95.ssCredit && neg<=T95.ssNegMax){
-    /* v421 SS 兜底＋v448 次序：SS 排 CR 之後、E2／ID 之前——雙軌≥300 係一線巨星嘅成績，
-       信用未明顯領先（<+30）嘅高分局照成績落 SS；ID 係聲望主導嘅人氣身份，排最後做兜底。 */
-    career = "SS"; reasons.push("SS 一線巨星：雙軌 "+sum+"≥"+T95.ssDual+"、聲望 "+fame+"≥"+T95.ssFame+"、信用 "+credit+"≥"+T95.ssCredit+"、負標籤 "+neg+"≤"+T95.ssNegMax+"（未齊 E1 質性閘：獎 "+(awards95.hasWin?"有":"冇")+"／擔正組合 電影 "+(e1Lead422.film||0)+"・電視 "+(e1Lead422.tv||0)+"・唱片 "+(e1Lead422.music||0)+"・綜藝主持 "+(e1Lead422.variety||0)+"・廣告 "+(e1Lead422.ad||0)+"／主線脊骨 "+(spine95.done?"已走完":"尚欠 "+spine95.missing.join("、"))+"）");
   } else if(credit>=T.e2Credit && fame>=T.e2Fame && credit>=fame-10 && sum<T95.ssDual && !lowAct392 && !driftFinal421){
     /* v448 E2：信用主導守門＋雙軌<300——甘草王係 SS 線以下、信用企穩嘅配角老將；
-       雙軌過 300 又未達 CR 領先門檻嘅中段玩家落 SS／ID，身份唔混。 */
+       v534 次序移 SS 之前（雙軌帶互斥，判定結果不變），令低帶信用主導者先派 E2，
+       唔俾新 ID 聲望帶截走（E2 證據局 lead+5／雙軌261）。 */
     career = "E2"; reasons.push("E2：信用 "+credit+"≥"+T.e2Credit+"、聲望 "+fame+"≥"+T.e2Fame+"、信用主導（信用≥聲望−10）、雙軌 "+sum+"<"+T95.ssDual);
-  } else if(fame>=T95.idFame && credit>=T95.idCreditLo && idCredit392<=Math.max(T95.idCreditHi, fame*0.9) && neg<=T95.idNegMax && !driftFinal421){
-    /* v432 ID 移到 SS／CR／E2 之後：ID 係聲望主導、未沉未升嘅人氣身份，
-       有實力身份（SS／CR／E2）先派，ID 只接聲望型中段，唔再截走高分局。 */
-    career = "ID"; reasons.push("ID 人氣偶像：聲望 "+fame+"≥"+T95.idFame+"、對照信用 "+idCredit392+" 喺 "+T95.idCreditLo+"–"+Math.round(Math.max(T95.idCreditHi, fame*0.9))+"（聲望主導帶；實信用 "+credit+"、強制增量直寫 "+(forced392.direct|0)+"＋強制 fame "+(forced392.fame|0)+"）、負標籤 "+neg+"≤"+T95.idNegMax);
+  } else if(fame>=T95.idFame && credit>=T95.idCreditLo && neg<=T95.idNegMax && !driftFinal421 && (credit-fame<=T95.idLeadMax || (neg>=2 && idCredit392<=Math.max(T95.idCreditHi, fame*0.9)))){
+    /* v534 ID 聲望主導帶排 SS 之前：舊梯 ID 排 SS 後，雙軌≥300 幾乎必然俾 SS 截走，
+       只剩靠負標籤 2 個封 SS 一途，違反「唔靠負標籤避格」。新帶：信用領先聲望
+       ≤20（人氣行先、實績未跟上；ID 真玩證據 lead+14 入、+21 唔入）；對照信用
+       舊窗 max(60, fame×0.9) 只留畀負標籤 2 項（SS 資格已失）嘅兜底，唔食 SS
+       均衡窗——真玩 lead+29／neg0 局按此落 SS，lead 21–29 窗口完整保留。
+       CR 領先 ≥30 排先且互斥；專長／E3／E5／E4 具體身份全排 ID 前。 */
+    career = "ID"; reasons.push("ID 人氣偶像：聲望 "+fame+"≥"+T95.idFame+"、信用 "+credit+"（領先聲望 "+(credit-fame)+"，聲望主導帶上限 "+T95.idLeadMax+"；對照信用 "+idCredit392+"／窗上限 "+Math.round(Math.max(T95.idCreditHi, fame*0.9))+"）、負標籤 "+neg+"≤"+T95.idNegMax);
+  } else if(sum>=T95.ssDual && fame>=T95.ssFame && credit>=T95.ssCredit && neg<=T95.ssNegMax){
+    /* v421 SS 兜底＋v534 次序：SS 排 CR／E2／ID 之後——雙軌≥300、信用領先 21–29
+       嘅均衡高分局（未齊 E1 質性閘、未有具體身份）照成績落 SS，窗口保留。 */
+    career = "SS"; reasons.push("SS 一線巨星：雙軌 "+sum+"≥"+T95.ssDual+"、聲望 "+fame+"≥"+T95.ssFame+"、信用 "+credit+"≥"+T95.ssCredit+"、負標籤 "+neg+"≤"+T95.ssNegMax+"（未齊 E1 質性閘：獎 "+(awards95.hasWin?"有":"冇")+"／擔正組合 電影 "+(e1Lead422.film||0)+"・電視 "+(e1Lead422.tv||0)+"・唱片 "+(e1Lead422.music||0)+"・綜藝主持 "+(e1Lead422.variety||0)+"・廣告 "+(e1Lead422.ad||0)+"／主線脊骨 "+(spine95.done?"已走完":"尚欠 "+spine95.missing.join("、"))+"）");
   } else {
     reasons.push("E0：以上皆不合，浮沉未定（預設；聲望 "+fame+"、三年投入 "+act392.total+" 宗＝自選通告 "+act392.wraps+"＋試鏡 "+act392.auditions+"＋訓練 "+act392.training+")");
   }
@@ -18253,7 +18273,8 @@ function resolveEnding410(st, opts){
       duties392: { total: duties392.total, kinds: duties392.kinds.slice(), productions: duties392.productions.slice() },
       forcedCredit392: { direct: (forced392.direct | 0), fame: (forced392.fame | 0), counterCredit: idCredit392 },
       creditLead474: credit - fame, creditLeadMin474: T95.crLeadMin,
-      idWindow474: { fame: fame, fameMin: T95.idFame, credit: credit, counterCredit: idCredit392, lo: T95.idCreditLo, hi: Math.max(T95.idCreditHi, fame * 0.9), neg: neg, negMax: T95.idNegMax },
+      idWindow474: { fame: fame, fameMin: T95.idFame, credit: credit, counterCredit: idCredit392, lo: T95.idCreditLo, hi: Math.max(T95.idCreditHi, fame * 0.9), neg: neg, negMax: T95.idNegMax, lead: credit - fame, leadMax: T95.idLeadMax },
+      selLead534: { film: (sel95.leadByMedium.film | 0), tv: (sel95.leadByMedium.tv | 0) },
       exposureMin474: { count: T95.e4ExposureMin, months: T95.e4ExposureMonths },
       shares474: shares474, bestShare474: bestShare474,
       dutiesStrong474: { duties: T95.e3StrongDuties, kinds: T95.e3StrongKinds, productions: T95.e3StrongProductions }
@@ -23641,6 +23662,17 @@ function conseq61LegacyMark(st){
    v20a393：破產寬限已刪（欠費改記欠，見 settleWeek），唔再寫 bankrupt pendingEnding。
    只登記狀態＋回傳結算旁白行；真收場寫 pendingEnding，交 enterHome 之後嘅 conseq61PresentForcedEnding 呈現。
    已埋單（S.ending410）就全數跳過。 */
+/* v534 E0 浮沉安全線資格（警告＋評核共用同一式）：1991 雙軌 45–119、聲望 raw≤45
+   且扣除劇情強制殺青 fame 後 ≤40。舊式 raw fame≤40 被 N10（+12）／N11（+6）強制
+   聲望推過一點就判 E7（真玩第三局 fame41／雙軌92）；對照口徑認返真浮沉，
+   raw 上限 45 防自選谷紅者借對照混入（E7 證據局 fame50 維持 E7）。 */
+function conseq61Drift421Eligible(st, d){
+  try{
+    if(!d || d.dual < 45 || d.dual >= 120 || d.fame > 45) return false;
+    const forcedFame534 = (typeof forcedCredit392Of === "function") ? (forcedCredit392Of(st || {}).fame | 0) : 0;
+    return (d.fame - forcedFame534) <= 40;
+  }catch(_e){ return false; }
+}
 function conseq61SettleEval(st, weekJustEnded, weekEarnIn){ /* v20a393：第三參數保留供呼叫兼容（寬限已刪；舊 FIX65-2 入帳解除已隨之刪除） */
   const lines = [];
   try{
@@ -23660,7 +23692,7 @@ function conseq61SettleEval(st, weekJustEnded, weekEarnIn){ /* v20a393：第三�
       if(d.dual >= R.warnLine) return;
       /* v421：1991 浮沉安全線狀態唔好再用「差幾多到條線」嚇人——嗰條路過到評核，
          提示改講明係浮沉路線、約會續，但唔好當冇事。 */
-      if(Y === 1991 && d.fame <= 40 && d.dual >= 45){
+      if(Y === 1991 && conseq61Drift421Eligible(s, d)){
         lines.push(`<span class="var-note">何生提你：${Y} 年尾事務所要做評核。你而家聲望＋信用 ${d.dual}，名氣低、做嘢疏——呢種浮沉做人法，事務所唔會趕你走，但唔好當冇事。</span>`);
         return;
       }
@@ -23681,7 +23713,7 @@ function conseq61SettleEval(st, weekJustEnded, weekEarnIn){ /* v20a393：第三�
       /* v421 E0 安全線：1991 評核畀低聲望浮沉路線一條生路——fame≤40（同低投入定義同線）
          且 dual≥45（1990 地板，hea 玩 dual≤31 早喺 1990 收場）就判通過，唔提早收場；
          之後行到邊格照正常判定，安全線只免 1991 嗰次收場，唔係通行證。 */
-      const drift421 = (Y === 1991 && d.dual < R.floor && d.fame <= 40 && d.dual >= 45);
+      const drift421 = (Y === 1991 && d.dual < R.floor && conseq61Drift421Eligible(s, d));
       c.reviews[Y] = { dual: d.dual, floor: R.floor, passed: d.dual >= R.floor || drift421, week: w };
       if(drift421) c.reviews[Y].drift421 = true;
       if(d.dual < R.floor && !drift421){
@@ -39328,13 +39360,13 @@ function titles162Ladder162(){
       const iw474 = snap474.idWindow474;
       if(iw474){
         const hi474 = (Math.round((Number(iw474.hi)||0) * 10) / 10).toString();
-        row475("人氣身份", "聲望現為 <b>" + iw474.fame + "</b>（須達 " + iw474.fameMin + "）<br>信用現為 <b>" + iw474.credit + "</b>（須達 " + iw474.lo + "）<br>扣除劇情強制加分後的信用為 <b>" + iw474.counterCredit + "</b>（不得高於 " + hi474 + "）<br>負面印記 <b>" + iw474.neg + " 項</b>，最多容許 " + iw474.negMax + " 項。"); /* v491 UI89：對照信用改講明係扣除強制增量後嘅信用，唔使玩家猜口徑 */
+        row475("人氣身份", "聲望現為 <b>" + iw474.fame + "</b>（須達 " + iw474.fameMin + "）<br>信用現為 <b>" + iw474.credit + "</b>（須達 " + iw474.lo + "，領先聲望不得多於 " + (iw474.leadMax==null?20:iw474.leadMax) + " 點；負面印記達 2 項時改看扣除強制後的信用；現時領先 <b>" + (iw474.lead==null?(iw474.credit-iw474.fame):iw474.lead) + " 點</b>）<br>扣除劇情強制加分後的信用為 <b>" + iw474.counterCredit + "</b>（不得高於 " + hi474 + "）<br>負面印記 <b>" + iw474.neg + " 項</b>，最多容許 " + iw474.negMax + " 項。"); /* v491 UI89：對照信用改講明係扣除強制增量後嘅信用，唔使玩家猜口徑 */
       }
     }catch(_e474a){}
     try{
       const ex474 = snap474.exposure392 || {};
       const em474 = snap474.exposureMin474 || {};
-      row475("曝光", "自選廣告與綜藝共 <b>" + (ex474.count|0) + " 宗</b>，橫跨 <b>" + (ex474.months|0) + " 個月</b><br>（靠曝光入格須達 " + (em474.count==null?6:em474.count) + " 宗並橫跨 " + (em474.months==null?3:em474.months) + " 個月，且未有電影或電視擔正）。");
+      row475("曝光", "自選廣告與綜藝共 <b>" + (ex474.count|0) + " 宗</b>，橫跨 <b>" + (ex474.months|0) + " 個月</b><br>（靠曝光入格須達 " + (em474.count==null?6:em474.count) + " 宗並橫跨 " + (em474.months==null?3:em474.months) + " 個月，且未有自選電影或電視擔正；劇組指派的擔正不計算在內）。");
     }catch(_e474b){}
     try{
       const lead474 = Number(snap474.creditLead474);

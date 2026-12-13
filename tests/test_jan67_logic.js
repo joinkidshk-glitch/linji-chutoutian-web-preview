@@ -54,7 +54,7 @@ const FNS = ['R','clamp','statHardMax','dualTrackNumbers','syncDualTracks','appl
   'calib60SeasonIdx','calib60NowSeasonIdx','calib60NodeTitle','calib60MissedScan','normalizeSaveObj',
   'defaultWeekPlan','fameFloor','gigMissingReqGaps','courseForStatKey','preferredLocForTrainTarget','bestTrainJumpForGig',
   'dateObj','calendarSeason','looksLikeEraId','humanizeEraId','normalizeGigRecord',
-  'shootRemain','conseq61State','conseq61DualOf','conseq61SettleEval','softC10WindowActive','fresh'];
+  'shootRemain','conseq61State','conseq61DualOf','conseq61Drift421Eligible','conseq61SettleEval','softC10WindowActive','fresh'];
 for(const f of FNS) eval(extractFn(f));
 Math.random = function(){ return 0; };
 function ymd(d){ return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }

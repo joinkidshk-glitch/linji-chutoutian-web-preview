@@ -143,7 +143,7 @@ function R(save){ S = save; return resolveEnding410(S); }
   }));
   /* v421：ID（聲望主導帶）排 SS 前——fame 170／credit 150 對照信用 150 ≤ max(60,153)，
      呢個聲望行先嘅 profile 派 ID；SS 留畀信用企得穩嘅高雙軌態。 */
-  ok('SS 截格：無專長一般路線（dual 320／聲望主導）→ SS（v432 SS 先過 ID）', r.career === 'SS');
+  ok('SS 截格：無專長一般路線（dual 320／聲望主導）→ ID（v534 聲望主導帶排 SS 前）', r.career === 'ID');
 }
 {
   /* 雙專長重疊：電影＋電視都達標 → FK 排先（FK→TK 次序決勝） */
@@ -163,8 +163,8 @@ function R(save){ S = save; return resolveEnding410(S); }
   }));
   ok('GH：自選綜藝 8/16（50%）→ GH', mkSel(8, 16).career === 'GH');
   /* v421：唔入 GH 之後唔再落 SS——fame 160／credit 140 喺 ID 聲望主導帶（140 ≤ 144），派 ID。 */
-  ok('GH：自選綜藝 8/17（47%）→ 唔入 GH（落 SS，v432 SS 先過 ID）', mkSel(8, 17).career === 'SS');
-  ok('GH：自選綜藝 7/7（100% 但得 7 宗）→ 唔入 GH（落 SS，v432）', mkSel(7, 7).career === 'SS');
+  ok('GH：自選綜藝 8/17（47%）→ 唔入 GH（落 ID，v534 聲望主導帶）', mkSel(8, 17).career === 'ID');
+  ok('GH：自選綜藝 7/7（100% 但得 7 宗）→ 唔入 GH（落 ID，v534）', mkSel(7, 7).career === 'ID');
 }
 
 /* ============ (3) CR——fame 窗 35–110 ============ */
@@ -198,9 +198,9 @@ function R(save){ S = save; return resolveEnding410(S); }
      （真玩驗證：fame 293／曝光 27 宗／擔正 0 曾被 ID 截走） */
   ok('E4 先過 ID：曝光達標＋冇擔正＋聲望主導 → E4', mk(200, 150).career === 'E4');
   /* v421 守門：有電影擔正 → 唔入 E4（曝光型身份唔成立） */
-  const rLead = R(arc(100, 120, { wrapHistory: expo6.slice(),
+  const rLead = R(arc(100, 120, { wrapHistory: expo6.concat([{ gigId: 'g_film_lead', type: '電影', wrappedDay: 80 }]),
     careerStats95: stats95({ total: 20, byMedium: { film: 6, tv: 4, music: 2, variety: 4, ad: 4 }, leadByMedium: { film: 1 } }) }));
-  ok('E4 守門：有電影擔正＋曝光 → 唔入 E4（落 E2）', rLead.career === 'E2');
+  ok('E4 守門：有自選電影擔正＋曝光 → 唔入 E4（落 E2，v534 自選口徑）', rLead.career === 'E2');
 }
 
 /* ============ (4b) v421 SS 兜底——具體身份先判、唔使負標籤 ============ */
@@ -224,7 +224,8 @@ function R(save){ S = save; return resolveEnding410(S); }
   /* 有標記＋sum<140 → E0（主線強制 fame 推入 ID 窗都唔截走真浮沉） */
   ok('v421：浮沉標記＋sum 129 → E0（免 ID／CR／E2 截走）', R(arc(68, 61, drift)).career === 'E0');
   /* 有標記但 sum≥140 → 唔再係浮沉，照正常判定 */
-  ok('v448：浮沉標記＋sum 150 → E2（雙軌回升照派更好格）', R(arc(80, 70, drift)).career === 'E2');
+  ok('v534：浮沉標記＋sum 150 → E0（上限放寬至 240，強制連鎖餘波唔再擠走）', R(arc(80, 70, drift)).career === 'E0');
+  ok('v534：浮沉標記＋sum 240 → E2（雙軌回升照派更好格）', R(arc(110, 130, drift)).career === 'E2');
 }
 
 /* ============ (5) E3／E5 職務入口（單元） ============ */

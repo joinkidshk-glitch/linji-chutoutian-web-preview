@@ -156,6 +156,7 @@ const CONSEQ61_CFG = bindConst("CONSEQ61_CFG");
 eval(extractFn("conseq61State"));
 eval(extractFn("conseq61DualOf"));
 eval(extractFn("conseq61LegacyMark"));
+eval(extractFn("conseq61Drift421Eligible"));
 eval(extractFn("conseq61SettleEval"));
 eval(extractFn("conseq61ExodusWord"));
 eval(extractFn("conseq61PresentForcedEnding"));
