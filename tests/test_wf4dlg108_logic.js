@@ -43,7 +43,7 @@ function freshS(){ return { dayIndex:0, money:1000, stress:30, stamina:60, fame:
 let atLoc = 'cafe_cha';
 const LOC_SHEET_BG = { cafe_cha:'assets/story/locs/cafe_cha.png?v=20a105', film_lion:'assets/story/locs/film_lion.png?v=20a105' };
 let modalCalls = [];
-function modal(html, buttons, opts){ modalCalls.push({ html, buttons: buttons||[], labels:(buttons||[]).map(b=>b.label) }); }
+function modal(html, buttons, opts){ modalCalls.push({ html, buttons: buttons||[], labels:(buttons||[]).map(b=>b.label), opts: opts||{} }); } /* v535 收尾：捕獲 opts 驗全屏底 */
 function clickBtn(idx){ const c = modalCalls[modalCalls.length-1]; const b = c.buttons[idx||0]; if(b && b.on) b.on(); }
 function apply(fx){ const notes=[]; for(const k of Object.keys(fx||{})){ const v=fx[k]; if(typeof v!=='number'||!v) continue; if(k==='money') S.money=Math.max(0,(S.money||0)+v); else S[k]=Math.max(0,(S[k]||0)+v); notes.push(k+v); } return notes; }
 function saveQ(){}
@@ -226,8 +226,8 @@ function imgOf(stageHtml){
   S = freshS(); modalCalls = [];
   let done = false;
   wf4PlayEvent(byId('wf4_ev_set01'), () => { done = true; });
-  ok('set01 beat0 有 v105 場景帶、冇 dlg106-char', modalCalls.length === 1
-    && modalCalls[0].html.includes('wf4-scene105') && !modalCalls[0].html.includes('dlg106-char')
+  ok('set01 beat0 全屏場景底、卡內無同圖橫幅、冇 dlg106-char（v535 收尾）', modalCalls.length === 1
+    && !modalCalls[0].html.includes('wf4-scene105') && (modalCalls[0].opts.sceneHtml||'').includes('modal-scene535') && !modalCalls[0].html.includes('dlg106-char')
     && !modalCalls[0].html.includes('fullbody'));
   clickBtn(0);
   ok('set01 beat1 同樣舊呈現', modalCalls.length === 2 && !modalCalls[1].html.includes('dlg106-char'));

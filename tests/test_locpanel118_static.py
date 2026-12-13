@@ -1,3 +1,4 @@
+# v535 resync：index.html 淨 +103 行（59582→59685；五項 P1）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa535/resync535.py。
 # v494 resync: index.html net lines (UI92); pins remapped via difflib, content verified pure drift; see qa493/resync493.py.
 # v493 resync: index.html net lines (UI91); pins remapped via difflib, content verified pure drift; see qa492/resync491.py.
 # v492 resync: index.html net lines (UI90); pins remapped via difflib, content verified pure drift; see qa491/resync491.py.
@@ -163,8 +164,9 @@ for k in range(j, len(src)):
         depth -= 1
         if depth == 0: j = k; break
 openloc = src[i:j + 1]
-ck("openLoc 有 spent118（travel114IsFree 判斷，唔改數）",
-   "const spent118 = !(typeof travel114IsFree" in openloc)
+ck("openLoc 有 spent118（v535：扣次前 freeBefore535 判免費，唔改數）",
+   "const spent118 = !freeBefore535" in openloc
+   and "const freeBefore535 = (typeof travel114IsFree" in openloc)
 ck("openLoc 扣數嗰陣寫探訪記憶（locpanel118SpentVisit）",
    "locpanel118SpentVisit = { loc:id, day:" in openloc)
 ck("spent118 喺額度閘之後、enc79 攔截之前定義",

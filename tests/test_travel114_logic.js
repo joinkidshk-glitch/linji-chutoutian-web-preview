@@ -1,5 +1,5 @@
 // v20a114 TRAVEL114 邏輯測試：每日入地點出行額度（上限 2 次）。
-//   斷言：第一次入場計 1、第二個唔同地點計 2、第三次被擋；重入同一地點都計；
+//   斷言：第一次入場計 1、第二個唔同地點計 2、第三次被擋；同日重入同一地點免費（v535）；
 //   travelFree／encDone／forceRestore／wf4Done／屋企（id "home"）唔計；
 //   換日 rollover 歸零；舊檔（冇 S.travel114）初值滿額；save／load round-trip 後 used 一致。
 // 反證：cap 改做 99 → 第三次入場要放行（測試即 FAIL 唔到）；計數行刪走 → used 永遠 0。
@@ -46,13 +46,15 @@ ok('第二次入場計 2（used 2／remain 0）', S.travel114.used === 2 && api.
 ok('第三次入場被擋', api.travel114TrySpend({}, 'tvb_longmen') === false);
 ok('被擋唔扣數（used 仍然 2）', S.travel114.used === 2);
 
-/* ---- (2) 重入同一地點都計（07:11 更正後規則，重點） ---- */
+/* ---- (2) 同日重入同一地點免費（v535 P1-5 lastLoc 判準） ---- */
 S = { dayIndex: 5 };
 api = makeSandbox(S);
-ok('重入：第一次入 cafe_cha 放行', api.travel114TrySpend({}, 'cafe_cha') === true);
-ok('重入：第二次入返同一地點都計（放行，used 2）',
-  api.travel114TrySpend({}, 'cafe_cha') === true && S.travel114.used === 2);
-ok('重入：第三次入返同一地點被擋', api.travel114TrySpend({}, 'cafe_cha') === false);
+ok('重入：第一次入 cafe_cha 放行扣 1', api.travel114TrySpend({}, 'cafe_cha') === true && S.travel114.used === 1 && S.travel114.lastLoc === 'cafe_cha');
+ok('重入：同日再入同一地點免費（used 仍然 1）',
+  api.travel114TrySpend({}, 'cafe_cha') === true && S.travel114.used === 1);
+ok('重入：去第二個地點照扣（used 2）', api.travel114TrySpend({}, 'agency_ho') === true && S.travel114.used === 2);
+ok('重入：額度用完再入最後地點免費', api.travel114TrySpend({}, 'agency_ho') === true && S.travel114.used === 2);
+ok('重入：額度用完入其他地點被擋', api.travel114TrySpend({}, 'cafe_cha') === false && S.travel114.used === 2);
 
 /* ---- (3) 免費路徑唔計 ---- */
 S = { dayIndex: 5 };

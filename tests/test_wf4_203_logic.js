@@ -202,7 +202,7 @@ function approx(a, b){ return Math.abs(a - b) < 1e-3; } // 曲線值 0.033／0.0
   ok('v20a206 C2 全面掃描 st13 渡輪→海港圖（唔再係的士＋747）', scene('wf4_ev_st13').includes('bg_loc_film_harbour.jpg'));
   ok('v20a206 C2 夜市檔圖淨返 day20／day21', scene('wf4_ev_day20').includes('bg_loc_gift_shop.jpg') && scene('wf4_ev_day21').includes('bg_loc_gift_shop.jpg'));
   const expectNew = {
-    wf4_ev_day17: 'bg_wf4_home.jpg', wf4_ev_day18: 'bg_wf4_market.jpg', wf4_ev_day19: 'bg_wf4_park.jpg',
+    wf4_ev_day17: 'bg_wf4_stairs535.jpg', /* v535 P1-4：樓梯新圖 */ wf4_ev_day18: 'bg_wf4_market.jpg', wf4_ev_day19: 'bg_wf4_park.jpg',
     wf4_ev_day20: 'bg_loc_gift_shop.jpg', wf4_ev_day21: 'bg_loc_gift_shop.jpg', wf4_ev_day22: 'bg_wf4_mtr.jpg',
     wf4_ev_day23: 'bg_wf4_market.jpg', wf4_ev_day24: 'bg_loc_tvb_kowloon.jpg', wf4_ev_day25: 'bg_wf4_dpd495.jpg',
     wf4_ev_day26: 'bg_wf4_taxi.jpg', wf4_ev_day27: 'bg_loc_film_harbour.jpg', wf4_ev_day28: 'bg_wf4_home.jpg',

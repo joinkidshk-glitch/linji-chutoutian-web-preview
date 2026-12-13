@@ -315,7 +315,7 @@ resetS(900); _ys = { year:1991, season:'春' };
 {
   const h = enc79PeopleHtml();
   const silCount = (h.match(/？？？/g)||[]).length;
-  ok('人脈頁：未遇 17 星全出剪影＋範疇（v20a290）', silCount===17 && h.indexOf('唱片公司嗰邊')>=0 && h.indexOf('廣告界嗰邊')>=0);
+  ok('人脈頁：未遇 17 星全出剪影＋範疇（v20a290）', silCount===17 && h.indexOf('唱片公司一帶')>=0 && h.indexOf('廣告界一帶')>=0);
   enc79EnsureStars(); S.stars.pang_siuki.met = true; S.stars.pang_siuki.fav = 30;
   const h2 = enc79PeopleHtml();
   ok('人脈頁：已遇彭少祺出行名／段名／主場', h2.indexOf('彭少祺')>=0 && h2.indexOf('傾得埋')>=0 && h2.indexOf('中環廣告')>=0 && (h2.match(/？？？/g)||[]).length===16); /* v20a290：17 星−已遇 1＝16 行剪影 */

@@ -38,9 +38,9 @@ for sid in NEW5:
     ok(f'{sid} def 格式齊（name／primary／secondary／area／win）', bool(m_def) and m_def.group(1) == NAMES5[sid])
     if m_def:
         ok(f'{sid} 主副場係有效 LOCS id', m_def.group(2) in loc_ids and m_def.group(3) in loc_ids)
-# 12 星原 def 一字不變（抽舊行逐字對版）
+# 12 星原 def 一字不變（抽舊行逐字對版；v535 area「嗰邊」改書面語「一帶」）
 for old in ['{ id:"luk_baakyin",  name:"陸柏言", primary:"film_lion",   secondary:"rec_star"',
-            '{ id:"ching_tinlok", name:"程天諾", primary:"rec_star",    secondary:"rec_hk",      area:"唱片公司嗰邊", win:[[1992,"秋"],[1992,"冬"]], unlockYear:1992 }']:
+            '{ id:"ching_tinlok", name:"程天諾", primary:"rec_star",    secondary:"rec_hk",      area:"唱片公司一帶", win:[[1992,"秋"],[1992,"冬"]], unlockYear:1992 }']:
     ok('原 12 星 def 不變：' + old[:28] + '…', old in src)
 
 # ---- (2) PILOT ----

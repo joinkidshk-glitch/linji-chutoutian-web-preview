@@ -1,3 +1,4 @@
+# v535 resync：index.html 淨 +103 行（59582→59685；五項 P1）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa535/resync535.py。
 # v528 J8：回顧收口＋病倒交代（B-S3／B-K3／B-K4）靜態測試
 # 用法：python3 tests/test_j8_528_static.py [path-to-index.html]
 import sys, pathlib
@@ -11,7 +12,7 @@ def ok(name, cond):
 
 # B-S3：殼頂常駐「重睇結局總結」掣（span，唔佔 button 數）＋結局後預設回憶頁
 ok('B-S3：殼頂重睇掣 span 存在', 'id="ending410-review528"' in html and '重睇結局總結' in html)
-ok('B-S3：掣唔係 button（掣數維持 117）', html.count('<button') == 117)  # v528 合併修正：J7 加 2 個 <button> 字面（115→117：作品牆「得獎」篩選掣 wonChip528＋典禮揭曉行多一粒掣）；J8 掣本身係 span，唔佔數
+ok('B-S3：掣唔係 button（掣數維持 118）', html.count('<button') == 118)  # v528 合併修正：J7 加 2 個 <button> 字面（115→117：作品牆「得獎」篩選掣 wonChip528＋典禮揭曉行多一粒掣）；J8 掣本身係 span，唔佔數
 ok('B-S3：enterHome 已結局先示掣', 'rb528.hidden=!S.ending410' in html)
 ok('B-S3：掣撳落去開結局總結', 'showEndingSummary410()' in html)
 ok('B-S3：結局後預設回憶頁', '(S.ending410 ? "memory" : "plan")' in html)

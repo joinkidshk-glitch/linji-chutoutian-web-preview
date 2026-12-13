@@ -76,8 +76,8 @@ function reset(rel, done, flags) {
 function conseq(nodeId, choice) {
   return env.storyChoiceConsequence236({ id: nodeId }, choice);
 }
-const LOCK = '再行落去就會鎖定';
-const COMMIT = '一旦 commit 不可轉';
+const LOCK = '再進一步便會鎖定'; /* v535 P1-3：書面語 */
+const COMMIT = '一旦正式成為情侶便不能更改'; /* v535 P1-3：書面語 */
 const BE = '關係就此結束';
 
 /* ---- A. 警告句原文喺檔入面 ---- */

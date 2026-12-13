@@ -1,3 +1,4 @@
+// v535 resync：snapshot shim 同步 P1-2（剝 sp-mode-choices＋紙面快照）；見 qa535/resync535.py。
 // v527 G3：確認 consequence 同結算 notes 分家——確認框唔再預覽 effects.notes 全文，
 // 只講數字代價（stats＋ripple 實際數字）＋不可逆性；N17 例外保留 notes；
 // confirmChoice236 預設掛場景（keepScene397）。
@@ -115,11 +116,17 @@ eval(extractFn('confirmChoice236'));
 /* ---- 段八：舞台快照 storyStageSceneHtml527（DOM shim） ---- */
 {
   eval(extractFn('storyStageSceneHtml527'));
-  const fakeClone = { outerHTML: '<div class="sp-stage">STAGE</div>', querySelectorAll: (sel)=>[] };
+  const removedCls = [];
+  const fakeClone = { outerHTML: '<div class="sp-stage">STAGE</div>', style: {},
+    classList: { remove: (c)=>removedCls.push(c) }, querySelectorAll: (sel)=>[] };
   const fakeStage = { cloneNode: ()=>fakeClone };
+  const fakeRoot = { querySelector: (sel)=> sel === '.sp-stage' ? fakeStage : null };
   const savedDoc = global.document;
-  global.document = { querySelector: (sel)=> sel === '#story-play-root .sp-stage' ? fakeStage : null };
+  global.document = { querySelector: (sel)=> sel === '#story-play-root' ? fakeRoot : null,
+    getElementById: ()=>null };
   ok('G3 snapshot 有舞台回 outerHTML', storyStageSceneHtml527().indexOf('sp-stage') >= 0);
+  ok('G3 snapshot 剝 sp-mode-choices（v535 P1-2 撕邊唔漏落確認掣）',
+    removedCls.indexOf('sp-mode-choices') >= 0);
   global.document = { querySelector: ()=>null };
   ok('G3 snapshot 無舞台回空字串', storyStageSceneHtml527() === '');
   global.document = savedDoc;

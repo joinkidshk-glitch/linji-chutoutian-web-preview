@@ -118,7 +118,7 @@ eval(extractFn('confirmPlaceShoot'));
   confirmPlaceShoot(shoot, 2, () => { thenCalls++; });
   const m = modalCalls[0];
   ok('2 冇空日：主掣係「留待下週」', m.btns[0].label === '留待下週' && m.btns[0].role === 'p');
-  ok('2 冇空日：首行講明本週已經冇空日', m.html.indexOf('本週已經冇空日') >= 0);
+  ok('2 冇空日：首行講明本週已經沒有空日（v535 書面語）', m.html.indexOf('本週已經沒有空日') >= 0);
   ok('2 單日衝突：寫「1日改為拍攝」', m.html.indexOf('1日改為拍攝') >= 0);
   press(m, '留待下週');
   ok('2 撳「留待下週」：唔排位（唔郁 weekPlan／daysLeft）、記 defer 旗、照行 thenFn',

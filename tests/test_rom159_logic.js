@@ -193,14 +193,14 @@ env.rom159CheckLock('rel_hiu', 4);
 ok('C rel 4：軟提示旗落咗', S.romance159.softWarn.hiu === 1);
 ok('C rel 4：待發通知係 soft', S.romance159.pendingNotice && S.romance159.pendingNotice.type === 'soft');
 ok('C rel 4：未鎖', env.rom159LockedWho() === null);
-ok('C rel 4：toast 有軟提示', toasts.some(t => t.indexOf('越嚟越近') >= 0));
+ok('C rel 4：toast 有軟提示', toasts.some(t => t.indexOf('越來越接近') >= 0));
 S.story.rel = { rel_hiu: 5 };
 env.rom159CheckLock('rel_hiu', 5);
 ok('C rel 5：鎖定曉晴', env.rom159LockedWho() === 'hiu');
 ok('C rel 5：待發通知係 lock', S.romance159.pendingNotice && S.romance159.pendingNotice.type === 'lock');
-ok('C rel 5：toast 有鎖定句', toasts.some(t => t.indexOf('心入面已經有人') >= 0));
+ok('C rel 5：toast 有鎖定句', toasts.some(t => t.indexOf('心中已經有人') >= 0));
 env.rom159CheckLock('rel_hiu', 4);
-ok('C 軟提示只發一次', toasts.filter(t => t.indexOf('越嚟越近') >= 0).length === 1);
+ok('C 軟提示只發一次', toasts.filter(t => t.indexOf('越來越接近') >= 0).length === 1);
 
 /* ---- C2. 實駕 T2 回歸：送最愛禮 rel 4→6（bumpRel 先加到 6 再 CheckLock）——
        舊寫法 CheckLock 入面先行 EnsureLock 遷移，見到 6 分靜默鎖咗，食咗 lock 通知＋toast；
@@ -210,7 +210,7 @@ S.story.rel = { rel_hiu: 6 };
 env.rom159CheckLock('rel_hiu', 6);
 ok('C2 rel 6：鎖定曉晴', env.rom159LockedWho() === 'hiu');
 ok('C2 rel 6：待發通知係 lock（唔係俾遷移食咗）', S.romance159.pendingNotice && S.romance159.pendingNotice.type === 'lock');
-ok('C2 rel 6：toast 有鎖定句', toasts.some(t => t.indexOf('心入面已經有人') >= 0));
+ok('C2 rel 6：toast 有鎖定句', toasts.some(t => t.indexOf('心中已經有人') >= 0));
 
 /* ---- D. 舊檔遷移：未鎖但有人已 ≥5 → 鎖最高嗰位 ---- */
 resetS();

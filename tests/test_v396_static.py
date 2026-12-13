@@ -1,3 +1,4 @@
+# v535 resync：index.html 淨 +103 行（59582→59685；五項 P1）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa535/resync535.py。
 # v526 final resync：掣數 111→115（E6 +1 boardNextSteps526 trainBtn526 去訓練掣；E7 +3 作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支算式 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；見 qa526_final_resync/resync526_final.py。
 # v526 E7 resync：index.html 淨 +87 行（58461→58548；共用導航 CSS ＋10／作品牆篩選＋排序 ＋27／人脈分組 ＋29／剪報年份分組＋跳轉 ＋29，舊行 −8）；釘行按 difflib 映射重寫，內容逐字核實純漂移；掣數 111→114 係有意圖改動（作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1）；見 qa526/resync526_E7.py。
 # v433 UI34 resync：index.html 淨 +66 行（54053→54119）；行號釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa433/resync433.py。
@@ -128,8 +129,8 @@ ok("v396 禮品店唔用 gift-pick-name（gift185 禁區）",
 # 每間得一個模板字串，所以靜態只減 2；實駕掣數禮品 37→2、買衫 33→2）。
 # v397 係 112（＋2 板下拉掣＋1 工具掣＋1 約人 picker 模板－1 選單過一日－1 未開放掣；
 # 可見掣數每屏都跌，見實駕 counts397.json） ----
-ok("v398 靜態 <button 總數 117（v425 UI27：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112）",
-   src.count("<button") == 117)  # v524 D：解除篩選模板 ×2 合一（分層／細板共用 filterTag524）−1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；v528 J7：得獎掣模板 wonChip528＋跳格掣模板 skipmine528 各 +1，總數 115→117
+ok("v398 靜態 <button 總數 118（v425 UI27：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112）",
+   src.count("<button") == 118)  # v524 D：解除篩選模板 ×2 合一（分層／細板共用 filterTag524）−1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；v528 J7：得獎掣模板 wonChip528＋跳格掣模板 skipmine528 各 +1，總數 115→117；v535 P1-1：paintBar 強制日 startToday 大掣模板 +1，總數 117→118
 
 # ---- 唔郁嘅嘢：SAVE／softRev／?v= ----
 ok("v396 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)

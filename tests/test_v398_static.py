@@ -1,3 +1,4 @@
+# v535 resync：index.html 淨 +103 行（59582→59685；五項 P1）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa535/resync535.py。
 # v526 final resync round 2：補 round 1 重疊 pair 食錨點（總行數斷言 == 58548 未換）＋v398「約」check 跟 E6b 新寫法；見 qa526_final_resync/resync526_final_round2.py。
 # v526 final resync：掣數 111→115（E6 +1 boardNextSteps526 trainBtn526 去訓練掣；E7 +3 作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支算式 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；見 qa526_final_resync/resync526_final.py。
 # v526 E7 resync：index.html 淨 +87 行（58461→58548；共用導航 CSS ＋10／作品牆篩選＋排序 ＋27／人脈分組 ＋29／剪報年份分組＋跳轉 ＋29，舊行 −8）；釘行按 difflib 映射重寫，內容逐字核實純漂移；掣數 111→114 係有意圖改動（作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1）；見 qa526/resync526_E7.py。
@@ -135,7 +136,7 @@ ok("v398 scene398 用 v396 日結漸變（頂 .10／底 .42）",
    "#mask.scene398{" in src
    and "rgba(0,0,0,.10) 0, rgba(0,0,0,.10) 48px, rgba(0,0,0,.42) 48px" in src)
 ok("v398 日結家族 7 處 modal 用 scene 模式（27c×2／43／44×2／41／35_invite）",  # v399：試鏡等消息卡加入 scene 家族，10→11
-   src.count("keepScene397:true") == 10)  # 7 新＋afterDayModal／presentRestSleepDayEnd 2 舊＋doAudition 1（v399）；presentStartScheduleConfirm45 已於 v404 隨確認閘刪除（11→10）
+   src.count("keepScene397:true") == 11)  # 7 新＋afterDayModal／presentRestSleepDayEnd 2 舊＋doAudition 1（v399）；presentStartScheduleConfirm45 已於 v404 隨確認閘刪除（11→10）；v535 P1-4 WF4 三態曾 +3（10→13），fix2 改 sceneHtml 全屏事件圖底、只留無圖 fallback 1 處（13→11）
 for _sig, _n, _label in [
         ("function confirmSpendDay(", 1, "43 確認卡"),
         ("function resolvePlannedDay(", 2, "27c 日結卡×2"),
@@ -157,8 +158,8 @@ ok("v398 休息卡 scene 模式唔郁（已有 keepScene397）",
 ok("v398 SAVE key 不變 starVolunteer_map_v19w", "starVolunteer_map_v19w" in src)
 ok("v398 softRev 不變 s107", 'SOFT_REV = "s107"' in src)
 ok("v398 ?v= 不變 v=20a10", "v=20a10" in src)
-ok("v398 靜態 <button 總數 117（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
-   src.count("<button") == 117)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；v528 J7：得獎掣模板 wonChip528＋跳格掣模板 skipmine528 各 +1，總數 115→117
+ok("v398 靜態 <button 總數 118（v425：解除篩選掣 ×2 模板）（v407 刪切層掣 −1）（v406：選單刪「返回」列 −1）（v397：112，兩粒板掣合併做一粒）",
+   src.count("<button") == 118)  # v524 D：解除篩選模板 ×2 合一 −1；v525 B4：無選項紙面 fallback <button> 刪 −1，總數 112→111；v526 E7：作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1，總數 111→115（v526 E6 +1：boardNextSteps526 trainBtn526「下一步」去訓練掣模板；v526 E7 +3：作品牆篩選 chip526／排序 sort526／剪報年份 nav526 模板；E7 分支 111＋3＝114 漏咗已合併嘅 E6 +1，合併後實數 115）；v528 J7：得獎掣模板 wonChip528＋跳格掣模板 skipmine528 各 +1，總數 115→117；v535 P1-1：paintBar 強制日 startToday 大掣模板 +1，總數 117→118
 
 print(f"\n{total[0] - len(fails)}/{total[0]} passed")
 sys.exit(1 if fails else 0)
