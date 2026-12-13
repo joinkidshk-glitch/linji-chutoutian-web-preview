@@ -2783,6 +2783,7 @@ body.day-res-open #mask.day-res{
 .map-hint-story{display:block;margin-top:2px;color:#8a5a20;font-weight:700}
 .pin.has-story-tip{box-shadow:0 0 0 2px rgba(196,138,42,.85),0 0 10px rgba(232,200,120,.55)}
 .pin .marks .mark-story{display:inline-flex;align-items:center;justify-content:center;min-width:14px;height:14px;padding:0 3px;border-radius:4px;background:#c48a2a;color:#1a1208;font-size:9px;font-weight:800;line-height:1;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.pin .marks .mark-story .mark-story-n533,.mn68 .mark-story-n533{display:inline-flex;align-items:center;justify-content:center;min-width:11px;height:11px;margin-left:2px;padding:0 2px;border-radius:999px;background:#fff6df;color:#7a4a12;font-size:8px;font-weight:900;line-height:1;box-shadow:inset 0 0 0 1px rgba(122,74,18,.45)} .mn68 .mark-story-n533{font-size:9.5px;min-width:20px;height:14px;margin-left:4px;vertical-align:1px;background:#c48a2a;color:#1a1208} /* v533：同地點多宗劇情數字徽（紙籤底色，唔加新圖；地名籤上放大少少先讀到） */
 .map-legend .lg-story .mark-story{min-width:12px;height:12px;font-size:8px;padding:0 2px}
 .map-legend .lg-story{color:#1a1208;font-weight:800} /* v18s: ink on cream legend — was #f5e6c0 low-contrast */
 .map-legend .lg{color:inherit;font-weight:700}
@@ -29797,6 +29798,57 @@ function romance451PickByRank(rows){
   });
   return best451;
 }
+/* v533：待處理劇情唯一呈現來源——地點面板／地圖 pin／手帳下一步共用。
+   包 listOpen player 口徑（同 refreshStoryMapTips 舊呼叫一致，ignoreSheetLoc，
+   唔依賴 sheet 狀態、本身零寫入）；保留全部 open rows（主線＋感情＋人物線），
+   逐 row 補 who／girlName（ROM159_WOMEN）／stage／lane／locId(s)／rank，
+   rank 升序、同 rank 保持 listOpen 原序（穩定排序）。地點判定沿用
+   storyNodeLocId＋BehaviorGate.locIdAny（同舊 pin／面板 locMatchesStory 一套），
+   唔自創第二套。commit（CMT_）唔喺 listOpen 入面，仍由 commit48ActionsAt 出卡，
+   面板以 id 去重，唔會同本 helper 重複。 */
+function romance533PendingRows(){
+  try{
+    if(typeof S==="undefined" || !S || typeof StoryOC==="undefined" || !StoryOC.listOpen) return [];
+    const oc533 = StoryOC.listOpen({ checkNodePhase:true, player:true, ignoreSheetLoc:true }) || {};
+    const rows533 = [];
+    (oc533.open||[]).forEach((r, i533)=>{
+      if(!r || !r.id) return;
+      try{ if(StoryOC.isDone && StoryOC.isDone(r.id)) return; }catch(_e){}
+      try{ if(S.story && S.story.done && S.story.done[r.id]) return; }catch(_e){}
+      const node533 = StoryOC.findNodeRaw ? StoryOC.findNodeRaw(r.id) : null;
+      let locIds533 = [];
+      try{
+        if(typeof BehaviorGate!=="undefined" && BehaviorGate.featureFlag_softBehaviorGatePreview()){
+          const any533 = BehaviorGate.locIdAny(node533 || r);
+          if(any533 && any533.length) locIds533 = any533.slice();
+        }
+      }catch(_e){}
+      if(!locIds533.length){
+        const loc533 = ((typeof storyNodeLocId==="function") ? storyNodeLocId(node533 || r) : null) || r.locId;
+        if(loc533) locIds533 = [loc533];
+      }
+      const m533 = String(r.id).match(/^(?:R_|CMT_)(hiu|choi|lan|xu|yip|so)(?:_|$)/);
+      const who533 = m533 ? m533[1] : null;
+      let girlName533 = "";
+      try{ if(who533 && typeof ROM159_WOMEN!=="undefined" && ROM159_WOMEN[who533]) girlName533 = ROM159_WOMEN[who533].name || ""; }catch(_e){}
+      const stage533 = /^CMT_/.test(r.id) ? "赴約"
+        : /_meet$/.test(r.id) ? "初遇"
+        : /_push\d*$/.test(r.id) ? "心事"
+        : /_crisis$/.test(r.id) ? "抉擇"
+        : /_ending$/.test(r.id) ? "收尾" : "";
+      const lane533 = who533 ? ("感情線" + (girlName533 ? " · " + girlName533 : ""))
+        : /^A_/.test(r.id) ? "人物線"
+        : /^R_/.test(r.id) ? "感情線" : "主線"; /* 分類字眼同 storyHeaderFact525 對齊 */
+      rows533.push(Object.assign({}, r, {
+        who: who533, girlName: girlName533, stage: stage533, lane: lane533,
+        locId: locIds533[0] || r.locId || null, locIds: locIds533,
+        rank: romance451StoryRank(r.id), _ord533: i533
+      }));
+    });
+    rows533.sort((a,b)=> (a.rank - b.rank) || (a._ord533 - b._ord533));
+    return rows533;
+  }catch(_e){ return []; }
+}
 function story165CanPlay(){
   try{
     if(typeof S==="undefined" || !S) return null;
@@ -30879,41 +30931,27 @@ function refreshStoryMapTips(){
   try{
     StoryOC.ensure();
     try{ if(typeof romance422SyncTailOffers==="function") romance422SyncTailOffers(); }catch(_r422){}
-    const oc = StoryOC.listOpen({ checkNodePhase:true, player:true, ignoreSheetLoc:true }) || {};
+    /* v533：改用共用 helper 分組——一地一 tip（nodeId 仍係 rank 最優先嗰宗，
+       enc79 壓制等下游唔改），另加 count／names 交代同地點仲有幾多宗、邊幾位。 */
     const byLoc = {};
-    (oc.open||[]).forEach(r=>{
-      if(!r || !r.id) return;
-      try{ if(StoryOC.isDone && StoryOC.isDone(r.id)) return; }catch(_e){}
-      try{ if(S && S.story && S.story.done && S.story.done[r.id]) return; }catch(_e){}
+    romance533PendingRows().forEach(r=>{
       const node = StoryOC.findNodeRaw(r.id);
-      let locs = [];
-      try{
-        if(typeof BehaviorGate!=="undefined" && BehaviorGate.featureFlag_softBehaviorGatePreview()){
-          const any = BehaviorGate.locIdAny(node);
-          if(any && any.length) locs = any.slice();
-        }
-      }catch(_e){}
-      if(!locs.length){
-        const loc = storyNodeLocId(node) || r.locId;
-        if(loc) locs = [loc];
-      }
       const hp = storyHintPack(node||{});
-      const rank451 = (typeof romance451StoryRank==="function") ? romance451StoryRank(r.id) : 6;
-      locs.forEach(loc=>{
+      const title533 = hp.playerHint || hp.mapTipTitle || r.title || r.id;
+      const locs533 = (r.locIds && r.locIds.length) ? r.locIds : (r.locId ? [r.locId] : []);
+      locs533.forEach(loc=>{
         if(!loc) return;
-        const existing451 = byLoc[loc];
-        const existingRank451 = existing451 ? ((typeof romance451StoryRank==="function") ? romance451StoryRank(existing451.nodeId) : 6) : Infinity;
-        if(existing451 && existingRank451 <= rank451) return; /* 一點一 tip；同地點按 rank 選，同級先到先得 */
-        byLoc[loc] = {
-          kind: "story",
-          nodeId: r.id,
-          title: hp.playerHint || hp.mapTipTitle || r.title || r.id,
-          untilDay: null,
-        };
+        let tip533 = byLoc[loc];
+        if(!tip533){
+          tip533 = byLoc[loc] = { kind:"story", nodeId:r.id, title:title533, untilDay:null, count:0, names:[], _rank533:r.rank };
+        }
+        tip533.count += 1;
+        if(r.girlName && tip533.names.indexOf(r.girlName) < 0) tip533.names.push(r.girlName);
+        if(r.rank < tip533._rank533){ tip533.nodeId = r.id; tip533.title = title533; tip533._rank533 = r.rank; }
       });
     });
     try{ if(typeof romance422AddCommitMapTips==="function") romance422AddCommitMapTips(byLoc); }catch(_r422c){}
-    Object.keys(byLoc).forEach(loc=>{ S.mapTips[loc] = byLoc[loc]; });
+    Object.keys(byLoc).forEach(loc=>{ delete byLoc[loc]._rank533; S.mapTips[loc] = byLoc[loc]; });
   }catch(_e){}
 }
 function pruneMapTips(){
@@ -31227,8 +31265,12 @@ function drawMap(){
     const markImgs=[];
     if(hasBoard && uiIcon("legend_board")) markImgs.push(`<img src="${uiIcon("legend_board")}" alt="通告"/>`);
     else if(hasBoard) markImgs.push("📋");
+    /* v533：舊存檔 tip 冇 count／names 時防禦式讀取，當 1 宗、無名。 */
+    const tip533 = flags.tip || null;
+    const storyCount533 = isStoryTip ? Math.max(1, Number(tip533 && tip533.count) || 1) : 0;
+    const storyNames533 = (isStoryTip && tip533 && Array.isArray(tip533.names)) ? tip533.names.filter(Boolean) : [];
     if(hasTip){
-      if(isStoryTip) markImgs.push(`<span class="mark-story" aria-hidden="true">劇</span>`);
+      if(isStoryTip) markImgs.push(`<span class="mark-story" aria-hidden="true">劇${storyCount533>1?`<span class="mark-story-n533">${storyCount533}</span>`:""}</span>`);
       else if(uiIcon("legend_intel")) markImgs.push(`<img src="${uiIcon("legend_intel")}" alt="情報"/>`);
       else markImgs.push("💡");
     }
@@ -31242,7 +31284,12 @@ function drawMap(){
           : ` · 通告欄 ${boardN} 則`)
       : "";
     const starAria = hasStar ? (` · 遠觀`+(starName?(" "+starName):"")) : "";
-    btn.setAttribute("aria-label", `${L.name}（${L.area}）${boardAria}${isStoryTip?" · 劇情":(hasTip?" · 情報":"")}${hasNpc?" · 熟人":""}${starAria}${hasAction?"":" · 閒置"}`);
+    const storyAria533 = isStoryTip
+      ? (" · 劇情" + (storyCount533>1
+          ? ("（" + (storyNames533.length ? storyNames533.join("、") + "等" : "") + storyCount533 + "宗）")
+          : (storyNames533.length ? ("（" + storyNames533[0] + "）") : "")))
+      : (hasTip ? " · 情報" : "");
+    btn.setAttribute("aria-label", `${L.name}（${L.area}）${boardAria}${storyAria533}${hasNpc?" · 熟人":""}${starAria}${hasAction?"":" · 閒置"}`);
     btn.style.pointerEvents="auto";
     /* v369 UI369：有提示嘅 pin 首次見到輕跳一次（session 去重，成版只跳一個）。
        v20a373：「可打聽」由 pin 浮動徽章改入紙標籤第二行（.mn68-ask373，靜態 HTML），
@@ -31313,6 +31360,22 @@ function drawMap(){
       });
     }
   }catch(_e){}
+  /* v533：同地點多宗劇情數字徽掛地名紙籤（.mn68）——pin-head／marks 俾皮膚層
+     display:none 收起，齋加喺 pin 入面玩家見唔到；紙籤先係地圖上嘅視覺主體。
+     count>1 先出「劇N」，定位／避撞之前同步，闊度計入碰撞。 */
+  try{
+    document.querySelectorAll(".map-names68 .mn68").forEach(el533=>{
+      const name533 = (el533.firstChild && el533.firstChild.nodeType===3 ? el533.firstChild.textContent : "").trim();
+      const loc533 = LOCS.find(x=>x && x.name===name533);
+      const tip533 = loc533 ? (S.mapTips||{})[loc533.id] : null;
+      const count533 = (tip533 && tip533.kind==="story") ? Math.max(1, Number(tip533.count)||1) : 0;
+      let badge533 = el533.querySelector(".mark-story-n533");
+      if(count533 > 1){
+        if(!badge533){ badge533 = document.createElement("span"); badge533.className = "mark-story-n533"; el533.appendChild(badge533); }
+        badge533.textContent = "劇" + count533;
+      } else if(badge533){ badge533.remove(); }
+    });
+  }catch(_badge533){}
   /* v20a137 MAP137：地點名＋會場標籤即場定位（cover 換算；見 positionMapLabels137）。 */
   try{ if(typeof positionMapLabels137==="function") positionMapLabels137(); }catch(_e){}
   /* v363 UI363：像素人位置指示＋紙標籤避撞（只郁視覺，唔郁熱區座標） */
@@ -34703,7 +34766,10 @@ function romance422SyncTailOffers(){
     const who = rom159LockedWho();
     if(!who) return [];
     if(romance422StoryFlag("flag_"+who+"_be")) return [];
-    if(romance422StoryFlag("flag_"+who+"_commit")) return [];
+    /* v533：commit 旗只擋 commit offer 本身（commit48Available 已把關），唔再擋
+       ending——已 commit 而 crisis 已完成時，ending 仍主動寫 offer，否則蘇芷茵
+       一類 ending 全程唔出現。crisis offer 維持 commit 前先寫（見下）。 */
+    const committed533 = romance422StoryFlag("flag_"+who+"_commit");
     if(romance422AnyCommitExcept(who)) return [];
     const opened = [];
     const openTail = (id, why)=>{
@@ -34715,7 +34781,7 @@ function romance422SyncTailOffers(){
       if(ev && ev.ok && StoryOC.openMeetOffer && StoryOC.openMeetOffer(id, why)) opened.push(id);
     };
     const crisisId = "R_"+who+"_crisis";
-    openTail(crisisId, "romance422:locked-crisis");
+    if(!committed533) openTail(crisisId, "romance422:locked-crisis");
     if(StoryOC.isDone && StoryOC.isDone(crisisId)) openTail("R_"+who+"_ending", "romance422:locked-ending");
     return opened;
   }catch(_e){ return []; }
@@ -34730,13 +34796,29 @@ function romance422AddCommitMapTips(byLoc){
       const existing451 = byLoc[def.loc];
       const commitRank451 = (typeof romance451StoryRank==="function") ? romance451StoryRank(id) : 1;
       const existingRank451 = existing451 ? ((typeof romance451StoryRank==="function") ? romance451StoryRank(existing451.nodeId) : 6) : Infinity;
-      if(existing451 && existingRank451 <= commitRank451) return; /* 主線等較優先 tip 不取代；其餘鎖定 commit 可取代 */
+      /* v533：commit 同地點其他待處理一齊計入 count／names（面板會出齊兩邊卡），
+         取代 nodeId 時保留計數；主線等較優先 tip 仍不被取代。 */
+      const m533 = String(id).match(/^CMT_(hiu|choi|lan|xu|yip|so)_commit$/);
+      let girlName533 = "";
+      try{ if(m533 && typeof ROM159_WOMEN!=="undefined" && ROM159_WOMEN[m533[1]]) girlName533 = ROM159_WOMEN[m533[1]].name || ""; }catch(_e533){}
+      let count533 = 1, names533 = girlName533 ? [girlName533] : [];
+      if(existing451){
+        count533 = Math.max(1, Number(existing451.count) || 1);
+        names533 = Array.isArray(existing451.names) ? existing451.names.slice() : [];
+        if(existing451.nodeId !== id){
+          count533 += 1;
+          if(girlName533 && names533.indexOf(girlName533) < 0) names533.push(girlName533);
+        }
+        if(existingRank451 <= commitRank451){ existing451.count = count533; existing451.names = names533; return; }
+      }
       byLoc[def.loc] = {
         kind: "story",
         nodeId: id,
         commitId: id,
         title: def.actTitle || (typeof COMMIT48_NODES!=="undefined" && COMMIT48_NODES[id] && COMMIT48_NODES[id].title) || id,
         untilDay: null,
+        count: count533,
+        names: names533,
       };
     });
   }catch(_e){}
@@ -35634,6 +35716,10 @@ function rom159PeopleHtml(){
     if(typeof S==="undefined" || !S) return "";
     const locked = rom159LockedWho();
     const st = rom159State();
+    /* v533：手帳下一步同地點面板／pin 共用 helper；先同步尾段 offer，
+       已 commit 嘅 ending 先入到 pending（同 refreshStoryMapTips 次序一致）。 */
+    try{ if(typeof romance422SyncTailOffers==="function") romance422SyncTailOffers(); }catch(_sync533){}
+    const pending533 = (typeof romance533PendingRows==="function") ? romance533PendingRows() : [];
     const rows = Object.keys(ROM159_WOMEN).map(k=>{
       const w = ROM159_WOMEN[k];
       const rel = rom159RelOf(k);
@@ -35665,6 +35751,16 @@ function rom159PeopleHtml(){
           extra += clue422.kind==="commit"
             ? `<div class="people-next">下一步：前往「${clue422.locName}」找她，她有話想說清楚。</div>`
             : `<div class="people-next">下一步：前往「${clue422.locName}」找她，她有事想與你商量。</div>`;
+        } else if(met){
+          /* v533：已相識者有待處理節點就指明地點＋標題＋階段；鎖定尾段
+             TailClue 上面優先，唔出兩句。未相識唔出（meet 標名只限已 offer，
+             而未相識者唔喺度預告）。 */
+          const next533 = pending533.find(r=> r && r.who===k);
+          if(next533){
+            const locName533 = next533.locId ? ((typeof romance422LocName==="function") ? romance422LocName(next533.locId) : next533.locId) : "";
+            const title533 = next533.title || next533.id;
+            extra += `<div class="people-next">下一步：${locName533?`前往「${locName533}」——`:""}〈${title533}〉${next533.stage?`（${next533.stage}）`:""}</div>`;
+          }
         }
       }catch(_clue422){}
       if(w.spots && w.spots.length){
@@ -54150,117 +54246,51 @@ function openLoc(id, opts){
       acts.appendChild(b);
     };
     let storyActAdded = false;
-    let shownStory423 = null; /* v423 UI25 B3a：已出卡嘅節點 id（第二張卡去重用） */
     if(typeof StoryOC!=="undefined"){
       StoryOC.ensure();
-      /* tip path */
-      if(tipHere && tipHere.kind==="story" && tipHere.nodeId && !tipHere.commitId){
-        const nid = tipHere.nodeId;
-        if(locStoryIsDone(nid)){
-          try{ if(S.mapTips && S.mapTips[L.id] && S.mapTips[L.id].nodeId===nid) delete S.mapTips[L.id]; }catch(_p){}
-          const hit = StoryOC.findNode(nid);
-          const node = hit && hit.node;
-          const title = (node && (node.title||node.id)) || nid;
-          addDoneStoryLabel(title);
-          storyActAdded = true;
-        } else {
-          /* v451 ROM451：入場寫 offer 後同地點若有 rank 更優先 open 節點，第一卡改用該節點
-             （例如 N17 tip 入場後 R ending offer 寫入，R ending 先行）。 */
-          let firstId451 = nid;
-          let firstRow451 = null;
-          try{
-            const oc451 = StoryOC.listOpen({ checkNodePhase:true, player:true, ignoreSheetLoc:true }) || {};
-            const rows451 = (oc451.open||[]).filter(r=>{
-              if(!r || !r.id || locStoryIsDone(r.id)) return false;
-              const n451 = StoryOC.findNodeRaw(r.id);
-              return locMatchesStory(n451, r);
-            });
-            const pick451 = (typeof romance451PickByRank==="function") ? romance451PickByRank(rows451) : (rows451[0]||null);
-            const rankOf451 = (x)=> (typeof romance451StoryRank==="function") ? romance451StoryRank(x) : 6;
-            if(pick451 && rankOf451(pick451.id) < rankOf451(nid)){ firstId451 = pick451.id; firstRow451 = pick451; }
-          }catch(_e451){}
-          const hit = StoryOC.findNode(firstId451);
-          const node = hit && hit.node;
-          const hp = storyHintPack(node||{});
-          const title = (node && (node.title||node.id)) || firstId451;
-          let face = (typeof storyFaceLine==="function") ? storyFaceLine(node, { playerHint: firstRow451 ? firstRow451.playerHint : hp.playerHint, title: firstRow451 ? firstRow451.title : tipHere.title }) : ((firstRow451 && firstRow451.playerHint) || hp.playerHint || "");
-          if(face && String(face).trim()===String(title).trim()) face=""; /* v429 UI31：副標同卡題相同就唔重複出 */
-          add(`${title}`, face,"免費", ()=>{
-            if(locStoryIsDone(firstId451)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
-            /* v19z16 B1：地點播事態前若手帳未確定，靜默提交（保留 StoryPlay homeEditable 閘） */
-            try{ if(typeof ensureWeekPlanCommittedForStory==="function") ensureWeekPlanCommittedForStory(); }catch(_ec){}
-            closeSheet();
-            try{ StoryPlay.start(firstId451); }catch(_e){ toast("無法開劇情"); }
-          }, "act-priority act-story");
-          storyActAdded = true;
-          shownStory423 = firstId451;
-        }
-      }
-      if(!storyActAdded){
-        const oc = StoryOC.listOpen({ checkNodePhase:true, player:true, ignoreSheetLoc:true }) || {};
-        /* v451 ROM451：fallback 按同一 rank 選同地點最高優先 open 節點；
-           commit tip 時只讓 rank 更優先主線先行，commit 卡其後作第二入口。 */
-        const rows451 = (oc.open||[]).filter(r=>{
+      /* v533：同地點待處理劇情出齊，唔再 tip 第一卡＋fallback＋第二卡三段揀選
+         （第三張起不可見、標題唔寫女角名，玩家唔知揀緊邊位、隨時搶鎖）。
+         共用 helper 已按 rank 排序（主線先、鎖定尾段次之）；每張卡副行標
+         「感情線 · 女角名 · 階段」／「主線」／「人物線」，玩家直接揀邊位。
+         commit 卡仍由 commit48ActionsAt 出（標題已有名字），呢度以 id 去重，
+         同一節點唔會出兩張。dispatch 同舊：done 防護→提交手帳→關 sheet→播。 */
+      const commitIds533 = new Set();
+      try{ (typeof commit48ActionsAt==="function" ? commit48ActionsAt(L.id) : []).forEach(act=>{ if(act && act.id) commitIds533.add(act.id); }); }catch(_e533){}
+      const rows533 = ((typeof romance533PendingRows==="function") ? romance533PendingRows() : [])
+        .filter(r=> r && r.id && !commitIds533.has(r.id) && !locStoryIsDone(r.id)
+          && ((r.locIds && r.locIds.indexOf(L.id)>=0) || r.locId===L.id));
+      rows533.forEach(r533=>{
+        const node533 = StoryOC.findNodeRaw ? StoryOC.findNodeRaw(r533.id) : null;
+        const title533 = (node533 && (node533.title || node533.id)) || r533.title || r533.id;
+        const face533 = [r533.lane, r533.stage].filter(Boolean).join(" · ");
+        add(`${title533}`, face533, "免費", ()=>{
+          if(locStoryIsDone(r533.id)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
+          /* v19z16 B1：地點播事態前若手帳未確定，靜默提交（保留 StoryPlay homeEditable 閘） */
+          try{ if(typeof ensureWeekPlanCommittedForStory==="function") ensureWeekPlanCommittedForStory(); }catch(_ec){}
+          closeSheet();
+          try{ StoryPlay.start(r533.id); }catch(_e){ toast("無法開劇情"); }
+        }, "act-priority act-story");
+        storyActAdded = true;
+      });
+      /* 已完成灰卡保留：tip 指向已完成節點時出灰卡（排喺可播卡之後，唔搶位），
+         已完成節點永不重出可撳卡；無可播卡而此地有已完成節點時同樣出灰卡
+         （commit 卡在場時唔出，同舊 fallback 行為一致）。 */
+      let doneTitle533 = "";
+      if(tipHere && tipHere.kind==="story" && tipHere.nodeId && !tipHere.commitId && locStoryIsDone(tipHere.nodeId)){
+        try{ if(S.mapTips && S.mapTips[L.id] && S.mapTips[L.id].nodeId===tipHere.nodeId) delete S.mapTips[L.id]; }catch(_p){}
+        const hit533 = StoryOC.findNode ? StoryOC.findNode(tipHere.nodeId) : null;
+        const node533 = hit533 && hit533.node;
+        doneTitle533 = (node533 && (node533.title || node533.id)) || tipHere.nodeId;
+      } else if(!storyActAdded && !commitIds533.size){
+        const oc533 = StoryOC.listOpen({ checkNodePhase:true, player:true, ignoreSheetLoc:true }) || {};
+        const doneHere533 = (oc533.done||[]).find(r=>{
           if(!r || !r.id) return false;
-          if(locStoryIsDone(r.id)) return false;
-          const n = StoryOC.findNodeRaw(r.id);
-          return locMatchesStory(n, r);
+          const n533 = StoryOC.findNodeRaw(r.id) || r;
+          return locMatchesStory(n533, r);
         });
-        let here = (typeof romance451PickByRank==="function") ? romance451PickByRank(rows451) : (rows451[0]||null);
-        if(tipHere && tipHere.commitId){
-          const rankOf451 = (x)=> (typeof romance451StoryRank==="function") ? romance451StoryRank(x) : 6;
-          if(!here || rankOf451(here.id) >= rankOf451(tipHere.commitId)) here = null;
-        }
-        if(here){
-          const n = StoryOC.findNodeRaw(here.id);
-          let face = (typeof storyFaceLine==="function") ? storyFaceLine(n||{}, here) : (here.playerHint || here.title || "");
-          if(face && String(face).trim()===String(here.title||here.id).trim()) face=""; /* v429 UI31：副標同卡題相同就唔重複出 */
-          add(`${here.title||here.id}`, face,"免費", ()=>{
-            if(locStoryIsDone(here.id)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
-            try{ if(typeof ensureWeekPlanCommittedForStory==="function") ensureWeekPlanCommittedForStory(); }catch(_ec){}
-            closeSheet();
-            try{ StoryPlay.start(here.id); }catch(_e){ toast("無法開劇情"); }
-          }, "act-priority act-story");
-          storyActAdded = true;
-          shownStory423 = (tipHere && tipHere.commitId) ? null : here.id;
-        } else if(!(tipHere && tipHere.commitId)) {
-          /* Done-at-this-loc → gray label only (never 播事態／免費) */
-          const doneHere = (oc.done||[]).find(r=>{
-            if(!r || !r.id) return false;
-            const n = StoryOC.findNodeRaw(r.id) || r;
-            return locMatchesStory(n, r);
-          });
-          if(doneHere){
-            addDoneStoryLabel(doneHere.title || doneHere.id);
-            storyActAdded = true;
-          }
-        }
+        if(doneHere533) doneTitle533 = doneHere533.title || doneHere533.id;
       }
-      /* v423 UI25 B3a：同地有第二段開放劇情時出第二張卡——舊版只出一張，
-         玩家播完第一段要次日再入先見到第二段（v419 idle-break 實證）。 */
-      if(storyActAdded && shownStory423){
-        try{
-          const oc423 = StoryOC.listOpen({ checkNodePhase:true, player:true, ignoreSheetLoc:true }) || {};
-          const others423 = (oc423.open||[]).filter(r=>{
-            if(!r || !r.id || r.id===shownStory423) return false;
-            if(locStoryIsDone(r.id)) return false;
-            const n423 = StoryOC.findNodeRaw(r.id);
-            return locMatchesStory(n423, r);
-          });
-          if(others423.length){
-            const r423 = (typeof romance451PickByRank==="function") ? romance451PickByRank(others423) : others423[0]; /* v451 ROM451：第二卡同 rank 選取 */
-            const n423 = StoryOC.findNodeRaw(r423.id);
-            let face423 = (typeof storyFaceLine==="function") ? storyFaceLine(n423||{}, r423) : (r423.playerHint || r423.title || "");
-            if(face423 && String(face423).trim()===String(r423.title||r423.id).trim()) face423=""; /* v429 UI31：副標同卡題相同就唔重複出 */
-            add(`${r423.title||r423.id}`, face423,"免費", ()=>{
-              if(locStoryIsDone(r423.id)){ toast("劇情已完成，不必再播。"); try{ openLoc(L.id, {travelFree:true}); }catch(_e){} return; }
-              try{ if(typeof ensureWeekPlanCommittedForStory==="function") ensureWeekPlanCommittedForStory(); }catch(_ec){}
-              closeSheet();
-              try{ StoryPlay.start(r423.id); }catch(_e){ toast("無法開劇情"); }
-            }, "act-priority act-story");
-          }
-        }catch(_e423){}
-      }
+      if(doneTitle533){ addDoneStoryLabel(doneTitle533); storyActAdded = true; }
     }
   }catch(_e){}
 
