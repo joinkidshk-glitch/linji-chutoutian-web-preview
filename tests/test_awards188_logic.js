@@ -1,3 +1,4 @@
+// v536 resync：獎項閘句改合資格口徑（臨記級不計算／歌藝下限），逐字期望同步新措辭；見 qa536/resync536.py。
 // v20a188 頒獎獎項改名＋提名掛鈎・邏輯測試：
 // (1) 新獎項表 16 個逐個斷言（id／label／winLine／loseLine／galleryLine 存在、廣東話、
 //     唔含舊組別後綴／舊人氣獎／10 個舊生造名；role／gender 欄位齊；v20a252 D-v2-1 加
@@ -283,7 +284,7 @@ let pack = buildAwardResultPack({ ceremonyId:'award_harbour_film', year:1990 });
 ok('端到端：臨記檔作品數＋雙軌夠數，角色閘照跌返 gallery（唔入圍男主角）', pack.tier === 'gallery');
 ok('端到端：臨記檔 gallery 類別來自全表（唔留空）', pack.categories.length >= 1);
 const gateLow = awards62GateLineHtml(pack);
-ok('端到端：請柬門檻行講明角色閘原因', /未做過主角／配角級作品/.test(gateLow));
+ok('端到端：請柬門檻行講明角色閘原因（v536 合資格口徑）', /未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎/.test(gateLow));
 S = baseSave(); S.fame = 25; S.story.gigCount = 2;
 S.wrapHistory = [ wrap('gig_film_lead', 1990), wrap('gig_film_lead2', 1990) ];
 pack = buildAwardResultPack({ ceremonyId:'award_harbour_film', year:1990 });

@@ -1,3 +1,4 @@
+# v536 resync：index.html 淨 +141 行（59685→59826；回報來源分流）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa536/resync536.py。
 # v20a200 修 v194 設計 review N1＋N2・static tests：
 # N1：gap 句加「今年」——邀請函閘句（awards62GateLineHtml）＋季前提示（awards62SeasonHints）
 #     兩邊一齊加；計數規則本身唔郁（countYearMediumWraps 繼續按 wrappedDay 曆法年計入嗰屆，
@@ -40,7 +41,7 @@ def slice_fn(name):
 
 
 # --- 反證守衛：v200 標記唔在就乾淨 FAIL，唔好逐項誤判 ---
-NEED200 = ['今年還差 ', '入場觀禮', '你競逐的獎項']
+NEED200 = ['部合資格', '入場觀禮', '你競逐的獎項']
 missing200 = [s for s in NEED200 if s not in src]
 if missing200:
     for m in missing200:
@@ -54,12 +55,12 @@ invite_fn = slice_fn('renderAwardInviteHtml')
 rep_fn = slice_fn('awards63InviteBitHtml')
 
 # --- N1：兩邊 gap 句都有「今年」，舊無年份寫法清走 ---
-chk('N1：邀請函閘句 gap 句加「今年」', '今年還差 " + st.gapWorks' in gate_fn)
+chk('N1：邀請函閘句 gap 句（v536 合資格口徑）', '還差 " + st.gapWorks + " 部合資格"' in gate_fn)
 chk('N1：邀請函閘句無年份舊寫法清走', '"仲差 " + st.gapWorks' not in src)
-chk('N1：季前提示 gap 句加「今年」', '今年還差 " + sd.gapWorks' in hint_fn)
+chk('N1：季前提示 gap 句（v536 合資格口徑）', '還差 " + sd.gapWorks + " 部合資格"' in hint_fn)
 chk('N1：季前提示無年份舊寫法清走', '：仲差 " + sd.gapWorks' not in src)
-chk('N1：兩邊 gap 句寫法一致（同一個「今年仲差 N 部 X 作品先夠入圍」句式）',
-    gate_fn.count('今年還差') == 1 and hint_fn.count('今年還差') == 1)
+chk('N1：兩邊 gap 句寫法一致（同一個「還差 N 部合資格 X 作品先夠入圍」句式）',
+    gate_fn.count('部合資格') >= 1 and hint_fn.count('部合資格') == 1)
 
 # --- C1：計數規則本身唔郁 ---
 count_fn = slice_fn('countYearMediumWraps')
@@ -69,8 +70,8 @@ chk('N1：gapWorks 定義唔郁（wrapMin－wraps）',
     'gapWorks: Math.max(0, wrapMin - wraps)' in src)
 chk('N1：nominee 分支「今年 N 部…爭獎」（v490 年份指明）',
     '本屆入圍門檻：今年最少要有 " + st.wrapMin' in gate_fn and '你今年有 " + st.wraps' in gate_fn)
-chk('N1：角色閘句「嗰年未做過主角／配角級作品」唔郁',
-    '嗰年未做過主角／配角級作品，入圍唔到演員獎' in gate_fn)
+chk('N1：角色閘句（v536 合資格口徑）',
+    '未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎' in gate_fn)
 
 # --- C2：rep 行按 tier 分流 ---
 chk('N2：rep 行按 pack.tier === "gallery" 分流', 'pack.tier === "gallery"' in rep_fn)

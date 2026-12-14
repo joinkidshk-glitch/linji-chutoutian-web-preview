@@ -1,3 +1,4 @@
+# v536 resync：index.html 淨 +141 行（59685→59826；回報來源分流）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa536/resync536.py。
 # v20a188 頒獎獎項改名＋提名掛鈎 static tests：
 # 新獎項表 16 個（覆寫表 AWARDS188_CATEGORIES，唔郁 content pack JSON；v20a252 D-v2-1 加最佳司儀）；舊 10 個 label／
 # 舊 category id 喺 index.html 零殘留（TEXTFIX55 遷移表 keys 除外——嗰啲係舊文案對照鍵，
@@ -130,7 +131,7 @@ chk('接線：主角判準沿用既有 helper（end95IsLead＋awards65IsLeadWork
 chk('接線：替身 guard 在位（替身唔係主角／配角／主持——主角判準＋cast 交叉核對）',
     slice_fn('awards188IsLead').count('替身') >= 2 and '替身' in slice_fn('awards188PlayerCastSlot'))
 chk('接線：請柬門檻行講明角色閘原因（v192 C2：音樂版死文案刪走，淨低電影／電視版閘句）',
-    '未做過主角／配角級作品' in gate_fn and '未唱過歌' not in gate_fn)
+    '未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎' in gate_fn and '未唱過歌' not in gate_fn)
 chk('接線：__awards 暴露 table188／eligible188（實駕探針用）',
     'table188' in src and 'eligible188' in src)
 

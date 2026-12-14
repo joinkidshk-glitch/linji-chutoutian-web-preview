@@ -1,3 +1,4 @@
+// v536 resync：獎項閘句改合資格口徑（臨記級不計算／歌藝下限），逐字期望同步新措辭；見 qa536/resync536.py。
 // v20a62 頒獎優化包・邏輯測試：
 // (1) 作品質量加權：一部擔正大製作明顯抵兩三部閒角工；quality 表（roleScale／片酬段／stars 微調）。
 // (2) 實力判定：刪 18% 贏獎骰——遠離贏線時口味 ±0.05 翻唔到盤；邊界 ±0.05 內先由口味話事。贏線 v20a147 D4 重做校準到 0.875（舊 0.90 版見 qa147/CALIBRATION_D4.md §5）。
@@ -215,7 +216,7 @@ let sd = awards62Standing(TV, 1989);
 ok('standing: 差 1 部入圍', sd.gapWorks === 1 && sd.wrapMin === 2);
 S._season = '秋'; /* 電視獎喺冬：d=1 下季 */
 let h = awards62SeasonHints(S, 30);
-ok('季前提示：下季差一部電視作品 → 出聲', !!h && /下季就係/.test(h) && /還差 1 部電視作品/.test(h));
+ok('季前提示：下季差一部電視作品 → 出聲（v536 合資格口徑）', !!h && /下季就係/.test(h) && /還差 1 部合資格電視作品/.test(h));
 S.wrapHistory = [ wrap('gig_tvlead', 1989), wrap('gig_tv2', 1989) ];
 h = awards62SeasonHints(S, 30);
 ok('已入圍但離贏線遠 → 靜默（唔嘈）', h === null);
@@ -289,7 +290,7 @@ S = baseSave(); S.fame = 0;
 S.wrapHistory = [];
 const packLow = buildAwardResultPack({ ceremonyId:'award_singho_tv', year:1989 });
 const gateLow = awards62GateLineHtml(packLow);
-ok('請柬門檻行：新人出差額', /還差 2 部電視作品/.test(gateLow));
+ok('請柬門檻行：新人出差額（v536 合資格口徑）', /還差 2 部合資格電視作品先夠入圍（近兩年合資格作品現在 0\/2 部；臨記級作品不計算）/.test(gateLow));
 
 /* ================= (9) v20a147 D4 重做校準：窗口＋年份口徑＋贏線 =================
    上一手 0.90 只對理論檔有效——觀測全弧最佳 base 0.748 喺 0.82／0.90 之下贏率都係 0%。

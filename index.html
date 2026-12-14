@@ -17365,8 +17365,55 @@ const ENDING95_T = {
   idFame: 60, idCreditLo: 30, idCreditHi: 60, idNegMax: 2, idLeadMax: 20, driftFinalDualMax: 240, /* v534：ID 聲望主導帶（信用領先 ≤20，CR 領先線 +30 之下、SS 均衡窗 21–29 之外）；drift 浮沉最終雙軌上限 240（低投入證據 163–183＋強制連鎖餘波，低於 E2 證據 261／SS 300） */     /* ID 人氣偶像：紅而未沉（同 E4 信用 <30 分家；v20a373 上限 54→60；v20a378 上限改跟聲望掛鈎 max(60, fame×0.9)——自然信用 fame 80–110 時 70–95，固定窗要刻意壓信用先入到） */
   crCredit: 55, crFameLo: 35, crDualMin: 150, crLeadMin: 30,    /* CR 實力派演員（v448：信用明顯領先 credit−fame≥+30＋雙軌≥150，排 SS 之前——v432 覆驗證 SS 排先令 CR 實際封頂 300、高雙軌實力派被 SS 截走；領先未達 +30 嘅高分局照落 SS） */
   e3StrongDuties: 4, e3StrongKinds: 2, e3StrongProductions: 3, /* E3 強幕後門檻（v432：職務≥4 宗＋≥2 種＋≥3 製作，排專長格之前判定） */
-  e3BossFavor: 5                                               /* E3 製片老闆變體：人情總量（已清＋持有）門檻 */
+  e3BossFavor: 5,                                              /* E3 製片老闆變體：人情總量（已清＋持有）門檻 */
+  crSustainWeeks: 8                                            /* v536：CR 信用領先 ≥30 須持續 8 次週結（約兩個月）先成立；未持續跌 SS，唔再靠一刻衝穿窗口截走 SS */
 };
+/* ===== v536 回報來源分流＋SS／CK／AK 分流（用戶揀 D 混合第一步）=====
+   單一真相源：短通告名義 fame 按崗位份量權重 × 日數因子定刻，獲聘定值、通告詳情
+   預覽、殺青結算（讀已定值）全部同源；主線即派（grant229）保留唔縮、片酬唔郁。
+   權重校準（全庫 330 張模擬，見 NOTES_V20A536）：短通告 fame／日由擔正電影約
+   4–8 倍收窄至約 1.2–2.1 倍；擔正（film／tv／music／ad lead、variety host）
+   權重 1，只受日數因子微縮（ad_lead／variety_host_lead 全庫各 6 張、高級／稀有，
+   宗數稀少唔係農場，故保留曝光型擔正份量）；rec_album 0.95、主要配角 0.90。 */
+const FAME536_W = { film_lead_big:1, tv_lead_long:1, music_lead:1, ad_lead:1, variety_host_lead:1,
+  rec_album:0.95, film_support_main:0.90, tv_support_main:0.90, film_support_small:0.72,
+  tv_cameo_short:0.42, ad_print:0.26, mtv:0.38, variety_ep:0.38, ad_av:0.30, variety_special:0.36 };
+const VOCAL536_FLOOR = 40; /* v536：rec_album／music_lead 歌藝下限——開局 14，專心練歌藝約 8 堂（Lv1 五堂＋Lv2 三堂，連遞減帶）先達 40；少少訓練（≤5 堂約 32）唔夠，music_lead 原 req 45–68 不受影響，E1 唱片擔正仍可達 */
+function fame536DayFactor(days){ const d = Math.max(1, Number(days) || 1); return Math.max(0.78, Math.min(1, 0.72 + 0.035 * d)); }
+function fame536Scale(gig){
+  if(!gig) return 1;
+  const sc = String(gig.roleScale || gig.resolvedScale || "");
+  const w = (FAME536_W[sc] != null) ? FAME536_W[sc] : 0.6; /* 未知崗位（散工／職務 fame 近乎 0）保守 0.6，唔放大 */
+  const days = (typeof shootSpanFor === "function") ? shootSpanFor(gig) : (Number(gig.days) || Number(gig.shootDaysHint) || 1);
+  return w * fame536DayFactor(days);
+}
+function fame536Nominal(gig, raw){
+  const v = Number(raw) || 0;
+  if(v <= 0) return v;
+  return Math.max(2, Math.round(v * fame536Scale(gig)));
+}
+function fame536Range(gig){
+  const fr = (gig && Array.isArray(gig.fame)) ? gig.fame : [0, 0];
+  return [fame536Nominal(gig, Number(fr[0]) || 0), fame536Nominal(gig, Number(fr[1]) || 0)];
+}
+/* v536 CR 持續計數：週結時 lead≥30 累計 +1，跌穿每週衰減 2（唔即刻清零，容許短暫波動；
+   連續跌穿約四週先由滿格跌到零）。舊檔載入時按現 lead 初始化（見 normalizeSaveObj）：
+   已領先 ≥30 者視作已持續，唔令舊檔 CR 即刻失效。判定唯讀 cr536SustainedOf。 */
+function cr536SustainedOf(st, lead){
+  const c = st && st.crLead536;
+  if(!c || typeof c !== "object" || Array.isArray(c)) return (Number(lead) || 0) >= 30; /* 無計數器（舊檔未遷移／合成檔）按現 lead，唔追溯剝奪 */
+  return (Number(c.weeks) || 0) >= ENDING95_T.crSustainWeeks;
+}
+function cr536WeekTick(Sref){
+  try{
+    if(!Sref) return;
+    if(!Sref.crLead536 || typeof Sref.crLead536 !== "object" || Array.isArray(Sref.crLead536)) Sref.crLead536 = { weeks: 0 };
+    const d = (typeof dualTrackNumbers === "function") ? dualTrackNumbers(Sref) : { stageVolume: Number(Sref.fame) || 0, industryCredit: 0 };
+    const lead = (Number(d.industryCredit) || 0) - (Number(d.stageVolume) || 0);
+    if(lead >= ENDING95_T.crLeadMin) Sref.crLead536.weeks = Math.min(52, (Number(Sref.crLead536.weeks) || 0) + 1);
+    else Sref.crLead536.weeks = Math.max(0, (Number(Sref.crLead536.weeks) || 0) - 2);
+  }catch(_e536){}
+}
 const END95_TYPE_MEDIUM = { "電影": "film", "電視劇": "tv", "唱片通告": "music", "唱片": "music", "綜藝": "variety", "廣告": "ad" };
 const END95_LEAD_SCALES = { film_lead_big: 1, film_second_lead: 1, tv_lead_long: 1, tv_lead: 1, tv_second_lead: 1, music_lead: 1, ad_lead: 1, variety_host_lead: 1 };
 const END95_STRONG_LEAD = /主角|男主|女主|主演|主唱|擔正/;
@@ -17457,7 +17504,7 @@ function end95DeriveStats(st){
       /* v529 F2：gig 搵唔到嗰陣跟 end229DeriveLeadStats 同款兜底（roleScale／roleLabel
          衍生 SPEC 2.9 窄定義），唔再寫死 lead:false，否則兩計數器喺合成檔／舊檔會分叉。 */
       const m229 = end229ClassifyLead({ type: h.type, roleLabel: h.roleLabel, roleScale: h.roleScale, title: h.title });
-      cls = { medium: m229 || END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: !!m229, tvLong: false, genre: "", backstage: false };
+      cls = { medium: m229 || END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: !!m229, tvLong: false, genre: (typeof end95GenreOf === "function" ? end95GenreOf({ genreLabel: h.genreLabel, genre: h.genre, workTitle: h.workTitle, title: h.title, roleLabel: h.roleLabel }) : ""), backstage: false }; /* v536：gig 查唔到（跨年）用履歷存落嘅 genreLabel 衍生片種，CK／AK 自選佔比唔再靜默漏計 */
       if(cls.medium === "tv" && cls.lead && (String(h.roleScale || "") === "tv_lead_long" || (Number(h.totalDays) || 0) >= 15)) cls.tvLong = true;
     }
     else cls = { medium: END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: false, tvLong: false, genre: "", backstage: false };
@@ -17818,7 +17865,7 @@ function end392SelDeriveStats(st){
     else if((h.roleScale || h.roleLabel) && typeof end229ClassifyLead === "function"){
       /* v529 F2：同 end95DeriveStats——gig 搵唔到嗰陣跟 end229DeriveLeadStats 同款兜底，唔寫死 lead:false。 */
       const m229 = end229ClassifyLead({ type: h.type, roleLabel: h.roleLabel, roleScale: h.roleScale, title: h.title });
-      cls = { medium: m229 || END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: !!m229, tvLong: false, genre: "", backstage: false };
+      cls = { medium: m229 || END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: !!m229, tvLong: false, genre: (typeof end95GenreOf === "function" ? end95GenreOf({ genreLabel: h.genreLabel, genre: h.genre, workTitle: h.workTitle, title: h.title, roleLabel: h.roleLabel }) : ""), backstage: false }; /* v536：gig 查唔到（跨年）用履歷存落嘅 genreLabel 衍生片種，CK／AK 自選佔比唔再靜默漏計 */
       if(cls.medium === "tv" && cls.lead && (String(h.roleScale || "") === "tv_lead_long" || (Number(h.totalDays) || 0) >= 15)) cls.tvLong = true;
     }
     else cls = { medium: END95_TYPE_MEDIUM[String(h.type || "")] || "", lead: false, tvLong: false, genre: "", backstage: false };
@@ -18170,8 +18217,8 @@ function resolveEnding410(st, opts){
     { key: "tv", label: "電視作品", num: (stats95.byMedium.tv | 0), den: total95, pct: share95(stats95.byMedium.tv), basis: "以全部作品為分母" },
     { key: "music", label: "唱片作品", num: (stats95.byMedium.music | 0), den: total95, pct: share95(stats95.byMedium.music), basis: "以全部作品為分母" },
     { key: "variety", label: "自選綜藝作品", num: (sel95.byMedium.variety | 0), den: selTotal95, pct: selShare95(sel95.byMedium.variety), basis: "以自選作品為分母" },
-    { key: "comedy", label: "喜劇作品", num: (stats95.genreComedy | 0), den: (stats95.genreIdentified | 0), pct: genreShare95(stats95.genreComedy), basis: "以可辨識片種作品為分母，須達 " + T95.genreMinSample + " 部樣本" },
-    { key: "action", label: "動作作品", num: (stats95.genreAction | 0), den: (stats95.genreIdentified | 0), pct: genreShare95(stats95.genreAction), basis: "以可辨識片種作品為分母，須達 " + T95.genreMinSample + " 部樣本" }
+    { key: "comedy", label: "自選喜劇作品", num: (sel95.genreComedy | 0), den: (sel95.genreIdentified | 0), pct: (sel95.genreIdentified > 0 ? (sel95.genreComedy | 0) / sel95.genreIdentified : 0), basis: "以自選可辨識片種作品為分母（劇組指派不計算），須達 " + T95.genreMinSample + " 部樣本" }, /* v536 CK 自選口徑 */
+    { key: "action", label: "自選動作作品", num: (sel95.genreAction | 0), den: (sel95.genreIdentified | 0), pct: (sel95.genreIdentified > 0 ? (sel95.genreAction | 0) / sel95.genreIdentified : 0), basis: "以自選可辨識片種作品為分母（劇組指派不計算），須達 " + T95.genreMinSample + " 部樣本" } /* v536 AK 自選口徑 */
   ];
   let bestShare474 = null;
   shares474.forEach(sh474=>{ if(sh474.den > 0 && (!bestShare474 || sh474.pct > bestShare474.pct || (sh474.pct === bestShare474.pct && sh474.num > bestShare474.num))) bestShare474 = sh474; });
@@ -18201,10 +18248,11 @@ function resolveEnding410(st, opts){
     career = "SK"; reasons.push("SK 歌王：雙軌 "+sum+"≥"+T95.skDual+"、唱片佔比 "+Math.round(share95(stats95.byMedium.music)*100)+"%≥50%、音樂獎提名／得獎有紀錄");
   } else if(sum>=T95.ghDual && selShare95(sel95.byMedium.variety)>=T95.ghHostShare && (sel95.byMedium.variety|0)>=T95.ghVarietyMin && end95PangProgress(s)){
     career = "GH"; reasons.push("GH 金牌司儀：雙軌 "+sum+"≥"+T95.ghDual+"、自選綜藝佔比 "+Math.round(selShare95(sel95.byMedium.variety)*100)+"%≥50%（自選綜藝 "+(sel95.byMedium.variety|0)+" 宗／自選共 "+selTotal95+" 宗）、彭少祺線有進展");
-  } else if(sum>=T95.ckDual && stats95.genreIdentified>=T95.genreMinSample && genreShare95(stats95.genreComedy)>=T95.ckComedyShare && credit>=T95.ckCredit){
-    career = "CK"; reasons.push("CK 喜劇泰斗：雙軌 "+sum+"≥"+T95.ckDual+"、喜劇佔比（可辨識 "+stats95.genreIdentified+" 部）"+Math.round(genreShare95(stats95.genreComedy)*100)+"%≥50%、信用 "+credit+"≥"+T95.ckCredit);
-  } else if(sum>=T95.akDual && stats95.genreIdentified>=T95.genreMinSample && genreShare95(stats95.genreAction)>=T95.akActionShare && ((s.trainCount && Number(s.trainCount.train_stamina))||0)>=T95.akStaminaLessons){
-    career = "AK"; reasons.push("AK 動作巨星：雙軌 "+sum+"≥"+T95.akDual+"、動作佔比（可辨識 "+stats95.genreIdentified+" 部）"+Math.round(genreShare95(stats95.genreAction)*100)+"%≥50%、武師班 "+((s.trainCount && Number(s.trainCount.train_stamina))||0)+" 堂≥"+T95.akStaminaLessons);
+  } else if(sum>=T95.ckDual && sel95.genreIdentified>=T95.genreMinSample && (sel95.genreIdentified>0 && (sel95.genreComedy|0)/sel95.genreIdentified>=T95.ckComedyShare) && credit>=T95.ckCredit){
+    /* v536：CK 佔比只計自選通告（強制即派分子分母一齊剔除，同 v534 E4 自選口徑一致）——主線指派嘅非喜劇作品唔再稀釋自選喜劇專長 */
+    career = "CK"; reasons.push("CK 喜劇泰斗：雙軌 "+sum+"≥"+T95.ckDual+"、自選喜劇佔比（自選可辨識 "+sel95.genreIdentified+" 部）"+Math.round((sel95.genreComedy|0)/sel95.genreIdentified*100)+"%≥50%、信用 "+credit+"≥"+T95.ckCredit);
+  } else if(sum>=T95.akDual && sel95.genreIdentified>=T95.genreMinSample && (sel95.genreIdentified>0 && (sel95.genreAction|0)/sel95.genreIdentified>=T95.akActionShare) && ((s.trainCount && Number(s.trainCount.train_stamina))||0)>=T95.akStaminaLessons){
+    career = "AK"; reasons.push("AK 動作巨星：雙軌 "+sum+"≥"+T95.akDual+"、自選動作佔比（自選可辨識 "+sel95.genreIdentified+" 部）"+Math.round((sel95.genreAction|0)/sel95.genreIdentified*100)+"%≥50%、武師班 "+((s.trainCount && Number(s.trainCount.train_stamina))||0)+" 堂≥"+T95.akStaminaLessons);
   /* v20a378（第三輪評估 B6）：ID 判定移後到 E3／E5 之後——舊次序 ID 排先，fame 60–70／credit 50–60
      段有幕後／人情證據都俾 ID 截走，E3／E5 實際守門變成 credit>=fame-9（W2 實證）。明確路線證據齊全
      應優先過 ID 呢格「紅而未沉」嘅預設格。
@@ -18225,7 +18273,7 @@ function resolveEnding410(st, opts){
     career = "E4";
     variant = (favor.creditsHeld>=T.e4RescueCredits) ? "rescued" : "sunk";
     reasons.push("E4：聲望 "+fame+"≥"+T.e4Fame+"、自選曝光 "+expo392.count+" 宗橫跨 "+expo392.months+" 個月、自選電影擔正 0／自選電視擔正 0（靠曝光紅起、未曾自選擔正影視；劇組指派電視擔正 "+(lead229.byMedium.tv||0)+" 宗不計算在內）；債權持有 "+favor.creditsHeld+" → "+(variant==="rescued"?"沉唔死版":"真沉版"));
-  } else if(credit>=T95.crCredit && fame>=T95.crFameLo && credit-fame>=T95.crLeadMin && sum>=T95.crDualMin && !lowAct392 && !driftFinal421){
+  } else if(credit>=T95.crCredit && fame>=T95.crFameLo && credit-fame>=T95.crLeadMin && sum>=T95.crDualMin && !lowAct392 && !driftFinal421 && (typeof cr536SustainedOf !== "function" || cr536SustainedOf(s, credit-fame))){ /* v536：CR 要領先持續，瞬間衝穿 ≥30 唔截 SS */
     /* v448 CR：信用明顯領先（credit−fame≥+30）＋雙軌≥150，排 SS 之前——實力派靠業內口碑
        明顯行先過聲望，係具體身份，合「有具體身份先過 SS」；v432 覆驗 CR 指向局 +68 曾被
        SS 封頂截走，領先太薄（+18）嘅高分局照落 SS，一線巨星屬合理落格。 */
@@ -18303,6 +18351,8 @@ function resolveEnding410(st, opts){
       duties392: { total: duties392.total, kinds: duties392.kinds.slice(), productions: duties392.productions.slice() },
       forcedCredit392: { direct: (forced392.direct | 0), fame: (forced392.fame | 0), counterCredit: idCredit392 },
       creditLead474: credit - fame, creditLeadMin474: T95.crLeadMin,
+      cr536: { lead: credit - fame, leadMin: T95.crLeadMin, weeks: (s.crLead536 && typeof s.crLead536 === "object") ? (Number(s.crLead536.weeks) || 0) : null, needWeeks: T95.crSustainWeeks, sustained: (typeof cr536SustainedOf === "function") ? cr536SustainedOf(s, credit - fame) : (credit - fame >= T95.crLeadMin) },
+      ss536: { dual: sum, dualMin: T95.ssDual, fame: fame, fameMin: T95.ssFame, credit: credit, creditMin: T95.ssCredit, neg: neg, negMax: T95.ssNegMax }, /* v536：SS 無信用領先上限（領先 ≤20 先派 ID、≥30 持續先派 CR，其餘高分落 SS） */
       idWindow474: { fame: fame, fameMin: T95.idFame, credit: credit, counterCredit: idCredit392, lo: T95.idCreditLo, hi: Math.max(T95.idCreditHi, fame * 0.9), neg: neg, negMax: T95.idNegMax, lead: credit - fame, leadMax: T95.idLeadMax },
       selLead534: { film: (sel95.leadByMedium.film | 0), tv: (sel95.leadByMedium.tv | 0) },
       exposureMin474: { count: T95.e4ExposureMin, months: T95.e4ExposureMonths },
@@ -21790,6 +21840,17 @@ function normalizeGigRecord(g){
      shootDaysHint／shootBand（effectiveShootDays 優先讀 hint，否則用帶中位數）。
      呢度將 days 映射做 shootDaysHint（已有 hint 嗰啲唔郁；舊庫已刪，新庫 240 張全部有 days）；冪等。 */
   if(typeof o.days === "number" && o.shootDaysHint == null) o.shootDaysHint = o.days;
+  /* v536：唱片擔正歌藝下限——rec_album／music_lead req.vocal 抬至 VOCAL536_FLOOR（40）。
+     載入層單點套用：試鏡閘、成功率、通告卡要求格、差額提示全部讀同一 req，自動同步；
+     content JSON 唔郁，冪等（取大）。MTV／配唱入口以外嘅音樂工唔受影響。 */
+  try{
+    const _sc536 = String(o.roleScale || "");
+    if(_sc536 === "rec_album" || _sc536 === "music_lead"){
+      const _floor536 = (typeof VOCAL536_FLOOR === "number") ? VOCAL536_FLOOR : 40;
+      const _rq536 = Object.assign({}, (o.req && typeof o.req === "object") ? o.req : {});
+      if((Number(_rq536.vocal) || 0) < _floor536){ _rq536.vocal = _floor536; o.req = _rq536; }
+    }
+  }catch(_v536){}
   return o;
 }
 
@@ -22075,6 +22136,7 @@ function fresh(){
     backstageDuties392: [], /* v20a393：幕後職務交付 log（E3 職務入口＋E5(a) 關係入口共用） */
     forcedCredit392: null, /* v20a393：強制拍攝直接寫入信用帳（ID 對照重算用；null＝未起計） */
     moneyArrears: 0, /* v20a393：累欠生活費（欠費改記欠，唔再提前完局） */
+    crLead536: { weeks: 0 }, /* v536：CR 信用領先持續週數（週結累計／衰減） */
     weekGigsDone: 0,
     weekTrainDone: 0,
     booked:[], // accepted gigs waiting to schedule {gigId,title,type}
@@ -22257,6 +22319,12 @@ function normalizeSaveObj(o){
   }
   if(!Array.isArray(o.backstageDuties392)) o.backstageDuties392 = [];
   if(typeof o.moneyArrears!=="number" || !isFinite(o.moneyArrears)) o.moneyArrears = 0;
+  /* v536：舊檔 CR 持續計數遷移——無計數器者按現信用領先初始化：已領先 ≥30 視作已持續滿格（唔令舊檔 CR 即刻失效），未領先由 0 起計；已有計數器唔郁，冪等。 */
+  if(!o.crLead536 || typeof o.crLead536!=="object" || Array.isArray(o.crLead536)){
+    try{ const _d536 = (typeof dualTrackNumbers==="function") ? dualTrackNumbers(o) : { stageVolume: Number(o.fame)||0, industryCredit: 0 };
+      o.crLead536 = { weeks: ((_d536.industryCredit|0) - (_d536.stageVolume|0) >= 30) ? 8 : 0 };
+    }catch(_e536){ o.crLead536 = { weeks: 0 }; }
+  }
   try{ if(typeof forcedCredit392Backfill==="function") forcedCredit392Backfill(o); }catch(_e392){}
   try{
     const done392 = (o.story && o.story.done && typeof o.story.done==="object") ? o.story.done : {};
@@ -24442,6 +24510,7 @@ function gigCardHtml(g, opts){
     const payTxt=gigPayExactText(g, {card:true});
     if(payTxt) metaBits.push(`酬勞 ${payTxt}`);
   }
+  try{ if(typeof fame536Range==="function"){ const _fr536=fame536Range(g); if(_fr536[1]>0) metaBits.push(`作品聲望值約 ${_fr536[0]}–${_fr536[1]}`); } }catch(_f536){} /* v536：卡面預覽新刻度（同獲聘定值同源；實際升幅殺青按當時聲望遞減） */
   const verb=gigScheduleVerb(g);
   if(typeof g.shootDaysHint==="number" || (g && g.type)){
     try{
@@ -25346,6 +25415,7 @@ function castingNoticeDetailHtml(g, opts){
       <div class="cn-lab cn-sec424">片酬與合約</div>
       <div class="cn-contract401">
       <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}${payRange429}</span></div>
+      ${(()=>{ try{ if(typeof fame536Range!=="function") return ""; const _fr536=fame536Range(g); if(!(_fr536[1]>0)) return ""; return `<div class="cn-sum-row"><span class="k">作品聲望值</span><span class="v">約 ${_fr536[0]}–${_fr536[1]}<span class="cn-money-note425">按崗位份量與日數定刻；殺青時按當時聲望遞減入帳</span></span></div>`; }catch(_f536){ return ""; } })()}
       <div class="cn-sum-row"><span class="k">簽約金</span><span class="v">${signFee108}</span></div>
       ${breachRow108}
       <div class="cn-money-basis426">簽約金佔片酬三成，獲聘後即收；<span class="nowrap426">餘額殺青後收取</span>。片酬按目前條件估算，獲聘後以合約為準。</div>
@@ -27113,6 +27183,7 @@ function weekSettleApplyRescue525(){
 }
 
 function settleWeek(){
+  try{ if(typeof cr536WeekTick==="function") cr536WeekTick(S); }catch(_cr536){} /* v536：CR 領先持續週結計數 */
   try{ renewSoftBridgeGigs(); }catch(_rb){}
   /* v20a229 B6 A12：定期合約週糧——settleWeek 開頭入帳（讀本週收入之前，計入「通告收入」）。 */
   try{ if(typeof contract229WeeklyTick==="function") contract229WeeklyTick(); }catch(_c229){}
@@ -29418,7 +29489,7 @@ function resolvePlannedDay(id){
           S.wrapHistory.unshift({
             gigId: sh.gigId, title: sh.title, type: sh.type||"",
             workTitle: _wg59w ? (_wg59w.workTitle||"") : "", roleLabel: _wg59w ? (_wg59w.roleLabel||"") : "", year: _wg59w ? (_wg59w.year||0) : 0,
-            category: _wg59w ? (_wg59w.category||"") : "", roleScale: _wg59w ? (_wg59w.roleScale||"") : "",
+            category: _wg59w ? (_wg59w.category||"") : "", roleScale: _wg59w ? (_wg59w.roleScale||"") : "", genreLabel: _wg59w ? (_wg59w.genreLabel||_wg59w.genre||"") : "", /* v536 CK／AK 自選片種衍生 */
             totalDays: sh.totalDays||0, pay: sh.pay||0, fame: sh.fame||0,
             popularity: sh.popularity!=null?sh.popularity:0,
             wrappedDay: S.dayIndex|0, rating: (sh.pay||0)>=2000?"表現穩妥":"順利殺青"
@@ -29447,7 +29518,7 @@ function resolvePlannedDay(id){
         title = (_brg56 && _brg56.softBridge) ? `散工收工：${sh.title}` : ((tot<=1) ? `拍攝日→殺青：${sh.title}` : `殺青：${sh.title}`);
         meta={icon:"✅", name:title, hint:(_brg56 && _brg56.softBridge) ? `常駐散工 · 一單收工，片酬入帳` : `進度 ${tot}/${tot} · 拍攝完成並殺青`};
       } else {
-        notes=apply(daily);
+        notes=applyGain60(daily); /* v536：非殺青拍攝日逐日能力／綜藝 fame·popularity 入遞減帶（壓力等非縮放鍵不變；殺青日合併結算原本已入帶，唔雙重縮放） */
         notes.push(shootDayLine(sh));
         /* v20a35 節奏包 P1-6：長工拍攝日輕量抉擇（嵌日結算板，唔揀＝無後果） */
         try{ if(typeof setChoiceOffer35==="function"){ const _ch35 = setChoiceOffer35(sh); if(_ch35) notes.push(_ch35); } }catch(_sc35){}
@@ -29565,7 +29636,7 @@ else if(typeof TRAIN75_SPEC !== "undefined" && TRAIN75_SPEC[id]){ notes=train75A
         let rec91;
         if(ok){
           const payRoll=rollAuditionPay(gig);
-          const fame=R(gig.fame[0],gig.fame[1]);
+          const fame=(typeof fame536Nominal==="function")?fame536Nominal(gig,R(gig.fame[0],gig.fame[1])):R(gig.fame[0],gig.fame[1]); /* v536 短通告定刻 */
           const pop = gig.popularity ? R(gig.popularity[0], gig.popularity[1]) : Math.max(1, Math.round(fame*0.7)+R(0,2));
           rec91=aud91CreatePending(gig, null, { ok:true, p:p, days:days91, payRoll:payRoll, fame:fame, pop:pop, via:"plan" });
         } else {
@@ -39466,9 +39537,15 @@ function titles162Ladder162(){
       const lead474 = Number(snap474.creditLead474);
       const leadMin474 = (snap474.creditLeadMin474==null?30:snap474.creditLeadMin474);
       if(Number.isFinite(lead474)){
-        row475("信用領先", lead474 >= 0
-          ? ("信用較聲望領先 <b>" + lead474 + " 點</b>（實力派一格須領先 " + leadMin474 + " 點）。")
-          : ("信用較聲望落後 <b>" + Math.abs(lead474) + " 點</b>（實力派一格須領先 " + leadMin474 + " 點）。"));
+        const cr536t = snap474.cr536 || {};
+        const crWeeks536 = (cr536t.weeks==null) ? null : (cr536t.weeks|0);
+        const crNeed536 = (cr536t.needWeeks==null?8:cr536t.needWeeks);
+        row475("信用領先", (lead474 >= 0
+          ? ("信用較聲望領先 <b>" + lead474 + " 點</b>（實力派一格須領先 " + leadMin474 + " 點")
+          : ("信用較聲望落後 <b>" + Math.abs(lead474) + " 點</b>（實力派一格須領先 " + leadMin474 + " 點"))
+          + (crWeeks536==null ? "，並持續一段時間）。" : ("，並持續 <b>" + crNeed536 + " 週</b>；現已持續 <b>" + Math.min(crWeeks536, crNeed536) + "／" + crNeed536 + " 週</b>" + (cr536t.sustained ? "，已達持續要求）。" : "，未達持續要求前以一線巨星一格計算）。")))); /* v536 CR 持續進度 */
+        const ss536t = snap474.ss536 || null;
+        if(ss536t) row475("一線巨星", "雙軌現為 <b>" + ss536t.dual + "</b>（須達 " + ss536t.dualMin + "）<br>聲望 <b>" + ss536t.fame + "</b>（須達 " + ss536t.fameMin + "）・信用 <b>" + ss536t.credit + "</b>（須達 " + ss536t.creditMin + "）・負面印記 <b>" + ss536t.neg + " 項</b>（最多 " + ss536t.negMax + " 項）<br>此格不設信用領先上限；領先較少時先計人氣身份，領先夠多並持續夠久時先計實力派。"); /* v536 SS 拆領先上限 */
       }
     }catch(_e474c){}
     try{
@@ -40524,6 +40601,8 @@ function countYearMediumWraps(matchTypes, year){
       try{ cat229 = (typeof gig229CategoryOf === "function") ? gig229CategoryOf(h) : ""; }catch(_e229c){}
       if(!cat229) cat229 = "作品";
       if(cat229 !== "作品") return;
+      /* v536：入圍計數只計合資格作品（臨記級剔除；音樂作品讀歌藝下限），同請柬／獎項頁「合資格作品」顯示同口徑 */
+      if(typeof award536WorkEligible === "function" && !award536WorkEligible({ h: h }, "")) return;
       if(typeSet[String(h.type||"")]) nHist++;
     });
   }catch(_e){}
@@ -40537,6 +40616,11 @@ function countYearMediumWraps(matchTypes, year){
       try{ cat229 = (typeof gig229CategoryOf === "function") ? gig229CategoryOf(r) : ""; }catch(_e229c2){}
       if(!cat229) cat229 = "作品";
       if(cat229 !== "作品") return;
+      if(typeof award536WorkEligible === "function"){
+        let _g536 = null;
+        try{ _g536 = (r.gigId && typeof work59GigLookup === "function") ? work59GigLookup(r.gigId) : null; }catch(_e536){}
+        if(_g536 && !award536WorkEligible({ g: _g536, h: { type: r.gigType || _g536.type || "", roleScale: _g536.roleScale || "" } }, "")) return;
+      }
       if(typeSet[String(r.gigType||"")]) nPsr++;
     });
   }catch(_e2){}
@@ -40809,6 +40893,52 @@ function awards188HadEarlierWork(ceremony, year){
   }catch(_e){}
   return false;
 }
+/* v536 參評資格按作品份量：臨記級／客串級作品唔入演技獎池，贏線 0.875 同計分公式唔郁，
+   只改入池資格。入池崗位（roleScale）：擔正 film_lead_big／tv_lead_long／music_lead／
+   rec_album／ad_lead／variety_host_lead；配角 film_support_main／tv_support_main／
+   film_support_small（短配角入池）；廣告 ad_av（主角／配角）；綜藝 variety_special（主持）。
+   唔入池：tv_cameo_short（臨記／客串）、ad_print（平面）、variety_ep（單集嘉賓／助演）、
+   mtv（演技格唔入；歌手格另計）、*_extra_day、photobook。
+   特殊格逐格：最佳新人獎（音樂）同歌手格同一資格（唱片作品＋歌藝下限）再加首年；
+   最佳司儀只認 variety_host_lead／variety_special 主持，單集主持唔入；
+   女角格永遠唔入玩家池（既有）。未知 roleScale（舊檔／合成檔）跌返舊口徑唔閘。 */
+const AWARD536_EXCLUDE_SCALES = { tv_cameo_short:1, ad_print:1, variety_ep:1, photobook:1,
+  film_extra_day:1, tv_extra_day:1, ad_extra_day:1, rec_extra_day:1, variety_extra_day:1 };
+const AWARD536_ACTING_SCALES = { film_lead_big:1, tv_lead_long:1, film_support_main:1, tv_support_main:1,
+  film_support_small:1, ad_lead:1, ad_av:1, variety_host_lead:1, variety_special:1, music_lead:1, rec_album:1 };
+function award536ScaleOf(w){
+  try{ return String((w && w.g && w.g.roleScale) || (w && w.h && w.h.roleScale) || (w && w.roleScale) || ""); }catch(_e){ return ""; }
+}
+function award536VocalOk(){
+  const floor = (typeof VOCAL536_FLOOR === "number") ? VOCAL536_FLOOR : 40;
+  return ((typeof S !== "undefined" && S) ? (Number(S.vocal) || 0) : 0) >= floor;
+}
+function award536WorkEligible(w, role){
+  try{
+    if(!w) return false;
+    const sc = award536ScaleOf(w);
+    const type = String((w.h && w.h.type) || (w.g && w.g.type) || "");
+    if(role === "singer" || role === "newcomer"){
+      /* v536：音樂獎資格同步讀歌藝——唱片／MTV 作品加歌藝達下限先入池（計分公式唔郁） */
+      if(type !== "唱片通告") return false;
+      if(sc && sc !== "rec_album" && sc !== "music_lead" && sc !== "mtv") return false;
+      return award536VocalOk();
+    }
+    if(role === "host"){
+      if(sc) return sc === "variety_host_lead" || sc === "variety_special";
+      return true;
+    }
+    if(role === "lead" || role === "support"){
+      if(!sc) return true; /* 舊檔無 roleScale 跌返舊口徑 */
+      return !!AWARD536_ACTING_SCALES[sc];
+    }
+    /* 無 role（計數／計分桶通用口徑）：剔走臨記級，音樂作品另讀歌藝 */
+    if(sc && AWARD536_EXCLUDE_SCALES[sc]) return false;
+    if(type === "唱片通告" && sc === "mtv") return award536VocalOk();
+    if(type === "唱片通告" && (sc === "rec_album" || sc === "music_lead")) return award536VocalOk();
+    return true;
+  }catch(_e){ return true; }
+}
 function awards188CatEligible(cat, ceremony, year, works){
   if(!cat) return false;
   if(cat.gender && cat.gender !== AWARDS188_PLAYER_GENDER) return false;
@@ -40816,14 +40946,14 @@ function awards188CatEligible(cat, ceremony, year, works){
   if(role === "lead" || role === "support" || role === "singer"){
     const ws = works || ((typeof awards62YearWorks === "function") ? awards62YearWorks(ceremony, year) : []);
     for(let i = 0; i < ws.length; i++){
-      if(awards188WorkRole(ws[i]) === role) return true;
+      if(awards188WorkRole(ws[i]) === role && (typeof award536WorkEligible !== "function" || award536WorkEligible(ws[i], role))) return true;
     }
     return false;
   }
   if(role === "newcomer"){
     const ws = works || ((typeof awards62YearWorks === "function") ? awards62YearWorks(ceremony, year) : []);
     let sang = false;
-    for(let i = 0; i < ws.length; i++){ if(awards188WorkRole(ws[i]) === "singer"){ sang = true; break; } }
+    for(let i = 0; i < ws.length; i++){ if(awards188WorkRole(ws[i]) === "singer" && (typeof award536WorkEligible !== "function" || award536WorkEligible(ws[i], "newcomer"))){ sang = true; break; } }
     if(!sang) return false;
     return !awards188HadEarlierWork(ceremony, year);
   }
@@ -40832,7 +40962,7 @@ function awards188CatEligible(cat, ceremony, year, works){
        下面「冇 role 標記唔閘」嗰句，否則無主持經驗都入圍。 */
     const ws = works || ((typeof awards62YearWorks === "function") ? awards62YearWorks(ceremony, year) : []);
     for(let i = 0; i < ws.length; i++){
-      if(awards188WorkRole(ws[i]) === "host") return true;
+      if(awards188WorkRole(ws[i]) === "host" && (typeof award536WorkEligible !== "function" || award536WorkEligible(ws[i], "host"))) return true;
     }
     return false;
   }
@@ -42158,7 +42288,10 @@ function awards62YearWorks(ceremony, year){
       try{ g = (h.gigId && typeof work59GigLookup === "function") ? work59GigLookup(h.gigId) : null; }catch(_e){}
       let title = "";
       try{ title = (typeof work59WorkOf === "function") ? work59WorkOf(h, g) : (h.workTitle || h.title || ""); }catch(_e2){}
-      out.push({ h: h, g: g, q: awards62WorkQuality(h), title: String(title || "") });
+      const _w536 = { h: h, g: g, q: awards62WorkQuality(h), title: String(title || "") };
+      /* v536：計分桶只入合資格作品（臨記級唔入池；音樂讀歌藝）——公式同贏線唔郁，改嘅係入池資格 */
+      if(typeof award536WorkEligible === "function" && !award536WorkEligible(_w536, "")) return;
+      out.push(_w536);
     });
   }catch(_e3){}
   out.sort((a, b)=> b.q - a.q);
@@ -42335,7 +42468,8 @@ function awards62Standing(ceremony, year){
     gapWorks: Math.max(0, wrapMin - wraps),
     gapWin: Math.max(0, AWARDS62_WIN_LINE - bestBase),
     worksCount474: worksCount474,
-    thisYearWorks474: thisYearWorks474
+    thisYearWorks474: thisYearWorks474,
+    vocal536: { cur: ((typeof S !== "undefined" && S) ? (Number(S.vocal) || 0) : 0), need: ((typeof VOCAL536_FLOOR === "number") ? VOCAL536_FLOOR : 40), ok: (typeof award536VocalOk === "function") ? award536VocalOk() : true, isMusic: ((ceremony && ceremony.medium) === "music") }
   };
 }
 function awards62GateLineHtml(pack){
@@ -42353,14 +42487,15 @@ function awards62GateLineHtml(pack){
   const bits = [];
   /* v20a200 C1：gap 句加「今年」——作品數按屆（曆法年）計，跨年作品唔計（既定口徑，
      計數本身唔郁）；邀請函呢句同季前提示嗰句兩邊一齊加，等講法一致。 */
-  if(st.gapWorks > 0) bits.push("今年還差 " + st.gapWorks + " 部" + med + "作品先夠入圍（現在 " + st.wraps + "/" + st.wrapMin + "）");
+  if(st.gapWorks > 0) bits.push("還差 " + st.gapWorks + " 部合資格" + med + "作品先夠入圍（近兩年合資格作品現在 " + st.wraps + "/" + st.wrapMin + " 部；臨記級作品不計算）"); /* v536 資格事前可見 */
+  if(st.vocal536 && st.vocal536.isMusic && !st.vocal536.ok) bits.push("歌藝現為 " + st.vocal536.cur + "，音樂獎入圍須達 " + st.vocal536.need + "（還差 " + (st.vocal536.need - st.vocal536.cur) + "）");
   if(!st.dualOk) bits.push("聲望／業內信用未到入圍基本盤");
   /* v20a188：作品數＋雙軌夠數但席位仍然係觀禮 → 角色閘（嗰年未做過可提名角色）。
      v20a192 C2：音樂分支刪走——任何唱片通告作品都算唱過歌，庫入面零 rec_extra_day gig，
      音樂版嗰句永遠湊唔齊觸發條件，係死文案；唔為一句文案加數據，刪走乾淨啲。
      音樂嗰陣唔再推角色閘句，跌返「坐觀禮席睇全場」；電影／電視版閘句一字唔郁。 */
   if(!bits.length && st.wraps >= st.wrapMin && st.dualOk && (pack && pack.medium) !== "music"){
-    bits.push("嗰年未做過主角／配角級作品，入圍唔到演員獎");
+    bits.push("未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎");
   }
   if(!bits.length) bits.push("坐觀禮席睇全場");
   /* v20a213：請柬提前 3 日到，「今晚席位」唔再啱——有 stamp 就寫實日期（6月1日席位），
@@ -42413,6 +42548,8 @@ function renderAwardsPane62(){
         nextHtml474 = '<div class="awd62-item"><div class="awd62-head"><span class="awd62-name">下一屆入圍門檻進度</span></div>'
           + '<div class="awd62-fellows awd479-line">入圍門檻｜下一屆「' + esc(name474) + '」近兩年<span class="keep471">合資格作品</span>：<span class="awd479-num">' + (st474.wraps|0) + '／' + (st474.wrapMin|0) + '</span> 部' + esc(med474) + '作品' + (((st474.wrapMin|0)>0 && (st474.wraps|0)>=(st474.wrapMin|0)) ? '<span class="awd479-met">已達門檻</span>' : '') + '。</div>' /* v481 UI79：「合資格」唔再誤讀做已公布入圍 */
           + '<div class="awd62-fellows awd479-line">計分作品｜<span class="awd479-num">' + (wc474|0) + '</span> 部（每屆計最佳 3 部' + (ty474==null ? "" : ("；本年作品：" + (ty474|0) + " 部")) + '，同分時本年作品優先）。</div>' /* v481 UI79：上限入括號，唔再用「／3」進度寫法誤讀做欠兩部 */
+          + ((st474.vocal536 && st474.vocal536.isMusic && !st474.vocal536.ok) ? '<div class="awd62-fellows awd479-line">歌藝資格｜現為 <span class="awd479-num">' + st474.vocal536.cur + '</span>，音樂獎入圍須達 ' + st474.vocal536.need + '，還差 ' + (st474.vocal536.need - st474.vocal536.cur) + '。</div>' : '')
+          + ((st474.gapWorks|0) > 0 ? '<div class="awd62-fellows awd479-line">合資格作品尚差 <span class="awd479-num">' + (st474.gapWorks|0) + '</span> 部（臨記級作品不計算在內）。</div>' : '') /* v536 資格差額事前可見 */
           + '</div>'; /* v476 UI74：湊桶／計分桶／專攻改白話，兩層分開講 */
       }
     }
@@ -42521,7 +42658,7 @@ function awards62SeasonHints(st, w){
       if(sd.tier !== "nominee"){
         if(sd.gapWorks >= 1 && sd.gapWorks <= 2){
           /* v20a200 C1：同邀請函閘句一樣加「今年」（計數按屆，跨年唔計；兩邊講法一致）。 */
-          return '<span class="var-note">' + whenTxt + "「" + name + "」：今年還差 " + sd.gapWorks + " 部" + med + "作品先夠入圍——近來接" + med + "通告要留神。</span>";
+          return '<span class="var-note">' + whenTxt + "「" + name + "」：還差 " + sd.gapWorks + " 部合資格" + med + "作品先夠入圍（臨記級作品不計算）——近來接" + med + "通告要留神。</span>"; /* v536 資格口徑同步 */
         }
         if(sd.gapWorks === 0 && !sd.dualOk){
           return '<span class="var-note">' + whenTxt + "「" + name + "」：作品數夠，但聲望／業內信用未到入圍基本盤——多累積聲望與行內口碑。</span>";
@@ -45560,7 +45697,10 @@ function commitMorningPaper(edition, opts){
   }
   const d = Number(edition.fameDelta)||0;
   if(d){
-    S.fame = Math.max(0, (Number(S.fame)||0) + d);
+    /* v536：報紙聲望入遞減帶（作品 +1、獎項 +5／+2／+1 同理；負值不縮）——保留上報反饋同 bank 累積，唔再直加繞帶。剪報 fameDelta 存名義值不變。 */
+    const dActual536 = (d > 0 && typeof calib60FameGain === "function") ? calib60FameGain(d) : d;
+    edition.fameAppliedActual536 = dActual536;
+    S.fame = Math.max(0, (Number(S.fame)||0) + dActual536);
     try{ if(typeof syncDualTracks==="function") syncDualTracks(S); }catch(_e){}
     try{ if(typeof paintBar==="function") paintBar(); }catch(_e){}
     try{
@@ -57593,7 +57733,8 @@ function favor158RedeemChannel(gig, L){
     const days = (typeof shootSpanFor==="function") ? shootSpanFor(gig) : (Number(gig.days)||0);
     const payRoll = (typeof rollAuditionPay==="function") ? rollAuditionPay(gig) : null;
     const fr = (gig.fame && gig.fame.length) ? gig.fame : [0,0];
-    const fame = (typeof R==="function") ? R(Number(fr[0])||0, Number(fr[1])||0) : (Number(fr[0])||0);
+    const fameRaw158 = (typeof R==="function") ? R(Number(fr[0])||0, Number(fr[1])||0) : (Number(fr[0])||0);
+    const fame = (typeof fame536Nominal==="function") ? fame536Nominal(gig, fameRaw158) : fameRaw158; /* v536 人情免試鏡同刻度 */
     const pop = (gig.popularity && gig.popularity.length)
       ? ((typeof R==="function") ? R(Number(gig.popularity[0])||0, Number(gig.popularity[1])||0) : (Number(gig.popularity[0])||0))
       : Math.max(1, Math.round(fame*0.7) + ((typeof R==="function") ? R(0,2) : 0));
@@ -57702,7 +57843,7 @@ function doAudition(gig, L){
   let rec;
   if(ok){
     const payRoll = rollAuditionPay(gig);
-    const fame=R(gig.fame[0],gig.fame[1]);
+    const fame=(typeof fame536Nominal==="function")?fame536Nominal(gig,R(gig.fame[0],gig.fame[1])):R(gig.fame[0],gig.fame[1]); /* v536 短通告定刻 */
     const pop = gig.popularity ? R(gig.popularity[0], gig.popularity[1]) : Math.max(1, Math.round(fame*0.7)+R(0,2));
     rec=aud91CreatePending(gig, L, { ok:true, p:p, days:days, payRoll:payRoll, fame:fame, pop:pop,
       fxActing:R(0,1), fxStress:8+R(0,4), via:"board" });

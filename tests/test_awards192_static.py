@@ -1,3 +1,4 @@
+# v536 resync：index.html 淨 +141 行（59685→59826；回報來源分流）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa536/resync536.py。
 # v20a192 修 v188 設計 review B1＋N1–N4・static tests：
 # B1：AWARDS188_NP_WIN＋VENUE99_NP_DEK 生效文案零舊前提（8 款逐款掃描）；
 #     music_02 唔郁；nominee 模板唔入覆寫表。
@@ -89,7 +90,7 @@ chk('N1：書面語「還有」只出現喺 3 條 loseLine', cat_table.count('�
 # --- N2 ---
 gate_fn = slice_fn('awards62GateLineHtml')
 chk('N2：音樂閘句「嗰年未唱過歌」刪走', '未唱過歌' not in gate_fn)
-chk('N2：電影／電視版閘句仲在位', '嗰年未做過主角／配角級作品，入圍唔到演員獎' in gate_fn)
+chk('N2：電影／電視版閘句仲在位（v536 合資格口徑）', '未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎' in gate_fn)
 chk('N2：音樂嗰陣唔推角色閘（medium music 守衛）',
     'music' in gate_fn and '坐觀禮席睇全場' in gate_fn)
 

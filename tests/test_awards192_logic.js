@@ -1,3 +1,4 @@
+// v536 resync：獎項閘句改合資格口徑（臨記級不計算／歌藝下限），逐字期望同步新措辭；見 qa536/resync536.py。
 // v20a192 修 v188 設計 review B1＋N1–N4・邏輯測試：
 // B1：8 款贏獎報紙模板（AWARDS188_NP_WIN＋VENUE99_NP_DEK 生效後）零舊前提——
 //     三句對白／茶餐廳食面／臨記生涯／不殺之恩／一句收工了／綠葉／和音／合唱單曲／
@@ -128,9 +129,9 @@ const gateMusic = awards62GateLineHtml(gatePack('music'));
 ok('N2：音樂 gallery 唔再出「嗰年未唱過歌」（死文案刪走）', gateMusic.indexOf('未唱過歌') < 0);
 ok('N2：音樂 gallery 跌返「坐觀禮席睇全場」', gateMusic.indexOf('坐觀禮席睇全場') >= 0);
 const gateFilm = awards62GateLineHtml(gatePack('film'));
-ok('N2：電影版閘句逐字不變', gateFilm.indexOf('嗰年未做過主角／配角級作品，入圍唔到演員獎') >= 0);
+ok('N2：電影版閘句（v536 合資格口徑）', gateFilm.indexOf('未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎') >= 0);
 const gateTv = awards62GateLineHtml(gatePack('tv'));
-ok('N2：電視版閘句逐字不變', gateTv.indexOf('嗰年未做過主角／配角級作品，入圍唔到演員獎') >= 0);
+ok('N2：電視版閘句（v536 合資格口徑）', gateTv.indexOf('未做過合資格的主角／配角級作品（臨記級作品不計算），入圍不到演員獎') >= 0);
 const gateNom = awards62GateLineHtml({ medium: 'music',
   standing62: { tier: 'nominee', wraps: 2, wrapMin: 2, dualOk: true, gapWorks: 0, gapWin: 0, repTitle: '大碟' } });
 ok('N2：nominee 分支唔受影響（音樂入圍門檻行照出；v453 門檻段唔重述代表作）', /本屆入圍門檻：今年最少要有 \d+ 部唱片作品。你今年有 2 部/.test(gateNom) && !/《大碟》/.test(gateNom));

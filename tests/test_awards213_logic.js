@@ -1,3 +1,4 @@
+// v536 resync：獎項閘句改合資格口徑（臨記級不計算／歌藝下限），逐字期望同步新措辭；見 qa536/resync536.py。
 // v20a213 請柬提前 3 日＋典禮改晚上播・邏輯測試（用戶 2026-11-14 18:07 拍板）：
 // 1. 典禮日＝季節首日（春 3/1・夏 6/1・秋 9/1・冬 12/1），請柬窗口＝[典禮日−3, 典禮日]。
 // 2. 請柬決定＝預約（S.awardBooked213），唔即播；典禮日未完唔播，翌日晨鏈／日結續鏈先播。
@@ -312,10 +313,10 @@ ok('6：冇 stamp 請柬跌返「今晚獎項」（舊測試逐字期望唔郁�
   galInviteOld.indexOf('今晚獎項：最佳男歌手、最佳女歌手、最佳新人獎（觀禮）') >= 0);
 const gateStamped = awards62GateLineHtml(musicPack(true));
 ok('6：有 stamp 閘句寫實日期（6月1日席位）',
-  gateStamped.indexOf('6月1日席位：觀禮。今年還差 1 部唱片作品先夠入圍（現在 0/1）。') >= 0);
+  gateStamped.indexOf('6月1日席位：觀禮。還差 1 部合資格唱片作品先夠入圍（近兩年合資格作品現在 0/1 部；臨記級作品不計算）。') >= 0);
 const gateOld = awards62GateLineHtml(musicPack(false));
 ok('6：冇 stamp 閘句跌返「今晚席位」',
-  gateOld.indexOf('今晚席位：觀禮。今年還差 1 部唱片作品先夠入圍（現在 0/1）。') >= 0);
+  gateOld.indexOf('今晚席位：觀禮。還差 1 部合資格唱片作品先夠入圍（近兩年合資格作品現在 0/1 部；臨記級作品不計算）。') >= 0);
 
 console.log(fails.length ? ('\nFAILED: ' + fails.length) : '\nALL PASS');
 process.exit(fails.length ? 1 : 0);
