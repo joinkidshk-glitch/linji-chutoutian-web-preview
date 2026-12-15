@@ -17836,6 +17836,10 @@ function isForcedGig392(st, gigId){
   try{
     if(!st || !gigId) return false;
     const fl = st.flags || {};
+    /* v539：口徑以實際獲聘通道為準——grant 真獲聘先算強制；婉拒／自選通道
+       （tv_114 雙通道）唔算，唔追溯改寫自選殺青。舊檔無新旗，跌返 delivered／recorded。 */
+    if(fl["grant229_hired_" + gigId]) return true;
+    if(fl["grant229_declined_" + gigId] || fl["grant229_self_" + gigId]) return false;
     return !!(fl["grant229_delivered_" + gigId] || fl["grant229_recorded_" + gigId]);
   }catch(_e){ return false; }
 }
@@ -37048,6 +37052,9 @@ function grant229Record(gigId, source, reason){
     if(S.flags["grant229_recorded_"+gigId]) return false; /* 一生一次 */
     const gig = grant229GigById(gigId);
     if(!gig) return false; /* 全庫都無呢張（唔應發生）：唔記低，唔好派空頭支票（v20a336：grant229GigById 已查三年全庫） */
+    /* v539：記錄嗰刻已自選獲聘／殺青／等消息（tv_114 雙通道）——標自選通道，
+       recorded 照落保一生一次，但 isForcedGig392 唔追溯標記嗰次自選殺青做強制。 */
+    try{ if(typeof grant229IsConsumed==="function" && grant229IsConsumed(gigId)) S.flags["grant229_self_"+gigId] = 1; }catch(_sc539){}
     S.flags["grant229_recorded_"+gigId] = 1;
     S.grant229Queue.push({ gigId:String(gigId), source:String(source||""), reason:String(reason||""), dueDay:(S.dayIndex|0)+1, recordedDay:(S.dayIndex|0) });
     try{ if(typeof saveQ==="function") saveQ(); }catch(_s){}
@@ -37145,16 +37152,49 @@ function grant229HireTerms(gig){
     return terms;
   }catch(_e){ return null; }
 }
-function grant229DeliverOne(rec, step){
+function grant229Decline539(rec, step){
+  /* v539：婉拒即派擔正——唔獲聘、唔入簽約金、唔違約、唔扣好感／錢／信用，
+     標 declined＋delivered 一生一次唔再派；劇情好感／旗標已喺抉擇嗰刻結算，唔受影響。 */
+  try{
+    if(rec && rec.gigId) S.flags["grant229_declined_"+rec.gigId] = 1;
+    grant229Drop(rec);
+    try{ if(typeof toast==="function") toast("已婉拒劇組指派，不會再派同一張通告。"); }catch(_t539){}
+    try{ if(typeof saveQ==="function") saveQ(); }catch(_s539){}
+  }catch(_e539){}
+  if(typeof step==="function") step();
+}
+function grant229ConfirmLead539(rec, gig, terms, step){
+  /* v539：即派擔正（窄定義）派發前確認——講明作品／崗位／日數／指派口徑，
+     接受先獲聘入帳；婉拒零懲罰；dismiss（撳出面）唔當婉拒，押後聽朝再問，唔卡死。 */
+  const days539 = (typeof shootSpanFor==="function") ? shootSpanFor(gig) : (Number(gig.days)||0);
+  const payLine539 = terms.contract
+    ? `長期合約：每週 $${terms.weeklyPay.toLocaleString()}，共 ${terms.weeks} 週，總額 $${terms.totalPay.toLocaleString()}。`
+    : `合約 $${terms.pay.toLocaleString()}，接受後簽約金 $${terms.signPay.toLocaleString()} 即時入帳，餘額殺青當日入帳。`;
+  let settled539 = false;
+  modal(`<h3>何生來電</h3><p>來電內容：「${String(rec.reason||"有張通告派畀你。")}」</p><p><b>${gig.title||""}</b> · ${gig.type||""} · ${gig.roleLabel||""} · 拍攝 ${days539} 日</p><p>這是<b>劇組指派的擔正</b>，不是自選試鏡。${payLine539}</p><p class="sub">劇組指派的擔正不計算在靠曝光入格的資格內，但完成後會記入履歷與作品佔比。婉拒不會扣錢、好感或信用，也不會再派同一張通告。</p>`,[
+    {label:"接受指派", role:"p", on:()=>{ settled539 = true; grant229DeliverOne(rec, step, true); }},
+    {label:"婉拒", role:"g", on:()=>{ settled539 = true; grant229Decline539(rec, step); }}
+  ], {onDismiss:()=>{ if(settled539) return; try{ rec.dueDay = (S.dayIndex|0)+1; if(typeof saveQ==="function") saveQ(); }catch(_d539){} if(typeof step==="function") step(); }, scenePaper401:true});
+  return true;
+}
+function grant229DeliverOne(rec, step, accepted539){
   /* 晨鏈呈現一單即派：何生電話 → 直接獲聘（scheduleShoot＋confirmPlaceShoot，跟 aud91PresentOne 同流程）。
+     v539：窄定義擔正先出確認 modal 可婉拒；非擔正維持直接獲聘，唔加摩擦。
      回 true＝已呈現（step 由 modal 掣／dismiss 續行）；回 false＝無嘢做，呼叫方照行。 */
   try{
     if(!rec || !rec.gigId || !grant229Ensure()) return false;
     const gig = grant229GigById(rec.gigId);
-    if(!gig || grant229IsConsumed(rec.gigId)){ grant229Drop(rec); return false; }
+    if(!gig || grant229IsConsumed(rec.gigId)){
+      /* v539：已自選通道入行程／殺青先跳過——標自選，唔追溯標記強制（tv_114 雙通道）。 */
+      try{ if(gig && !S.flags["grant229_hired_"+rec.gigId]) S.flags["grant229_self_"+rec.gigId] = 1; }catch(_sc539b){}
+      grant229Drop(rec); return false;
+    }
     const terms = grant229HireTerms(gig);
     if(!terms){ grant229Drop(rec); return false; }
     if(typeof scheduleShoot!=="function" || typeof confirmPlaceShoot!=="function") return false;
+    if(!accepted539 && typeof end229IsLead==="function" && end229IsLead(gig) && typeof modal==="function" && typeof grant229ConfirmLead539==="function"){
+      return grant229ConfirmLead539(rec, gig, terms, step);
+    }
     if(terms.signPay>0 && typeof apply==="function"){
       try{ apply({money: terms.signPay}); }catch(_a){}
     }
@@ -37167,6 +37207,8 @@ function grant229DeliverOne(rec, step){
       if(typeof GIGS!=="undefined" && Array.isArray(GIGS) && !GIGS.some(x=>x && x.id===gig.id)) GIGS.push(gig);
     }catch(_inj){}
     shoot.signedPaid = terms.signPay; /* 合約制＝0（無簽約金）；其餘＝三成，同 v91 獲聘一致 */
+    /* v539：實際經 grant 獲聘先標 hired（isForcedGig392 口徑真相源）；清走自選標記防矛盾。 */
+    try{ S.flags["grant229_hired_"+gig.id] = 1; delete S.flags["grant229_self_"+gig.id]; shoot.grant229Forced539 = 1; }catch(_h539){}
     if(terms.contract){
       shoot.contract229 = { gigId:gig.id, weeks:terms.weeks, weeklyPay:terms.weeklyPay, totalPay:terms.totalPay, paidTotal:0, paidWeeks:0, tailPaid:0 };
       contract229Start(gig, shoot, terms);
@@ -39518,7 +39560,7 @@ function titles162Ladder162(){
     /* v475 UI73：稱號進度改標籤／數值分層（GPT_PLAN475_B）；數字同門檻口徑不變，只改排版。 */
     const row475=(k,v)=>rows.push({k:k,v:v});
     row475("獎", hasWin ? "已經取得獎項。" : "尚未取得獎項。");
-    row475("擔正組合", miss422.length ? ("尚未齊全，欠" + miss422.join("、") + "。") : "電影、電視、唱片、綜藝、廣告五方面都已站穩。");
+    row475("擔正組合", (miss422.length ? ("尚未齊全，欠" + miss422.join("、") + "。") : "電影、電視、唱片、綜藝、廣告五方面都已站穩。") + "<br>（包括劇組指派的擔正；靠曝光入格的資格則不計算指派擔正，見下行。）"); /* v539 口徑註：擔正組合全口徑，同曝光行自選口徑分清 */
     row475("主線", spineDone422 ? "已走完整條主線。" : "尚未走完整條主線。");
     /* v474：距離可自查——以下各行全部讀 snapshot（判定同源），數字寫入句子交代口徑。 */
     const snap474 = res.snapshot || {};

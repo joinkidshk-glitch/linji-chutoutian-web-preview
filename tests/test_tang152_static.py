@@ -1,8 +1,9 @@
+# v539 resync：index.html 淨 +42 行（59839→59881；即派擔正婉拒權）；釘行 difflib 映射、逐字核實純漂移；見 qa539/resync539.py。
 # v536 resync：index.html 淨 +141 行（59685→59826；回報來源分流）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa536/resync536.py。
 # v535 resync：index.html 淨 +103 行（59582→59685；五項 P1）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa535/resync535.py。
 # v534 resync：index.html 淨 +32 行（59550→59582；E4／E0／ID 可達性）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa534/resync534.py。
-# v533 resync：index.html CSS 數字徽 +1 行（其後改動喺兩釘之後）；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[20360]→[20361]、[20549]→[20550]），內容逐字核實純漂移。
-# v530 E1CG resync：index.html 淨 +4 行（E1 結局 CG：CSS ＋3 @舊 L4357／E1 return ＋1 @舊 L18378）；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[20360]→[20360]、[20545]→[20549]），內容逐字核實純漂移；見 qa530/resync530.py。
+# v533 resync：index.html CSS 數字徽 +1 行（其後改動喺兩釘之後）；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[20364]→[20361]、[20549]→[20550]），內容逐字核實純漂移。
+# v530 E1CG resync：index.html 淨 +4 行（E1 結局 CG：CSS ＋3 @舊 L4357／E1 return ＋1 @舊 L18378）；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[20364]→[20360]、[20545]→[20549]），內容逐字核實純漂移；見 qa530/resync530.py。
 # v526 final resync：index.html 淨 +190 行（58548→58738；E4 +105／E5 +4／E6 +81／E8 +0；舊檔以 E3 160cca13＋E7 patch 重建，difflib 對位）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526_final_resync/resync526_final.py。
 # v526 E7 resync：index.html 淨 +87 行（58461→58548；共用導航 CSS ＋10／作品牆篩選＋排序 ＋27／人脈分組 ＋29／剪報年份分組＋跳轉 ＋29，舊行 −8）；釘行按 difflib 映射重寫，內容逐字核實純漂移；掣數 111→114 係有意圖改動（作品牆篩選／排序掣模板 ×2＋剪報年份掣模板 ×1）；見 qa526/resync526_E7.py。
 # v526 resync：index.html 淨 +122 行（58213→58335）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa526/resync526.py。
@@ -66,11 +67,11 @@
 # v403 resync：index.html 淨 +125 行；normaliseTangStub152 兩釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa403/resync403.py。
 # v402 resync：index.html 淨 +210 行；normaliseTangStub152 兩釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa402/resync402.py。
 # v401 resync：index.html 淨 +192 行；normaliseTangStub152 兩釘按 difflib 映射重寫，內容逐字核實純漂移；見 qa401/resync401.py。
-# v400 resync：index.html 淨 +186 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[18122]→[16273]、[16387]→[16398]），內容逐字核實純漂移；見 qa400/resync400.py。
-# v399 resync：index.html 淨 +72 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[18098]→[16262]、[16363]→[16387]），內容逐字核實純漂移；見 qa399/resync399.py。
-# v398 resync：index.html 淨 +128 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[18056]→[16238]、[16324]→[16363]），內容逐字核實純漂移；見 qa398/resync398.py。
-# v397 resync：index.html 淨 +338 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[17979]→[16199]、[16249]→[16324]），內容逐字核實純漂移；見 qa397/resync397.py。
-# v396 resync：index.html 淨 +129 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[17896]→[16124]、[16200]→[16249]），內容逐字核實純漂移；見 qa396/resync396.py。
+# v400 resync：index.html 淨 +186 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[18126]→[16273]、[16387]→[16398]），內容逐字核實純漂移；見 qa400/resync400.py。
+# v399 resync：index.html 淨 +72 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[18102]→[16262]、[16363]→[16387]），內容逐字核實純漂移；見 qa399/resync399.py。
+# v398 resync：index.html 淨 +128 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[18060]→[16238]、[16324]→[16363]），內容逐字核實純漂移；見 qa398/resync398.py。
+# v397 resync：index.html 淨 +338 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[17983]→[16199]、[16249]→[16324]），內容逐字核實純漂移；見 qa397/resync397.py。
+# v396 resync：index.html 淨 +129 行；normaliseTangStub152 兩釘按 difflib 映射重寫（lines()[17900]→[16124]、[16200]→[16249]），內容逐字核實純漂移；見 qa396/resync396.py。
 # v394 resync：index.html 淨 +5 行（E0 豁免註解）；normaliseTangStub152 兩釘按 difflib 映射重寫，內容逐字核實純漂移，見 qa394/resync394.py。
 # v393-endings resync：index.html 淨 +607 行（結局梯十項修復，底係 cfd8b2b）；normaliseTangStub152 兩釘按 difflib 映射重寫，內容逐字核實純漂移，見 qa392/resync393_endings.py。
 # v392 resync：index.html 淨 +146 行（UI392 頭五項＋TDZ 修正）；normaliseTangStub152 兩釘按 difflib 映射重寫，內容逐字核實純漂移，見 qa392/resync392.py。
@@ -222,8 +223,8 @@ ok('刪線：DengLine 程式碼引用清零（只剩註解提及，註解入面�
 # v20a242 resync：index.html 淨 −144 行（刪 LAN 覆寫表；刪除區間舊 L6597–6735／7559–7579／15085–15092）；3 個釘行按段重算（HELD 9358→9212，−146；normaliseTangStub152 14973→14830，−143；stub 呼叫行 15096→14952，−144），內容逐字核實純漂移。
 # --- 4. 載入機制：stub 正規化（v20a358：push mock 過濾連 mock 一齊刪，見 §3） ---
 # v525D resync：index.html 淨 +14 行（dlg106AweiTierStem 新函數＋12／dlg106Candidates fallback＋6／dlg106AweiStem 委派 −4；插入點舊 L14084–14205）；其後釘行各 +14，內容逐字核實純漂移；ok() 名入面嘅 L 號係歷史標籤，唔郁。
-ok('機制：normaliseTangStub152 函數在位', lines()[20462].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
-ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[20651].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
+ok('機制：normaliseTangStub152 函數在位', lines()[20466].startswith('function normaliseTangStub152(pack){'))  # v464 resync：CSS +51 漂移，內容逐字核實；v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：19888→19762（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19762→19779，內容逐字核實純漂移
+ok('機制：stub 正規化喺 TEXTFIX 之前行', lines()[20655].strip().startswith('try{ normaliseTangStub152(rom2);'))  # v525 B1 resync：淨 +101 行，內容逐字核實純漂移；v525 B3 resync：20013→19951（difflib 對位核實純漂移）；v525 B4 resync：淨 +17 行，19951→19968，內容逐字核實純漂移
 ok('機制：stub 新 synopsis＝純公事（排片聯絡）；舊開閘句只剩 v152 註解引文 1 次',
    '交換電話方便日後排片聯絡。' in src and src.count('正式開線需同時滿足') == 1
    and '交換聯絡與否' not in src)
