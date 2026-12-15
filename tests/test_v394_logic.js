@@ -69,7 +69,7 @@ eval(extractFn('function endingShowPages526(pages)')); /* v526 E1b：結局真�
 eval(extractConst('const CONSEQ61_REVIEWS = {').replace('const CONSEQ61_REVIEWS', 'var CONSEQ61_REVIEWS'));
 ok('harness: ending361FloorExempt 載入', typeof ending361FloorExempt === 'function');
 ok('harness: ending410ResolvePresent410 載入', typeof ending410ResolvePresent410 === 'function');
-ok('harness: CONSEQ61_REVIEWS 1992 floor 140 不變', CONSEQ61_REVIEWS[1992].floor === 140);
+ok('harness: CONSEQ61_REVIEWS 1992 floor 170（v538）', CONSEQ61_REVIEWS[1992].floor === 170);
 
 /* ---- 豁免名單 ---- */
 ok('v394: E0 豁免', ending361FloorExempt('E0') === true);

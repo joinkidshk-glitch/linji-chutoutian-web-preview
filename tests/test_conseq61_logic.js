@@ -188,14 +188,14 @@ const FMT = n => Math.round(n * 1000) / 1000;
 console.log("[1] 地板推導＋邊界週年份");
 ok(calib60YearOfWeek(52) === 1990 && calib60YearOfWeek(54) === 1991, "wk52 週首日仍喺 1990（評核守衛對位）、wk54 入 1991");
 ok(calib60YearOfWeek(104) === 1991 && calib60YearOfWeek(106) === 1992, "wk104 週首日仍喺 1991、wk106 入 1992");
-ok(CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1991].floor === 120, "地板 45／120（v432）");
+ok(CONSEQ61_REVIEWS[1990].floor === 60 && CONSEQ61_REVIEWS[1991].floor === 150, "地板 60／150（v538）");
 ok(CONSEQ61_REVIEWS[1990].boundaryWeek === 52 && CONSEQ61_REVIEWS[1991].boundaryWeek === 104, "邊界週 52／104（v20a67 對返曆法年尾）");
 ok(conseq61DualOf(heaSave()).dual === 15, "hea 弧 dual=15（實際 " + JSON.stringify(conseq61DualOf(heaSave())) + "）");
 ok(conseq61DualOf(heaDriftSave()).dual === 31, "hea+輕微漂移 dual=31（實際 " + JSON.stringify(conseq61DualOf(heaDriftSave())) + "）");
 ok(15 < 45 && 31 < 45, "兩條 hea 弧都低過 1990 地板 → 會被捉");
 ok(70 >= 45 * 1.5, "慢弧首年評核點 dual 70 ≥ 地板×1.5（餘裕 1.56×）");
 ok(183 >= 100 * 1.8, "慢弧次年評核點 dual 183 ≥ 地板×1.8（餘裕 1.83×）");
-ok(CONSEQ61_REVIEWS[1990].warnLine === 65 && CONSEQ61_REVIEWS[1991].warnLine === 160, "警告線 65／160（v432）");
+ok(CONSEQ61_REVIEWS[1990].warnLine === 100 && CONSEQ61_REVIEWS[1991].warnLine === 190, "警告線 100／190（v538）");
 
 /* ---------- (2) 評核流程：警告先行 ---------- */
 console.log("[2] 評核：警告先行＋邊界判場");
@@ -232,14 +232,14 @@ console.log("[2] 評核：警告先行＋邊界判場");
   ok(S.conseq61.pendingEnding && S.conseq61.pendingEnding.year === 1991, "v421：dual 15（低過 45）1991 照收場，hea 玩冇豁免");
 }
 {
-  S = mkDual(50); /* 地板 45 同警告線 65 之間：警告照出、但過關 */
+  S = mkDual(80); /* v538 地板 60 同警告線 100 之間：警告照出、但過關 */
   const w42 = conseq61SettleEval(S, 51);
-  ok(w42.some(t => t.includes("年尾評核")), "貼線弧（dual 50）評核前照有警告");
+  ok(w42.some(t => t.includes("年尾評核")), "貼線弧（dual 80）評核前照有警告");
   conseq61SettleEval(S, 52);
   ok(S.conseq61.reviews[1990].passed === true && !S.conseq61.pendingEnding, "貼線弧過關唔誤殺");
-  S = mkDual(70); /* 警告線以上：評核前唔出警告 */
+  S = mkDual(110); /* v538 警告線 100 以上：評核前唔出警告 */
   const w42b = conseq61SettleEval(S, 51);
-  ok(!w42b.some(t => t.includes("年尾評核")), "慢弧 dual 70 高過警告線 65 → 唔出無謂警告");
+  ok(!w42b.some(t => t.includes("年尾評核")), "dual 110 高過警告線 100 → 唔出無謂警告（v538）");
 }
 {
   S = heaSave(); S.ending410 = { career: "E1" };
@@ -315,7 +315,7 @@ console.log("[5] 呈現：E7 寫入＋總結頁＋判定表紀律");
   ok(conseq61PresentForcedEnding() === true, "present 成功");
   ok(S.ending410 && S.ending410.career === "E7" && S.ending410.careerVariant === "review1990", "ending410 寫 E7／review1990");
   ok(S.ending410.title.indexOf("未紅先收・") === 0 && S.ending410.eveKey === "forced_review", "稱號＋eveKey");
-  ok(S.ending410.earlyEnd && S.ending410.earlyEnd.floor === 45 && S.ending410.earlyEnd.year === 1990, "earlyEnd 快照（地板／年份）");
+  ok(S.ending410.earlyEnd && S.ending410.earlyEnd.floor === 60 && S.ending410.earlyEnd.year === 1990, "earlyEnd 快照（地板／年份）");
   ok(modalCalls.length === 1 && modalCalls[0].html.includes("事務所評核") && modalCalls[0].html.includes("記數簿"), "事業場景第一頁（評核文案）");
   ok(conseq61PresentForcedEnding() === false, "冪等：第二次 present 唔重出");
   const sum = endingSummaryHtml410();

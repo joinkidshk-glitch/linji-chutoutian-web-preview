@@ -42,7 +42,7 @@ ok("進度頁 awardResolved 有玩家文案（唔漏工程術語）",
 
 # ---- B. 評核 ----
 ok("CONSEQ61_REVIEWS 有 1992 條目（140／180／156）",
-   "1992: { floor: 140, warnLine: 180, boundaryWeek: 156 }" in src) # v361 P1-B：floor 155→140、warnLine 195→180
+   "1992: { floor: 170, warnLine: 210, boundaryWeek: 156 }" in src) # v361 P1-B：floor 155→140、warnLine 195→180
 
 # ---- C. 文案 ----
 # 語義關鍵（v20a136 實駕捉到）：JSON pack 主線節點／STORY_HINT_SOFT／CHOICE47_NODES

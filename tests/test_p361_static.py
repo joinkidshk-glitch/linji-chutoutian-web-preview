@@ -84,7 +84,7 @@ chk('B2 E3/E5 有信用主導守門（credit>=fame-10，v373）',
 
 # B3：floor 140／warnLine 180＋F2 豁免 helper
 chk('B3 CONSEQ61_REVIEWS 1992 floor 140／warnLine 180',
-    '1992: { floor: 140, warnLine: 180, boundaryWeek: 156 }' in src)
+    '1992: { floor: 170, warnLine: 210, boundaryWeek: 156 }' in src)
 ex = slice_fn('ending361FloorExempt')
 chk('B3 ending361FloorExempt 豁免 E6/E4/E3/E5',
     all(x in ex for x in ['"E6"', '"E4"', '"E3"', '"E5"']))

@@ -22117,7 +22117,7 @@ function fresh(){
     startEpoch67:1, /* v20a228：遷移已刪，留印只為存檔格式相容 */
     acting:18, stage:14, vocal:14, looks:22, stamina:75,
     iq:20, charm:16, fame:5, popularity:3, stress:12, money:1200,
-    stageVolume:5, industryCredit:10, industryCreditDelta:0,
+    stageVolume:5, industryCredit:10, industryCreditDelta:0, breachCreditLost538:0, /* v538 違約信用累計扣減（上限12） */
     npcs:{colleague:8,director:4,rival:6,reporter:3,agent:12},
     board:{},
     known:{},
@@ -22353,6 +22353,7 @@ function normalizeSaveObj(o){
   try{ if(typeof calib60MissedScan==="function") calib60MissedScan(o); }catch(_e){}
   /* v20a61 CONSEQ61-1：舊檔已過評核年份→靜靜標記已過，永不追溯收場；病倒連續日由 0 起計，唔會讀檔即病 */
   try{ if(typeof conseq61LegacyMark==="function") conseq61LegacyMark(o); }catch(_e){}
+  if(typeof o.breachCreditLost538!=="number") o.breachCreditLost538=0; /* v538 舊檔無此欄由0起計，只扣之後違約，唔追溯 */
   /* v20a195 TIER195：舊檔回填阿偉造型最高 tier（由 done_* 旗反推全歷年；年庫未載入
      就留空唔寫，等 dlg106AweiStem 第一次讀嗰陣懶回填）。 */
   try{ if(typeof enc195BackfillTierMax==="function") enc195BackfillTierMax(o); }catch(_t195){}
@@ -23694,8 +23695,8 @@ const CONSEQ61_REVIEWS = {
      （wk52 週結 ≈ 1990 年 12 月尾：calib60YearOfWeek(52)=1990、(104)=1991 已驗；
      v66 3 月 epoch 時係 wk43／wk95）。評核前警告由 boundaryWeek 距離 1–4 週自動衍生
      → 警告週位自動跟移去 wk48–51／wk100–103，唔使另改。地板／警告線數字不變。 */
-  1990: { floor: 45,  warnLine: 65,  boundaryWeek: 52 },
-  1991: { floor: 120, warnLine: 160, boundaryWeek: 104 }, /* v432：地板 100→120、警告線 130→160（保留 40 點警告帶）——真玩 E7 指向局 1991 雙軌 104 僅過舊地板 4 點，活躍路線最低 299，120 令玩得差嘅玩家第二年尾收到 E7，浮沉安全線（fame≤40 且 dual≥45）不變 */
+  1990: { floor: 60,  warnLine: 100, boundaryWeek: 52 }, /* v538 懲罰層：floor 45→60、warnLine 65→100（floor+40）；量度擺爛35／慢熱169 */
+  1991: { floor: 150, warnLine: 190, boundaryWeek: 104 }, /* v538：floor 120→150、warnLine 160→190（floor+40）；drift安全線（dual45–119、對照fame≤40）不變，120–149非drift收場 */
   /* v20a136：1992 年條目（結局閘搬去 12 月後，遊戲行到年尾先有第三年評核）。數字暫定，
      照 1990→1991 升幅推（floor ＋55、warnLine ＋65）：floor 155／warnLine 195；boundaryWeek 156
      （第 156 週週結 ≈ 1992-12-27，calib60YearOfWeek(156)＝1992 已驗）。警告週（152–155 週）同
@@ -23704,7 +23705,7 @@ const CONSEQ61_REVIEWS = {
      floor 155→140、warnLine 195→180（保留 40 點警告帶，同 1990→1991 帶寬升幅一致）。
      明確路線格（E3/E4/E5）另有 ending361FloorExempt 豁免，唔受呢條兜底線改判。
      v20a394：E0 浮沉未定同樣豁免（預設格，低投入 dual 上限約 124，到唔到 floor 140）。 */
-  1992: { floor: 140, warnLine: 180, boundaryWeek: 156 }
+  1992: { floor: 170, warnLine: 210, boundaryWeek: 156 } /* v538：floor 140→170、warnLine 180→210（floor+40）；E0/明確路線豁免不變 */
 };
 const CONSEQ61_CFG = {
   /* v20a393：破產寬限已刪（寬限週數欄刪除）——欠費改記欠（S.moneyArrears，見 settleWeek），
@@ -58372,6 +58373,17 @@ function showPeople(){
 function shootRemain(sh){
   return Math.max(0, (sh.totalDays||0) - (sh.doneDays||0));
 }
+/* v538 違約信用：每宗 −3、三年累計上限 −12，經 industryCreditDelta 入帳；
+   取代 v378 高5／低3 無上限。計數欄 breachCreditLost538，舊檔缺欄由 0 起、唔追溯。 */
+const BREACH538 = { per: 3, cap: 12 };
+function breach538Apply(st){
+  if(!st || typeof st!=="object") return 0;
+  const lost = Math.min(BREACH538.cap, Math.max(0, Number(st.breachCreditLost538)||0));
+  const pen = Math.min(BREACH538.per, BREACH538.cap - lost);
+  st.breachCreditLost538 = lost + pen;
+  if(pen>0) st.industryCreditDelta = (Number(st.industryCreditDelta)||0) - pen;
+  return pen;
+}
 /** v18l: one-shot overdue drop — no pay/fame/pop; fame/stress/pop penalties; mark consumed */
 function failShootOverdue(sh){
   if(!sh || sh.overdueConsumed) return [];
@@ -58403,11 +58415,12 @@ function failShootOverdue(sh){
      舊制只有聲望／壓力／人氣罰，信用靠派生公式自然上漂，E4（聲望≥50＋信用<30）入口要刻意壓信用先入到，
      屬反向養成。失約扣信用令「玩壞」有路可循：紅咗但成日甩通告，信用會真係沉落去。 */
   try{
-    const pen378 = high ? 5 : 3;
-    S.industryCreditDelta = (Number(S.industryCreditDelta)||0) - pen378;
+    const pen538 = breach538Apply(S);
     if(typeof syncDualTracks==="function") syncDualTracks(S);
-    notes.push(`<span class="bad">業內信用 −${pen378}</span>`);
-  }catch(_pen378){}
+    notes.push(pen538>0
+      ? `<span class="bad">業內信用 −${pen538}（違約累計已扣 ${S.breachCreditLost538}，三年上限 12）</span>`
+      : `<span class="bad">業內信用今次不扣（違約累計扣減已達三年上限 12）</span>`);
+  }catch(_pen538){}
   try{ bumpNpc("agent", -1); }catch(_e){}
   notes.push(`<span class="bad">臨時缺席的消息傳開，圈子裡對你的評價滑了一截。</span>`);
   notes.push(`<span class="bad">俾人放飛機嗰種羞恥感壓喺心口，夜晚點都瞓唔穩。</span>`);

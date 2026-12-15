@@ -73,9 +73,9 @@ CONST_LIST.forEach(n => { SRC = SRC.split('const '+n+' =').join('var '+n+' ='); 
 eval(SRC);
 
 ok('harness: v534 函數載入', typeof resolveEnding410 === 'function' && typeof conseq61SettleEval === 'function' && typeof ending361FloorExempt === 'function');
-ok('常數：crDualMin 150／E3 強門檻 4/2/3／1991 地板 120 警告 160',
+ok('常數：crDualMin 150／E3 強門檻 4/2/3／1991 地板 150 警告 190（v538）',
   ENDING95_T.crDualMin === 150 && ENDING95_T.e3StrongDuties === 4 && ENDING95_T.e3StrongKinds === 2 && ENDING95_T.e3StrongProductions === 3 &&
-  CONSEQ61_REVIEWS[1991].floor === 120 && CONSEQ61_REVIEWS[1991].warnLine === 160 && CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1992].floor === 140);
+  CONSEQ61_REVIEWS[1991].floor === 150 && CONSEQ61_REVIEWS[1991].warnLine === 190 && CONSEQ61_REVIEWS[1990].floor === 60 && CONSEQ61_REVIEWS[1992].floor === 170);
 
 function baseSave(over){
   return Object.assign({

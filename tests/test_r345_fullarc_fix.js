@@ -71,7 +71,7 @@ eval([
 
 ok('harness: conseq61SettleEval 載入', typeof conseq61SettleEval === 'function');
 ok('harness: presentSettleWarn345 載入', typeof presentSettleWarn345 === 'function');
-ok('harness: CONSEQ61_REVIEWS 1992 floor 140', CONSEQ61_REVIEWS[1992].floor === 140); // v361 P1-B：floor 155→140
+ok('harness: CONSEQ61_REVIEWS 1992 floor 170（v538）', CONSEQ61_REVIEWS[1992].floor === 170); // v361 P1-B：floor 155→140
 
 /* ---- F1a：conseq61SettleEval 警告行生成（1991 評核前 2 週） ---- */
 function mkState(fame, credit, dayIndex){
@@ -106,7 +106,7 @@ S = mkState(40, 40, 728); /* v421 浮沉態：dual 80 安全線通過 */
 lines = conseq61SettleEval(S, 104, 0);
 ok('F2回歸: 浮沉態 1991 安全線通過唔寫 pendingEnding（v421）', !(S.conseq61 && S.conseq61.pendingEnding) && S.conseq61.reviews[1991].drift421 === true);
 
-S = mkState(80, 60, 728); /* dual 140 ≥ floor 100 */
+S = mkState(80, 80, 728); /* dual 160 ≥ floor 150（v538） */
 lines = conseq61SettleEval(S, 104, 0);
 ok('F2回歸: 1991 評核過咗唔寫 pendingEnding', !(S.conseq61 && S.conseq61.pendingEnding));
 ok('F2回歸: 1991 評核過咗出續約行', lines.some(l=>l.includes('過咗事務所條線')));
@@ -183,10 +183,10 @@ S = mkState(50, 50, 1070); S.ending410 = null;
 _stubRes = mkRes('SS', 100); /* v432：E2 已豁免，改用非豁免格 SS 驗 1992 floor 改判機制 */
 _modalCalls = [];
 ending410ResolvePresent410(null, null, null, 'natural', { exodus: 'stay' });
-ok('F2: dual 100 <140 改判 E7', S.ending410.career === 'E7');
+ok('F2: dual 100 <170 改判 E7（v538）', S.ending410.career === 'E7');
 ok('F2: variant review1992', S.ending410.careerVariant === 'review1992');
 ok('F2: title 未紅先收', String(S.ending410.title).startsWith('未紅先收'));
-ok('F2: earlyEnd review 1992 floor 140', !!(S.ending410.earlyEnd && S.ending410.earlyEnd.kind==='review' && S.ending410.earlyEnd.year===1992 && S.ending410.earlyEnd.floor===140));
+ok('F2: earlyEnd review 1992 floor 170（v538）', !!(S.ending410.earlyEnd && S.ending410.earlyEnd.kind==='review' && S.ending410.earlyEnd.year===1992 && S.ending410.earlyEnd.floor===170));
 ok('F2: gaps95 清走（同強制 E7 一致）', Array.isArray(S.ending410.gaps95) && S.ending410.gaps95.length === 0);
 ok('F2: 場景行 E7/review1992', _modalCalls.some(h=>h.includes('SCENE:E7/review1992')));
 

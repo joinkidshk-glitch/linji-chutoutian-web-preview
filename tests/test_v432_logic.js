@@ -73,9 +73,9 @@ CONST_LIST.forEach(n => { SRC = SRC.split('const '+n+' =').join('var '+n+' ='); 
 eval(SRC);
 
 ok('harness: v432 函數載入', typeof resolveEnding410 === 'function' && typeof conseq61SettleEval === 'function' && typeof ending361FloorExempt === 'function');
-ok('常數：crDualMin 150／E3 強門檻 4/2/3／1991 地板 120 警告 160',
+ok('常數：crDualMin 150／E3 強門檻 4/2/3／1991 地板 150 警告 190（v538）',
   ENDING95_T.crDualMin === 150 && ENDING95_T.e3StrongDuties === 4 && ENDING95_T.e3StrongKinds === 2 && ENDING95_T.e3StrongProductions === 3 &&
-  CONSEQ61_REVIEWS[1991].floor === 120 && CONSEQ61_REVIEWS[1991].warnLine === 160 && CONSEQ61_REVIEWS[1990].floor === 45 && CONSEQ61_REVIEWS[1992].floor === 140);
+  CONSEQ61_REVIEWS[1991].floor === 150 && CONSEQ61_REVIEWS[1991].warnLine === 190 && CONSEQ61_REVIEWS[1990].floor === 60 && CONSEQ61_REVIEWS[1992].floor === 170);
 
 function baseSave(over){
   return Object.assign({
@@ -217,12 +217,12 @@ const balanced = stats95({ total: 60, byMedium: { film: 15, tv: 15, music: 12, v
   ok('E7 守門：浮沉態 dual 70／fame 19 → 安全線通過，唔收場', !c2.pendingEnding && c2.reviews[1991].drift421 === true);
   const c3 = settle(150, 149, 104);
   ok('E7 守門：活躍局 dual 299 → 通過', !c3.pendingEnding && c3.reviews[1991].passed === true);
-  const c4 = settle(60, 59, 104);
-  ok('E7 邊界：dual 119／fame 60 → 觸發', !!c4.pendingEnding);
-  const c5 = settle(60, 60, 104);
-  ok('E7 邊界：dual 120／fame 60 → 通過', !c5.pendingEnding && c5.reviews[1991].passed === true);
+  const c4 = settle(60, 89, 104);
+  ok('E7 邊界：dual 149／fame 60 → 觸發（v538）', !!c4.pendingEnding);
+  const c5 = settle(60, 90, 104);
+  ok('E7 邊界：dual 150／fame 60 → 通過（v538）', !c5.pendingEnding && c5.reviews[1991].passed === true);
   const c6 = settle(28, 32, 52);
-  ok('E7：1990 dual 60 → 通過（地板 45 不變，第二年先收）', !c6.pendingEnding && c6.reviews[1990].passed === true);
+  ok('E7：1990 dual 60 → 通過（＝v538 地板 60）', !c6.pendingEnding && c6.reviews[1990].passed === true);
   const c7 = settle(20, 20, 52);
   ok('E7：1990 dual 40 → 第一年觸發', !!c7.pendingEnding);
 }

@@ -38,7 +38,7 @@ ok("v432 ending361FloorExempt 豁免 E2/ID、唔豁免 E1/SS",
 
 # ---- (2) 1992 floor 數字不變，F2 覆寫照行豁免 helper ----
 ok("v394 CONSEQ61_REVIEWS 1992 floor 140／warnLine 180 不變",
-   "1992: { floor: 140, warnLine: 180, boundaryWeek: 156 }" in src)
+   "1992: { floor: 170, warnLine: 210, boundaryWeek: 156 }" in src)
 ok("v394 F2 覆寫改行 ending361FloorExempt",
    "!ending361FloorExempt(res.career)" in src)
 ok("v394 F2 改判目標仍係 E7 review1992",

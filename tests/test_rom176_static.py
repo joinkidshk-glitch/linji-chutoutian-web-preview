@@ -1,3 +1,4 @@
+# v538 resync：index.html 淨 +13 行（59826→59839；懲罰層）；釘行 difflib 映射、逐字核實純漂移；見 qa538/resync538.py。
 # v536 resync：index.html 淨 +141 行（59685→59826；回報來源分流）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa536/resync536.py。
 # v535 resync：index.html 淨 +103 行（59582→59685；五項 P1）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa535/resync535.py。
 # v534 resync：index.html 淨 +32 行（59550→59582；E4／E0／ID 可達性）；釘行按 difflib 映射重寫，內容逐字核實純漂移；見 qa534/resync534.py。
@@ -253,10 +254,10 @@ ok('釘：NPCS lan 條目 L6152', line(10557).startswith('  lan:{ id:"lan", name
 # v525 B4 resync：淨 +17 行（19897→19914、49997→50014、50351→50368、52063→52080、52274→52291；10418 喺插入點之前唔郁），內容逐字相同，純漂移。
 ok('釘：載入點 L31781（GIFT_REACT 賦值同行呼叫注入）',
    'GIFT_REACT = giftReact' in line(20597) and 'rom176ApplyGiftOverrides()' in line(20597))
-ok('釘：ROM176 block 起點 L49750', line(52004).startswith('/* ===== v20a176 ROM176'))  # v525 C1 resync：50014→50083（＋69，difflib 映射，內容逐字相同，純漂移）；＋v527 H1 +19（50875→50894）
-ok('釘：rom176ApplyGiftOverrides 定義 L50104', line(52358).startswith('function rom176ApplyGiftOverrides()'))  # v525 C1 resync：50368→50437（＋69）；＋v527 H1 +19（51229→51248）
-ok('釘：addLocTalkGiftActs L51816', line(54082).startswith('function addLocTalkGiftActs(add, L, npcId)'))  # v525 C1 resync：52080→52149（＋69）；＋v527 H1 +19（52953→52972）
-ok('釘：openLoc rom176 攔截 L52027', 'rom176TryIntercept(id)' in line(54298))  # v525 C1 resync：52291→52360（＋69）；＋v527 H1 +19（53168→53187）
+ok('釘：ROM176 block 起點 L49750', line(52005).startswith('/* ===== v20a176 ROM176'))  # v525 C1 resync：50014→50083（＋69，difflib 映射，內容逐字相同，純漂移）；＋v527 H1 +19（50875→50894）
+ok('釘：rom176ApplyGiftOverrides 定義 L50104', line(52359).startswith('function rom176ApplyGiftOverrides()'))  # v525 C1 resync：50368→50437（＋69）；＋v527 H1 +19（51229→51248）
+ok('釘：addLocTalkGiftActs L51816', line(54083).startswith('function addLocTalkGiftActs(add, L, npcId)'))  # v525 C1 resync：52080→52149（＋69）；＋v527 H1 +19（52953→52972）
+ok('釘：openLoc rom176 攔截 L52027', 'rom176TryIntercept(id)' in line(54299))  # v525 C1 resync：52291→52360（＋69）；＋v527 H1 +19（53168→53187）
 
 # v20a215 rebase 上 main 7e27e1a resync：v215 淨 +140 行，釘行按 difflib 映射重寫（31951 唔郁、55302→55442、55670→55810、56763→56903、56857→56997），核實純漂移。# v20a191 rebase 上 main b3db32f resync：v189 淨 +34 行＋v191 淨 +47 行，6 個釘行按段 +2／+9／+47 重算（6070→6072、31622→31631、53417→53464、53785→53832、54924→54971、55018→55065），difflib 對位核實純漂移。
 # v20a216 resync：釘行按 difflib 映射重寫（6322→6360、31951→31989、55442→55705、55810→56073、56903→57166、56997→57260；L6152／L31760 名唔郁），qa216/resync216.py 核實純漂移。
