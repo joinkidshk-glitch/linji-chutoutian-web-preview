@@ -195,7 +195,8 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
     work59CastLineOf(findGig('gig_1990_film_106'), { roleLabel:'男配角' })==='主演：麥震東');
   ok('wall line ad: 代言：沈映雪／玩家代言→代言：阿偉',
     work59CastLineOf(findGig('gig_1990_ad_101'), {})==='代言：沈映雪'
-    && work59CastLineOf(findGig('gig_1990_ad_104'), { roleLabel:'電視廣告主角' })==='代言：阿偉');
+    && work59CastLineOf(findGig('gig_1990_ad_104'), { roleLabel:'電視廣告主角' })==='代言：阿偉'
+    && work59CastLineOf(findGig('gig_1991_ad_110'), { roleLabel:'廣告主角' })==='代言：阿偉'); /* v540：leadF 有拍檔都唔搶代言行 */
   ok('wall line rec: 主唱：沈映雪', work59CastLineOf(findGig('gig_1990_rec_101'), {})==='主唱：沈映雪');
   ok('wall line variety: 主持：阿偉／主持：彭少祺',
     work59CastLineOf(findGig('gig_1990_variety_101'), { roleLabel:'綜合節目遊戲環節主持' })==='主持：阿偉'

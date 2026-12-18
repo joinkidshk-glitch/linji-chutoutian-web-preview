@@ -1,0 +1,91 @@
+# v540 海報顯示框跟媒介＋標題帶排字＋試點 10 張入 repo static tests:
+# (1) 框跟媒介：電影／電視／綜藝 2:3、唱片 1:1、廣告 3:4（作品牆／頒獎卡／請柬三位），
+#     object-fit:contain 唔裁圖（唔切標題帶／面）。
+# (2) 標題帶 app 排字：posterBand540 片名＋主演／歌手名；作品牆全版、頒獎卡 sm、
+#     請柬 xs 只排片名；缺圖連帶撤走（parentNode.remove）降級 CSS 卡唔重複出字；
+#     未揭曉頒獎卡標題帶收起唔洩露。
+# (3) 試點 10 張 assets/posters/poster-<gigId>.webp 在位、比例啱媒介；舊 59 張
+#     poster-1988_* 零引用已刪；死 CSS .cn-poster59 已刪。
+# (4) SAVE key 不變。
+# 反證: run against v539 index -> 上述規則未入 -> FAIL。
+import os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+fails = []
+
+def chk(name, cond):
+    print(('PASS ' if cond else 'FAIL ') + name)
+    if not cond:
+        fails.append(name)
+
+# (1) 框跟媒介
+chk('作品牆預設 2:3', '.work-media59{position:relative;aspect-ratio:2/3' in src)
+chk('作品牆唱片 1:1／廣告 3:4',
+    '.work-media59.ar540-rec{aspect-ratio:1/1}' in src and '.work-media59.ar540-ad{aspect-ratio:3/4}' in src)
+chk('作品牆唔裁圖 contain', '.work-poster59{' in src and 'object-fit:contain' in src.split('.work-poster59{')[1].split('}')[0])
+chk('頒獎卡框跟媒介', '.awd63-media540{position:relative;aspect-ratio:2/3' in src
+    and '.awd63-media540.ar540-rec{aspect-ratio:1/1}' in src
+    and '.awd63-media540.ar540-ad{aspect-ratio:3/4}' in src)
+chk('頒獎卡舊 3/4／4/5 覆寫已刪',
+    '.awd63-card img{ aspect-ratio:3/4 !important; }' not in src
+    and '.awd63-card img{ aspect-ratio:4/5 !important; }' not in src)
+chk('請柬框跟媒介', '.awd63-invite-poster{width:84px;aspect-ratio:2/3;object-fit:contain' in src
+    and '.awd63-invite-poster.ar540-rec{aspect-ratio:1/1}' in src
+    and '.awd63-invite-poster.ar540-ad{aspect-ratio:3/4}' in src)
+chk('posterAr540 分流（type＋medium 兩種入參）',
+    'function posterAr540(typeOrMedium)' in src and '"ar540-rec"' in src and '"ar540-ad"' in src)
+
+# (2) 標題帶
+chk('posterBand540 在位', 'function posterBand540(title, sub, cls)' in src and 'poster-band540' in src)
+chk('作品牆底帶片名＋陣容', 'posterBand540(e.work, e.castLine' in src)
+chk('頒獎卡底帶 sm 單行（片名＋提名人）', '"sm one540")' in src and 'posterBand540((typeof titled525' in src)
+chk('請柬底帶 xs 只排片名', '"xs")' in src)
+chk('缺圖連帶撤走（parentNode.remove 三位）', src.count('onerror="this.parentNode.remove()"') >= 3)
+chk('未揭曉收起標題帶', '.awd63-card:not(.show) .poster-band540' in src)
+chk('死 CSS .cn-poster59 已刪', '.cn-poster59' not in src)
+
+# (3) 試點 10 張
+PILOT = {
+    'gig_1991_film_116': 2/3, 'gig_1992_film_112': 2/3,
+    'gig_1991_tv_115': 2/3, 'gig_1992_tv_113': 2/3,
+    'gig_1991_variety_105': 2/3, 'gig_1992_variety_102': 2/3,
+    'gig_1992_rec_109': 1.0, 'gig_1990_rec_110': 1.0,
+    'gig_1991_ad_110': 3/4, 'gig_1992_ad_112': 3/4,
+}
+poster_dir = os.path.join(ROOT, 'assets', 'posters')
+files = sorted(os.listdir(poster_dir)) if os.path.isdir(poster_dir) else []
+chk('assets/posters 恰試點 10 張', files == sorted('poster-%s.webp' % g for g in PILOT))
+chk('舊 poster-1988_* 已刪', not any(f.startswith('poster-1988') for f in files))
+
+def webp_size(path):
+    # VP8X / VP8 / VP8L 尺寸解析（唔靠 PIL，suite 環境未必有）
+    d = open(path, 'rb').read(64)
+    if d[:4] != b'RIFF' or d[8:12] != b'WEBP':
+        return None
+    kind = d[12:16]
+    if kind == b'VP8X':
+        w = int.from_bytes(d[24:27], 'little') + 1
+        h = int.from_bytes(d[27:30], 'little') + 1
+        return w, h
+    if kind == b'VP8 ':
+        w = int.from_bytes(d[26:28], 'little') & 0x3fff
+        h = int.from_bytes(d[28:30], 'little') & 0x3fff
+        return w, h
+    if kind == b'VP8L':
+        b = int.from_bytes(d[21:25], 'little')
+        return (b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1
+    return None
+
+for gid, ratio in sorted(PILOT.items()):
+    p = os.path.join(poster_dir, 'poster-%s.webp' % gid)
+    size = webp_size(p) if os.path.isfile(p) else None
+    ok = bool(size) and abs(size[0] / size[1] - ratio) < 0.02 and os.path.getsize(p) < 200 * 1024
+    chk('試點 %s 比例啱媒介＋<200KB %s' % (gid, size), ok)
+
+# (4) 紀律
+chk('SAVE key 不變', 'starVolunteer_map_v19w' in src)
+
+print('')
+print('FAILED: %d' % len(fails) if fails else 'ALL PASS')
+sys.exit(1 if fails else 0)

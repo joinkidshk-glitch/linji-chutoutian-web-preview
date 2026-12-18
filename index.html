@@ -709,18 +709,23 @@ html.reduce-motion *::after, body.reduce-motion *::after{
 .gig-card .bridge-note{color:#6b4e2e !important;font-size:.72rem;font-weight:700;margin:2px 0 4px;line-height:1.4}
 /* v20a59 POSTER59：主演行／詳情作品圖／殺青圖／作品牆（跟紙面＋菲林語言，冇 emoji 圖標） */
 .gig-card .lead-star{color:var(--navy) !important;font-weight:800;font-size:.86rem;margin:3px 0 1px;letter-spacing:.02em}
-.cn-poster59{float:right;width:84px;margin:2px 0 8px 10px;transform:rotate(1.6deg)}
-.cn-poster59 img{display:block;width:100%;height:auto;border:3px solid #fdf6df;box-shadow:0 2px 7px rgba(43,32,18,.35);background:#2b2118}
 .wrap-poster59{display:flex;gap:10px;align-items:center;margin:8px 0 2px}
 .wrap-poster59 img{width:54px;height:auto;border:2px solid #fdf6df;box-shadow:0 2px 6px rgba(43,32,18,.35);background:#2b2118}
 .wrap-poster59 .wrap-poster59-cap{display:flex;flex-direction:column;gap:1px;font-size:.8rem;line-height:1.35}
 .wrap-poster59 .wrap-poster59-cap .dim{opacity:.75;font-size:.72rem}
-.works-wall59{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:4px 2px}
+.works-wall59{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:4px 2px;align-items:start} /* v540：框跟媒介，卡高自然唔同、頂對齊（收藏架），唔拉伸留空 */
 .work-card59{background:linear-gradient(180deg,#fbf2da,#f3e5c3);border:1px solid #d9c491;border-radius:4px;padding:8px 8px 9px;box-shadow:0 2px 6px rgba(74,56,28,.18)}
 .work-card59:nth-child(odd){transform:rotate(-.7deg)}
 .work-card59:nth-child(even){transform:rotate(.6deg)}
-.work-media59{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:#2b2118;margin-bottom:7px}
-.work-poster59{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.work-media59{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:2px;background:#2b2118;margin-bottom:7px} /* v540：電影／電視／綜藝 2:3 */
+.work-media59.ar540-rec{aspect-ratio:1/1}.work-media59.ar540-ad{aspect-ratio:3/4} /* v540：唱片正方形、廣告 3:4 */
+.poster-wrap540{position:absolute;inset:0;display:block}
+.poster-band540{position:absolute;left:0;right:0;bottom:0;background:rgba(26,17,10,.9);border-top:2px solid #c9a227;color:#f7ead2;text-align:center;padding:5px 6px 6px;line-height:1.25} /* v540：標題帶 app 排字（圖底帶無字），深色實帶保任何底色都讀到 */
+.poster-band540 b{display:block;font-size:15px;font-weight:900;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-band540 i{display:block;font-style:normal;font-size:10px;color:#e8cf9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-band540.sm{padding:3px 4px 4px}.poster-band540.sm b{font-size:12px}.poster-band540.sm i{font-size:9.5px}
+.poster-band540.xs{padding:3px 3px 4px}.poster-band540.xs b{font-size:11px;letter-spacing:.03em}.poster-band540.one540{white-space:nowrap;overflow:hidden}.poster-band540.one540 b{display:inline;font-size:10.5px;letter-spacing:0}.poster-band540.one540 i{display:inline;margin-left:3px;font-size:9px} /* v540：正方形／頒獎細卡單行帶，唔好兩行佔三成高遮面 */
+.work-poster59{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block} /* v540：唔裁圖，唔切標題帶／面 */
 /* v20a370 P3-14：作品牆海報模板（GPT 方案）——紙底墨字、四款按媒介分流，唔加新圖 */
 .work-csscard59{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px 12px;background:#F2DFBD}
 .work-csscard59::before{content:attr(data-type);position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8A3028;border:1px solid #8A3028;border-radius:2px;padding:1px 5px;background:rgba(255,248,232,.7)}
@@ -739,7 +744,7 @@ html.reduce-motion *::after, body.reduce-motion *::after{
 .work-meta59{font-size:.76rem;color:#6b4e2e;font-weight:700;margin-top:2px;line-height:1.4}
 .work-meta59.dim{color:var(--muted-ink);font-weight:600}
 /* v372：作品卡改 <button>（撳卡開詳情）——重置按鈕預設，保留紙卡外觀；span 行改 block。 */
-button.work-card59{display:flex;flex-direction:column;height:100%;width:100%;font:inherit;text-align:left;cursor:pointer;color:inherit} /* v495 UI93：並排卡底對齊，詳情入口同一水平線 */
+button.work-card59{display:flex;flex-direction:column;width:100%;font:inherit;text-align:left;cursor:pointer;color:inherit} /* v540：卡高跟媒介框自然走（原 v495 height:100% 並排齊底，混排比例下會喺矮卡內留大空位，改頂對齊） */
 button.work-card59:focus-visible{outline:2px solid #84402e;outline-offset:2px}
 button.work-card59 .work-name59,button.work-card59 .work-meta59{display:block}
 .work-open59{display:block;text-align:right;font-size:.72rem;font-weight:800;color:#6f4210;margin-top:auto;padding-top:4px}
@@ -836,7 +841,7 @@ canvas.awd62-canvas{display:block;width:100%;height:auto;image-rendering:pixelat
 .awd63-cards.on{visibility:visible}.awd63-cards.preview212{visibility:visible}.awd63-cards.preview212 .awd63-card{opacity:.38;transform:none} /* v20a212 C1：格標題剪影——卡列預先淡入（dimmed，等宣佈先上色上名）；v20a379（第四輪評估 P2-3）：預覽不透明度 .22→.38，宣佈前都讀到名，唔再似空卡 */.awd63-cards.glamour-hide{display:none} /* v20a174 C2：glamour 期間卡列改 display:none 收短 frame（v168 visibility 留位嗰 174px 死位取消；下一 beat 除返即恢復） */
 .awd63-card{width:104px;background:linear-gradient(180deg,#fbf2da,#f3e5c3);border:2px solid #d9c491;border-radius:4px;padding:5px;box-shadow:0 3px 8px rgba(0,0,0,.45);opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;position:relative}
 .awd63-card.show{opacity:1;transform:none}
-.awd63-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#2b2118}
+.awd63-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#2b2118} /* v540：框跟媒介（.awd63-media540），唔裁圖 */
 .awd63-card .t{font-size:11px;line-height:1.35;color:#4a3a20;text-align:center;margin-top:4px;font-weight:700;height:30px;overflow:hidden}
 .awd63-card .s{font-size:10px;color:#6f5420;text-align:center;line-height:15px;height:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .awd63-card.me{border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e,0 4px 10px rgba(0,0,0,.5)}
@@ -862,6 +867,10 @@ canvas.awd62-canvas{display:block;width:100%;height:auto;image-rendering:pixelat
 .awd63-csscard .awd63-cssstar{font-size:12px;font-weight:800;color:#ffe9b0;line-height:1.3}
 .awd63-csscard .awd63-cssmed{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#d9c491;line-height:1.2}
 .awd63-csscard .awd63-cssmed .ic112{width:14px;height:14px}
+.awd63-media540{position:relative;aspect-ratio:2/3;background:#2b2118;overflow:hidden} /* v540：頒獎卡框跟媒介，同一獎項同媒介卡列齊高 */
+.awd63-media540.ar540-rec{aspect-ratio:1/1}.awd63-media540.ar540-ad{aspect-ratio:3/4}
+.awd63-media540 .awd63-csscard{position:absolute;inset:0;aspect-ratio:auto}
+.awd63-media540 img{position:absolute;inset:0;width:100%;height:100%}
 .awd63-glamour{position:absolute;top:0;left:0;width:100%;aspect-ratio:480/432; /* v20a207 B2：跟 canvas 480×432 */display:none;flex-direction:row;justify-content:flex-end;align-items:flex-end;container-type:size;z-index:2;pointer-events:none} /* v20a166 B1：glamour 海報縮細並置——overlay 由全幅改做只冚 canvas，左邊透明留位畀燕尾服，右邊 44% 暗 panel 放海報＋cap；0.93 暗層留喺 panel；pointer-events:none，撳掣／elementFromPoint 照通 canvas；v20a174 B1：canvas 424×240→424×360，aspect 跟住改；v20a181：canvas 480×360（4:3），aspect 跟住改；v20a190 新 C1：align-items stretch→flex-end——panel 高改做內容高、貼住 overlay 底（唔再全高留 46–48% 空暗底），海報＋cap 位置唔郁；container-type:size 令 img 嘅 cqh 以 overlay 高計 */
 .awd63-glamour.on{display:flex}
 .awd63-glamour-panel{flex:0 0 44%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px;background:rgba(10,6,18,.93);box-sizing:border-box}.awd63-glamour-panel>img{max-width:88%;max-height:calc(40cqh - 8px);object-fit:contain;border:4px solid #f2c14e;box-shadow:0 0 34px rgba(242,193,78,.45);background:#2b2118} /* v20a174 A1：裱框規則由 panel 內全部 img 收窄到直屬海報 img（>），唔再套落 .cap 內 22px 獎盃；v20a187 C1：海報改做下半置中（flex-end＋max-height 60%→40%）——海報頂 ≥ 牌底 149.4 邏輯，唔再壓住白牌；v20a190 新 C1：panel 縮短貼底（見上行），40% 唔可以直接留——% 會對住而家內容高嘅 panel 解（不定→失效，海報脹到 284.8 撞牌，探針證實）；轉 calc(40cqh - 8px)：40cqh＝舊 40%×overlay 高，−8px＝扣返 panel 上下 padding 各 10px 嘅 40%（0.4×20，全域 border-box 下舊 cap＝40%×(panel 高−20)），兩 viewport 逐 px 等價（932：220／700：193.6，探針＋實駕核實），高身海報（0.5 比例）一樣箍得住 */
@@ -885,7 +894,9 @@ canvas.awd62-canvas{display:block;width:100%;height:auto;image-rendering:pixelat
 .awd181-board .awd181-t{font-size:20px;font-size:5.4cqw;line-height:1.15;white-space:nowrap}.awd181-board.long .awd181-t{font-size:15px;font-size:4.2cqw}
 .awd181-sub{color:#7c4f22;font-weight:900;font-size:12px;font-size:3cqw;line-height:1.3;margin-top:.3cqw;text-align:center;pointer-events:none;white-space:nowrap}.awd181-board.long .awd181-sub{font-size:10px;font-size:2.6cqw}
 .awd63-invite-row{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
-.awd63-invite-poster{width:84px;height:126px;object-fit:cover;flex:none;border:3px solid #fdf6df;box-shadow:0 2px 7px rgba(43,32,18,.35);background:#2b2118;transform:rotate(1.6deg)}
+.awd63-invite-poster{width:84px;aspect-ratio:2/3;object-fit:contain;display:block;border:3px solid #fdf6df;box-shadow:0 2px 7px rgba(43,32,18,.35);background:#2b2118} /* v540：請柬框跟媒介、唔裁圖（原固定 84×126 cover） */
+.awd63-invite-poster.ar540-rec{aspect-ratio:1/1}.awd63-invite-poster.ar540-ad{aspect-ratio:3/4}
+.awd63-invite-wrap540{position:relative;flex:none;transform:rotate(1.6deg)}
 .awd63-invite-txt{flex:1;min-width:0}
 .psr-fellows63{font-size:12.5px;line-height:1.5;color:#655542;margin-top:3px} .psr-fellows63 .keep452f,.psr-rep62 .keep452f{white-space:nowrap}
 .bar{
@@ -7279,7 +7290,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 /* 快進提示 #d6cdf0（舞台暗底 #14101f 對比 12.33:1、#2c2148 對比 9.77:1，≥4.5:1）＋粗體＋暗影，搬入 canvaswrap 左下角，同跳過掣同一列。 */
 .awd62-tap{ position:absolute; bottom:8px; left:8px; z-index:3; margin-top:0; text-align:left; color:#d6cdf0; font-size:12px; font-weight:700; text-shadow:0 1px 2px rgba(0,0,0,.65); }
 /* 未揭曉卡：卡面（海報／名／作品）隱藏，只見實色卡背＋「？」；得主 🏆 角標等揭開先出（唔預先洩露），「你」角標保留。 */
-.awd63-card:not(.show) img, .awd63-card:not(.show) .awd63-csscard, .awd63-card:not(.show) .t, .awd63-card:not(.show) .s{ visibility:hidden; }
+.awd63-card:not(.show) img, .awd63-card:not(.show) .awd63-csscard, .awd63-card:not(.show) .poster-band540, .awd63-card:not(.show) .t, .awd63-card:not(.show) .s{ visibility:hidden; } /* v540：未揭曉標題帶一齊收起，唔提早洩露片名 */
 .awd63-card:not(.show)::before{ content:"？"; position:absolute; inset:5px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#3a2a4a,#241736); color:#f2c14e; font-size:28px; font-weight:900; border:2px solid #d9c491; border-radius:4px; z-index:1; }
 .awd63-card:not(.show).win::after{ display:none; }
 /* v528 J7 (d)：未揭曉「？」卡加獎項名小字——邊格未知，唔劇透得主；揭曉（.show）後本規則失效，得主金籤（.win::after）照舊。 */
@@ -8635,10 +8646,8 @@ body[data-scrolling442="1"] .nb-fade440{ opacity:1; }
 #app #loc-sheet.sheet.locpanel118 #loc-acts .act .cost{ align-self:flex-start; margin-left:0; }
 #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-desc, #app #loc-sheet.sheet.locpanel118.locpanel118-has-owner #loc-who{ max-width:calc(100% - 124px); }
 .awd62-caption{ height:auto !important; min-height:52px; }
-.awd63-card img{ aspect-ratio:3/4 !important; }
 .awd62-caption{ min-height:40px !important; padding:6px 10px !important; }
 .awd63-card{ width:96px !important; }
-.awd63-card img{ aspect-ratio:4/5 !important; }
 #mask.board-tall392 .modal #modal-inner{ scroll-padding-top:158px !important; }
 #mask.board-tall392 .gig-teaser{ scroll-margin-top:158px !important; }
 #mask .modal #modal-inner:has(.ending375-sheet){ -webkit-mask-image:none; mask-image:none; padding-bottom:32px; scroll-padding-bottom:32px; }
@@ -21520,6 +21529,23 @@ function poster59Path(gigId){
   if(!gigId || typeof gigId !== "string" || !gigId.trim()) return "";
   return "assets/posters/poster-" + gigId + ".webp";
 }
+function posterAr540(typeOrMedium){
+  /* v540：框跟媒介——唱片 1:1、廣告 3:4，電影／電視／綜藝預設 2:3（CSS 預設值，唔使 class）。
+     入參可係 gig.type（電影／電視劇／綜藝／唱片通告／廣告）或 pack.medium（film／tv／music／ad）。 */
+  const s = String(typeOrMedium || "");
+  if(s === "music" || s.indexOf("唱片") >= 0 || s.indexOf("音樂") >= 0) return "ar540-rec";
+  if(s === "ad" || s.indexOf("廣告") >= 0) return "ar540-ad";
+  return "";
+}
+function posterBand540(title, sub, cls){
+  /* v540：海報底標題帶排字——圖本身無字（底 15–18% 乾淨帶），片名＋主演／歌手名由 app 疊。
+     深色實帶＋金字，唔靠圖帶底色，任何海報都讀到。缺圖嗰陣成個 poster-wrap540 連帶移除，
+     降級 CSS 卡本身有片名，唔重複出字。 */
+  if(!title) return "";
+  const esc = (typeof esc59 === "function") ? esc59 : function(x){ return String(x == null ? "" : x); };
+  const q540 = (cls && cls.indexOf("one540") >= 0) ? ["", ""] : ["《", "》"]; /* 單行細帶唔用書名號，騰位畀人名唔俾裁 */ return '<span class="poster-band540' + (cls ? " " + cls : "") + '"><b>' + q540[0] + esc(title) + q540[1] + '</b>'
+    + (sub ? '<i>' + esc(sub) + '</i>' : "") + '</span>';
+}
 function leadStar59Of(g){
   if(!g) return "";
   if(typeof g.leadStar === "string" && g.leadStar) return g.leadStar;
@@ -21622,9 +21648,11 @@ function worksWallEntries59(){
 function workCard59Html(e){
   const cssCard = '<div class="work-csscard59" data-type="' + esc59(e.type) + '"><span class="work-csscard59-t">《' + esc59(e.work) + '》</span></div>'; /* v493 UI91：封面只標類別，片名只喺卡下出現一次 */
   const stamp375 = ''; /* v467 UI66：作品牆段題已交代殺青，逐卡不再重複蓋章 */
+  const ar540 = (typeof posterAr540 === "function") ? posterAr540(e.type) : "";
+  const band540 = (typeof posterBand540 === "function") ? posterBand540(e.work, e.castLine || (e.leadStar ? ("主演：" + e.leadStar) : ""), ar540 === "ar540-rec" ? "sm one540" : "") : ""; /* v540：底帶片名＋陣容（castLine：主演／主唱／代言／主持） */
   const media = e.poster
-    ? ('<div class="work-media59">' + cssCard + '<img class="work-poster59" src="' + e.poster + '" alt="《' + esc59(e.work) + '》作品圖" loading="lazy" onerror="this.remove()"/>' + stamp375 + '</div>')
-    : ('<div class="work-media59">' + cssCard + stamp375 + '</div>');
+    ? ('<div class="work-media59' + (ar540 ? " " + ar540 : "") + '">' + cssCard + '<span class="poster-wrap540"><img class="work-poster59" src="' + e.poster + '" alt="《' + esc59(e.work) + '》作品圖" loading="lazy" onerror="this.parentNode.remove()"/>' + band540 + '</span>' + stamp375 + '</div>') /* v540：缺圖連標題帶一齊撤，跌返 CSS 片名卡唔重複出字 */
+    : ('<div class="work-media59' + (ar540 ? " " + ar540 : "") + '">' + cssCard + stamp375 + '</div>');
   /* v20a252 CAST252：作品牆「主演」行改陣容行（SPEC §2.3）：有 castLine（新庫 cast／singer／host）
      出陣容行；無新欄位（舊庫／舊檔）跌返舊制 leadStar59Of 行，唔壞舊檔。 */
   const star = e.castLine ? ('<span class="work-meta59">' + esc59(e.castLine) + '</span>')
@@ -25159,8 +25187,8 @@ function gigCastDetailRows252(g){
     let lead = "";
     if(c){
       if(c.leadM != null && String(c.leadM) !== "") lead = starName252Of(c.leadM);
+      else if(gigPlayerCastSlot252(g) === "leadM") lead = "應徵中"; /* v540：玩家佔 leadM 格就係代言人（leadF 係拍檔，唔好搶代言行；海報底帶同作品牆同口徑） */
       else if(c.leadF != null && String(c.leadF) !== "") lead = starName252Of(c.leadF);
-      else if(gigPlayerCastSlot252(g) === "leadM") lead = "應徵中";
     }
     let out = row("代言人", lead);
     const prod = [g.product ? String(g.product) : "", g.productKind ? ("（" + String(g.productKind) + "）") : "", g.brand ? String(g.brand) : ""].filter(Boolean).join(" · ");
@@ -25222,8 +25250,8 @@ function work59CastLineOf(g, h){
     if(!hasCast) return "";
     let lead = "";
     if(g.cast.leadM != null && String(g.cast.leadM) !== "") lead = starName252Of(g.cast.leadM);
+    else if(roleLabel.indexOf("主角") >= 0) lead = "阿偉"; /* v540：玩家做廣告主角＝代言人，leadF 拍檔唔搶行（原先 leadF 優先，海報主角阿偉但底帶寫女角名） */
     else if(g.cast.leadF != null && String(g.cast.leadF) !== "") lead = starName252Of(g.cast.leadF);
-    else if(roleLabel.indexOf("主角") >= 0) lead = "阿偉";
     return lead ? ("代言：" + lead) : "";
   }
   if(t === "唱片通告"){
@@ -43328,7 +43356,10 @@ function awards62PlayCeremony(pack, doneFn){
       return cd.map((c, ci)=>{
         const tint182 = AWDS63_TINTS182[ci % AWDS63_TINTS182.length];
         const deep184 = AWDS63_DEEPS184[ci % AWDS63_DEEPS184.length];
-        const media = c.poster ? ('<img src="' + c.poster + '" alt="《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》作品圖" onerror="this.remove()"/>') : ('<div class="awd63-csscard" style="background:linear-gradient(160deg,' + tint182 + ',' + deep184 + ')"><span class="awd63-cssmono">' + (c.star || "?").charAt(0) + '</span><span class="awd63-cssmed">' + medLabel182 + "</span></div>"); /* v528 J3：缺檔嗰陣刪 img 唔留破圖。v20a182 C1 註：星名跟隔籬 .s 行一樣直接印（內部數據，唔經 esc；esc 係局部 helper，play 作用域冇佢）；媒介細行淨留文字——手繪 icon 係深啡線稿，喺深色卡面會變深色方塊 */
+        const cssCard182 = '<div class="awd63-csscard" style="background:linear-gradient(160deg,' + tint182 + ',' + deep184 + ')"><span class="awd63-cssmono">' + (c.star || "?").charAt(0) + '</span><span class="awd63-cssmed">' + medLabel182 + "</span></div>";
+        const ar540 = (typeof posterAr540 === "function") ? posterAr540(pack && pack.medium) : "";
+        const band540 = (typeof posterBand540 === "function") ? posterBand540((typeof titled525==="function"?titled525(c.title):c.title), c.star || "", "sm one540") : ""; /* v540：頒獎卡底帶片名＋提名人（細字版）；卡底 .t／.s 照留，缺圖降級嗰陣靠佢哋 */
+        const media = '<div class="awd63-media540' + (ar540 ? " " + ar540 : "") + '">' + cssCard182 + (c.poster ? ('<span class="poster-wrap540"><img src="' + c.poster + '" alt="《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》作品圖" onerror="this.parentNode.remove()"/>' + band540 + '</span>') : "") + '</div>'; /* v540：框跟媒介＋CSS 卡墊底，缺檔連標題帶撤走跌返 CSS 卡（原 v528 缺檔刪 img 留空框，今次一併補返降級卡面）。v20a182 C1 註：星名跟隔籬 .s 行一樣直接印（內部數據，唔經 esc；esc 係局部 helper，play 作用域冇佢）；媒介細行淨留文字——手繪 icon 係深啡線稿，喺深色卡面會變深色方塊 */
         return '<div class="awd63-card' + (c.me ? " me" : "") + (c.win ? " win" : "") + '" data-cat528="' + esc(c.cat || "") + '">' + media + '<div class="t">《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》</div><div class="s">' + c.star + "</div></div>"; /* v528 J7 (d)：卡帶 data-cat528 獎項名，未揭曉嗰陣 CSS ::after 出小字 */
       }).join("");
     };
@@ -44128,7 +44159,9 @@ function awards63InviteBitHtml(pack){
   if(!pack || !pack.repWork62) return "";
   let poster = "";
   try{ poster = (typeof poster59Path === "function" && pack.repGigId63) ? poster59Path(pack.repGigId63) : ""; }catch(_e){}
-  const img = poster ? '<img class="awd63-invite-poster" src="' + poster + '" alt="《' + ((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62)) + '》作品圖" onerror="this.remove()"/>' : ""; /* v528 J3：缺檔刪 img，唔留破圖 */
+  const ar540 = (typeof posterAr540 === "function") ? posterAr540(pack.medium) : "";
+  const band540 = (typeof posterBand540 === "function") ? posterBand540((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62), "", "xs") : ""; /* v540：請柬 84px 細位只排片名一行（主演細字讀唔到，唔排；旁邊 rep 行已有片名交代） */
+  const img = poster ? '<span class="awd63-invite-wrap540"><img class="awd63-invite-poster' + (ar540 ? " " + ar540 : "") + '" src="' + poster + '" alt="《' + ((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62)) + '》作品圖" onerror="this.parentNode.remove()"/>' + band540 + '</span>' : ""; /* v540：缺檔連標題帶撤走，唔留破圖／孤字 */
   /* v525 A2：同屆提名名單標明屬邊格（focus 格獎名）；觀禮請柬有代表作嗰陣唔出呢份名單——
      嗰份係別人角逐嘅獎，列出嚟會扮到自己有份。 */
   let felTxt = "";

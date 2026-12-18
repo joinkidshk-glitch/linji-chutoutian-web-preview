@@ -176,7 +176,7 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
   ok('wall: 無星作品照入牆（冇主演；海報路徑照接，缺檔靠 onerror）', !!ns && ns.leadStar==='' && ns.castLine==='' && ns.poster==='assets/posters/poster-gig_1990_test_301.webp' && ns.work==='無星小品');
   const wallHtml = worksWallHtml59();
   ok('wall html: 全部 CSS 片名卡（冇 data URI 海報）', wallHtml.indexOf('work-csscard59')>=0 && wallHtml.indexOf('data:image')<0);
-  ok('wall html: 卡帶檔案路徑＋onerror 降級', wallHtml.indexOf('assets/posters/poster-gig_1990_film_101.webp')>=0 && wallHtml.indexOf('onerror="this.remove()"')>=0);
+  ok('wall html: 卡帶檔案路徑＋onerror 降級（v540 連標題帶撤走）', wallHtml.indexOf('assets/posters/poster-gig_1990_film_101.webp')>=0 && wallHtml.indexOf('onerror="this.parentNode.remove()"')>=0);
   ok('wall html: 誠實註腳（繪製中，唔再講做到主角就有圖）', wallHtml.indexOf('作品圖繪製中')>=0 && wallHtml.indexOf('做到主角那日')<0);
   ok('wall html: 顯示陣容行＋崗位', wallHtml.indexOf('主演：陸柏言、鍾楚凝')>=0 && wallHtml.indexOf('阿偉：小配角・賭場夥計')>=0);
   ok('wall html: 臨記通告／補拍唔入牆', wallHtml.indexOf('富貴茶餐廳')<0 && wallHtml.indexOf('西環月色')<0);
