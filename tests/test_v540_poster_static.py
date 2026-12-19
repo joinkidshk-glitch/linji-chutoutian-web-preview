@@ -120,10 +120,60 @@ W3 = [
     'gig_1991_variety_107',
     'gig_1992_variety_107',
 ]
-POSTERS = dict(PILOT, **{g: 1.0 for g in W1_REC}, **{g: 2/3 for g in W2_FILM}, **{g: 2/3 for g in W3})
+# (3e) v546 W4 電視47張（2:3）
+W4_TV = [
+    'gig_1990_tv_101',
+    'gig_1990_tv_102',
+    'gig_1990_tv_103',
+    'gig_1990_tv_104',
+    'gig_1990_tv_105',
+    'gig_1990_tv_106',
+    'gig_1990_tv_107',
+    'gig_1990_tv_108',
+    'gig_1990_tv_109',
+    'gig_1990_tv_110',
+    'gig_1990_tv_111',
+    'gig_1990_tv_112',
+    'gig_1990_tv_113',
+    'gig_1991_tv_101',
+    'gig_1991_tv_102',
+    'gig_1991_tv_103',
+    'gig_1991_tv_104',
+    'gig_1991_tv_105',
+    'gig_1991_tv_106',
+    'gig_1991_tv_107',
+    'gig_1991_tv_108',
+    'gig_1991_tv_109',
+    'gig_1991_tv_110',
+    'gig_1991_tv_111',
+    'gig_1991_tv_112',
+    'gig_1991_tv_113',
+    'gig_1991_tv_114',
+    'gig_1992_tv_101',
+    'gig_1992_tv_102',
+    'gig_1992_tv_103',
+    'gig_1992_tv_104',
+    'gig_1992_tv_105',
+    'gig_1992_tv_106',
+    'gig_1992_tv_107',
+    'gig_1992_tv_108',
+    'gig_1992_tv_109',
+    'gig_1992_tv_110',
+    'gig_1992_tv_111',
+    'gig_1992_tv_112',
+    'gig_1992_tv_114',
+    'gig_1990_tv_302',
+    'gig_1990_tv_303',
+    'gig_1990_tv_304',
+    'gig_1990_tv_305',
+    'gig_1991_tv_302',
+    'gig_1992_tv_302',
+    'gig_1992_tv_303',
+]
+POSTERS = dict(PILOT, **{g: 1.0 for g in W1_REC}, **{g: 2/3 for g in W2_FILM}, **{g: 2/3 for g in W3}, **{g: 2/3 for g in W4_TV})
 poster_dir = os.path.join(ROOT, 'assets', 'posters')
 files = sorted(os.listdir(poster_dir)) if os.path.isdir(poster_dir) else []
-chk('assets/posters 恰 124 張（試點 10＋W1 唱片 40＋W2 電影 37＋W3 電影後半綜藝 37）', files == sorted('poster-%s.webp' % g for g in POSTERS))
+chk('assets/posters 恰 171 張（試點 10＋W1 40＋W2 37＋W3 37＋W4 電視 47）', files == sorted('poster-%s.webp' % g for g in POSTERS))
 chk('舊 poster-1988_* 已刪', not any(f.startswith('poster-1988') for f in files))
 
 def webp_size(path):
