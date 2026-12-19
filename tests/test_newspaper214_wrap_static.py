@@ -38,7 +38,7 @@ ok('S07_wrap_imgkey', 'imgKey: poster214 ? poster214.key : ""' in wrap)
 ok('S08_B3_poster85_ids_gone', 'const POSTER85_IDS = {' not in html and 'function poster85File' not in html)
 ok('S08_poster_files_stay_on_disk', os.path.isdir(os.path.join(ROOT, 'assets/posters')) and len(os.listdir(os.path.join(ROOT, 'assets/posters'))) > 0)
 ok('S09_v546_poster85_table_gone_posters171', 'const POSTER85_IDS = {' not in html
-   and len([f for f in os.listdir(os.path.join(ROOT, 'assets/posters')) if f.endswith('.webp')]) == 171)
+   and len([f for f in os.listdir(os.path.join(ROOT, 'assets/posters')) if f.endswith('.webp')]) == 204)
 ok('S10_no_wf3_key_collision', 'np214_poster_' in html
    and 'np214_poster_' not in seg('const NP214_AWARD_PHOTOS_214 = {', '};'))
 
