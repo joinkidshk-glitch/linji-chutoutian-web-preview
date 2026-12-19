@@ -4,7 +4,7 @@
 # (2) 標題帶 app 排字：posterBand540 片名＋主演／歌手名；作品牆全版、頒獎卡 sm、
 #     請柬 xs 只排片名；缺圖連帶撤走（parentNode.remove）降級 CSS 卡唔重複出字；
 #     未揭曉頒獎卡標題帶收起唔洩露。
-# (3) 試點 10 張＋v541 W1 唱片 40 張 assets/posters/poster-<gigId>.webp 在位、
+# (3) 試點 10 張＋v541 W1 唱片 40 張＋v542 W2 電影前半 37 張 assets/posters/poster-<gigId>.webp 在位、
 #     比例啱媒介；舊 59 張
 #     poster-1988_* 零引用已刪；死 CSS .cn-poster59 已刪。
 # (4) SAVE key 不變。
@@ -46,7 +46,7 @@ chk('缺圖連帶撤走（parentNode.remove 三位）', src.count('onerror="this
 chk('未揭曉收起標題帶', '.awd63-card:not(.show) .poster-band540' in src)
 chk('死 CSS .cn-poster59 已刪', '.cn-poster59' not in src)
 
-# (3) 試點 10 張＋W1 唱片 40 張（v541 resync 10→50）
+# (3) 試點 10 張＋W1 唱片 40 張＋W2 電影 37 張（v542 resync 50→87）
 PILOT = {
     'gig_1991_film_116': 2/3, 'gig_1992_film_112': 2/3,
     'gig_1991_tv_115': 2/3, 'gig_1992_tv_113': 2/3,
@@ -67,10 +67,23 @@ W1_REC = [
     'gig_1992_rec_107','gig_1992_rec_108','gig_1992_rec_110','gig_1992_rec_111',
     'gig_1992_rec_112','gig_1992_rec_205','gig_1992_rec_206','gig_1992_rec_207',
 ]
-POSTERS = dict(PILOT, **{g: 1.0 for g in W1_REC})
+# (3c) v542 W2 電影前半 37 張（2:3；喜劇 11／動作 11／武俠 5／賭片 4／江湖 4／警匪 2）
+W2_FILM = [
+    'gig_1990_film_101', 'gig_1990_film_102', 'gig_1990_film_103', 'gig_1990_film_106',
+    'gig_1990_film_107', 'gig_1990_film_109', 'gig_1990_film_110', 'gig_1990_film_111',
+    'gig_1990_film_113', 'gig_1991_film_102', 'gig_1991_film_103', 'gig_1991_film_105',
+    'gig_1991_film_106', 'gig_1991_film_107', 'gig_1991_film_108', 'gig_1991_film_109',
+    'gig_1991_film_110', 'gig_1991_film_111', 'gig_1991_film_113', 'gig_1991_film_114',
+    'gig_1991_film_115', 'gig_1992_film_101', 'gig_1992_film_102', 'gig_1992_film_103',
+    'gig_1992_film_104', 'gig_1992_film_105', 'gig_1992_film_106', 'gig_1992_film_107',
+    'gig_1992_film_108', 'gig_1992_film_109', 'gig_1992_film_113', 'gig_1991_film_211',
+    'gig_1991_film_212', 'gig_1992_film_207', 'gig_1992_film_206', 'gig_1991_film_214',
+    'gig_1990_film_302',
+]
+POSTERS = dict(PILOT, **{g: 1.0 for g in W1_REC}, **{g: 2/3 for g in W2_FILM})
 poster_dir = os.path.join(ROOT, 'assets', 'posters')
 files = sorted(os.listdir(poster_dir)) if os.path.isdir(poster_dir) else []
-chk('assets/posters 恰 50 張（試點 10＋W1 唱片 40）', files == sorted('poster-%s.webp' % g for g in POSTERS))
+chk('assets/posters 恰 87 張（試點 10＋W1 唱片 40＋W2 電影 37）', files == sorted('poster-%s.webp' % g for g in POSTERS))
 chk('舊 poster-1988_* 已刪', not any(f.startswith('poster-1988') for f in files))
 
 def webp_size(path):
