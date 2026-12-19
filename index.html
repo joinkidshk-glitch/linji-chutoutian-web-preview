@@ -14027,11 +14027,23 @@ const DLG106_GAZE = {
   "asym": "左胸袋插金筆（畫面右）＋右手扶眼鏡＋大背頭分界",
   "note": "原生望左，適合企右位唔使翻；翻轉筆同扶鏡手調邊穿崩（先例核實吻合）"
  },
+ "hon_sauting": {
+  "gaze": "front",
+  "flipSafe": false,
+  "asym": "單手叉腰＋星形頸鏈置中＋短層次bob側分，翻轉叉腰手調邊",
+  "note": "正面；唔好翻，靠走位唔靠翻（v543 原本設計錨摳圖）"
+ },
  "ko_chunkit": {
   "gaze": "right",
   "flipSafe": false,
   "asym": "紅皮褸斜拉鏈＋胸前斜拉鏈袋單邊，中分長髮屬次要",
   "note": "視線偏右，適合企左位；唔好翻，斜拉鏈走向會反"
+ },
+ "kong_siying": {
+  "gaze": "front",
+  "flipSafe": false,
+  "asym": "齊下巴bob側分界＋駝色樽領，翻轉分界調邊",
+  "note": "正面；唔好翻（v543 用戶提供原本設計摳圖）"
  },
  "lan_ruoxi": {
   "gaze": "front",
@@ -14117,6 +14129,12 @@ const DLG106_GAZE = {
   "asym": "暖琥珀邊光永遠喺右側，填充單色無五官",
   "note": "無名男角剪影（v20a119 DLG119）；邊光唔翻，企左右位皆可"
  },
+ "shum_yingsuet": {
+  "gaze": "front",
+  "flipSafe": false,
+  "asym": "齊肩捲髮側分＋黑短西裝門襟扣向，翻轉分界調邊",
+  "note": "正面；唔好翻（v543 用戶提供原本設計摳圖）"
+ },
  "tang_laiping": {
   "gaze": "left",
   "flipSafe": false,
@@ -14140,6 +14158,12 @@ const DLG106_GAZE = {
   "flipSafe": false,
   "asym": "煙斗咬喺口一側（畫面右）＋單邊眨眼/瞇眼係標誌＋測光表掛頸置中",
   "note": "正面；唔好翻，煙斗同瞇眼邊調轉即唔同人"
+ },
+ "wu_meilam": {
+  "gaze": "front",
+  "flipSafe": false,
+  "asym": "高髮髻＋嘴角美人痣單邊＋粉紅西裝鈕門，翻轉痣調邊即唔同人",
+  "note": "正面；唔好翻（v543 原本設計錨摳圖）"
  },
  "yip_manji": {
   "gaze": "front",
@@ -14290,6 +14314,7 @@ function dlg106ExprFor(category, speakerId){
   /* v20a218 D-B1：藍若曦中性句行 smile 唔行 base——base 嗰張過燦爛（笑得太開），smile 反而收斂，啱中性語氣。
      限 lan_ruoxi 一人，唔郁全局 neutral→base 映射（其他人照舊）。 */
   if(cat === "neutral" && speakerId === "lan_ruoxi") return "smile";
+  if(speakerId==="wu_meilam"||speakerId==="kong_siying"||speakerId==="shum_yingsuet"||speakerId==="hon_sauting") return "base"; /* v543：四星只有 base 全身圖，唔試表情缺檔 */
   return DLG106_CAT_TO_EXPR[cat] || "base";
 }
 /* 阿偉成長階段：跟現行級數機制 enc79PlayerTier（0 臨記／1 配角／2 主角／3 天王）——
@@ -14824,12 +14849,12 @@ const DLG109_HEIGHT_SCALE = {
   "chai_zanhoi":1.00, "cheng_william":1.00, "cheung_hakfan":1.00,
   "cheung_tsijun":1.00, "chow_choiyi":1.00, "chung_choning":1.00,
   "extra_ad_fen":1.00, "fong_siulung":1.00, "gao_wenhan":1.00,
-  "ho_sang":1.00, "ko_chunkit":1.00,
+  "ho_sang":1.00, "hon_sauting":1.00, "ko_chunkit":1.00, "kong_siying":1.00,
   "lan_ruoxi":1.00, "lin_hiu":1.00, "liu_bingxing":1.00,
   "lok_gasing":1.00, "lui_ging":1.00, "luk_baakyin":1.00,
   "mak_zhendong":1.00, "mok_siufai":1.00, "ngai_wingnaam":1.00,
-  "so_jiyan":1.00, "tang_laiping":1.00, "tong_souwan":1.00,
-  "tsui_poushan":1.00, "uncle_kim":1.00, "yip_manji":1.00,
+  "shum_yingsuet":1.00, "so_jiyan":1.00, "tang_laiping":1.00, "tong_souwan":1.00,
+  "tsui_poushan":1.00, "uncle_kim":1.00, "wu_meilam":1.00, "yip_manji":1.00,
   "shadow_male":1.00, "shadow_female":1.00, "shadow_elder":1.00,
   "crew_laolinji":1.00, "generic_cinema_asst":1.00
 };
@@ -51790,7 +51815,7 @@ function enc373CardSrc(sid){
 }
 /* v423 UI25 B8：已知缺檔四星（era_stars 無 stand／bust 檔，頒獎 pixel 齊）——
    呈現層直接行資料卡／剪影，唔再逐句重複請求缺檔。正式立繪入庫後由名單移除即回復真圖。 */
-const ENC423_NO_ART = { shum_yingsuet:1, kong_siying:1, wu_meilam:1, hon_sauting:1 };
+const ENC423_NO_ART = {}; /* v543：四星原本設計摳圖入庫（fullbody base＋stand／bust），名單清空回復真圖同巧遇 presence */
 function enc423NoArt(sid){ return !!(sid && ENC423_NO_ART[sid]); }
 function enc79StandCandidates(starId){
   const out = [];
@@ -52803,7 +52828,7 @@ function enc79PeopleHtml(){
       try{ const b109=(typeof BUST109_EXTRA!=="undefined" && BUST109_EXTRA) ? BUST109_EXTRA[def.id] : ""; if(b109) cands.unshift(b109); }catch(_e){}
       /* v20a290 Q2：冇 BUST109_EXTRA 鍵嘅星（五位新星冇全身裁圖）唔用企立／bust 候補做首圖
          （兩檔都唔存在，兩級 404 會出破圖），縮圖直接用已入庫嘅中性剪影；12 星有 BUST109 鍵，唔變。 */
-      try{ const hasB109v290=(typeof BUST109_EXTRA!=="undefined" && BUST109_EXTRA) ? !!BUST109_EXTRA[def.id] : false; if(!hasB109v290 && typeof ENC105_STAND_SILHOUETTE!=="undefined" && ENC105_STAND_SILHOUETTE) cands.unshift(ENC105_STAND_SILHOUETTE); }catch(_e){}
+      try{ const hasB109v290=(typeof BUST109_EXTRA!=="undefined" && BUST109_EXTRA) ? !!BUST109_EXTRA[def.id] : false; if(!hasB109v290 && typeof enc423NoArt==="function" && enc423NoArt(def.id) && typeof ENC105_STAND_SILHOUETTE!=="undefined" && ENC105_STAND_SILHOUETTE) cands.unshift(ENC105_STAND_SILHOUETTE); }catch(_e){} /* v543：五位 stand 入庫，冇 BUST109 鍵都行 stand 首圖，唔再塞剪影 */
       /* v423 UI25 B8：缺檔星縮圖鏈只留剪影＋SVG 兜底，onerror 唔再跌入缺檔 stand */
       try{ if(typeof enc423NoArt==="function" && enc423NoArt(def.id)) cands.splice(0, cands.length, ENC105_STAND_SILHOUETTE, ENC105_STAND_FALLBACK); }catch(_e423){}
       const img = cands.length ? '<img src="'+cands[0]+'" alt="" onerror="this.onerror=null;this.src=\''+(cands[1]||"")+'\';if(!\''+(cands[1]||"")+'\')this.style.display=\'none\';" style="width:40px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"/>' : "";

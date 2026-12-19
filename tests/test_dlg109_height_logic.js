@@ -41,7 +41,7 @@ const GAZE_IDS = ["awi","awi_s2","awi_s3","chai_zanhoi","cheng_william","cheung_
   "shadow_male","so_jiyan",
   "tang_laiping","tong_souwan","tsui_poushan","uncle_kim","yip_manji"];
 // v297：GAZE_IDS 由 39 減到 37——刪 vera／kwan_hoimei（Vera／關海媚 NPC 移除）。
-ok('身高比表有 37 個 key（DLG106_GAZE 全數，v119 加 5 鍵；v297 刪 vera／kwan_hoimei）', Object.keys(D109.SCALE).length === 37);
+ok('身高比表有 41 個 key（DLG106_GAZE 全數，v119 加 5 鍵；v297 刪 vera／kwan_hoimei）', Object.keys(D109.SCALE).length === 41);
 ok('身高比表覆蓋全部 37 個 GAZE id', GAZE_IDS.every(id => typeof D109.SCALE[id] === 'number'));
 ok('全部身高比喺 0.80–1.10 之間',
    Object.values(D109.SCALE).every(v => v >= 0.80 && v <= 1.10));

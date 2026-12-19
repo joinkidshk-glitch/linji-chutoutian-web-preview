@@ -68,7 +68,7 @@ def extract_json_after(marker):
 
 gaze = extract_json_after("const DLG106_GAZE =")
 emap = extract_json_after("const DLG106_EMOTION_MAP =")
-ck("視線表 37 條（32＋v20a119 DLG119 5 鍵：shadow_male／shadow_female／shadow_elder／crew_laolinji／generic_cinema_asst；v297 刪 vera／kwan_hoimei 兩鍵，兩格皆 front）", len(gaze) == 37)
+ck("視線表 41 條（32＋v20a119 DLG119 5 鍵：shadow_male／shadow_female／shadow_elder／crew_laolinji／generic_cinema_asst；v297 刪 vera／kwan_hoimei 兩鍵，兩格皆 front）", len(gaze) == 41)
 ck("emotion map 584 條", len(emap) == 584)
 
 HAND = os.path.join(ROOT, "handoff106")
@@ -81,7 +81,7 @@ else:
     info("handoff106/ 唔喺 work copy（可能已清理）——跳過逐條對照，淨驗內嵌表規模")
 
 ROSTER = [k for k in gaze if k not in ("awi_s2", "awi_s3")]
-ck("名冊 35 角（37 減 awi 兩階段；v297 刪 vera／kwan_hoimei）", len(ROSTER) == 35)
+ck("名冊 39 角（41 減 awi 兩階段；v297 刪 vera／kwan_hoimei）", len(ROSTER) == 39)
 ck("extra_ad_fen 喺名冊入面", "extra_ad_fen" in ROSTER)
 ck("DLG119 5 鍵喺名冊入面",
    all(k in ROSTER for k in ("shadow_male", "shadow_female", "shadow_elder", "crew_laolinji", "generic_cinema_asst")))
@@ -113,7 +113,7 @@ else:
         disk = STEM_ALIAS.get(stem, stem)
         if not (os.path.isfile(os.path.join(FB, disk + "_base.webp")) or os.path.isfile(os.path.join(FB, disk + "_base.png"))):
             missing.append(stem + "_base")
-    ck("名冊 35 角＋阿偉 s2/s3 全部有 fullbody base 資產（generic_cinema_asst 計 shadow_male 別名；v297 刪 vera／kwan_hoimei 兩鍵，唔再入名冊）", not missing)
+    ck("名冊 39 角＋阿偉 s2/s3 全部有 fullbody base 資產（generic_cinema_asst 計 shadow_male 別名；v297 刪 vera／kwan_hoimei 兩鍵，唔再入名冊）", not missing)
     if missing: info("缺 base 資產：" + ", ".join(missing))
     nfiles = len([f for f in os.listdir(FB) if f.endswith((".webp", ".png"))])
     info("fullbody 資產檔數：" + str(nfiles))

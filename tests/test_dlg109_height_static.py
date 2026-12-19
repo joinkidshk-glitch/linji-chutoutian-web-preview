@@ -44,14 +44,14 @@ ck("未知 id 默認 1.00（舊圖後備唔郁）",
 # ---------- 身高比表：覆蓋＋範圍＋實數 ----------
 gaze_m = re.search(r"const DLG106_GAZE = \{(.*?)\n\};", src, re.S)
 gaze_ids = sorted(set(re.findall(r"\"([a-z0-9_]+)\": \{", gaze_m.group(1)))) if gaze_m else []
-ck("DLG106_GAZE 讀到 37 個 id（v297 刪 vera／kwan_hoimei）", len(gaze_ids) == 37)
+ck("DLG106_GAZE 讀到 41 個 id（v297 刪 vera／kwan_hoimei）", len(gaze_ids) == 41)
 scale_m = re.search(r"const DLG109_HEIGHT_SCALE = \{(.*?)\n\};", src, re.S)
 scale = {}
 if scale_m:
     for k, v in re.findall(r"\"([a-z0-9_]+)\":\s*([0-9.]+)", scale_m.group(1)):
         scale[k] = float(v)
-ck("身高比表有 37 個 key（v297 刪 vera／kwan_hoimei）", len(scale) == 37)
-ck("身高比表覆蓋全部 37 個 GAZE id",
+ck("身高比表有 41 個 key（v297 刪 vera／kwan_hoimei）", len(scale) == 41)
+ck("身高比表覆蓋全部 41 個 GAZE id",
    gaze_ids and all(i in scale for i in gaze_ids))
 def range_ok(table):
     return all(0.80 <= v <= 1.10 for v in table.values())
@@ -66,7 +66,7 @@ ck("反證：彭少祺改 1.00 後矮檔斷言必須 FAIL",
    dict(scale, pang_siuki=1.00).get("pang_siuki") != 0.85)
 ck("顧明輝／程天諾 1.05（高檔）",
    scale.get("gu_mingfai") == 1.05 and scale.get("ching_tinlok") == 1.05)
-ck("其餘 31 個 id 一律 1.00（唔估身高；v119 新加 5 鍵全部 1.00；v297 刪 vera／kwan_hoimei）",
+ck("其餘 35 個 id 一律 1.00（唔估身高；v119 新加 5 鍵全部 1.00；v297 刪 vera／kwan_hoimei）",
    all(scale.get(i) == 1.00 for i in gaze_ids
        if i not in ("awi", "awi_s2", "awi_s3", "pang_siuki", "gu_mingfai", "ching_tinlok")))
 
@@ -96,7 +96,7 @@ try:
             continue  # v111：通告負責人立繪（S-30v2 卡上人物），唔係對話舞台角色，唔入身高重測
         im = Image.open(p)
         files[os.path.basename(p)[:-5]] = round(im.size[0] / im.size[1], 4)
-    ck("真檔數目 236 張（109 唔加圖；96＋v119 DLG119 7 張 webp＋v123 12 張新表情＋v126 6 張新表情＋v20a131 B1 2 張企立圖＋v127 22 張新表情＋v138 37 張新表情＋v195 2 張 angry 表情；v265 加 32 張衫圖（awi_c1／c4／c8／c10 各 8 表情）；v268 刪 vera 4 張；v296 加 26 張新表情；v297 刪 kwan_hoimei 2 張 base／serious；3 張 halo 係 png，唔入呢個數；v111 boss_* 11 張另計，唔入身高重測）", len(files) == 236)
+    ck("真檔數目 240 張（109 唔加圖；96＋v119 DLG119 7 張 webp＋v123 12 張新表情＋v126 6 張新表情＋v20a131 B1 2 張企立圖＋v127 22 張新表情＋v138 37 張新表情＋v195 2 張 angry 表情；v265 加 32 張衫圖（awi_c1／c4／c8／c10 各 8 表情）；v268 刪 vera 4 張；v296 加 26 張新表情；v297 刪 kwan_hoimei 2 張 base／serious；3 張 halo 係 png，唔入呢個數；v111 boss_* 11 張另計，唔入身高重測）", len(files) == 240)
     bases = {k[:-5]: v for k, v in files.items() if k.endswith("_base")}
     def near(name, got, want, tol=0.001):
         ck("闊高比 %s＝%.3f（實量 %.3f）" % (name, got, want), abs(got - want) <= tol)

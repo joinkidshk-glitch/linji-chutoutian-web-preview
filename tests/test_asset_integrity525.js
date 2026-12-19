@@ -166,13 +166,13 @@ const EXEMPT_COSTUME_MISSING = ['awi_c2', 'awi_c3', 'awi_c5', 'awi_c6', 'awi_c7'
 /* ================= (3) 紅星立繪：ENC79_STARS ================= */
 const STAR_IDS = [...extractConst('ENC79_STARS').matchAll(/id\s*:\s*"([a-z_]+)"/g)].map(m => m[1]);
 ok('紅星：ENC79_STARS 17 位', STAR_IDS.length === 17, STAR_IDS.join(','));
-// 已知資產債豁免：4 位零立繪（江詩盈／沈映雪／胡美琳／韓秀婷；live 最低 20 張，齊表情 32 張）
-const EXEMPT_NO_ART_STARS = ['kong_siying', 'shum_yingsuet', 'wu_meilam', 'hon_sauting'];
+// v543：四星原本設計摳圖入庫，零立繪豁免清空
+const EXEMPT_NO_ART_STARS = [];
 (function () {
   const noArt = STAR_IDS.filter(id => !fileExists(fb(id, 'base')));
   const unexpected = noArt.filter(id => !EXEMPT_NO_ART_STARS.includes(id));
   const stale = EXEMPT_NO_ART_STARS.filter(id => fileExists(fb(id, 'base')));
-  ok('紅星：零立繪 4 位（同豁免表一致）', noArt.length === 4 && noArt.every(id => EXEMPT_NO_ART_STARS.includes(id)),
+  ok('紅星：零立繪 0 位（同豁免表一致）', noArt.length === 0 && noArt.every(id => EXEMPT_NO_ART_STARS.includes(id)),
     '零立繪：' + noArt.join(','));
   ok('紅星：無新增零立繪', unexpected.length === 0, unexpected.join(','));
   ok('紅星：豁免表無過期項（已有圖但仍豁免要 FAIL，filter 要解凍）', stale.length === 0, stale.join(','));
