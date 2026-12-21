@@ -208,7 +208,7 @@ const EXEMPT_NO_ART_STARS = [];
   ok('結局：事業格 17 格', keys.length === 17, keys.join(','));
   // v530 E1＋v551 第一波（E0/E2/E3/E4/E6 經 cg551 helper）：共 6 格有結局 CG，其餘 11 格仍純文字。
   const sceneSrc = extractFn('endingCareerScene410');
-  ok('結局：E1 有結局 CG（cg_e1_solo.webp）', sceneSrc.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0);
+  ok('結局：E1 有結局 CG（cg_e1_solo.webp）', sceneSrc.indexOf('assets/story/ending/cg_') >= 0 && sceneSrc.indexOf('cg556') >= 0); /* v556 全屏CG動態路徑 */
   ok('結局：cg_e1_solo.webp 磁碟實存', fileExists('assets/story/ending/cg_e1_solo.webp'));
   ok('結局：v551 cg551 helper 覆蓋 E0/E2/E3/E4/E6', ['"E0"','"E2"','"E3"','"E4"','"E6"'].every(k => sceneSrc.indexOf(k) >= 0) && sceneSrc.indexOf('cg_') >= 0 && sceneSrc.indexOf('_solo.webp') >= 0);
   ok('結局：v551 五張 CG 磁碟實存', ['e0','e2','e3','e4','e6'].every(k => fileExists('assets/story/ending/cg_' + k + '_solo.webp')));

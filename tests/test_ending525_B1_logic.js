@@ -132,7 +132,7 @@ const LOG_MULTI = [
   const e1n = endingCareerScene410({ career: 'E1' });
   ok('4：E1 舊檔無紀錄零獎名零場次', e1n.indexOf('最佳司儀') < 0 && e1n.indexOf('頒獎禮') < 0 && e1n.indexOf('天王這個稱號') >= 0);
   /* v530：E1 一格有結局 CG（得獎／無獎兩版共用同一 return 尾段）；非 E1 格無圖 */
-  ok('4：E1 得獎版有結局 CG', e1.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0 && e1.indexOf('<figure class="ending-cg-e1">') >= 0);
+  ok('4：E1 得獎版有結局 CG', e1.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0 && e1.indexOf('<figure class="ending-cg-e1 cg556">') >= 0);
   ok('4：E1 無獎版同樣有結局 CG', e1n.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0);
   ok('4：E1 結局 CG 在第三段之後', e1.indexOf('獎座不重') < e1.indexOf('cg_e1_solo.webp'));
 }
