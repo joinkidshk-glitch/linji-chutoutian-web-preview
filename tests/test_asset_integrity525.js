@@ -210,9 +210,9 @@ const EXEMPT_NO_ART_STARS = [];
   const sceneSrc = extractFn('endingCareerScene410');
   ok('結局：E1 有結局 CG（cg_e1_solo.webp）', sceneSrc.indexOf('assets/story/ending/cg_') >= 0 && sceneSrc.indexOf('cg556') >= 0); /* v556 全屏CG動態路徑 */
   ok('結局：cg_e1_solo.webp 磁碟實存', fileExists('assets/story/ending/cg_e1_solo.webp'));
-  ok('結局：v551 cg551 helper 覆蓋 E0/E2/E3/E4/E6', ['"E0"','"E2"','"E3"','"E4"','"E6"'].every(k => sceneSrc.indexOf(k) >= 0) && sceneSrc.indexOf('cg_') >= 0 && sceneSrc.indexOf('_solo.webp') >= 0);
-  ok('結局：v551 五張 CG 磁碟實存', ['e0','e2','e3','e4','e6'].every(k => fileExists('assets/story/ending/cg_' + k + '_solo.webp')));
-  ok('結局：endingCareerScene410 兩處 <img>（E1 直寫＋cg551 helper，其餘 11 格仍無圖）', (sceneSrc.match(/<img/g) || []).length === 2);
+  ok('結局：v558 cg551 helper 動態路徑覆蓋全部 17 格（無名單判斷）', sceneSrc.indexOf('cg_') >= 0 && sceneSrc.indexOf('_solo.webp') >= 0 && sceneSrc.indexOf('cgP556') < 0 && sceneSrc.indexOf('cg556-w') < 0);
+  ok('結局：17 張 CG 磁碟實存', keys.every(k => fileExists('assets/story/ending/cg_' + k.toLowerCase() + '_solo.webp')));
+  ok('結局：endingCareerScene410 一處 <img>（cg551 helper，17 格全直圖）', (sceneSrc.match(/<img/g) || []).length === 1);
 })();
 
 /* ================= (6) snapshot 紀律：本地 <script src> 全部在 git／磁碟 ================= */
