@@ -206,11 +206,13 @@ const EXEMPT_NO_ART_STARS = [];
 (function () {
   const keys = topKeysOf(extractConst('ENDING410_CAREER_NAMES'));
   ok('結局：事業格 17 格', keys.length === 17, keys.join(','));
-  // v530：E1 一格有結局 CG（cg_e1_solo.webp，橫 4:3 天王獨照）；其餘 16 格仍純文字。
+  // v530 E1＋v551 第一波（E0/E2/E3/E4/E6 經 cg551 helper）：共 6 格有結局 CG，其餘 11 格仍純文字。
   const sceneSrc = extractFn('endingCareerScene410');
   ok('結局：E1 有結局 CG（cg_e1_solo.webp）', sceneSrc.indexOf('assets/story/ending/cg_e1_solo.webp') >= 0);
   ok('結局：cg_e1_solo.webp 磁碟實存', fileExists('assets/story/ending/cg_e1_solo.webp'));
-  ok('結局：endingCareerScene410 只有一張 <img>（其餘 16 格仍無圖）', (sceneSrc.match(/<img/g) || []).length === 1);
+  ok('結局：v551 cg551 helper 覆蓋 E0/E2/E3/E4/E6', ['"E0"','"E2"','"E3"','"E4"','"E6"'].every(k => sceneSrc.indexOf(k) >= 0) && sceneSrc.indexOf('cg_') >= 0 && sceneSrc.indexOf('_solo.webp') >= 0);
+  ok('結局：v551 五張 CG 磁碟實存', ['e0','e2','e3','e4','e6'].every(k => fileExists('assets/story/ending/cg_' + k + '_solo.webp')));
+  ok('結局：endingCareerScene410 兩處 <img>（E1 直寫＋cg551 helper，其餘 11 格仍無圖）', (sceneSrc.match(/<img/g) || []).length === 2);
 })();
 
 /* ================= (6) snapshot 紀律：本地 <script src> 全部在 git／磁碟 ================= */

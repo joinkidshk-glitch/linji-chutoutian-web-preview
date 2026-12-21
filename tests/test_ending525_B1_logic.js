@@ -151,8 +151,8 @@ const LOG_MULTI = [
   S = baseS([]);
   const e2o = endingCareerScene410({ career: 'E2' });
   ok('5：E2 無憑據只出主文（無最佳男配角）', e2o.indexOf('最佳男配角') < 0 && e2o.indexOf('金牌甘草') >= 0);
-  /* v530：非 E1 格無結局 CG（E2 為代表） */
-  ok('5：E2 無結局 CG', e2w.indexOf('cg_e1_solo.webp') < 0 && e2o.indexOf('cg_e1_solo.webp') < 0);
+  /* v551：E2 有自己格結局 CG（cg_e2_solo），唔係 E1 張 */
+  ok('5：E2 有結局 CG cg_e2_solo', e2w.indexOf('cg_e2_solo.webp') >= 0 && e2o.indexOf('cg_e2_solo.webp') >= 0 && e2w.indexOf('cg_e1_solo.webp') < 0);
 }
 
 /* ---- (6) CR／E0／SS／CK 加閘 ---- */
