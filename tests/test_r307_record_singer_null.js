@@ -24,7 +24,6 @@ gigs.forEach(g=>{ byId[g.id] = g; });
 
 /* ---------- A：10 張改 null＋其他欄唔郁 ---------- */
 const NULL10 = { /* v390：pay ×1.4 */
-  'gig_1990_rec_106': ['《節拍飛揚》快歌男主唱', '初級', '夏', [168, 202]],
   'gig_1990_rec_107': ['《燃燒青春》大碟主唱', '初級', '秋', [756, 945]],
   'gig_1990_rec_109': ['《不羈少年》新人單曲主唱', '初級', '春', [252, 302]],
   'gig_1990_rec_110': ['《白頭相守》大碟主唱', '中級', '冬', [1386, 1663]],
@@ -44,7 +43,7 @@ const nullBad = Object.keys(NULL10).filter(id=>{
     JSON.stringify(g.pay) !== JSON.stringify(w[3]) ||
     g.category !== '作品' || g.type !== '唱片通告';
 });
-ok('A 10 張 singer／singerGender 係 null、其餘欄唔郁', nullBad.length === 0, nullBad.join(','));
+ok('A 9 張 singer／singerGender 係 null、其餘欄唔郁（v575 rec_106 改 MV 男主角 singer=luk_baakyin 移出）', nullBad.length === 0, nullBad.join(','));
 
 /* ---------- B：4 張新 gig ---------- */
 const NEW_IDS = ['gig_1990_rec_114', 'gig_1990_rec_115', 'gig_1991_rec_113', 'gig_1992_rec_112'];
