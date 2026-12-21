@@ -119,8 +119,8 @@ for (const b of [...BLOCKED].sort()) {
 }
 
 // ---------- (4) fullbody 總數 ----------
-ok("fullbody 總數 265→293（v562 四星表情28張）", derived.totalFiles === 293);
-ok("fullbody 磁碟實數 293", fs.readdirSync(FB).filter(f => f.endsWith(".webp") || f.endsWith(".png")).length === 293);
+ok("fullbody 總數 265→293→357（v563 阿偉衫圖64張）", derived.totalFiles === 357);
+ok("fullbody 磁碟實數 357", fs.readdirSync(FB).filter(f => f.endsWith(".webp") || f.endsWith(".png")).length === 357);
 
 console.log("RESULT " + (fails.length ? "FAIL (" + fails.length + ")" : "PASS"));
 process.exit(fails.length ? 1 : 0);

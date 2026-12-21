@@ -10598,9 +10598,9 @@ const COSTUME265 = [
 ];
 const COSTUME265_MAX_PER_STAT = 4; /* R4：每圍有效加成上限 +4（單件最高 +3） */
 const COSTUME265_EXPRS = ["base","angry","sad","serious","shy","smile","surprise","think"];
-/* v527 G6：有全身圖嘅衫——c1／c4／c8／c10 各 8 表情已入庫；其餘 8 件 64 張等資產票，
-   到齊嗰陣將 id 加返入呢個表，店／衣櫃／候補鏈即刻跟住有圖，唔使改其他 code。 */
-const COSTUME265_ART_IDS = ["c1","c4","c8","c10"];
+/* v563：12 件衫全身圖全齊（c1／c4／c8／c10 原有＋其餘 8 件 64 張 Nano Banana 3 補齊），
+   店／衣櫃／候補鏈全數有圖。 */
+const COSTUME265_ART_IDS = ["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12"];
 function costume265HasArt(id){ try{ return (COSTUME265_ART_IDS||[]).indexOf(String(id||""))>=0; }catch(_e){ return false; } }
 /* v527 G6：衫縮圖——有圖出行 base 全身圖，缺圖行「全身圖製作中」佔位（唔留空白）。 */
 function costume527ThumbHtml(c, cls){

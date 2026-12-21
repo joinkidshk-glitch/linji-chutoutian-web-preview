@@ -148,7 +148,7 @@ const COSTUME_STEMS = [...extractConst('COSTUME265').matchAll(/stem\s*:\s*"([^"]
 ok('服裝：COSTUME265 12 件', COSTUME_STEMS.length === 12, COSTUME_STEMS.join(','));
 ok('服裝：表情 8 種', EXPRS.length === 8, EXPRS.join(','));
 // 已知資產債豁免：8 件全缺 × 8 表情 ＝ 64 張（波 3／4 補圖；有圖嗰 4 件 c1／c4／c8／c10 唔在內）
-const EXEMPT_COSTUME_MISSING = ['awi_c2', 'awi_c3', 'awi_c5', 'awi_c6', 'awi_c7', 'awi_c9', 'awi_c11', 'awi_c12']
+const EXEMPT_COSTUME_MISSING = [] // v563：8 件衫 64 張補齊，豁免清空
   .flatMap(s => EXPRS.map(e => s + '_' + e));
 (function () {
   const missing = [];
@@ -158,7 +158,7 @@ const EXEMPT_COSTUME_MISSING = ['awi_c2', 'awi_c3', 'awi_c5', 'awi_c6', 'awi_c7'
     const [stem, expr] = [m.slice(0, m.lastIndexOf('_')), m.slice(m.lastIndexOf('_') + 1)];
     return fileExists(fb(stem, expr));
   });
-  ok('服裝：缺圖總數 64 張（8 件×8 表情）', missing.length === 64, '缺 ' + missing.length + ' 張');
+  ok('服裝：缺圖總數 0 張（v563 12 件衫全齊）', missing.length === 0, '缺 ' + missing.length + ' 張');
   ok('服裝：缺圖全部喺豁免表（無新增缺失）', newMissing.length === 0, newMissing.join(','));
   ok('服裝：豁免表無過期項（豁免咗但已有圖要 FAIL）', staleExempt.length === 0, staleExempt.join(','));
 })();
