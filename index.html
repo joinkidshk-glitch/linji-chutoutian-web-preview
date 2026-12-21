@@ -18481,7 +18481,7 @@ function endingAwardFactAny525(st, cats){
   }catch(_e){ return null; }
 }
 function endingCareerScene410(rec){
-  const c = rec.career, v = rec.careerVariant; const cgP556 = ["E1","E0","E2","E3","E4","E6"].indexOf(c) >= 0; const cgSrc556 = "assets/story/ending/cg_" + c.toLowerCase() + "_solo.webp"; const cg551 = "<figure class=\"ending-cg-e1 cg556" + (cgP556 ? "" : " cg556-w") + "\">" + (cgP556 ? "" : "<img class=\"cg556-bg\" src=\"" + cgSrc556 + "\" alt=\"\">") + "<img src=\"" + cgSrc556 + "\" alt=\"\"></figure><p class=\"cg556-title\">" + String(rec.title || (typeof ENDING410_CAREER_NAMES!=="undefined" ? (ENDING410_CAREER_NAMES[c]||c) : c)).replace(/</g,"&lt;") + "</p>"; /* v556 全屏CG＋稱號疊字，直圖6格cover、橫圖11格contain＋模糊底 */
+  const c = rec.career, v = rec.careerVariant; const cgP556 = ["E1","E0","E2","E3","E4","E6","SS","FK","TK","SK","GH","CK"].indexOf(c) >= 0; const cgSrc556 = "assets/story/ending/cg_" + c.toLowerCase() + "_solo.webp"; const cg551 = "<figure class=\"ending-cg-e1 cg556" + (cgP556 ? "" : " cg556-w") + "\">" + (cgP556 ? "" : "<img class=\"cg556-bg\" src=\"" + cgSrc556 + "\" alt=\"\">") + "<img src=\"" + cgSrc556 + "\" alt=\"\"></figure><p class=\"cg556-title\">" + String(rec.title || (typeof ENDING410_CAREER_NAMES!=="undefined" ? (ENDING410_CAREER_NAMES[c]||c) : c)).replace(/</g,"&lt;") + "</p>"; /* v557 全屏CG＋稱號疊字，直圖12格cover、橫圖5格contain＋模糊底 */
   /* v525 B1：hall 路線旗唔再拼場次（flag_side_film 只留 ECHO89 回望嗰度）。
      獎項事實一律讀 endingAwardFact（最近勝出，冇勝出先取最近提名）；無憑據
      就唔斷言典禮／獎名，改用唔可證偽寫法。 */
