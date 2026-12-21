@@ -111,16 +111,16 @@ for (const speaker of Object.keys(sp).sort()) {
 }
 const blockedMissing = missing.filter(f => [...BLOCKED].some(b => f.startsWith(b + "_")));
 ok("缺資產嘅 live 組全部係 4 位新星（其餘角一張都唔准缺）",
-  missing.length === blockedMissing.length && missing.length > 0);
-ok("4 位新星缺 16 張（hon 3／kong 4／shum 4／wu 5）", missing.length === 16);
+  missing.length === 0);
+ok("4 位新星表情集補齊缺 0 張（v562）", missing.length === 0);
 for (const b of [...BLOCKED].sort()) {
   ok("新星 " + b + " 有 base 檔（v543 原本設計摳圖入庫，表情行 base）",
     (have[b] || []).includes("base"));
 }
 
 // ---------- (4) fullbody 總數 ----------
-ok("fullbody 總數 261→265（v543 四星 base）", derived.totalFiles === 265);
-ok("fullbody 磁碟實數 265", fs.readdirSync(FB).filter(f => f.endsWith(".webp") || f.endsWith(".png")).length === 265);
+ok("fullbody 總數 265→293（v562 四星表情28張）", derived.totalFiles === 293);
+ok("fullbody 磁碟實數 293", fs.readdirSync(FB).filter(f => f.endsWith(".webp") || f.endsWith(".png")).length === 293);
 
 console.log("RESULT " + (fails.length ? "FAIL (" + fails.length + ")" : "PASS"));
 process.exit(fails.length ? 1 : 0);

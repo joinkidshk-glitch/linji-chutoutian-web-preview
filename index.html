@@ -14314,7 +14314,7 @@ function dlg106ExprFor(category, speakerId){
   /* v20a218 D-B1：藍若曦中性句行 smile 唔行 base——base 嗰張過燦爛（笑得太開），smile 反而收斂，啱中性語氣。
      限 lan_ruoxi 一人，唔郁全局 neutral→base 映射（其他人照舊）。 */
   if(cat === "neutral" && speakerId === "lan_ruoxi") return "smile";
-  if(speakerId==="wu_meilam"||speakerId==="kong_siying"||speakerId==="shum_yingsuet"||speakerId==="hon_sauting") return "base"; /* v543：四星只有 base 全身圖，唔試表情缺檔 */
+  /* v562：四星表情集補齊（8 表情），刪 v543 強制 base */
   return DLG106_CAT_TO_EXPR[cat] || "base";
 }
 /* 阿偉成長階段：跟現行級數機制 enc79PlayerTier（0 臨記／1 配角／2 主角／3 天王）——
