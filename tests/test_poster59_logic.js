@@ -169,7 +169,7 @@ const findGig = id=>PACK_NEW.gigs.find(g=>g.id===id);
   ok('wall: 唱片陣容行（玩家主唱→主唱：阿偉）', !!ct && ct.castLine==='主唱：阿偉' && ct.year===1992);
   ok('wall: 臨記通告／補拍唔入牆', !es.some(x=>x.gigId==='gig_1990_film_201' || x.gigId==='gig_1990_film_301'));
   /* 無星作品：新庫 141 張作品全部有星，用 synthetic gig 測無星路 */
-  GIGS = [{ id:'gig_1990_test_301', category:'作品', year:1990, type:'電影', title:'《無星小品》臨時演員', workTitle:'無星小品', roleLabel:'臨時演員', leadStarId:null }];
+  GIGS = [{ id:'gig_1990_test_301', category:'作品', year:1990, type:'電影', title:'《無星小品》臨時演員', workTitle:'無星小品', roleLabel:'臨時演員', leadStarId:null, posterBrief:'synthetic' }]; /* v576：無 posterBrief 唔回海報路徑 */
   S.wrapHistory.push({ gigId:'gig_1990_test_301', title:'《無星小品》臨時演員', type:'電影', totalDays:1, pay:1000, fame:1, popularity:1, wrappedDay:260, rating:'順利殺青' });
   const es2 = worksWallEntries59();
   const ns = es2.find(x=>x.gigId==='gig_1990_test_301');

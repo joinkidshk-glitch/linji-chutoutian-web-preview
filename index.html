@@ -21552,6 +21552,10 @@ function poster59Path(gigId){
      約定：assets/posters/poster-<gigId>.webp（P-A 按此落檔；59 張舊檔用舊 id，零引用）。
      檔未出靠顯示層 onerror 降級，呢度只對無效 id 回空。 */
   if(!gigId || typeof gigId !== "string" || !gigId.trim()) return "";
+  /* v576：無 posterBrief 嘅散工冇海報檔，唔好回路徑令顯示層逐張探測 404
+     （真玩驗收 v575：正常 26／SS 38 次探測噪音）。查唔到 gig 同樣回空，
+     顯示層跌返 CSS 卡，唔留破圖。 */
+  try{ if(typeof work59GigLookup === "function"){ const g576 = work59GigLookup(gigId); if(!g576 || !g576.posterBrief) return ""; } }catch(_e576){}
   return "assets/posters/poster-" + gigId + ".webp";
 }
 function posterAr540(typeOrMedium){
@@ -21617,8 +21621,12 @@ function work59IsNamed(h){
      臨記通告／補拍唔入作品牆（entryTier／softBridge 旗照舊排除）。
      v372：gig 回查唔到嗰陣（例如跨年庫未同步／舊檔）退回殺青紀錄自帶 category
      （wrapHistory 寫入點有存 category），唔好成部作品喺牆上消失（第二輪評估 W3）。 */
-  if(g) return !!(g.category === "作品" && !g.entryTier && !g.softBridge);
-  return h.category === "作品" && !h.entryTier && !h.softBridge;
+  /* v576：擔正崗位（roleScale 擔正級）一律入牆——全庫得 gig_1992_ad_203
+     一張廣告主角 category 係臨記通告，結局計廣告擔正但作品牆廣告數係 0，
+     圖文矛盾（真玩驗收 v575）。 */
+  const lead576 = { film_lead_big:1, tv_lead_long:1, music_lead:1, ad_lead:1, variety_host_lead:1 };
+  if(g) return !!(((g.category === "作品") || lead576[g.roleScale]) && !g.entryTier && !g.softBridge);
+  return ((h.category === "作品") || lead576[h.roleScale]) && !h.entryTier && !h.softBridge;
 }
 function work59WorkOf(h, g){
   if(h && h.workTitle) return String(h.workTitle);
