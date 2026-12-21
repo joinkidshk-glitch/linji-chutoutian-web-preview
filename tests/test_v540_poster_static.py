@@ -38,13 +38,16 @@ chk('posterAr540 分流（type＋medium 兩種入參）',
     'function posterAr540(typeOrMedium)' in src and '"ar540-rec"' in src and '"ar540-ad"' in src)
 
 # (2) 標題帶
-chk('posterBand540 在位', 'function posterBand540(title, sub, cls)' in src and 'poster-band540' in src)
+chk('posterBand540 在位', 'function posterBand540(title, sub, cls, gig568)' in src and 'poster-band540' in src)
 chk('作品牆底帶片名＋陣容', 'posterBand540(e.work, e.castLine' in src)
-chk('頒獎卡底帶 sm 單行（片名＋提名人）', '"sm one540")' in src and 'posterBand540((typeof titled525' in src)
-chk('請柬底帶 xs 只排片名', '"xs")' in src)
+chk('頒獎卡底帶 sm 單行（片名＋提名人）', '"sm one540", c.poster)' in src and 'posterBand540((typeof titled525' in src)
+chk('請柬底帶 xs 只排片名', '"xs", pack.repGigId63)' in src)
 chk('缺圖連帶撤走（parentNode.remove 三位）', src.count('onerror="this.parentNode.remove()"') >= 3)
 chk('未揭曉收起標題帶', '.awd63-card:not(.show) .poster-band540' in src)
 chk('死 CSS .cn-poster59 已刪', '.cn-poster59' not in src)
+# v568：21張唱片封面圖中已有字，底帶跳過（作品牆 e.gigId／頒獎 c.poster／請柬 repGigId63）
+chk('v568 圖中字清單21張', 'POSTER_TEXT568=' in src and len(src.split('POSTER_TEXT568="')[1].split('"')[0].split()) == 21)
+chk('v568 三位傳 gig 跳帶', ', e.gigId)' in src and ', c.poster)' in src and ', pack.repGigId63)' in src)
 
 # (3) 試點 10 張＋W1 唱片 40 張＋W2 電影 37 張（v542 resync 50→87）
 PILOT = {

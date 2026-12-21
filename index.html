@@ -21562,7 +21562,7 @@ function posterAr540(typeOrMedium){
   if(s === "ad" || s.indexOf("廣告") >= 0) return "ar540-ad";
   return "";
 }
-function posterBand540(title, sub, cls){
+const POSTER_TEXT568="gig_1990_rec_101 gig_1990_rec_102 gig_1990_rec_106 gig_1990_rec_107 gig_1990_rec_115 gig_1991_rec_102 gig_1991_rec_104 gig_1991_rec_113 gig_1991_rec_208 gig_1992_rec_111 gig_1992_rec_112 gig_1992_rec_206 gig_1990_rec_108 gig_1990_rec_110 gig_1991_rec_103 gig_1991_rec_106 gig_1992_rec_101 gig_1992_rec_102 gig_1992_rec_103 gig_1992_rec_107 gig_1992_rec_110"; /* v568：21張唱片封面圖中已有歌手名＋專輯名，app唔再排底帶免重複；其他媒介／唱片照舊排帶 */ function posterBand540(title, sub, cls, gig568){ if(gig568){ const m568=String(gig568).match(/gig_\d+_rec_\d+/); if(m568 && POSTER_TEXT568.indexOf(m568[0])>=0) return ""; }
   /* v540：海報底標題帶排字——圖本身無字（底 15–18% 乾淨帶），片名＋主演／歌手名由 app 疊。
      深色實帶＋金字，唔靠圖帶底色，任何海報都讀到。缺圖嗰陣成個 poster-wrap540 連帶移除，
      降級 CSS 卡本身有片名，唔重複出字。 */
@@ -21674,7 +21674,7 @@ function workCard59Html(e){
   const cssCard = '<div class="work-csscard59" data-type="' + esc59(e.type) + '"><span class="work-csscard59-t">《' + esc59(e.work) + '》</span></div>'; /* v493 UI91：封面只標類別，片名只喺卡下出現一次 */
   const stamp375 = ''; /* v467 UI66：作品牆段題已交代殺青，逐卡不再重複蓋章 */
   const ar540 = (typeof posterAr540 === "function") ? posterAr540(e.type) : "";
-  const band540 = (typeof posterBand540 === "function") ? posterBand540(e.work, e.castLine || (e.leadStar ? ("主演：" + e.leadStar) : ""), ar540 === "ar540-rec" ? "sm one540" : "") : ""; /* v540：底帶片名＋陣容（castLine：主演／主唱／代言／主持） */
+  const band540 = (typeof posterBand540 === "function") ? posterBand540(e.work, e.castLine || (e.leadStar ? ("主演：" + e.leadStar) : ""), ar540 === "ar540-rec" ? "sm one540" : "", e.gigId) : ""; /* v540：底帶片名＋陣容（castLine：主演／主唱／代言／主持） */
   const media = e.poster
     ? ('<div class="work-media59' + (ar540 ? " " + ar540 : "") + '">' + cssCard + '<span class="poster-wrap540"><img class="work-poster59" src="' + e.poster + '" alt="《' + esc59(e.work) + '》作品圖" loading="lazy" onerror="this.parentNode.remove()"/>' + band540 + '</span>' + stamp375 + '</div>') /* v540：缺圖連標題帶一齊撤，跌返 CSS 片名卡唔重複出字 */
     : ('<div class="work-media59' + (ar540 ? " " + ar540 : "") + '">' + cssCard + stamp375 + '</div>');
@@ -43383,7 +43383,7 @@ function awards62PlayCeremony(pack, doneFn){
         const deep184 = AWDS63_DEEPS184[ci % AWDS63_DEEPS184.length];
         const cssCard182 = '<div class="awd63-csscard" style="background:linear-gradient(160deg,' + tint182 + ',' + deep184 + ')"><span class="awd63-cssmono">' + (c.star || "?").charAt(0) + '</span><span class="awd63-cssmed">' + medLabel182 + "</span></div>";
         const ar540 = (typeof posterAr540 === "function") ? posterAr540(pack && pack.medium) : "";
-        const band540 = (typeof posterBand540 === "function") ? posterBand540((typeof titled525==="function"?titled525(c.title):c.title), c.star || "", "sm one540") : ""; /* v540：頒獎卡底帶片名＋提名人（細字版）；卡底 .t／.s 照留，缺圖降級嗰陣靠佢哋 */
+        const band540 = (typeof posterBand540 === "function") ? posterBand540((typeof titled525==="function"?titled525(c.title):c.title), c.star || "", "sm one540", c.poster) : ""; /* v540：頒獎卡底帶片名＋提名人（細字版）；卡底 .t／.s 照留，缺圖降級嗰陣靠佢哋 */
         const media = '<div class="awd63-media540' + (ar540 ? " " + ar540 : "") + '">' + cssCard182 + (c.poster ? ('<span class="poster-wrap540"><img src="' + c.poster + '" alt="《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》作品圖" onerror="this.parentNode.remove()"/>' + band540 + '</span>') : "") + '</div>'; /* v540：框跟媒介＋CSS 卡墊底，缺檔連標題帶撤走跌返 CSS 卡（原 v528 缺檔刪 img 留空框，今次一併補返降級卡面）。v20a182 C1 註：星名跟隔籬 .s 行一樣直接印（內部數據，唔經 esc；esc 係局部 helper，play 作用域冇佢）；媒介細行淨留文字——手繪 icon 係深啡線稿，喺深色卡面會變深色方塊 */
         return '<div class="awd63-card' + (c.me ? " me" : "") + (c.win ? " win" : "") + '" data-cat528="' + esc(c.cat || "") + '">' + media + '<div class="t">《' + ((typeof titled525==="function"?titled525(c.title):c.title)) + '》</div><div class="s">' + c.star + "</div></div>"; /* v528 J7 (d)：卡帶 data-cat528 獎項名，未揭曉嗰陣 CSS ::after 出小字 */
       }).join("");
@@ -44185,7 +44185,7 @@ function awards63InviteBitHtml(pack){
   let poster = "";
   try{ poster = (typeof poster59Path === "function" && pack.repGigId63) ? poster59Path(pack.repGigId63) : ""; }catch(_e){}
   const ar540 = (typeof posterAr540 === "function") ? posterAr540(pack.medium) : "";
-  const band540 = (typeof posterBand540 === "function") ? posterBand540((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62), "", "xs") : ""; /* v540：請柬 84px 細位只排片名一行（主演細字讀唔到，唔排；旁邊 rep 行已有片名交代） */
+  const band540 = (typeof posterBand540 === "function") ? posterBand540((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62), "", "xs", pack.repGigId63) : ""; /* v540：請柬 84px 細位只排片名一行（主演細字讀唔到，唔排；旁邊 rep 行已有片名交代） */
   const img = poster ? '<span class="awd63-invite-wrap540"><img class="awd63-invite-poster' + (ar540 ? " " + ar540 : "") + '" src="' + poster + '" alt="《' + ((typeof titled525==="function"?titled525(pack.repWork62):pack.repWork62)) + '》作品圖" onerror="this.parentNode.remove()"/>' + band540 + '</span>' : ""; /* v540：缺檔連標題帶撤走，唔留破圖／孤字 */
   /* v525 A2：同屆提名名單標明屬邊格（focus 格獎名）；觀禮請柬有代表作嗰陣唔出呢份名單——
      嗰份係別人角逐嘅獎，列出嚟會扮到自己有份。 */
