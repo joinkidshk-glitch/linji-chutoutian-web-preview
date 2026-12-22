@@ -57,14 +57,14 @@ if m2:
 
 # --- (2) 灣仔唱片補強圖：規格啱、新 sha、唔係舊圖 ---
 EXPECT_SHA = {
- 'bg_c1_tea_restaurant': 'f2e2b5f1b1b4', 'bg_loc_ad_adm': '4de831ad58b4',
- 'bg_loc_ad_central': 'e8082fce12ad', 'bg_loc_agency_ho': '330c2651751a',
- 'bg_loc_cafe_cha': '55e62774d698', 'bg_loc_film_cotton': 'aeabc65ebe1a',
- 'bg_loc_film_harbour': '648271810d59', 'bg_loc_film_lion': 'cbd6b3b8d464',
- 'bg_loc_rec_hk': '8bd6f8a39286', 'bg_loc_rec_star': '07c59b102bff',
- 'bg_loc_rec_wanchai': 'c49279626197', 'bg_loc_tvb_harbour': '2d828b1afeeb',
- 'bg_loc_tvb_kowloon': '5fdf5cb66638', 'bg_loc_tvb_longmen': 'dc8132dc12c5',
- 'bg_loc_gift_shop': '022d39114c11', 'bg_loc_hospital': '77d0837447fc',
+ 'bg_c1_tea_restaurant': '6fef5de50e24', 'bg_loc_ad_adm': '226ff44ef82d',
+ 'bg_loc_ad_central': 'f4c7d422939c', 'bg_loc_agency_ho': '4be487aea07d',
+ 'bg_loc_cafe_cha': '68b5e614576b', 'bg_loc_film_cotton': 'be6fccb76384',
+ 'bg_loc_film_harbour': '9c5cb52fa8e9', 'bg_loc_film_lion': '19a2b6d278d6',
+ 'bg_loc_rec_hk': '0f5cd5810017', 'bg_loc_rec_star': '1c9853173082',
+ 'bg_loc_rec_wanchai': '900e80d60ce0', 'bg_loc_tvb_harbour': 'f5e05c962cb4',
+ 'bg_loc_tvb_kowloon': '70ed9d6a3a66', 'bg_loc_tvb_longmen': '6828f695cd8b',
+ 'bg_loc_gift_shop': 'c7a045f435f0', 'bg_loc_hospital': '7fd2d26ada99',
 }
 for key in FILES16:
     f = root / 'assets' / 'story' / 'locs' / (key + '.jpg')
