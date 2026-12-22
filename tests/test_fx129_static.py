@@ -1,6 +1,6 @@
-# v20a129 FX129 休息片換入・靜態測試：新片格式＋cache-buster＋紅線。
+# v20a578 FX129 休息片換入・靜態測試：新片格式＋cache-buster＋紅線。
 # 用法：python3 tests/test_fx129_static.py [path-to-index.html]
-# 反證：pristine v126 index 冇 ?v=20a129、舊片 14,606 bytes → 多項 FAIL。
+# 反證：pristine v126 index 冇 ?v=20a578、舊片 14,606 bytes → 多項 FAIL。
 import json, os, subprocess, sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
@@ -13,10 +13,10 @@ def ok(name, cond):
     if not cond:
         fails.append(name)
 
-# 新片實體：PixelLab v3，36,212 bytes（舊片 14,606 bytes 唔可以再出現）
+# 新片實體：PixelLab v3，268,253 bytes（舊片 14,606 bytes 唔可以再出現）
 p = os.path.join(root, 'assets', 'fx', 'fx_rest.mp4')
 ok('新片存在', os.path.isfile(p))
-ok('新片 byte 數 36,212（v3）', os.path.isfile(p) and os.path.getsize(p) == 36212)
+ok('新片 byte 數 268,253（v3）', os.path.isfile(p) and os.path.getsize(p) == 268253)
 ok('舊片 byte 數 14,606 已唔係', not (os.path.isfile(p) and os.path.getsize(p) == 14606))
 
 # 新片格式：960x540、24fps、3.0 秒、72 幀（ffprobe）
@@ -37,12 +37,12 @@ if probe is not None:
     ok('時長 3.0 秒', abs(float(probe.get('duration', 0)) - 3.0) < 0.01)
     ok('幀數 72', int(probe.get('nb_frames', 0)) == 72)
 
-# 接線：休息片 src 仲係 fx_rest.mp4，cache-buster 升做 ?v=20a129
+# 接線：休息片 src 仲係 fx_rest.mp4，cache-buster 升做 ?v=20a578
 ok('REST src 仲係 fx_rest.mp4',
    'const REST_SLEEP_FX_SRC = "assets/fx/fx_rest.mp4"' in html)
-ok('休息片 cache-buster ?v=20a129',
-   '"v=20a129"' in html and
-   'REST_SLEEP_FX_SRC)?"&":"?") + "v=20a129"' in html)
+ok('休息片 cache-buster ?v=20a578',
+   '"v=20a578"' in html and
+   'REST_SLEEP_FX_SRC)?"&":"?") + "v=20a578"' in html)
 # v20a139 有意改變：其餘 6 條 fx 片改行 ?v=20a139 early return，共用行只剩 fx_rest 行
 ok('共用行 ?v=20a10 仲喺度（v139 後淨係 fx_rest 行佢）',
    'const src = src0 + "?v=20a10";' in html)

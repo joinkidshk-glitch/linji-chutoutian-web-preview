@@ -1,6 +1,6 @@
-# v20a139 FX139 其餘 6 條 fx 片換入・靜態測試：新片格式＋cache-buster＋紅線。
+# v20a578 FX139 其餘 6 條 fx 片換入・靜態測試：新片格式＋cache-buster＋紅線。
 # 用法：python3 tests/test_fx139_static.py [path-to-index.html]
-# 反證：pristine v159 index 冇 ?v=20a139、舊片 byte 數唔同 → 多項 FAIL。
+# 反證：pristine v159 index 冇 ?v=20a578、舊片 byte 數唔同 → 多項 FAIL。
 # 成本：6 個 state（25 次／個，train_b 重試 1 次免費）＋6 次 animate（1 次／個）。
 import hashlib, json, os, subprocess, sys
 
@@ -17,18 +17,18 @@ def ok(name, cond):
 # 新片實體：PixelLab character-animation 版（阿偉 v2 49907fa9 起手），
 # 場景用原版（用戶 2026-11-12 21:15 拍板，inpaint／重生都唔用）。
 CLIPS = {
-    'shoot_ext': ('fx_shoot_ext.mp4', 37264,
-                  '30078ab6187b3d7b370ebf384d088e624daab1e1284307c51b0a50a49e6c840a'),
-    'record':    ('fx_record.mp4', 42621,
-                  '18eb80b8b1d93506dd5705435b40696b28f6248a91b11fbecead88a57634c0e9'),
-    'audition':  ('fx_audition.mp4', 34668,
-                  '0f8633f00a89d290e8beae0b7b46a5f81606993e3c2fd7ce759ee405dba5fee5'),
-    'train_a':   ('fx_train_a.mp4', 32064,
-                  'e52dc3c864456c4e796c6013782c69665215183f72774822deb6943f79f0c4e1'),
-    'train_b':   ('fx_train_b.mp4', 47894,
-                  'cc9cd2493f8f5fffa4e5a9d2e987f0163da1469cec8419eaa7d6ba736bc8ed23'),
-    'train_c':   ('fx_train_c.mp4', 48129,
-                  '071da765ed84fc77e05eff5f9bf10142f62b30b082c53cc4f3a4ffb84d46635e'),  # v20a264 機械修補版（舊 49172／e85a57b1…）
+    'shoot_ext': ('fx_shoot_ext.mp4', 263182,
+                  '96313f50a057fe781bf2339eaa5f8797950d269c0da46cf084540ce76c77c1bb'),
+    'record':    ('fx_record.mp4', 250774,
+                  'f1964544d59ba49fa6b830dbb272063219f77af510cc060fefa8868791f94822'),
+    'audition':  ('fx_audition.mp4', 290986,
+                  'd23be460ef6ec59e03daf1bcb5eab367fbb16715f5fed7728bdc32020b63e075'),
+    'train_a':   ('fx_train_a.mp4', 236734,
+                  '51080c2b387c5d060f5458e43326e419be6cd77cf4633f9f4f5980aecbc3204e'),
+    'train_b':   ('fx_train_b.mp4', 226060,
+                  '6cecb55d04fbf7ed55dec7e3bc6bf19af820c617e0ed2594c3f370f2461bbe80'),
+    'train_c':   ('fx_train_c.mp4', 287198,
+                  'f4fcd6d59c8eec7f8f66965f2cda5643fc15da740920091fcdeeab339315c3ed'),  # v20a264 機械修補版（舊 49172／e85a57b1…）
 }
 for kind, (fname, size, sha) in CLIPS.items():
     p = os.path.join(root, 'assets', 'fx', fname)
@@ -59,20 +59,20 @@ for kind, (fname, size, sha) in CLIPS.items():
         ok(f'{kind} 新片 sha256 {sha[:8]}…', False)
         ok(f'{kind} ffprobe 讀到片', False)
 
-# 接線：map 唔郁；6 條片各有 ?v=20a139 early return；共用行唔郁（淨係 fx_rest 行佢）
+# 接線：map 唔郁；6 條片各有 ?v=20a578 early return；共用行唔郁（淨係 fx_rest 行佢）
 for kind, (fname, _s, _h) in CLIPS.items():
     key = {'shoot_ext': 'shootExt', 'record': 'record', 'audition': 'audition',
            'train_a': 'trainA', 'train_b': 'trainB', 'train_c': 'trainC'}[kind]
     ok(f'{kind} map 仲係 {fname}',
        f'{key}: "assets/fx/{fname}"' in html)
-    ok(f'{kind} cache-buster ?v=20a139',
-       f'kind==="{key}"' in html and '${src0}?v=20a139' in html)
+    ok(f'{kind} cache-buster ?v=20a578',
+       f'kind==="{key}"' in html and '${src0}?v=20a578' in html)
 ok('共用行 ?v=20a10 仲喺度（淨係 fx_rest 行佢）',
    'const src = src0 + "?v=20a10";' in html)
-ok('休息片 ?v=20a129 冇郁（v129 接線）',
-   '"v=20a129"' in html)
-ok('拍攝片 ?v=20a130 冇郁（v130 接線）',
-   'kind==="shoot"' in html and '${src0}?v=20a130' in html)
+ok('休息片 ?v=20a578 冇郁（v129 接線）',
+   '"v=20a578"' in html)
+ok('拍攝片 ?v=20a578 冇郁（v130 接線）',
+   'kind==="shoot"' in html and '${src0}?v=20a578' in html)
 
 # 紅線：SAVE key／softRev／產品 ?v= 冇郁
 ok('SAVE key 不變', 'starVolunteer_map_v19w' in html)

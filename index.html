@@ -56226,7 +56226,7 @@ function doEnrollRun(L, tr){
 const REST_SLEEP_FX_SRC = "assets/fx/fx_rest.mp4"; /* v20a102 FX102：新版像素瞓覺片（samples19 標準）取代舊寫實片嘅用途；舊檔 awei-rest-sleep.mp4 保留唔刪 */
 let _restSleepFxArmed = false;
 function restSleepFxHtml(){
-  const src = REST_SLEEP_FX_SRC + ((/\?/.test(REST_SLEEP_FX_SRC)?"&":"?") + "v=20a129"); /* v20a129：休息片換 PixelLab v3，同路徑覆蓋要升版本參數先避開瀏覽器快取（跟 v102 背景圖版本參數前例）；產品 ?v=／SAVE／softRev 不變 */
+  const src = REST_SLEEP_FX_SRC + ((/\?/.test(REST_SLEEP_FX_SRC)?"&":"?") + "v=20a578"); /* v20a129：休息片換 PixelLab v3，同路徑覆蓋要升版本參數先避開瀏覽器快取（跟 v102 背景圖版本參數前例）；產品 ?v=／SAVE／softRev 不變 */
   return `<div class="rest-sleep-inline" id="rest-sleep-inline">`+
     `<video id="rest-sleep-video" playsinline muted preload="auto" src="${src}"></video>`+
     `</div>`;
@@ -56447,13 +56447,13 @@ function dayResStill374(kind){
 function actFx102Html(kind){
   const src0 = kind ? ACT_FX102[kind] : null;
   if(!src0) return "";
-  if(kind==="shoot") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a130"></video></div>`; /* v20a130：拍攝片換 PixelLab character-animation 版（1.0x 原版），同路徑覆蓋要升版本參數先避開瀏覽器快取；只升呢條片，其餘 6 條行 20a139，fx_rest 行共用 20a10；產品 v／SAVE／softRev 不變 */
-  if(kind==="shootExt") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a139"></video></div>`; /* v20a139：其餘 6 條 fx 片換 PixelLab character-animation 版（外景／錄音／試鏡／訓練 a／b／c），同路徑覆蓋要升版本參數先避開瀏覽器快取；fx_rest（20a129）／fx_shoot（20a130）唔郁 */
-  if(kind==="record") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a139"></video></div>`;
-  if(kind==="audition") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a139"></video></div>`;
-  if(kind==="trainA") return `<div class="act-fx102 fx-train503"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a139"></video></div>`;
-  if(kind==="trainB") return `<div class="act-fx102 fx-train503"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a139"></video></div>`;
-  if(kind==="trainC") return `<div class="act-fx102 fx-train503"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a264"></video></div>`; /* v20a264：train_c 機械修補（樑上頭盔＋樁頂兩點塗走，零生成），同路徑覆蓋要升版本參數先避開瀏覽器快取；其餘 5 條行 20a139 唔郁 */
+  if(kind==="shoot") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`; /* v20a130：拍攝片換 PixelLab character-animation 版（1.0x 原版），同路徑覆蓋要升版本參數先避開瀏覽器快取；只升呢條片，其餘 6 條行 20a139，fx_rest 行共用 20a10；產品 v／SAVE／softRev 不變 */
+  if(kind==="shootExt") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`; /* v20a139：其餘 6 條 fx 片換 PixelLab character-animation 版（外景／錄音／試鏡／訓練 a／b／c），同路徑覆蓋要升版本參數先避開瀏覽器快取；fx_rest（20a129）／fx_shoot（20a130）唔郁 */
+  if(kind==="record") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`;
+  if(kind==="audition") return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`;
+  if(kind==="trainA") return `<div class="act-fx102 fx-train503"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`;
+  if(kind==="trainB") return `<div class="act-fx102 fx-train503"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`;
+  if(kind==="trainC") return `<div class="act-fx102 fx-train503"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src0}?v=20a578"></video></div>`; /* v20a264：train_c 機械修補（樑上頭盔＋樁頂兩點塗走，零生成），同路徑覆蓋要升版本參數先避開瀏覽器快取；其餘 5 條行 20a139 唔郁 */
   const src = src0 + "?v=20a10";
   return `<div class="act-fx102"><video id="act-fx102-video" playsinline muted loop autoplay preload="auto" src="${src}"></video></div>`;
 }
