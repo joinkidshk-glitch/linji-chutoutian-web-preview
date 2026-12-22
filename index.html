@@ -826,6 +826,13 @@ button.work-card59 .work-name59,button.work-card59 .work-meta59{display:block}
 .awd62-m5fx149{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;display:none;z-index:2}
 .awd62-m5fx149.on{display:block}
 .awd62-m5fx149.b{transform:scaleX(-1);opacity:.85}
+.awd-fxvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:none;z-index:1}
+.awd-fxvid.on{display:block}
+.awd-fxvid.appl{height:38%;top:auto;bottom:0;object-position:50% 25%}
+.awd-revealbig{position:absolute;top:0;right:0;width:44%;height:100%;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px 58px;background:rgba(10,6,18,.93);box-sizing:border-box;z-index:2;pointer-events:none}
+.awd-revealbig.on{display:flex}
+.awd-revealbig img{max-width:88%;max-height:62%;object-fit:contain;border:4px solid #f2c14e;background:#2b2118}
+.awd-revealbig .cap{color:#f2c14e;font-weight:900;font-size:15px;text-align:center;line-height:1.5;text-shadow:0 2px 0 #000}
 canvas.awd62-canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;background:#241736;border:4px solid #0d0918;box-shadow:0 0 0 4px #8a6d2f,0 18px 50px rgba(0,0,0,.65)}
 .awd62-caption{margin-top:10px;background:#1d1430;border:3px solid #8a6d2f;box-shadow:4px 4px 0 #0d0918;color:#ffe9b0;padding:8px 12px;height:93px; /* v419：字幕框還原定高，密度由放大入圍卡填補 */font-size:15px;line-height:1.55;text-align:center;white-space:pre-line}
 .awd62-caption .gold{color:#f2c14e;font-weight:900}
@@ -43258,6 +43265,7 @@ function awards160PlayWinAudio(){
     catch(_e){ setFlag("applause", "error"); }
   }
 }
+const AWDS_STAGE_ART = { award_harbour_ad: "assets/awards/stage_ad.webp?v=20261222", award_golddisc_music: "assets/awards/stage_music.webp?v=20261222", award_harbour_film: "assets/awards/stage_film.webp?v=20261222", award_singho_tv: "assets/awards/stage_tv.webp?v=20261222" }; /* 四場平塗舞台底（載唔到跌返程式舞台） */
 function awards62PlayCeremony(pack, doneFn){
   const done = (typeof doneFn === "function") ? doneFn : function(){};
   let finished = false;
@@ -43265,6 +43273,7 @@ function awards62PlayCeremony(pack, doneFn){
   let raf = 0;
   const cleanup = ()=>{
     if(raf) cancelAnimationFrame(raf);
+    try{ if(stage) stage.querySelectorAll(".awd-fxvid").forEach(v=> v.pause()); }catch(_e){}
     if(stage && stage.parentNode) stage.parentNode.removeChild(stage);
     try{ document.getElementById("app").classList.remove("awd-stage-on402"); }catch(_e402){} /* v20a402 UI402-6④：舞台拆走即還原地圖＋頂欄。 */
     try{ if(typeof setUnderlyingInert==="function") setUnderlyingInert(false); }catch(_e423){} /* v423 UI25 B2：cleanup 一致還原底層互動 */
@@ -43412,6 +43421,7 @@ function awards62PlayCeremony(pack, doneFn){
        揭曉彩紙 M5 GIF 疊加（reveal／comfort／out 期間顯示，見 syncConfetti149）；文字層 .awd181-* 疊喺 canvas 上面。 */
     stage.innerHTML = '<div class="awd62-frame">'
       + '<div class="awd62-canvaswrap"><canvas class="awd62-canvas" width="720" height="' + Math.round(HS211 * 1.5) + '"></canvas>' /* v20a211 B1：backing 高跟 HS211（432→648／540→810，×1.5 transform 不變） */
+      + '<video class="awd-fxvid" data-fx="host" playsinline muted loop preload="auto" src="assets/awards/fx_host.mp4?v=20261222"></video><video class="awd-fxvid" data-fx="accept" playsinline muted loop preload="auto" src="assets/awards/fx_accept.mp4?v=20261222"></video><video class="awd-fxvid appl" data-fx="applause" playsinline muted loop preload="auto" src="assets/awards/fx_applause.mp4?v=20261222"></video><div class="awd-revealbig"><img alt=""/><div class="cap"></div></div>'
       + '<img class="awd62-m5fx149" src="assets/fx/awd_confetti_m5.gif?v=20a149" alt=""/>'
       + '<img class="awd62-m5fx149 b" src="assets/fx/awd_confetti_m5.gif?v=20a149" alt=""/>' + awd181Html + '<div class="awd62-tap">輕點畫面揭曉第一張</div><button type="button" class="awd62-skip">跳過揭曉</button>' + (((night208 && best !== "gallery" && !pack.declined165 && !pack.skipped) && night208.some(function(n){ return n && n.isPlayer; }) && night208.some(function(n){ return n && !n.isPlayer; })) ? '<button type="button" class="awd62-skipmine528">只睇我入圍嗰格</button>' : "") + "</div>" + glamHtml /* v528 J7 (e)：有玩家格＋有非玩家格先出跳格掣；觀禮／推辭之夜（best gallery／declined）唔出 */ /* v20a166 B1：glamour 層搬入 frame，absolute 對齊 canvas（唔再係 stage 全幅），左邊透明見到燕尾服；v20a181：邏輯座標 480×432（10:9，v20a207 B2），backing 720×648；v20a197 B3：跳過掣搬入 canvaswrap（480×360 固定比例，唔跟 beat 高度走）；v20a392 UI392 ⑤：快進提示一併搬入 canvaswrap 左下角，同跳過掣同一列 */
       + cardsHtml
@@ -43436,6 +43446,23 @@ function awards62PlayCeremony(pack, doneFn){
     const syncConfetti149 = (b)=>{
       const show = !!(b && (b.id === "reveal" || b.id === "comfort" || b.id === "out"));
       confImgs149.forEach(im=> im.classList.toggle("on", show));
+    };
+    const fxVids = stage.querySelectorAll(".awd-fxvid");
+    const revealEl = stage.querySelector(".awd-revealbig");
+    const syncFxVid = (b)=>{ /* 三層動畫＋揭曉大圖跟 beat 開關（主持宣佈／攞獎 walkup／掌聲下段條） */
+      const id = b ? b.id : "";
+      const want = (id === 'open' || id === 'catTitle' || id === 'suspense') ? 'host' : (id === 'walkup' ? 'accept' : ((id === 'reveal' || id === 'comfort' || id === 'out') ? 'applause' : ''));
+      fxVids.forEach(v=>{ const on = v.getAttribute("data-fx") === want; v.classList.toggle("on", on); try{ if(on){ v.muted = true; const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); } else v.pause(); }catch(_e){} });
+      if(revealEl){
+        let rsrc = "", rcap = "";
+        if(id === 'reveal'){
+          if(curOutcome208 === "won"){ rsrc = "assets/awards/reveal.webp?v=20261222"; rcap = "得獎" + (repTitle ? "：《" + ((typeof titled525 === "function") ? titled525(repTitle) : repTitle) + "》" : ""); }
+          else if(winFellow && (winFellow.poster || winFellow.gigId)){ rsrc = winFellow.poster || posterOf(winFellow.gigId); rcap = (winFellow.star || "") + (winFellow.title ? "《" + ((typeof titled525 === "function") ? titled525(winFellow.title) : winFellow.title) + "》" : ""); }
+        }
+        const rim = revealEl.querySelector("img");
+        if(rsrc && rim){ if(rim.getAttribute("src") !== rsrc){ rim.onerror = ()=> revealEl.classList.remove("on"); rim.src = rsrc; } revealEl.querySelector(".cap").textContent = rcap; revealEl.classList.add("on"); }
+        else revealEl.classList.remove("on");
+      }
     };
     skipBtn.addEventListener("click", (ev)=>{ try{ ev.stopPropagation(); }catch(_e){} finish(); });
     /* v528 J7 (e)：跳格——跳去下一格玩家格嘅 catTitle beat（跳過嘅非玩家格 beats 唔播，結果卡照出）；冇下一格玩家格嗰陣收起掣。 */
@@ -43471,6 +43498,8 @@ function awards62PlayCeremony(pack, doneFn){
       tim.onerror = ()=>{ tuxRec.ok = false; };
       tim.src = AWARDS160_TUXEDO_AWEI;
     }catch(_e){}
+    const bgRec = { img: null, ok: false };
+    try{ const bsrc = AWDS_STAGE_ART[pack && pack.ceremonyId]; if(bsrc){ const bim = new Image(); bim.onload = ()=>{ bgRec.img = bim; bgRec.ok = true; }; bim.onerror = ()=>{ bgRec.ok = false; }; bim.src = bsrc; } }catch(_e){}
     const FLOOR = Math.round(314 * HSC211); /* v20a181：橫向重建——木地板 y200–334（深 134px＝37.2% canvas 高）；v20a187 B1 更正：地板改 y228–310（深 82px＝22.8% 高），「佔畫面下半約四成」係讀錯參考圖（實測下半 29%，見 review §4 B1）；人物腳底跟同一常數，行前腳 272；舊 v177 FLOOR 250／圓台講台一併作廢；v20a207 B2：canvas 加高 360→432，地板按比例 y274–372（深 98px＝22.7%），FLOOR 262→314（地板深 41% 處，腳底以下空地板 58px）；行前腳 FLOOR＋10＝324；v20a211 B1：高舞台 FLOOR＝314×1.25＝393（地板 y343–465，深 122px＝22.6%，比例不變） */
     const slotCx = (i)=>{ if(slots.length === 3) return [75, 240, 405][i]; if(slots.length === 2) return [200, 280][i]; /* v20a212 C5：得 2 位提名人嗰陣置中收窄企位（間距 80），唔好拉到兩邊留中間空位 */ let cx = 240 + (i - (slots.length - 1) / 2) * 120; return cx; }; /* v20a181：橫向企位——won／nominated 4 slots 60／180／300／420（間距 120，人闊約 48px，罅 72px，中間大段空地板；兩邊各留 36px）；gallery 3 slots 75／240／405（罅 165／165，左／中／右分開企）；v20a207 B2：dispH 112→136，人闊 42→48px */
     /* v20a64：入場走路計劃——左右兩流、深位先行（唔使穿過已企定嘅人）；速度 0.16px/ms，行幀跟方向揀 east／west（v20a181：舊 walkA／walkB 作廢）
@@ -43712,7 +43741,9 @@ function awards62PlayCeremony(pack, doneFn){
       /* v20a149 B1：canvas backing 720×648（邏輯 480×432 ×1.5）；M1 底圖已撤，舞台底由 awards181DrawBase 程式繪製。 */
       ctx.setTransform(1.5, 0, 0, 1.5, 0, 0);
       const id = b ? b.id : "";
-      awards181DrawBase(ctx, W, H, id === "pan" ? Math.round(Math.sin(tick * 0.45) * 6) : 0, tint528); /* pan beat 橫移 ±6（舊底圖 pan 同款幅度，人物企位唔郁）；v528 J4 (d)：舞台底色跟典禮 tint */
+      const panOff = id === "pan" ? Math.round(Math.sin(tick * 0.45) * 6) : 0;
+      if(bgRec.ok && bgRec.img){ ctx.fillStyle = "#14101f"; ctx.fillRect(0, 0, W, H); const bsc = Math.max(W / 960, H / 864), dw = Math.round(960 * bsc), dh = Math.round(864 * bsc); ctx.drawImage(bgRec.img, Math.round((W - dw) / 2) + panOff, Math.round((H - dh) / 2), dw, dh); }
+      else awards181DrawBase(ctx, W, H, panOff, tint528); /* 載唔到底圖跌返程式舞台 */
       if(id === "open"){
         /* v528 J4 (a)：開場 beat 0 即出內容——提名人預先企位，唔再空台；揭幕暗罩照舊（人物由暗轉光）。 */
         slots.forEach((s, i)=> drawFigure(s, i, { alpha: 1 }));
@@ -43874,6 +43905,7 @@ function awards62PlayCeremony(pack, doneFn){
       try{ applyCatState208(beats[beatIdx].catIdx); }catch(_e){} /* v20a208：格轉換嗰陣重建 slots／卡片／px（舞台唔拆，guard 唔見空隙）；open／out 嘅 catIdx 係 -1，唔郁 */
       if(beats[beatIdx].id === "reveal") spawnConfetti(); if(beats[beatIdx].id === "reveal" && curOutcome208 === "won"){ try{ awards160PlayWinAudio(); }catch(_e){} /* v20a160 M9：贏分支揭曉嗰刻播 fanfare＋掌聲（只此一處觸發；v20a208：只限玩家格贏嗰格揭曉，唔係其他格揭曉） */ } /* v20a149 B1：非贏 reveal 都 spawn（舊只限 won） */
       syncConfetti149(beats[beatIdx]);
+      syncFxVid(beats[beatIdx]);
       syncGlamour(beats[beatIdx]);
       syncCards(beats[beatIdx], 0); /* v20a212 C2：卡片同字幕同步出——advance() 嗰刻即刻加 show，唔等下一個 rAF tick（舊路要等 tick 先出，個別格慢到 ~0.5 秒） */
       applyBeatCaption(beats[beatIdx], 0); /* v493 UI91：先加 show 先計揭曉提示，唔再慢一拍講「第一張」 */
@@ -43903,6 +43935,7 @@ function awards62PlayCeremony(pack, doneFn){
     };
     syncGlamour(beats[0]);
     syncConfetti149(beats[0]);
+    syncFxVid(beats[0]);
     applyBeatCaption(beats[0], 0);
     syncBoardSub392(beats[0], 0); /* v20a392 UI392 ⑤：開場同步吊牌副行 */
     raf = requestAnimationFrame(loop);
