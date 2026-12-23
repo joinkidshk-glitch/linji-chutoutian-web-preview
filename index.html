@@ -10021,6 +10021,11 @@ body:has(.ending410-scene) #home-tabs::after{ opacity:.1 !important; }
 .gt524-req{ margin-top:3px; font-size:13px; font-weight:600; line-height:1.4; color:#2f5d33; font-variant-numeric:tabular-nums; }
 .gt524-req[data-req424="locked"]{ color:#8f1d16; }
 .gt524-req .gt-closest{ margin-left:8px; font-size:11px; font-weight:800; border:1px solid currentColor; border-radius:2px; padding:0 5px; }
+/* v580 修復票1：幕後職務卡標示——深青左邊＋印章pill，同演員卡（米紙金邊紅印）一眼分開；詳情/確認提示框同色系 */
+#app .gig-teaser.gt-duty580{ border-left:6px solid #175e57 !important; }
+.gt-pill.gt-duty580,.gig-card .bp-tag.gt-duty580{ background:#175e57; color:#fdf6e0; border:1.5px solid #0f423d; letter-spacing:.04em; }
+.gt-duty580-note{ margin-top:3px; font-size:13px; font-weight:700; line-height:1.4; color:#175e57; }
+.cn-duty580{ margin:6px 0 8px; padding:8px 10px; background:#e2efec; border-left:4px solid #175e57; border-radius:3px; color:#173f3a; font-size:13.5px; line-height:1.55; font-weight:600; }
 /* ============ v526 E6a／E6b ============ */
 /* E6a：未開放卡收做一行狀態列——標籤＋開放條件（hint）一行出，唔佔全卡高、唔裁字。
    組頭「未開放（N）」＋hint 講條件，成本欄狀態字（「1991 年開放」／「未開放」）唔重複出，狀態只講一次；
@@ -24635,8 +24640,8 @@ function gigCardHtml(g, opts){
   const bridgeBit = g.softBridge ? ` <span class="bridge-tag">常駐散工</span>` : "";
   const bridgeNote = g.softBridge ? `<div class="bridge-note">常駐散工 · 每週有工開：做完一單，隔一陣會再開，組名可能不同。</div>` : "";
   /* v20a229 B5 觸發標籤：已觸發上板嘅通告標「引薦」（credit）／「邀約」（其餘五種）。 */
-  let trigBit = "";
-  try{ const tl = (typeof triggerGigLabel229==="function") ? triggerGigLabel229(g) : ""; if(tl) trigBit = ` <span class="bp-tag trig">${tl}</span>`; }catch(_e){}
+  let trigBit = g.duty392 ? ` <span class="bp-tag gt-duty580">幕後職務</span>` : ""; /* v580 */
+  try{ const tl = (typeof triggerGigLabel229==="function") ? triggerGigLabel229(g) : ""; if(tl) trigBit += ` <span class="bp-tag trig">${tl}</span>`; }catch(_e){}
   /* v20a381 INTEL381：補位通告卡標籤（沿用觸發標籤位） */
   try{ const il = (typeof intel381Label==="function") ? intel381Label(g) : ""; if(il) trigBit += ` <span class="bp-tag intel381">${il}</span>`; }catch(_e){}
   /* v20a383 TAPE383：自費試鏡標籤＋試鏡截止日行（GPT 規格：卡上顯示同一截止日期） */
@@ -24976,8 +24981,8 @@ function gigBoardTeaserHtml(g, opts){
   else if(genre396 && genre396!==coarse396) id524 += " · " + genre396;
   else { try{ const era524=stripEraIdsInText(eraTagDisplay(g)||""); if(era524 && era524!==coarse396) id524 += " · " + era524; }catch(_e){} }
   /* 特殊標籤跟身份行：引薦／邀約、補位、自費試鏡（含截止）、人情引薦、自備戲服 */
-  let trigPill = "";
-  try{ const tl = (typeof triggerGigLabel229==="function") ? triggerGigLabel229(g) : ""; if(tl) trigPill = `<span class="gt-pill gt-trigger">${tl}</span>`; }catch(_e){}
+  let trigPill = g.duty392 ? `<span class="gt-pill gt-duty580">幕後職務</span>` : ""; /* v580：職務卡身份行首標，同名演員卡並排都分得開（崗位名喺 id524） */
+  try{ const tl = (typeof triggerGigLabel229==="function") ? triggerGigLabel229(g) : ""; if(tl) trigPill += `<span class="gt-pill gt-trigger">${tl}</span>`; }catch(_e){}
   try{ const il = (typeof intel381Label==="function") ? intel381Label(g) : ""; if(il) trigPill += `<span class="gt-pill gt-intel381">${il}</span>`; }catch(_e){}
   try{ const tl383 = (typeof tape383Label==="function") ? tape383Label(g) : ""; if(tl383){ trigPill += `<span class="gt-pill gt-tape383">${tl383}</span>`; const ds384 = (typeof tape383DeadlineShortText==="function") ? tape383DeadlineShortText(g) : ""; if(ds384) trigPill += `<span class="gt-pill gt-tape383">${ds384}</span>`; } }catch(_e){}
   try{ const rl422 = (typeof ref422Label==="function") ? ref422Label(g) : ""; if(rl422) trigPill += `<span class="gt-pill gt-intel381">${rl422}</span>`; }catch(_e){}
@@ -24996,9 +25001,11 @@ function gigBoardTeaserHtml(g, opts){
     ? `<div class="gt524-req" data-req424="${reqLocked524?"locked":"ready"}">${(boardState==="ready" && !req424.locked)?"✓ ":""}${req424.text}${(boardState==="locked"&&opts.closest)?`<span class="gt-closest">最接近</span>`:""}</div>`
     : "";
   const topSeal524 = opts.topPay524 ? `<span class="gt524-top-seal">${opts.topPay524}</span>` : "";
-  return `<div class="gig-teaser gt524" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
+  const dutyNote580 = g.duty392 ? (()=>{ try{ const d=(typeof backstageDuties392Of==="function")?backstageDuties392Of(S):{total:0,kinds:[],productions:[]}; return `<div class="gt-duty580-note">${d.total>0?`幕後履歷已累積 ${d.total} 宗 · ${(d.kinds||[]).length} 種職務 · ${(d.productions||[]).length} 個製作，再接會走向幕後之路`:"幕後工作，不作幕前演出；累積夠多會走向幕後之路"}</div>`; }catch(_e){ return ""; } })() : "";
+  return `<div class="gig-teaser gt524${g.duty392?" gt-duty580":""}" data-gid="${g.id}" data-board-state="${boardState}" role="button" tabindex="0">
     <div class="gt524-top"><div class="gt-title">${work}</div>${sealCap436?`<span class="gt524-seal">${sealCap436}</span>`:""}</div>
     <div class="gt524-id"><span class="gt524-idtext">${id524}</span>${trigPill}${topSeal524}</div>
+    ${dutyNote580}
     <div class="gt-meta"><div class="gt524-deal"><span class="gt524-pay">預計片酬 <b>${payTxt||"—"}</b>${days524!=null?`<span class="gt524-days"> · 約 ${days524} 日</span>`:""}</span>${chance524?`<span class="gt524-chance">${chance524}</span>`:""}</div>${reqLine524}</div>
     ${favor158Html}
   </div>`;
@@ -25485,6 +25492,7 @@ function castingNoticeDetailHtml(g, opts){
     <div class="notice_sheet_body">
     <div class="cn-summary">
       ${stateSub?`<p class="cn-board-sub">${stateSub}</p>`:""}
+      ${g.duty392?`<div class="cn-duty580"><b>幕後職務 · ${g.dutyKind||roleLabel30v2}</b>（不作幕前演出）<br>${(typeof duty422ProgressText==="function")?duty422ProgressText():""}</div>`:""}
       <div class="cn-lab cn-sec424">片酬與合約</div>
       <div class="cn-contract401">
       <div class="cn-sum-row"><span class="k">預計片酬</span><span class="v">${payStr}${payRange429}</span></div>
@@ -25498,7 +25506,6 @@ function castingNoticeDetailHtml(g, opts){
       ${sumGaps}
       ${limitsHtml}
       ${costume382DetailRowHtml(g)}
-      ${(()=>{ try{ return (g && g.duty392 && typeof duty422ProgressText==="function")?`<div class="cn-sum-row"><span class="k">幕後履歷</span><span class="v">${duty422ProgressText()}</span></div>`:""; }catch(_e){ return ""; } })()}
       ${(()=>{ try{ if(typeof stamina422IsActionGig!=="function" || !stamina422IsActionGig(g)) return ""; const _n506=stamina422Lessons(); const _main506=_n506>=5?("武師班 "+_n506+" 堂 · 已達結局身份條件"):("武師班 "+_n506+" 堂 · 結局身份條件須 5 堂，尚欠 "+(5-_n506)+" 堂"); return `<div class="cn-sum-row cn-stamina-row505"><span class="k">動作底子</span><span class="v"><span class="cn-stamina-main506">${_main506}</span><br><span class="cn-stamina-sub506">堂數不計入試鏡分數；試鏡按體能數值計算</span></span></div>`; }catch(_e){ return ""; } })()}
       <div class="cn-lab cn-sec424">檔期</div>
       <div class="cn-sched425">
@@ -25703,7 +25710,7 @@ function openCastingNoticeDetail(g, L){
     btns.push({label: copy.readyLabel, role:"p", cls:"btn_audition425", on:()=>{
       confirmSpendDay(`報名試鏡：${g.title||"通告"}`, ()=>doAudition(g, L), {
         title:"報名試鏡", auditionConfirm426:true,
-        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p><b>佔用全日</b>：試鏡日期為 <span class="nowrap426">${dateLabel464(0)}</span>（今日）。</p><p><b>該日原定行程將改為試鏡。</b></p><p>試鏡會消耗體力，結果公佈時壓力會上升。</p><p>確認報名後，日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡結果。</p><p>取消後日期不變，畫面會返回通告詳情。</p>${(()=>{ try{ const w474=(typeof e474FirstLeadWarning==="function")?e474FirstLeadWarning(g):""; return w474?`<p class="bad">${w474}</p>`:""; }catch(_e474){ return ""; } })()}`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷；v474 尾加 E4 守門條件句 */
+        bodyHtml:`<h3>報名試鏡</h3><p class="audition-confirm-name426">通告：<b>${g.title||"通告"}</b></p><p><b>佔用全日</b>：試鏡日期為 <span class="nowrap426">${dateLabel464(0)}</span>（今日）。</p><p><b>該日原定行程將改為試鏡。</b></p><p>試鏡會消耗體力，結果公佈時壓力會上升。</p><p>確認報名後，日期推進至 <span class="nowrap426">${dateLabel464(1)}</span>，請等候試鏡結果。</p><p>取消後日期不變，畫面會返回通告詳情。</p>${g.duty392?`<p class="cn-duty580"><b>幕後職務 · ${g.dutyKind||""}</b>：完成後累積幕後履歷。${(typeof duty422ProgressText==="function")?duty422ProgressText():""}</p>`:""}${(()=>{ try{ const w474=(typeof e474FirstLeadWarning==="function")?e474FirstLeadWarning(g):""; return w474?`<p class="bad">${w474}</p>`:""; }catch(_e474){ return ""; } })()}`, /* v470 UI69：講明原定行程會被試鏡取代，唔使玩家推斷；v474 尾加 E4 守門條件句 */
         confirmLabel:"確認報名", cancelLabel:"取消",
         onCancel:()=>openCastingNoticeDetail(g, L),
         onDismiss:()=>openCastingNoticeDetail(g, L)
@@ -39670,7 +39677,7 @@ function titles162Ladder162(){
     try{
       const du474 = snap474.duties392 || {};
       const ds474 = snap474.dutiesStrong474 || {};
-      row475("幕後職務", "已完成 <b>" + (du474.total|0) + " 宗</b>、<b>" + ((du474.kinds||[]).length) + " 種職務</b>、<b>" + ((du474.productions||[]).length) + " 個製作</b><br>強幕後須達 " + (ds474.duties==null?4:ds474.duties) + " 宗、" + (ds474.kinds==null?2:ds474.kinds) + " 種職務及 " + (ds474.productions==null?3:ds474.productions) + " 個製作。");
+      row475("幕後職務", "已完成 <b>" + (du474.total|0) + " 宗</b>、<b>" + ((du474.kinds||[]).length) + " 種職務</b>、<b>" + ((du474.productions||[]).length) + " 個製作</b><br>幕後身份門檻為 " + (ds474.duties==null?4:ds474.duties) + " 宗、" + (ds474.kinds==null?2:ds474.kinds) + " 種職務及 " + (ds474.productions==null?3:ds474.productions) + " 個製作；累積夠多，結局會走向幕後之路，而非幕前星途。");
     }catch(_e474e){}
     return { career: res.career, name: name, rows: rows };
   }catch(_e){ return null; }
@@ -53465,14 +53472,14 @@ function duty422ProgressText(){
     const d=(typeof backstageDuties392Of==="function")?backstageDuties392Of(S):{total:0,kinds:[],productions:[]};
     const kinds=(d.kinds||[]).length, prods=(d.productions||[]).length;
     let tail="";
-    if(kinds>=2&&prods>=2) tail="幕後履歷已成形，製作單位開始以幕後身份記住你。";
+    if(kinds>=2&&prods>=2) tail="行內已開始以幕後身份記住你。";
     else tail="集齊兩種職務與兩個製作，行內會開始以幕後身份找你。";
     const strong474 = (typeof ENDING95_T!=="undefined" && ENDING95_T) ? ENDING95_T : {};
     const sD474 = (strong474.e3StrongDuties==null?4:strong474.e3StrongDuties), sK474 = (strong474.e3StrongKinds==null?2:strong474.e3StrongKinds), sP474 = (strong474.e3StrongProductions==null?3:strong474.e3StrongProductions);
     const strongTail474 = ((d.total|0)>=sD474 && kinds>=sK474 && prods>=sP474)
-      ? "已達強幕後門檻（"+sD474+" 宗、"+sK474+" 種職務、"+sP474+" 個製作）。"
-      : "強幕後須達 "+sD474+" 宗、"+sK474+" 種職務及 "+sP474+" 個製作。";
-    return "幕後履歷：已完成 "+(d.total|0)+" 宗 · "+kinds+" 種職務 · "+prods+" 個製作。"+tail+strongTail474;
+      ? "已達幕後身份門檻（"+sD474+" 宗、"+sK474+" 種職務、"+sP474+" 個製作）。"
+      : "幕後身份門檻為 "+sD474+" 宗、"+sK474+" 種職務及 "+sP474+" 個製作。";
+    return "幕後履歷：已完成 "+(d.total|0)+" 宗 · "+kinds+" 種職務 · "+prods+" 個製作。"+tail+strongTail474+"幕後職務累積夠多，結局會走向幕後之路，而非幕前星途；不想改道，就不要接這類職務。"; /* v580：講明改道方向 */
   }catch(_e){ return ""; }
 }
 function stamina422Lessons(){ try{ return Number(S&&S.trainCount&&S.trainCount.train_stamina)||0; }catch(_e){ return 0; } }
