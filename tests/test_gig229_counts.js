@@ -284,8 +284,8 @@ ok('B11 wrap＋PSR 鏡像同一殺青 → 取 max 係 1，唔係 2', countYearMe
       awardsLog: win, wf3: { liaoHarvestDone: 1 }
     });
     const r = R(st);
-    ok('F2 E1：舊計數器話有擔正、新計數器零擔正 → 唔上 E1（落 SS，差邊瓣講擔正）',
-      r.career === 'SS' && r.ladder95.leadMedia.length === 0 && r.gaps95.some(g => /擔正/.test(g)));
+    ok('F2 E1：舊計數器話有擔正、新計數器零擔正 → 唔上 E1（v581 落 E2 擴帶：殺青100／擔正0，差邊瓣講擔正）',
+      r.career === 'E2' && r.ladder95.leadMedia.length === 0 && r.gaps95.some(g => /擔正/.test(g)));
   }
   {
     const st = arc(120, 115, {

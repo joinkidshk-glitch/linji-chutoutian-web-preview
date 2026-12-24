@@ -118,7 +118,7 @@ const balanced = stats95({ total: 60, byMedium: { film: 15, tv: 15, music: 12, v
   ok('SS→CR 翻格交代：正常路線 374/504（+130）→ CR', R(arc(374, 504, { careerStats95: balanced })).career === 'CR');
   ok('SS：SS 指向局 276/305（+29，原落 ID）→ SS', R(arc(276, 305, { careerStats95: balanced })).career === 'SS');
   ok('ID：聲望主導 dual 320 → ID（v534 聲望主導帶排 SS 前）', R(arc(170, 150, { careerStats95: balanced })).career === 'ID');
-  ok('ID：覆驗 CR 第二局 205/223（+18 領先太薄）→ ID（v534 lead≤20）', R(arc(205, 223, { careerStats95: balanced })).career === 'ID');
+  ok('E2：覆驗 CR 第二局 205/223 殺青60 擔正2（v581 配角證據擴帶，唔再靠 lead≤20 落 ID）', R(arc(205, 223, { careerStats95: balanced })).career === 'E2');
 }
 
 /* ============ (2) CR——信用明顯領先 +30＋雙軌≥150，排 SS 之前（v448） ============ */
@@ -142,7 +142,7 @@ const balanced = stats95({ total: 60, byMedium: { film: 15, tv: 15, music: 12, v
   ok('E2：覆驗 E2 守門局 139/155（+16、dual 294）→ E2', R(arc(139, 155, { careerStats95: balanced })).career === 'E2');
   ok('E2 守門：聲望主導 fame 75／credit 61（61<65）→ 唔入 E2（落 ID）', R(arc(75, 61, { careerStats95: balanced })).career === 'ID');
   ok('E2 邊界：fame 68／credit 61（61≥58 信用主導帶）→ E2', R(arc(68, 61, { careerStats95: balanced })).career === 'E2');
-  ok('E2 邊界：dual 300（fame 145／credit 155 lead+10）→ ID（v534）', R(arc(145, 155, { careerStats95: balanced })).career === 'ID');
+  ok('E2 邊界：dual 300（fame 145／credit 155 lead+10）殺青60 擔正2 → E2（v581 擴帶）', R(arc(145, 155, { careerStats95: balanced })).career === 'E2');
 }
 
 /* ============ (4) ID——聲望型兜底，排 SS／CR／E2 之後 ============ */

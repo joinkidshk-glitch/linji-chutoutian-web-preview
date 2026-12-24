@@ -30,12 +30,13 @@ def fn_body(name):
 # ---- (1) 梯次序：v421 具體身份先判、SS 兜底（仍排 CR／E2 前） ----
 lad = fn_body("resolveEnding410")
 order = []
-for code in ['"E1"', '"E3"', '"FK"', '"TK"', '"SK"', '"GH"', '"CK"', '"AK"', '"E5"', '"E4"', '"CR"', '"E2"', '"ID"', '"SS"']:
-    idx = lad.find('career = ' + code)
+for code in ['"E1"', '"E3"', '"FK"', '"TK"', '"SK"', '"GH"', '"CK"', '"AK"', '"E5"', '"E4"', '"E0"', '"E2"', '"CR"', '"ID"', '"SS"']:
+    # v581: E0 首現係早期預設/漂移分支，證據格喺 E4 之後，先由 E4 位置起搵
+    idx = lad.find('career = ' + code, lad.find('career = "E4"')) if code == '"E0"' else lad.find('career = ' + code)
     order.append((code, idx))
 ok(all(idx >= 0 for _, idx in order), "梯分支全部在位（E1/FK/TK/SK/GH/CK/AK/E3/E5/E4/ID/SS/CR/E2）")
 ok([c for c, _ in order] == [c for c, _ in sorted(order, key=lambda t: t[1])],
-   "梯次序＝E1→E3強→FK→TK→SK→GH→CK→AK→E5→E4→CR→E2→ID→SS（v534）")
+   "梯次序＝E1→E3強→FK→TK→SK→GH→CK→AK→E5→E4→E0證據→E2擴帶→CR→ID→SS（v581）")
 
 # ---- 門檻表 ----
 for frag in ["crDualMin: 150", "e3StrongDuties: 4", "ghVarietyMin: 8",
