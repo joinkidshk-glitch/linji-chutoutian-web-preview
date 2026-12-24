@@ -7752,7 +7752,7 @@ body:has(#mask.day-res.on) #map-start-strip493{ visibility:hidden !important; } 
 #app #mask:not(.tut-on) .modal .date409 .dlg-portrait{ width:28% !important; max-width:110px !important; border:1px solid #CDBFA9 !important; border-radius:4px !important; background:#FBF7EE !important; }
 #app #mask:not(.tut-on) .modal .date409 .dlg-name{ color:#43301c !important; }
 #app #mask:not(.tut-on) .modal .date409 .dlg-bubble{ background:#FBF7EE !important; border:1px solid #CDBFA9 !important; border-radius:4px !important; color:#2a2118 !important; min-height:0 !important; }
-.date409 .date-scene-bg407{ height:170px !important; border:1px solid #CDBFA9 !important; border-radius:4px !important; margin-bottom:8px !important; }
+.date409 .date-scene-bg407{ height:170px !important; border:1px solid #CDBFA9 !important; border-radius:4px !important; margin-bottom:8px !important; } .date409 .date-cg583{ display:block; width:100%; height:min(44vh,460px); object-fit:cover; object-position:center 18%; border:1px solid #CDBFA9; border-radius:4px; margin:0 0 8px; } /* v583 約會專屬CG：直圖大圖顯示，面喺上段唔裁走 */
 .date409 .sub{ margin:6px 0 2px !important; }
 #modal-btns button.date409-choice{
   flex:1 1 0 !important; background:#F7EEDF !important; color:#33241C !important;
@@ -35858,7 +35858,7 @@ function rom159OpenDatePicker(who, L){
       const locName = _sc407 ? _sc407.name : ((typeof LOCS!=="undefined" && LOCS) ? ((LOCS.find(l=>l.id===sp.locId)||{}).name || sp.label) : sp.label);
       const locIcon407 = (_sc407 && typeof iconHtml112==="function") ? (iconHtml112(_sc407.emoji||"") + " ") : "";
       return `<button type="button" class="act act-priority" data-date-spot="${id}" style="width:100%;margin:0 0 8px;text-align:left">
-        <div><div class="n">${locIcon407}${locName} · $${sp.cost}</div>
+        <div><div class="n">${locIcon407}${locName} · $${sp.cost}${["hiu_harbour","hiu_airport","choi_lounge","choi_cinema","lan_beach","lan_rec","xu_peak","xu_cafe","yip_cinema","yip_peak","so_harbour","so_beach"].includes(id) ? " · 專屬場面" : ""}</div>
         <div class="h">${String(sp.intro||"").replace(new RegExp("^"+String(sp.label).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[。：，、]?\\s*"), "")}</div></div>
         <div class="cost">約</div>
       </button>`;
@@ -35973,8 +35973,8 @@ function rom159DateScene(who, spot, L, ended, summary){
       portrait379 = (face379 && typeof PORTRAITS!=="undefined") ? (PORTRAITS[face379] || "") : "";
     }catch(_p379){}
     let bg407 = "";
-    try{ const _b407 = spot.bg || ((typeof LOC_SHEET_BG!=="undefined" && LOC_SHEET_BG) ? LOC_SHEET_BG[spot.locId] : ""); if(_b407) bg407 = `<div class="date-scene-bg407" style="background-image:url('${_b407}')"></div>`; }catch(_e407){}
-    const dlg379 = (txt)=> portrait379
+    const cg583map={hiu_harbour:"cg_hiu_date1",hiu_airport:"cg_hiu_date2",choi_lounge:"cg_choi_date1",choi_cinema:"cg_choi_date2",lan_beach:"cg_lan_date1",lan_rec:"cg_lan_date2",xu_peak:"cg_xu_date1",xu_cafe:"cg_xu_date2",yip_cinema:"cg_yip_date1",yip_peak:"cg_yip_date2",so_harbour:"cg_so_date1",so_beach:"cg_so_date2"}; let cg583=""; try{const _k583=Object.keys(ROM159_DATES).find(k=>ROM159_DATES[k]===spot); if(_k583&&cg583map[_k583]) cg583="assets/story/romance/"+cg583map[_k583]+".webp";}catch(_e583){} if(cg583) bg407=`<img class="date-cg583" src="${cg583}" alt="${w.name}"/>`; else try{const _b407=spot.bg||((typeof LOC_SHEET_BG!=="undefined"&&LOC_SHEET_BG)?LOC_SHEET_BG[spot.locId]:""); if(_b407) bg407=`<div class="date-scene-bg407" style="background-image:url('${_b407}')"></div>`;}catch(_e407){} /* v583 約會專屬CG：每位兩個專屬場景出雙人CG，其餘照舊底圖；唔改判定文案 */
+    const dlg379 = (txt)=> cg583 ? `<div class="dlg"><div class="dlg-stage"><div class="dlg-side"><div class="dlg-name">${w.name}</div><div class="dlg-bubble">${txt}</div></div></div></div>` : portrait379
       ? `<div class="dlg"><div class="dlg-stage"><img class="dlg-portrait" src="${portrait379}" alt="${w.name}"/><div class="dlg-side"><div class="dlg-name">${w.name}</div><div class="dlg-bubble">${txt}</div></div></div></div>`
       : `<p>${txt}</p>`;
     const go = ()=>{
