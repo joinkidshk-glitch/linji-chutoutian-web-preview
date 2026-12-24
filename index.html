@@ -17472,6 +17472,8 @@ const END95_COMEDY_KW = /笑|諧星|趣怪/;
 const END95_ACTION_KW = /武打|武師|功夫|槍|警匪|江湖|劍|拳|飛虎/;
 function end95GenreOf(gig){
   if(!gig) return "";
+  /* v582：動作崗位計動作片種（同 tag_action 口徑） */
+  if(/動作替身|武師|武打/.test(String(gig.roleLabel || ""))) return "action";
   const gl = String(gig.genreLabel || gig.genre || "").trim();
   if(gl && !END95_GENRE_TYPE_NAMES[gl]){
     if(END95_COMEDY_G.test(gl)) return "comedy";
@@ -27305,15 +27307,28 @@ function settleWeek(){
   if(short392 > 0){ S.moneyArrears = (Number(S.moneyArrears)||0) + short392; }
   /* v19z4／v19z6：扣生活費但永唔把 apply() 的 −$ 大字塞入結算 HTML */
   apply({money:-paid});
+  /* v582 票3 欠費後果：盈餘自動還欠（保留一週生活費＋$200）；累欠≥$1,000 每週信用−1，上限−12。 */
+  const repay582 = Math.min(Number(S.moneyArrears)||0, Math.max(0, (Number(S.money)||0) - living - 200));
+  if(repay582 > 0){ S.money -= repay582; S.moneyArrears -= repay582; }
+  const arr582 = Number(S.moneyArrears)||0;
+  let arrPen582 = 0;
+  if(arr582 >= 1000 && (Number(S.flags.arrLost582)||0) < 12){
+    S.flags.arrLost582 = (Number(S.flags.arrLost582)||0) + 1;
+    S.industryCreditDelta = (Number(S.industryCreditDelta)||0) - 1;
+    arrPen582 = 1;
+    try{ syncDualTracks(S); }catch(_arr582){}
+  }
   const bal=earned - living;
   const balTxt=(bal>=0?`+$${bal.toLocaleString()}`:`−$${Math.abs(bal).toLocaleString()}`);
   const balCls = bal>0 ? "pos" : (bal<0 ? "neg" : "zero");
   const equation = `收入 $${earned.toLocaleString()} − 生活費 $${living.toLocaleString()}（應扣） ＝ 結餘 ${balTxt}`;
   /* P0-5（v20a11）：存款唔夠畀足生活費嗰陣，要喺卡面講明只扣到幾多、餘額唔追，
      唔好等玩家自己發現存款同等式對唔返。v20a393：餘額改記欠，卡面寫明累欠總數。 */
-  const shortNote = paid<living ? `<div class="settle-sub">結算時存款不足以支付生活費。本次實扣 $${paid.toLocaleString()}，未付的 $${(living-paid).toLocaleString()} 記欠（累欠 $${(Number(S.moneyArrears)||0).toLocaleString()}）。${(S.fame>=50 && !(S.flags&&S.flags.mid)) ? "獎金於結算後入帳。" : ""}主線照常推進。</div>` : ""; /* v484 UI82：記欠說明拆短句，金額同源 */
+  const shortNote = paid<living ? `<div class="settle-sub">結算時存款不足以支付生活費。本次實扣 $${paid.toLocaleString()}，未付的 $${(living-paid).toLocaleString()} 記欠（累欠 $${(Number(S.moneyArrears)||0).toLocaleString()}）。${(S.fame>=50 && !(S.flags&&S.flags.mid)) ? "獎金於結算後入帳。" : ""}累欠達 $1,000 起，每週扣業內信用 −1；盈餘會先自動還欠。</div>` : ""; /* v484 UI82：記欠說明拆短句，金額同源；v582 警告先行講明代價 */
   /* 主數字＝本週淨結餘；收入／生活費只做 settle-block 次行；旁白另欄 */
-  const arrearsNote392 = (Number(S.moneyArrears)||0) > 0 ? `<div class="settle-sub settle-row484"><span>累欠生活費</span><span>$${(Number(S.moneyArrears)||0).toLocaleString()}</span></div>` : ""; /* v484 UI82：明細標籤左、金額右 */
+  const arrearsNote392 = (arr582 > 0 || repay582 > 0) ? `<div class="settle-sub settle-row484"><span>累欠生活費</span><span>$${arr582.toLocaleString()}</span></div>`
+    + (repay582 > 0 ? `<div class="settle-sub">本週自動還欠 $${repay582.toLocaleString()}（保留一週生活費及 $200 後，盈餘先還欠）。</div>` : "")
+    + (arr582 > 0 ? `<div class="settle-sub">欠費代價：每週盈餘先自動還欠；累欠達 $1,000 或以上，每週業內信用 −1（三年上限 −12${arrPen582 ? "，本週已扣" : ""}）。接工賺錢即可還清。</div>` : "") : ""; /* v484 UI82：明細標籤左、金額右；v582 加還欠／代價說明 */
   /* v525 C2：收入改叫「本週收入」（唔再叫通告收入——街演／兼職／簽約金都入過呢個數）；
      合約週糧／通告片酬／其餘收入分行；生活費行顯示實扣額（唔夠扣嗰陣唔再寫應扣額當實扣）；
      里程碑獎金留 __BONUS525__ 位，所有入帳之後先填。 */
