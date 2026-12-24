@@ -51,9 +51,11 @@ try:
     ck("REF ≥ 邏輯測試九個 AR（s3 serious 0.3032 封頂，v201 後）", REF >= 0.3032)
     # 寫死最大三張，防 PIL 量度漂移靜靜過關
     ck("s1 angry AR ≈ 0.2801（v201 重生）", abs(ars.get("awi_angry.webp", 0) - 0.2801) < 0.001)
-    ck("新 s2／s3 angry AR ≈ 0.3011（bake 後 896×2976）",
-       abs(ars.get("awi_s2_angry.webp", 0) - 0.3011) < 0.001
-       and abs(ars.get("awi_s3_angry.webp", 0) - 0.3011) < 0.001)
+    # v591：s2／s3 全組重出跟主設計，angry 尺寸更新
+    ck("新 s2 angry AR ≈ 0.2859（v591）",
+       abs(ars.get("awi_s2_angry.webp", 0) - 0.2859) < 0.001)
+    ck("新 s3 angry AR ≈ 0.2715（v591）",
+       abs(ars.get("awi_s3_angry.webp", 0) - 0.2715) < 0.001)
 except ImportError:
     info("PIL 缺席：AR 量度跳過（環境問題，唔係遊戲問題）")
 
@@ -103,8 +105,8 @@ OLD_ANGRY = {  # v195 版（main b1633e6 實量），今票必須換走
   "awi_s3_angry.webp": "f863fef694109bea4f23251f59fb3d044eaa3dd3006986b2e42931a71661bdd6",
 }
 UNTOUCHED = {  # 今票唔郁（main b1633e6 實量；v20a201 拎走咗 awi_angry.webp——成個 s1 組重生）
-  "awi_s2_serious.webp": "0a8b8e825a8b8b51a6354c94d2fa7f702473eb24c5066a2653ce1bf64acd47ae",
-  "awi_s3_serious.webp": "e05c2fe8928d714838119e39d6fbc4ae96175dc584f1d86b0f78cc8d1f165f97",
+  "awi_s2_serious.webp": "ffe96c7ebc21171477b9f721a5092d966e842ef48d5fa54fb36537d40ed072db",
+  "awi_s3_serious.webp": "33007f2e79a201f75ce3cd4723e7aa8216992eb880548b535aaa494d48209627",
 }
 def file_sha(fn):
     with open(os.path.join(ROOT, "assets", "story", "fullbody", fn), "rb") as f:
@@ -119,7 +121,7 @@ for fn, old in OLD_ANGRY.items():
             import numpy as np
             im = Image.open(p).convert("RGBA"); im.load()
             a = np.array(im)
-            ck(f"{fn} 尺寸 896×2976", im.size == (896, 2976))
+            ck(f"{fn} 尺寸跟 v591 記錄", im.size == {"awi_s2_angry.webp": (829, 2900), "awi_s3_angry.webp": (751, 2766)}[fn])
             ck(f"{fn} 四角 alpha 皆 0",
                a[0, 0, 3] == 0 and a[0, -1, 3] == 0 and a[-1, 0, 3] == 0 and a[-1, -1, 3] == 0)
             transp = float((a[:, :, 3] == 0).mean())

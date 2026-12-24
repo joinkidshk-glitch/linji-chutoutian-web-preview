@@ -60,22 +60,22 @@ for e in EXPRS:
         EXPECTED_SIZE["awi_%s.webp" % e] = (865, 3088)
 # s2／s3 原封不動（main 2c1a680 實量）
 UNTOUCHED_S23 = {
-  "awi_s2_angry.webp": "ba23f9ae3f9a72a86464d0effcd8916b4fe3623b46eaff3c1bd0c74c6d622705",
-  "awi_s2_base.webp": "205f73928308304ab477f8c20d4b9be4925af56cab760e9c915d573b1388f349",
-  "awi_s2_sad.webp": "3fc90191570ec07ac1e2f2858b23dcc05464a1fb87886d32752584d504b91315",
-  "awi_s2_serious.webp": "0a8b8e825a8b8b51a6354c94d2fa7f702473eb24c5066a2653ce1bf64acd47ae",
-  "awi_s2_shy.webp": "93a5be0eb4200999ba368f336e51c9dbd59ce2f061f6207a8a81e642207cea10",
-  "awi_s2_smile.webp": "63b434d2586b35c481eddfe13a654dfe7037f920428ab2bc157a2493d19268eb",
-  "awi_s2_surprise.webp": "1441a2a388e89d77d93421c6154dc58a2bd0be5ffa9d0e2276e7ec5f7b3c1232",
-  "awi_s2_think.webp": "fd9e4b214ac6d60ce9b5b2d13a8d51a3bb7cc84135a5fdff871694779419cad3",
-  "awi_s3_angry.webp": "a37d1e34c8fe885268acc436c05c3f96b6e3f99422b7e90b653cc3051edff7e4",
-  "awi_s3_base.webp": "89541cffbbf0a87d9a4ceaeb1bf3145472e0eaf8094fb513ba54b1e3d8e9527b",
-  "awi_s3_sad.webp": "9c8721107940a3377d65dcc229e914c88e4187171c6b66da0ac45ffcda66b8e2",
-  "awi_s3_serious.webp": "e05c2fe8928d714838119e39d6fbc4ae96175dc584f1d86b0f78cc8d1f165f97",
-  "awi_s3_shy.webp": "6d9d7a1b3af2c8acac6ea3072354d2704edb34d83db8e4e620a9c6c760887638",
-  "awi_s3_smile.webp": "775305cb62014cf8fb4338344e8b94356f62929daa7c46300fa4e373d41e2d69",
-  "awi_s3_surprise.webp": "3753137ba83c4529cbe1e274162f9c0ab04d810a07d340d510bf1ac6abba9bbb",
-  "awi_s3_think.webp": "9ee8d9a73a3e34dfede96df67fded119218e66312af337ab53f60968d7ef8a41",
+  "awi_s2_angry.webp": "1d04f37b259c02abf030e09404bc3013850aea185718c24d8acb94dd6b085e86",
+  "awi_s2_base.webp": "c19947b14e88e5dfa8a82cfbbe5148e023741ba520ee0d5938ac4cb2cd32e385",
+  "awi_s2_sad.webp": "775e4cba0c6853765367a9255c8a188b89dcdf42365f27d2545e7289f9446ef1",
+  "awi_s2_serious.webp": "ffe96c7ebc21171477b9f721a5092d966e842ef48d5fa54fb36537d40ed072db",
+  "awi_s2_shy.webp": "ae08c6669f43a10c048f80a7eb5e496f1ebfa4435b564c4ffc003b546ef584fa",
+  "awi_s2_smile.webp": "ac1072537437721a08d30767c4d191dc473bde0ea2ece1ace5b3ebb944569069",
+  "awi_s2_surprise.webp": "c6d11e1e56e17da05b696b606747565b49667161da8d0673b31adbff7a45957d",
+  "awi_s2_think.webp": "e0c75e2c32254f3216d1499e6c4ea6afa5f9d447a62b4e25cb19ebe0e15f4f62",
+  "awi_s3_angry.webp": "6009f1f4210e2f15962ed31839999a30e91017064c99d72fdbcaf521e0179dbe",
+  "awi_s3_base.webp": "0a5d72ca112036aede32069080078a1cd8cb4b37025a0629ce97e49250bc00fe",
+  "awi_s3_sad.webp": "e472249176f06a78418a392a11e3804d7359ca54c5c0d43937151dad2ff96089",
+  "awi_s3_serious.webp": "33007f2e79a201f75ce3cd4723e7aa8216992eb880548b535aaa494d48209627",
+  "awi_s3_shy.webp": "2c2b23d1b081aea587e7acbcc303461e14d6289b0410cc28d91419650119f0ff",
+  "awi_s3_smile.webp": "c265bf37f0678f0cc859c1ba0e4844fc0e093c7d50e0106d47ce34bcb650dbd3",
+  "awi_s3_surprise.webp": "1358cbf73db115f2dca737e1cd75e733d2fb9746352a8301200a70ac51303540",
+  "awi_s3_think.webp": "19ea7587bd604eed10989d23fdc52cfcc3a62168b4866868995bb3d6ed892469",
 }
 
 def file_sha(fn):
@@ -172,9 +172,10 @@ try:
     mx = max(ars_all.values())
     info("全庫 awi* %d 張，最大 AR %.4f（%s）" % (len(ars_all), mx, max(ars_all, key=ars_all.get)))
     ck("REF ≥ 全庫最大 AR", REF >= mx)
-    ck("全庫最大 AR 而家係 s3 serious 0.3032（唔再係 s1 angry）",
-       max(ars_all, key=ars_all.get) == "awi_s3_serious.webp"
-       and abs(mx - 0.3032) < 0.001)
+    # v591：s2／s3 全組重出，最大 AR 改為 s2 surprise（雙手攤開）
+    ck("全庫最大 AR 而家係 s2 surprise 0.3121（v591）",
+       max(ars_all, key=ars_all.get) == "awi_s2_surprise.webp"
+       and abs(mx - 0.3121) < 0.001)
 except ImportError:
     info("PIL 缺席：AR 量度跳過")
 
