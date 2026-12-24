@@ -46,7 +46,7 @@ chk('缺圖連帶撤走（parentNode.remove 三位）', src.count('onerror="this
 chk('未揭曉收起標題帶', '.awd63-card:not(.show) .poster-band540' in src)
 chk('死 CSS .cn-poster59 已刪', '.cn-poster59' not in src)
 # v568：21張唱片封面圖中已有字，底帶跳過（作品牆 e.gigId／頒獎 c.poster／請柬 repGigId63）
-chk('v568+v570+v571+v572+v574+v575 圖中字清單68張', 'POSTER_TEXT568=' in src and len(src.split('POSTER_TEXT568="')[1].split('"')[0].split()) == 68)
+chk('v568+v570+v571+v572+v574+v575 圖中字清單92張', 'POSTER_TEXT568=' in src and len(src.split('POSTER_TEXT568="')[1].split('"')[0].split()) == 92)
 chk('v568 三位傳 gig 跳帶', ', e.gigId)' in src and ', c.poster)' in src and ', pack.repGigId63)' in src)
 
 # (3) 試點 10 張＋W1 唱片 40 張＋W2 電影 37 張（v542 resync 50→87）
